@@ -74,9 +74,9 @@ jobs:
            # Audit the fixed 1,000-wallet official leaderboard universe in one run.
           SCANNER_RUN_WALLET_LIMIT: 1000
           SCANNER_API_INTERVAL_MS: 52
-          # The old 10-page cap caused otherwise valid high-volume wallets to fail pagination.
-          # Retry those saved incomplete rows with 25 pages before qualification.
-          SCANNER_POSITION_MAX_PAGES: 25
+          # Retry high-volume wallets that exceeded the previous 25-page cap.
+          # A 100-page ceiling allows up to 100,000 positions per endpoint per wallet.
+          SCANNER_POSITION_MAX_PAGES: 100
           SCANNER_RETRY_INCOMPLETE: 1
           SCANNER_DIAGNOSTIC_LIMIT: 0
           SCANNER_AUDIT_CHUNK_SIZE: 20
@@ -95,7 +95,8 @@ jobs:
             Number.isInteger(status.auditedWallets) &&
             Number.isInteger(status.fullyAuditedWallets) &&
             Number.isInteger(status.failedWalletAudits) &&
-            status.fullyAuditedWallets + status.failedWalletAudits === status.auditedWallets;
+            status.fullyAuditedWallets + status.failedWalletAudits === status.auditedWallets &&
+            status.fullyAuditedWallets === 1000 && status.failedWalletAudits === 0;
           console.log("Qualification status:", JSON.stringify({
             state: status.state,
             validation: status.validation,
@@ -108,7 +109,9 @@ jobs:
           }));
           if (status.state !== "success" || status.validation?.passed !== true ||
               status.auditedWallets !== 1000 || status.discoveredWallets !== 1000 ||
-              status.sourceCandidateCount !== 1000 || status.earlyExitsIncluded !== false ||
+              status.sourceCandidateCount !== 1000 || status.fullyAuditedWallets !== 1000 ||
+              status.failedWalletAudits !== 0 || status.validation?.allAuditsComplete !== true ||
+              status.earlyExitsIncluded !== false ||
               !auditAccountingValid) {
             throw new Error("Qualification status failed full-universe audit validation");
           }
