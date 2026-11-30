@@ -40,7 +40,7 @@ export function buildConsensusSignals(auditBatch, marketFacts, {
   nowSeconds = Math.floor(Date.now() / 1000),
   windowMinutes = 60,
   maxResolutionHours = 24,
-  minWallets = 8,
+  minWallets = 2,
   minUsdPerWallet = 10,
   requireRecentBuy = true,
 } = {}) {
