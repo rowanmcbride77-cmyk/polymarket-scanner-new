@@ -1,7 +1,7 @@
 const $ = (s) => document.querySelector(s);
 const set = (s,v) => { const e=$(s); if(e) e.textContent=String(v); };
 const node=(tag,value)=>{const e=document.createElement(tag);e.textContent=String(value??"");return e;};
-const money=v=>Number.isFinite(Number(v))?new Intl.NumberFormat("en-US",{style:"currency",currency:"USD",maximumFractionDigits:2}).format(Number(v)):"—";
+const money=v=>Number.isFinite(Number(v))?new Intl.NumberFormat("en-US",{style:"currency",currency:"USD",maximumFractionDigits:0}).format(Number(v)):"—";
 const percent=v=>Number.isFinite(Number(v))?(Number(v)*100).toFixed(1)+"%":"—";
 async function json(path){const r=await fetch(path,{cache:"no-store"});if(!r.ok)throw new Error("Could not load "+path);return r.json();}
 function render(rows){
@@ -18,6 +18,47 @@ function render(rows){
   body.append(tr);
  }
  table.append(body);target.append(table);
+}
+function renderConsensus(data){
+ const target=$("#consensus-markets");if(!target)return;
+ target.replaceChildren();
+ const signals=Array.isArray(data.signals)?data.signals:[];
+ if(!signals.length){target.className="empty";target.textContent="No markets currently meet the same-side consensus rules. The next successful scan will refresh this list.";return;}
+ target.className="signal-list";
+ for(const signal of signals){
+  const card=node("article","");card.className="signal";
+  const heading=node("div","");heading.className="signal-heading";
+  const title=node("strong",signal.marketTitle||"Untitled market");
+  const count=node("span",String(signal.qualifiedWalletCount||0)+" qualified traders");count.className="signal-count";
+  heading.append(title,count);card.append(heading);
+  const detail=node("p",String(signal.outcome||"Same-side")+" · "+String(signal.category||"").toUpperCase()+" · "+money(signal.totalUsd)+" combined recent buys");
+  card.append(detail);
+  const timing=node("small","Resolves in approximately "+String(signal.minutesToResolution??"—")+" minutes · "+String(signal.minutesToResolution<=60?"≤1 hour":"within 24 hours"));
+  card.append(timing);
+  const traders=node("div","");traders.className="signal-wallets";
+  (signal.wallets||[]).forEach((trader,index)=>{
+   const name=trader.username&&!/^0x[a-f0-9]{40}(?:-|$)/i.test(trader.username)?trader.username:"Trader #"+(index+1);
+   traders.append(node("span",name+" ("+money(trader.usdSize)+")"));
+  });
+  card.append(traders);
+  const slug=signal.eventSlug||signal.marketSlug;
+  if(slug){const link=node("a","Open on Polymarket");link.href="https://polymarket.com/event/"+encodeURIComponent(slug);link.target="_blank";link.rel="noopener noreferrer";card.append(link);}
+  target.append(card);
+ }
+}
+async function loadConsensus(){
+ const statusTarget=$("#consensus-status");
+ try{
+  const [status,data]=await Promise.all([json("./data/consensus-status.json"),json("./data/consensus.json")]);
+  const valid=status.state==="success"&&status.validation?.passed===true&&data.validation?.passed===true&&data.validation?.complete===true&&
+   data.generatedAt===status.generatedAt&&Array.isArray(data.signals)&&Number.isFinite(Date.parse(status.completedAt||""));
+  if(!valid)throw new Error("Waiting for a complete, verified consensus scan. Previous signals are hidden.");
+  renderConsensus(data);
+  if(statusTarget){statusTarget.className="feed-note";statusTarget.textContent="Last successful consensus scan: "+new Date(status.completedAt).toLocaleString()+" · "+status.qualifiedWallets+" qualified traders checked.";}
+ }catch(error){
+  if(statusTarget){statusTarget.className="feed-note";statusTarget.textContent=error?.message||"Consensus markets could not be loaded.";}
+  const target=$("#consensus-markets");if(target){target.className="empty";target.textContent="No verified consensus markets are available yet.";}
+ }
 }
 async function start(){
  try{
@@ -59,3 +100,4 @@ async function start(){
  }
 }
 start();
+loadConsensus();
