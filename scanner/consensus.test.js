@@ -23,15 +23,15 @@ function audit(wallet, tokenId="yes-token", usdSize=12, qualified=true) {
   };
 }
 
-test("creates a signal from eight qualified wallets buying the same outcome", () => {
-  const results = Array.from({length:8},(_,i)=>audit(`wallet-${i}`));
+test("creates a signal from two qualified wallets buying the same outcome", () => {
+  const results = Array.from({length:2},(_,i)=>audit(`wallet-${i}`));
   const result = buildConsensusSignals({
     complete:true, results,
   }, new Map([[condition,market()]]), {nowSeconds:now});
   assert.equal(result.signals.length,1);
-  assert.equal(result.signals[0].qualifiedWalletCount,8);
+  assert.equal(result.signals[0].qualifiedWalletCount,2);
   assert.equal(result.signals[0].outcome,"Yes");
-  assert.equal(result.signals[0].totalUsd,96);
+  assert.equal(result.signals[0].totalUsd,24);
 });
 
 test("excludes a market if qualified wallets bought both outcomes", () => {
@@ -126,4 +126,15 @@ test("excludes a market when a recent buyer currently holds both outcomes", () =
   const result = buildConsensusSignals({complete:true,results},new Map([[condition,market()]]),{nowSeconds:now});
   assert.equal(result.signals.length,0);
   assert.equal(result.exclusions.mixed_current_holdings,1);
+});
+
+test("does not create consensus from only one qualified wallet", () => {
+  const results = [audit("wallet-1")];
+  const result = buildConsensusSignals(
+    {complete:true,results},
+    new Map([[condition,market()]]),
+    {nowSeconds:now},
+  );
+  assert.equal(result.signals.length,0);
+  assert.equal(result.exclusions.insufficient_qualified_wallets,1);
 });
