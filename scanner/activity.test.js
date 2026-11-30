@@ -131,7 +131,7 @@ test("derives missing USD size from a valid trade's shares and price", async () 
 });
 
 
-test("accepts MERGE activity without an individual token ID", async () => {
+test("ignores MERGE activity in recent directional-trade snapshots", async () => {
   const merge = {
     proxyWallet: wallet,
     timestamp: 1700000000,
