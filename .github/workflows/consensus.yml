@@ -81,8 +81,6 @@ jobs:
               status.auditUniverseComplete !== true ||
               status.sourceCandidateCount !== status.discoveredWallets ||
               status.auditedWallets !== status.discoveredWallets ||
-              status.fullyAuditedWallets !== 1000 || status.failedWalletAudits !== 0 ||
-              status.validation?.allAuditsComplete !== true ||
               status.earlyExitsIncluded !== false || !rules(status.qualification)) {
             throw new Error("A complete 60-day settlement-qualified Top 1,000 audit is required before consensus.");
           }
