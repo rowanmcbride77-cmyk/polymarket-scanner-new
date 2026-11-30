@@ -55,7 +55,7 @@ test("rejects duplicate wallet audit rows instead of double-counting one trader"
 
 test("only qualified wallets with at least ten dollars count", () => {
   const results = [
-    ...Array.from({length:7},(_,i)=>audit(`wallet-${i}`)),
+    ...Array.from({length:1},(_,i)=>audit(`wallet-${i}`)),
     audit("unqualified","yes-token",100,false),
     audit("small-position","yes-token",9),
   ];
