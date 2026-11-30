@@ -31,7 +31,7 @@ jobs:
   qualify-and-publish:
     if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
     runs-on: ubuntu-latest
-    timeout-minutes: 360
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
         with:
@@ -71,8 +71,8 @@ jobs:
         env:
           SCANNER_CONCURRENCY: 32
           SCANNER_AUDIT_LIMIT: 1000
-           # Audit the fixed 1,000-wallet official leaderboard universe in one run.
-          SCANNER_RUN_WALLET_LIMIT: 1000
+           # Process 200 wallets per run; checkpoint and automatically continue until all 1,000 are audited.
+          SCANNER_RUN_WALLET_LIMIT: 200
           SCANNER_API_INTERVAL_MS: 52
           # Retry high-volume wallets that exceeded the previous 25-page cap.
           # A 100-page ceiling allows up to 100,000 positions per endpoint per wallet.
