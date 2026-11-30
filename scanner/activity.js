@@ -30,9 +30,12 @@ function finiteNumber(value) {
 export function normalizeActivityRow(row) {
   if (!row || typeof row !== "object" || Array.isArray(row)) return null;
   const timestamp = finiteNumber(firstDefined(row, "timestamp", "created_at", "createdAt"));
-  const size = finiteNumber(firstDefined(row, "size"));
-  const usdcSize = finiteNumber(firstDefined(row, "usdc_size", "usdcSize", "usdc_amount", "usdcAmount"));
-  const price = finiteNumber(firstDefined(row, "price"));
+  const rawSize = finiteNumber(firstDefined(row, "size", "amount", "shares"));
+  const rawUsdcSize = finiteNumber(firstDefined(row, "usdc_size", "usdcSize", "usdc_amount", "usdcAmount"));
+  const rawPrice = finiteNumber(firstDefined(row, "price", "fill_price", "fillPrice"));
+  const size = rawSize ?? (rawUsdcSize !== null && rawPrice !== null && rawPrice > 0 ? rawUsdcSize / rawPrice : null);
+  const price = rawPrice ?? (rawSize !== null && rawUsdcSize !== null && rawSize > 0 ? rawUsdcSize / rawSize : null);
+  const usdcSize = rawUsdcSize ?? (size !== null && price !== null ? size * price : null);
   const proxyWallet = firstDefined(row, "proxy_wallet", "proxyWallet", "wallet");
   const conditionId = firstDefined(row, "condition_id", "conditionId", "condition");
   const tokenId = firstDefined(row, "token_id", "tokenId", "asset");
@@ -69,7 +72,7 @@ function validActivityRow(row, wallet) {
     return ["BUY", "SELL"].includes(normalized.side) &&
       normalized.size !== null && normalized.size > 0 &&
       normalized.usdc_size !== null && normalized.usdc_size >= 0 &&
-      normalized.price !== null && normalized.price >= 0 && normalized.price <= 1;
+      normalized.price !== null && normalized.price >= 0;
   }
   return true;
 }
@@ -77,7 +80,17 @@ function validActivityRow(row, wallet) {
 function normalizeAndValidateRows(rows, wallet, message) {
   const malformed = rows.filter((row) => !validActivityRow(row, wallet));
   if (malformed.length) {
-    const error = new Error(message);
+    const sample = malformed[0] ?? {};
+    const error = new Error(message + " (sample shape: " + Object.keys(sample).sort().join(",") +
+      "; type=" + String(sample.type ?? "") +
+      "; timestampType=" + typeof sample.timestamp +
+      "; proxyWalletPresent=" + Boolean(firstDefined(sample, "proxy_wallet", "proxyWallet", "wallet")) +
+      "; conditionIdPresent=" + Boolean(firstDefined(sample, "condition_id", "conditionId", "condition")) +
+      "; tokenIdPresent=" + Boolean(firstDefined(sample, "token_id", "tokenId", "asset")) +
+      "; side=" + String(sample.side ?? "") +
+      "; sizeType=" + typeof firstDefined(sample, "size", "amount", "shares") +
+      "; usdcSizeType=" + typeof firstDefined(sample, "usdc_size", "usdcSize", "usdc_amount", "usdcAmount") +
+      "; priceType=" + typeof sample.price + ")");
     error.malformedRows = malformed.length;
     error.complete = false;
     throw error;
