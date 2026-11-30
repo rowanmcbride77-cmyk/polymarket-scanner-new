@@ -70,3 +70,41 @@ test("fetches recent wallet activity with explicit 60-minute bounds", async () =
   assert.equal(call.params.sort_direction, "DESC");
   assert.equal(result.complete, true);
 });
+
+
+test("normalizes the camelCase fields returned by Polymarket Data API", async () => {
+  const camelCaseTrade = {
+    proxyWallet: wallet,
+    timestamp: "1700000000",
+    type: "TRADE",
+    asset: "123",
+    conditionId: "0x" + "a".repeat(64),
+    transactionHash: "0xabc",
+    side: "BUY",
+    size: "2",
+    usdcSize: "1.2",
+    price: "0.6",
+  };
+  const client = { async collectPages() {
+    return { rows: [camelCaseTrade], pages: 1, complete: true };
+  }};
+  const result = await fetchRecentWalletActivity(client, wallet, {
+    startSeconds: 1699999900, endSeconds: 1700000100,
+  });
+  assert.equal(result.rows[0].proxy_wallet, wallet);
+  assert.equal(result.rows[0].condition_id, "0x" + "a".repeat(64));
+  assert.equal(result.rows[0].token_id, "123");
+  assert.equal(result.rows[0].usdc_size, 1.2);
+  assert.equal(result.rows[0].side, "BUY");
+});
+
+test("does not reject a valid trade solely because transactionHash is absent", async () => {
+  const { transaction_hash, ...withoutHash } = event(100);
+  const client = { async collectPages() {
+    return { rows: [withoutHash], pages: 1, complete: true };
+  }};
+  const result = await fetchRecentWalletActivity(client, wallet, {
+    startSeconds: 50, endSeconds: 150,
+  });
+  assert.equal(result.rows.length, 1);
+});
