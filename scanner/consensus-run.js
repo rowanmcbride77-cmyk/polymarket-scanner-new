@@ -82,6 +82,8 @@ export async function runConsensus({ nowSeconds = Math.floor(Date.now() / 1000),
   if (status.schemaVersion !== 1 || status.state !== "success" ||
       status.validation?.passed !== true || status.validation?.complete !== true ||
       status.auditUniverseComplete !== true ||
+      status.fullyAuditedWallets !== 1000 || status.failedWalletAudits !== 0 ||
+      status.validation?.allAuditsComplete !== true ||
       status.sourceCandidateCount !== status.discoveredWallets || status.discoveredWallets !== 1000 ||
       status.auditedWallets !== status.discoveredWallets ||
       status.earlyExitsIncluded !== false || !validQualificationRules(status.qualification) ||
@@ -120,7 +122,7 @@ export async function runConsensus({ nowSeconds = Math.floor(Date.now() / 1000),
       qualificationBasis,
       marketsWithRecentQualifiedBuys: 0,
       signalCount: 0,
-      thresholds: { windowMinutes, maxResolutionHours: 24, minWallets: 8, minUsdPerWallet: 10, requireRecentBuy: true },
+      thresholds: { windowMinutes, maxResolutionHours: 24, minWallets: 2, minUsdPerWallet: 10, requireRecentBuy: true },
       exclusions: { no_settlement_qualified_wallets: 1 },
       scanDiagnostics: {
         qualifiedWallets: 0, activityWalletsChecked: 0, positionAndActivitySnapshotsComplete: true,
@@ -221,7 +223,7 @@ export async function runConsensus({ nowSeconds = Math.floor(Date.now() / 1000),
   const marketFacts = await fetchGammaMarkets(conditionIds, { tokenIds, fetchImpl: createPacedFetch({ intervalMs: 90 }), batchSize: 100 });
   const result = buildConsensusSignals({ complete: true, results: batch.results }, marketFacts, {
     nowSeconds, windowMinutes, maxResolutionHours: 24,
-    minWallets: 8, minUsdPerWallet: 10, requireRecentBuy: true,
+    minWallets: 2, minUsdPerWallet: 10, requireRecentBuy: true,
   });
 
   const currentHoldings = new Set();
@@ -244,7 +246,7 @@ export async function runConsensus({ nowSeconds = Math.floor(Date.now() / 1000),
       usdSize: sell.usdSize,
       size: sell.size,
       price: sell.price,
-      status: stillHeld ? "sale_observed_still_holding" : coverage?.positionHasMore ? "not_in_first_10_position_pages_status_unknown" : "not_currently_held",
+      status: stillHeld ? "sale_observed_still_holding" : coverage?.positionHasMore ? "not_in_first_100_position_pages_status_unknown" : "not_currently_held",
     };
   }).sort((a,b) => b.timestamp-a.timestamp).slice(0,200);
 
