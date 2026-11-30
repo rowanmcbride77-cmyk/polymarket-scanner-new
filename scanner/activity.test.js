@@ -147,7 +147,6 @@ test("ignores MERGE activity in recent directional-trade snapshots", async () =>
   const result = await fetchRecentWalletActivity(client, wallet, {
     startSeconds: 1699999900, endSeconds: 1700000100,
   });
-  assert.equal(result.rows.length, 1);
-  assert.equal(result.rows[0].type, "MERGE");
-  assert.equal(result.rows[0].token_id, "");
+  assert.equal(result.rows.length, 0);
+  assert.equal(result.complete, true);
 });
