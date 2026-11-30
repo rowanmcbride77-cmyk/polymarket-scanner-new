@@ -1,30 +1,88 @@
 import { createDataApiClient } from "./data-api.js";
 
 const WALLET_RE = /^0x[a-fA-F0-9]{40}$/;
-
 const NON_POSITION_TYPES = new Set([
   "REWARD", "YIELD", "MAKER_REBATE", "TAKER_REBATE",
   "REFERRAL_REWARD", "DEPOSIT", "WITHDRAWAL", "TIP",
 ]);
 
-function validActivityRow(row, wallet) {
-  if (!row || typeof row !== "object" ||
-      String(row.proxy_wallet ?? "").toLowerCase() !== wallet.toLowerCase() ||
-      !Number.isInteger(row.timestamp) || row.timestamp <= 0 ||
-      typeof row.type !== "string" || row.type.length === 0 ||
-      !Number.isFinite(row.size) || row.size < 0 ||
-      !Number.isFinite(row.usdc_size) || row.usdc_size < 0 ||
-      !Number.isFinite(row.price) ||
-      typeof row.transaction_hash !== "string" ||
-      typeof row.side !== "string") return false;
+function firstDefined(row, ...keys) {
+  for (const key of keys) {
+    if (row[key] !== undefined && row[key] !== null) return row[key];
+  }
+  return undefined;
+}
 
-  const type = row.type.toUpperCase();
-  if (NON_POSITION_TYPES.has(type)) return true;
-  if (typeof row.condition_id !== "string" || row.condition_id.length === 0) return false;
-  if (["TRADE", "SPLIT", "MERGE", "REDEEM"].includes(type)) {
-    return typeof row.token_id === "string" && /^\d+$/.test(row.token_id);
+function finiteNumber(value) {
+  if (typeof value === "number") return Number.isFinite(value) ? value : null;
+  if (typeof value === "string" && value.trim() !== "") {
+    const parsed = Number(value);
+    return Number.isFinite(parsed) ? parsed : null;
+  }
+  return null;
+}
+
+/**
+ * Polymarket's public Data API uses camelCase fields (proxyWallet,
+ * conditionId, asset, usdcSize, transactionHash). Keep accepting the
+ * snake_case form used by older snapshots and normalize both to one shape.
+ */
+export function normalizeActivityRow(row) {
+  if (!row || typeof row !== "object" || Array.isArray(row)) return null;
+  const timestamp = finiteNumber(firstDefined(row, "timestamp", "created_at", "createdAt"));
+  const size = finiteNumber(firstDefined(row, "size"));
+  const usdcSize = finiteNumber(firstDefined(row, "usdc_size", "usdcSize", "usdc_amount", "usdcAmount"));
+  const price = finiteNumber(firstDefined(row, "price"));
+  const proxyWallet = firstDefined(row, "proxy_wallet", "proxyWallet", "wallet");
+  const conditionId = firstDefined(row, "condition_id", "conditionId", "condition");
+  const tokenId = firstDefined(row, "token_id", "tokenId", "asset");
+  const transactionHash = firstDefined(row, "transaction_hash", "transactionHash", "transaction_hash_id");
+  const side = firstDefined(row, "side");
+  const type = firstDefined(row, "type");
+  return {
+    ...row,
+    proxy_wallet: typeof proxyWallet === "string" ? proxyWallet : "",
+    timestamp,
+    type: typeof type === "string" ? type.toUpperCase() : "",
+    condition_id: typeof conditionId === "string" ? conditionId : "",
+    token_id: tokenId === undefined ? "" : String(tokenId),
+    transaction_hash: typeof transactionHash === "string" ? transactionHash : "",
+    side: typeof side === "string" ? side.toUpperCase() : "",
+    size,
+    usdc_size: usdcSize,
+    price,
+  };
+}
+
+function validActivityRow(row, wallet) {
+  const normalized = normalizeActivityRow(row);
+  if (!normalized ||
+      normalized.proxy_wallet.toLowerCase() !== wallet.toLowerCase() ||
+      !Number.isInteger(normalized.timestamp) || normalized.timestamp <= 0 ||
+      !normalized.type) return false;
+
+  if (NON_POSITION_TYPES.has(normalized.type)) return true;
+  if (["TRADE", "SPLIT", "MERGE", "REDEEM"].includes(normalized.type)) {
+    if (!normalized.condition_id || !/^\d+$/.test(normalized.token_id)) return false;
+  }
+  if (normalized.type === "TRADE") {
+    return ["BUY", "SELL"].includes(normalized.side) &&
+      normalized.size !== null && normalized.size > 0 &&
+      normalized.usdc_size !== null && normalized.usdc_size >= 0 &&
+      normalized.price !== null && normalized.price >= 0 && normalized.price <= 1;
   }
   return true;
+}
+
+function normalizeAndValidateRows(rows, wallet, message) {
+  const malformed = rows.filter((row) => !validActivityRow(row, wallet));
+  if (malformed.length) {
+    const error = new Error(message);
+    error.malformedRows = malformed.length;
+    error.complete = false;
+    throw error;
+  }
+  return rows.map(normalizeActivityRow);
 }
 
 /**
@@ -45,36 +103,26 @@ export async function fetchCompleteWalletActivity(client, wallet, {
     limit,
   }, { maxPages, onPage });
 
-  const malformed = result.rows.filter((row) => !validActivityRow(row, wallet));
-  if (malformed.length) {
-    const error = new Error("Wallet activity contains malformed rows; refusing incomplete ledger");
-    error.malformedRows = malformed.length;
-    error.complete = false;
-    throw error;
-  }
-
+  const rows = normalizeAndValidateRows(result.rows, wallet, "Wallet activity contains malformed rows; refusing incomplete ledger");
   const seen = new Set();
-  const rows = [];
-  for (const row of result.rows) {
-    // Only deduplicate on an explicit unique event identifier. Transaction
-    // hashes are not unique per activity row: one transaction can contain
-    // multiple fills for the same token and size.
-    const eventId = row.id ?? row.activity_id ?? row.event_id ?? null;
+  const deduplicated = [];
+  for (const row of rows) {
+    const eventId = row.id ?? row.activity_id ?? row.activityId ?? row.event_id ?? row.eventId ?? null;
     if (eventId !== null) {
       const key = String(eventId);
       if (seen.has(key)) continue;
       seen.add(key);
     }
-    rows.push(row);
+    deduplicated.push(row);
   }
-  rows.sort((a, b) => a.timestamp - b.timestamp);
+  deduplicated.sort((a, b) => a.timestamp - b.timestamp);
   return {
     wallet: wallet.toLowerCase(),
-    rows,
+    rows: deduplicated,
     pages: result.pages,
     complete: result.complete,
     malformedRows: 0,
-    deduplicatedRows: result.rows.length - rows.length,
+    deduplicatedRows: rows.length - deduplicated.length,
     coverage: "FULL_AVAILABLE_ACTIVITY_START_1",
   };
 }
@@ -105,16 +153,10 @@ export async function fetchRecentWalletActivity(client, wallet, {
     sort_direction: "DESC",
     limit,
   }, { maxPages });
-  const malformed = result.rows.filter((row) => !validActivityRow(row, wallet));
-  if (malformed.length) {
-    const error = new Error("Recent wallet activity contains malformed rows");
-    error.malformedRows = malformed.length;
-    error.complete = false;
-    throw error;
-  }
+  const rows = normalizeAndValidateRows(result.rows, wallet, "Recent wallet activity contains malformed rows");
   return {
     wallet: wallet.toLowerCase(),
-    rows: result.rows,
+    rows,
     pages: result.pages,
     complete: result.complete,
     coverage: "RECENT_ACTIVITY_WINDOW",
