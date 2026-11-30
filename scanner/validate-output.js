@@ -42,7 +42,7 @@ export function validatePublishedOutput({ qualification, weekly, monthly, consen
   }
   if (consensus.thresholds?.windowMinutes !== 60 ||
       consensus.thresholds?.maxResolutionHours !== 24 ||
-      consensus.thresholds?.minWallets !== 8 ||
+      consensus.thresholds?.minWallets !== 2 ||
       consensus.thresholds?.minUsdPerWallet !== 10 ||
       consensus.thresholds?.requireCurrentHoldings !== true ||
       consensus.thresholds?.sameSideOnly !== true ||
@@ -118,7 +118,7 @@ export function validatePublishedOutput({ qualification, weekly, monthly, consen
         !Number.isFinite(signal.minutesToResolution) ||
         signal.minutesToResolution < 0 || signal.minutesToResolution > 1440 ||
         !Number.isFinite(Date.parse(signal.endDate)) ||
-        !Number.isInteger(signal.qualifiedWalletCount) || signal.qualifiedWalletCount < 8 ||
+        !Number.isInteger(signal.qualifiedWalletCount) || signal.qualifiedWalletCount < 2 ||
         !Array.isArray(signal.wallets) || signal.wallets.length !== signal.qualifiedWalletCount) {
       fail("consensus market or threshold");
     }
