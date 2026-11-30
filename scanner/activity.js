@@ -169,7 +169,11 @@ export async function fetchRecentWalletActivity(client, wallet, {
     sort_direction: "DESC",
     limit,
   }, { maxPages });
-  // Consensus uses only directional trades. MERGE/SPLIT/REDEEM rows are not buys or sells and\n  // may omit token IDs or sides; ignore them instead of failing a valid trade snapshot.\n  const tradeRows = result.rows.filter(row =>\n    String(firstDefined(row ?? {}, "type") ?? "").toUpperCase() === "TRADE");\n  const rows = normalizeAndValidateRows(tradeRows, wallet, "Recent wallet activity contains malformed trade rows");
+  // Consensus uses only directional trades. MERGE/SPLIT/REDEEM rows are not buys or sells and
+  // may omit token IDs or sides; ignore them instead of failing a valid trade snapshot.
+  const tradeRows = result.rows.filter(row =>
+    String(firstDefined(row ?? {}, "type") ?? "").toUpperCase() === "TRADE");
+  const rows = normalizeAndValidateRows(tradeRows, wallet, "Recent wallet activity contains malformed trade rows");
   return {
     wallet: wallet.toLowerCase(),
     rows,
