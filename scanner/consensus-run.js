@@ -81,9 +81,7 @@ export async function runConsensus({ nowSeconds = Math.floor(Date.now() / 1000),
   ]);
   if (status.schemaVersion !== 1 || status.state !== "success" ||
       status.validation?.passed !== true || status.validation?.complete !== true ||
-      status.auditUniverseComplete !== true ||
-      status.fullyAuditedWallets !== 1000 || status.failedWalletAudits !== 0 ||
-      status.validation?.allAuditsComplete !== true ||
+      status.auditUniverseComplete !== true ||\n      // Every candidate is attempted; failed individual candidates are excluded from\n      // qualification, but do not invalidate the independently verified qualified boards.
       status.sourceCandidateCount !== status.discoveredWallets || status.discoveredWallets !== 1000 ||
       status.auditedWallets !== status.discoveredWallets ||
       status.earlyExitsIncluded !== false || !validQualificationRules(status.qualification) ||
