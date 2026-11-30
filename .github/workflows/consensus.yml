@@ -9,6 +9,11 @@ on:
       - "site/data/qualification-status.json"
       - "site/data/qualified-week.json"
       - "site/data/qualified-month.json"
+      - "scanner/activity.js"
+      - "scanner/consensus-run.js"
+      - "scanner/consensus.js"
+      - "scanner/gamma-markets.js"
+      - "scanner/wallet-positions.js"
   workflow_run:
     workflows: ["Settlement Qualification"]
     types: [completed]
