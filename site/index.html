@@ -7,23 +7,30 @@
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
 <meta name="theme-color" content="#101827">
-<title>Polymarket Top 100</title>
-<link rel="stylesheet" href="./styles.css">
+<title>Polymarket Consensus Scanner</title>
+<link rel="stylesheet" href="./styles.css?v=20261130-consensus-1">
 </head>
 <body>
 <main class="shell">
-<header><a class="brand" href="./"><b>P</b> POLYMARKET <strong>TOP 100</strong></a><span class="tag">90% WIN RATE · 60 DAYS</span></header>
+<header><a class="brand" href="./"><b>P</b> POLYMARKET <strong>CONSENSUS SCANNER</strong></a><span class="tag">90% WIN RATE · 60 DAYS</span></header>
 <section class="intro">
-<p class="eyebrow">POLYMARKET TRADER RANKINGS</p>
-<h1>Find traders<br><span>who meet the 90% rule.</span></h1>
-<p>One simple screen: at least a 90% win rate across 10 or more resolved markets in the last 60 days. Traders are ranked by their public Polymarket P&amp;L.</p>
+<p class="eyebrow">POLYMARKET TRADER RANKINGS & LIVE SIGNALS</p>
+<h1>Follow the crowd<br><span>of proven traders.</span></h1>
+<p>Find same-side opportunities where multiple settlement-qualified traders agree. Only verified traders and complete scans are shown.</p>
 </section>
 <section class="status" aria-live="polite">
-<div class="status-title"><i></i><div><small>SCAN STATUS</small><h2 id="status-title">Waiting for scan</h2></div></div>
-<p id="status-detail">The Top 100 appears after a complete scan is validated.</p>
+<div class="status-title"><i></i><div><small>QUALIFICATION SCAN</small><h2 id="status-title">Waiting for scan</h2></div></div>
+<p id="status-detail">The qualified trader leaderboard appears after a complete scan is validated.</p>
 <div class="meta"><span>Last successful scan</span><b id="last-scan">Not yet available</b></div>
 </section>
 <section class="boards">
+<article class="wide">
+<div class="section-kicker">LIVE SAME-SIDE OPPORTUNITIES</div>
+<h2>Consensus markets</h2>
+<p>Markets require at least 8 qualified traders buying the same outcome, at least $10 per trader, and current holdings. Only open sports, esports, and crypto markets resolving within 24 hours qualify.</p>
+<div id="consensus-status" class="feed-note">Checking latest verified consensus scan…</div>
+<div id="consensus-markets" class="empty">Loading consensus markets…</div>
+</article>
 <article class="wide">
 <div class="section-kicker">QUALIFIED TRADERS</div>
 <h2>90%+ Top 100</h2>
@@ -34,6 +41,6 @@
 </section>
 <footer>Independent scanner · Public Polymarket data · Past results do not guarantee future performance</footer>
 </main>
-<script type="module" src="./app.js?v=20261124-top100-simple-1"></script>
+<script type="module" src="./app.js?v=20261130-consensus-1"></script>
 </body>
 </html>
