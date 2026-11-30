@@ -108,3 +108,24 @@ test("does not reject a valid trade solely because transactionHash is absent", a
   });
   assert.equal(result.rows.length, 1);
 });
+
+
+test("derives missing USD size from a valid trade's shares and price", async () => {
+  const sparseTrade = {
+    proxyWallet: wallet,
+    timestamp: 1700000000,
+    type: "TRADE",
+    asset: "123",
+    conditionId: "0x" + "a".repeat(64),
+    side: "BUY",
+    size: 10,
+    price: 0.4,
+  };
+  const client = { async collectPages() {
+    return { rows: [sparseTrade], pages: 1, complete: true };
+  }};
+  const result = await fetchRecentWalletActivity(client, wallet, {
+    startSeconds: 1699999900, endSeconds: 1700000100,
+  });
+  assert.equal(result.rows[0].usdc_size, 4);
+});
