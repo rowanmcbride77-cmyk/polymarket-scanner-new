@@ -66,7 +66,10 @@ function validActivityRow(row, wallet) {
 
   if (NON_POSITION_TYPES.has(normalized.type)) return true;
   if (["TRADE", "SPLIT", "MERGE", "REDEEM"].includes(normalized.type)) {
-    if (!normalized.condition_id || !/^\d+$/.test(normalized.token_id)) return false;
+    if (!normalized.condition_id) return false;
+    // MERGE activity rows can legitimately omit an individual asset/token ID:
+    // the merge combines both outcomes and is not a directional trade.
+    if (normalized.type !== "MERGE" && !/^\d+$/.test(normalized.token_id)) return false;
   }
   if (normalized.type === "TRADE") {
     return ["BUY", "SELL"].includes(normalized.side) &&
