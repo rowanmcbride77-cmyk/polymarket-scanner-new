@@ -21,7 +21,7 @@ function fixtures() {
   };
   const consensus = {
     schemaVersion:1,validation:{passed:true},signalCount:1,
-    thresholds:{windowMinutes:60,maxResolutionHours:24,minWallets:8,minUsdPerWallet:10,requireCurrentHoldings:true,sameSideOnly:true,excludeDuplicateRepresentations:true},
+    thresholds:{windowMinutes:60,maxResolutionHours:24,minWallets:2,minUsdPerWallet:10,requireCurrentHoldings:true,sameSideOnly:true,excludeDuplicateRepresentations:true},
     combos:{
       validation:{passed:true,complete:true,failedWallets:0},
       thresholds:{minEntryUsd:5,maxEntryUsd:100,minMultiplier:10,requireCurrentHolding:true,recordLookbackDays:30,traderWinRateRequired:false},
@@ -34,9 +34,9 @@ function fixtures() {
     signals:[{
       category:"sports",conditionId:"0xcondition",tokenId:"token-1",outcome:"Yes",
       minutesToResolution:60,endDate:"2026-11-19T06:00:00.000Z",
-      qualifiedWalletCount:8,totalUsd:100,eventId:"event-1",marketTitle:"Team vs Team",
-      wallets:Array.from({length:8},(_,i)=>({
-        wallet:`0x${String(i+1).padStart(40,"0")}`,usdSize:12.5,
+      qualifiedWalletCount:2,totalUsd:24,eventId:"event-1",marketTitle:"Team vs Team",
+      wallets:Array.from({length:2},(_,i)=>({
+        wallet:`0x${String(i+1).padStart(40,"0")}`,usdSize:12,
       })),
     }],
   };
@@ -74,10 +74,10 @@ test("rejects a leaderboard row below win-rate qualification", () => {
   assert.throws(()=>validatePublishedOutput(data),/weekly qualification threshold/);
 });
 
-test("rejects consensus with fewer than eight qualified wallets", () => {
+test("rejects consensus with fewer than two qualified wallets", () => {
   const data=fixtures();
-  data.consensus.signals[0].qualifiedWalletCount=7;
-  data.consensus.signals[0].wallets=data.consensus.signals[0].wallets.slice(0,7);
+  data.consensus.signals[0].qualifiedWalletCount=1;
+  data.consensus.signals[0].wallets=data.consensus.signals[0].wallets.slice(0,1);
   assert.throws(()=>validatePublishedOutput(data),/consensus market or threshold/);
 });
 
