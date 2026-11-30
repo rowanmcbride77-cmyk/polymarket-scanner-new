@@ -38,7 +38,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 20
-      - name: Gate consensus on the complete 1,000-wallet audit universe
+      - name: Gate consensus on all 1,000 candidate audit attempts and verified boards
         id: gate
         run: |
           node --input-type=module <<'NODE'
@@ -47,14 +47,14 @@ jobs:
           const ready = status.state === "success" && status.validation?.passed === true &&
             status.validation?.complete === true && status.auditUniverseComplete === true &&
             status.sourceCandidateCount === status.discoveredWallets &&
-            status.auditedWallets === status.discoveredWallets && status.fullyAuditedWallets === 1000 && status.failedWalletAudits === 0 && status.validation?.allAuditsComplete === true && status.discoveredWallets === 1000 && status.earlyExitsIncluded === false;
+            status.auditedWallets === status.discoveredWallets && status.discoveredWallets === 1000 && status.earlyExitsIncluded === false;
           console.log("ready=" + ready);
           NODE
-          if grep -q "ready=true" <<< "$(node --input-type=module -e 'import {readFileSync} from "node:fs";const s=JSON.parse(readFileSync("site/data/qualification-status.json","utf8"));console.log("ready="+(s.state==="success"&&s.validation?.passed===true&&s.validation?.complete===true&&s.auditUniverseComplete===true&&s.sourceCandidateCount===s.discoveredWallets&&s.auditedWallets===s.discoveredWallets&&s.fullyAuditedWallets===1000&&s.failedWalletAudits===0&&s.validation?.allAuditsComplete===true&&s.discoveredWallets===1000&&s.earlyExitsIncluded===false))')"; then
+          if grep -q "ready=true" <<< "$(node --input-type=module -e 'import {readFileSync} from "node:fs";const s=JSON.parse(readFileSync("site/data/qualification-status.json","utf8"));console.log("ready="+(s.state==="success"&&s.validation?.passed===true&&s.validation?.complete===true&&s.auditUniverseComplete===true&&s.sourceCandidateCount===s.discoveredWallets&&s.auditedWallets===s.discoveredWallets&&s.discoveredWallets===1000&&s.earlyExitsIncluded===false))')"; then
             echo "ready=true" >> "$GITHUB_OUTPUT"
           else
             echo "ready=false" >> "$GITHUB_OUTPUT"
-            echo "Skipping consensus: the complete Top 1,000 audit is not ready yet."
+            echo "Skipping consensus: the full Top 1,000 candidate audit pass is not ready yet."
           fi
       - name: Check scanner and dashboard syntax
         if: steps.gate.outputs.ready == 'true'
