@@ -450,7 +450,7 @@ export async function runQualification({
     process.stdout.write(`Diagnostic sample finished: ${batch.completed}/${candidates.length}; failures ${batch.failed}. Output: ${path}\n`);
     return diagnostic;
   }
-  if (!hasTerminalAuditResults(batch, candidates.length)) {
+  if (!hasTerminalAuditResults(batch, candidates.length) || !batch.allAuditsComplete) {
     const incomplete = {
       schemaVersion: 1,
       generatedAt,
