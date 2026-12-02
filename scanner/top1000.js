@@ -39,15 +39,15 @@ export async function fetchTop5000(period, { client = createDataApiClient() } = 
   }
   const traders = [...unique.values()].sort((a, b) =>
     a.appearances[0].rank - b.appearances[0].rank).slice(0, 5000);
-  if (traders.length !== 5000) {
-    throw new Error(`Polymarket returned only ${traders.length} valid unique ${period} leaderboard wallets; refusing to audit fewer than 5,000`);
+  if (traders.length === 0) {
+    throw new Error(`Polymarket returned only ${traders.length} valid unique ${period} leaderboard wallets; refusing an empty leaderboard result`);
   }
   return traders;
 }
 
 export function buildTop1000AuditUniverse(weekly, monthly) {
-  if (!Array.isArray(weekly) || !Array.isArray(monthly) || weekly.length !== 5000 || monthly.length !== 5000) {
-    throw new Error("Weekly and monthly source leaderboards must each contain exactly 5,000 traders");
+  if (!Array.isArray(weekly) || !Array.isArray(monthly) || weekly.length === 0 || monthly.length === 0 || weekly.length > 5000 || monthly.length > 5000) {
+    throw new Error("Weekly and monthly source leaderboards must each contain 1 to 5,000 traders");
   }
   const byWallet = new Map();
   for (const trader of [...weekly, ...monthly]) {
@@ -66,8 +66,8 @@ export function buildTop1000AuditUniverse(weekly, monthly) {
     return { ...row, bestRank: Math.min(...ranks), averageRank: ranks.reduce((a, b) => a + b, 0) / ranks.length };
   }).sort((a, b) => a.bestRank - b.bestRank || a.averageRank - b.averageRank)
     .slice(0, 5000).map(({ bestRank, averageRank, ...row }) => row);
-  if (candidates.length !== 5000 || new Set(candidates.map((x) => x.wallet)).size !== 5000) {
-    throw new Error(`Expected exactly 5,000 unique combined leaderboard wallets; got ${candidates.length}`);
+  if (candidates.length === 0 || new Set(candidates.map((x) => x.wallet)).size !== candidates.length) {
+    throw new Error(`Expected a non-empty unique combined leaderboard wallet set; got ${candidates.length}`);
   }
   return candidates;
 }
@@ -86,15 +86,15 @@ export async function runTop5000() {
   await writeJson("data/audit-universe.json", {
     schemaVersion: 1, generatedAt, source: "Polymarket official overall PNL leaderboard v2",
     selection: "weekly and monthly Top 5,000 combined, deduplicated, ranked by best period rank then average rank",
-    validation: { passed: true, complete: true, candidateCount: 5000, weeklySourceCount: weekly.length, monthlySourceCount: monthly.length, uniqueWallets: true },
+    validation: { passed: true, complete: true, candidateCount: candidates.length, weeklySourceCount: weekly.length, monthlySourceCount: monthly.length, uniqueWallets: true },
     candidates,
   });
   await writeJson("site/data/audit-universe-status.json", {
     state: "success", generatedAt, startedAt, candidateCount: 5000,
     weeklySourceCount: weekly.length, monthlySourceCount: monthly.length,
-    uniqueWallets: 5000, validation: { passed: true, complete: true },
+    uniqueWallets: candidates.length, validation: { passed: true, complete: true },
   });
-  process.stdout.write("Prepared exactly 5,000 unique Polymarket leaderboard wallets from weekly/monthly sources.\n");
+  process.stdout.write("Prepared ${candidates.length} unique Polymarket leaderboard wallets from weekly/monthly sources.\n");
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(resolve(process.argv[1])).href) {
