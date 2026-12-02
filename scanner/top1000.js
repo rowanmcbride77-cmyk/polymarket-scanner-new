@@ -5,12 +5,12 @@ import { createDataApiClient } from "./data-api.js";
 
 const WALLET_RE = /^0x[a-f0-9]{40}$/i;
 
-export async function fetchTop5000(period, { client = createDataApiClient() } = {}) {
+export async function fetchTop20000(period, { client = createDataApiClient() } = {}) {
   if (!["week", "month"].includes(period)) throw new TypeError("period must be week or month");
   const unique = new Map();
   let cursor;
   const seenCursors = new Set();
-  for (let pageNumber = 0; pageNumber < 100 && unique.size < 5000; pageNumber += 1) {
+  for (let pageNumber = 0; pageNumber < 100 && unique.size < 20000; pageNumber += 1) {
     const page = await client.getPage("/v2/leaderboard", {
       category: "overall", time_period: period, sort_by: "PNL", limit: 50,
     }, cursor);
@@ -28,8 +28,8 @@ export async function fetchTop5000(period, { client = createDataApiClient() } = 
         pnl, volumeShares: Number(row.volume ?? 0),
       });
     }
-    if (!page.hasMore || unique.size >= 5000) break;
-    if (pageNumber === 99) throw new Error(`Leaderboard ${period} pagination exceeded 100 pages before reaching 5,000 unique wallets`);
+    if (!page.hasMore || unique.size >= 20000) break;
+    if (pageNumber === 99) throw new Error(`Leaderboard ${period} pagination exceeded 400 pages before reaching 5,000 unique wallets`);
     if (!page.nextCursor || seenCursors.has(page.nextCursor)) {
       throw new Error(`Leaderboard ${period} pagination is incomplete or repeated a cursor`);
     }
@@ -37,7 +37,7 @@ export async function fetchTop5000(period, { client = createDataApiClient() } = 
     cursor = page.nextCursor;
   }
   const traders = [...unique.values()].sort((a, b) =>
-    a.appearances[0].rank - b.appearances[0].rank).slice(0, 5000);
+    a.appearances[0].rank - b.appearances[0].rank).slice(0, 20000);
   if (traders.length === 0) {
     throw new Error(`Polymarket returned only ${traders.length} valid unique ${period} leaderboard wallets; refusing an empty leaderboard result`);
   }
@@ -45,7 +45,7 @@ export async function fetchTop5000(period, { client = createDataApiClient() } = 
 }
 
 export function buildTop1000AuditUniverse(weekly, monthly) {
-  if (!Array.isArray(weekly) || !Array.isArray(monthly) || weekly.length === 0 || monthly.length === 0 || weekly.length > 5000 || monthly.length > 5000) {
+  if (!Array.isArray(weekly) || !Array.isArray(monthly) || weekly.length === 0 || monthly.length === 0 || weekly.length > 20000 || monthly.length > 20000) {
     throw new Error("Weekly and monthly source leaderboards must each contain 1 to 5,000 traders");
   }
   const byWallet = new Map();
@@ -64,7 +64,7 @@ export function buildTop1000AuditUniverse(weekly, monthly) {
     const ranks = row.appearances.map((a) => a.rank);
     return { ...row, bestRank: Math.min(...ranks), averageRank: ranks.reduce((a, b) => a + b, 0) / ranks.length };
   }).sort((a, b) => a.bestRank - b.bestRank || a.averageRank - b.averageRank)
-    .slice(0, 5000).map(({ bestRank, averageRank, ...row }) => row);
+    .slice(0, 20000).map(({ bestRank, averageRank, ...row }) => row);
   if (candidates.length === 0 || new Set(candidates.map((x) => x.wallet)).size !== candidates.length) {
     throw new Error(`Expected a non-empty unique combined leaderboard wallet set; got ${candidates.length}`);
   }
@@ -77,9 +77,9 @@ async function writeJson(path, value) {
   await writeFile(target, JSON.stringify(value, null, 2) + "\n", "utf8");
 }
 
-export async function runTop5000() {
+export async function runTop20000() {
   const startedAt = new Date().toISOString();
-  const [weekly, monthly] = await Promise.all([fetchTop5000("week"), fetchTop5000("month")]);
+  const [weekly, monthly] = await Promise.all([fetchTop20000("week"), fetchTop20000("month")]);
   const candidates = buildTop1000AuditUniverse(weekly, monthly);
   const generatedAt = new Date().toISOString();
   await writeJson("data/audit-universe.json", {
@@ -97,7 +97,7 @@ export async function runTop5000() {
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(resolve(process.argv[1])).href) {
-  runTop5000().catch((error) => {
+  runTop20000().catch((error) => {
     process.stderr.write(`Top 5,000 refresh failed: ${error.message}\n`);
     process.exitCode = 1;
   });
