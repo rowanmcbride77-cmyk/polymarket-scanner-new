@@ -3,12 +3,12 @@
 A static dashboard for trader performance, same-side consensus and low-cost high-multiplier combo opportunities.
 
 ## Trader qualification
-- The current proof-of-concept discovers and audits **up to 5,000 unique wallets** from Polymarket's weekly/monthly overall P&L leaderboards. The uses the official weekly/monthly overall P&L leaderboard pages, paginating to 5,000 unique wallets when available. This is a candidate pool, not a hard cap on future source expansion.
+- The current proof-of-concept discovers and audits **up to 5,000 unique wallets** from Polymarket's weekly/monthly overall P&L leaderboards. It uses the official weekly/monthly overall P&L leaderboard pages, paginating to 5,000 unique wallets when available. This is a candidate pool, not a hard cap on future source expansion.
 - Audit the trailing **60 days** of resolved-market settlement evidence.
 - Require **90%+ settlement win rate** and at least **5 resolved markets**.
 - **Exclude every position exited before the market actually resolves** from wins, losses, resolved-market denominator and win rate. Early exits are recorded only as an exclusion diagnostic; the market's eventual result is not credited to the trader.
 - Require complete position snapshots and resolution evidence for each counted result. Missing or conflicting evidence is excluded, never guessed. Incomplete wallet audits and histories truncated by the configured pagination cap are excluded from qualification and reported separately.
-- Position history is currently capped at **25 pages per status**. If a checkpoint was created with a lower cap, the next run retries previously incomplete wallets using the expanded cap before final qualification.
+- Position history is currently capped at **100 pages per status**. If a checkpoint was created with a lower cap, the next run retries previously incomplete wallets using the expanded cap before final qualification.
 
 The weekly/monthly Top 100 boards are ranked by the corresponding Polymarket leaderboard P&L, but eligibility is based on the same verified settlement criteria. A board can contain fewer than 100 traders if fewer pass.
 
