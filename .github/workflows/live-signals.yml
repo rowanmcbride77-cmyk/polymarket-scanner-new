@@ -71,6 +71,40 @@ jobs:
         env:
           SCANNER_CONCURRENCY: 16
           NODE_OPTIONS: --max-old-space-size=4096
+      - name: Validate completed live consensus and exit snapshot
+        if: steps.qualification.outputs.ready == 'true'
+        run: |
+          node --input-type=module <<'NODE'
+          import { readFileSync } from "node:fs";
+          const consensus = JSON.parse(readFileSync("site/data/consensus.json", "utf8"));
+          const status = JSON.parse(readFileSync("site/data/consensus-status.json", "utf8"));
+          if (consensus.schemaVersion !== 1 ||
+              consensus.validation?.passed !== true ||
+              consensus.validation?.complete !== true ||
+              !Number.isInteger(consensus.validation?.failedWallets) ||
+              consensus.walletsChecked !== consensus.qualifiedWalletsConsidered ||
+              !Array.isArray(consensus.signals) ||
+              consensus.signalCount !== consensus.signals.length ||
+              status.state !== "success" ||
+              status.validation?.passed !== true ||
+              status.generatedAt !== consensus.generatedAt ||
+              status.consensusCount !== consensus.signals.length ||
+              status.consensusWalletAuditFailures !== consensus.validation.failedWallets) {
+            throw new Error("Live consensus snapshot failed completion validation.");
+          }
+          const conditions = consensus.signals.map(row => row.conditionId);
+          if (new Set(conditions).size !== conditions.length ||
+              consensus.signals.some(row => !Number.isInteger(row.qualifiedWalletCount) ||
+                row.qualifiedWalletCount < 2 ||
+                !Array.isArray(row.wallets) ||
+                row.wallets.length !== row.qualifiedWalletCount ||
+                new Set(row.wallets.map(wallet => String(wallet.wallet).toLowerCase())).size !== row.wallets.length)) {
+            throw new Error("Live consensus signals contain duplicate markets or invalid same-side wallet groups.");
+          }
+          console.log("Validated " + consensus.signals.length + " same-side consensus markets from " +
+            consensus.walletsChecked + " qualified traders; excluded " + consensus.validation.failedWallets +
+            " incomplete activity snapshots.");
+          NODE
       - name: Publish live signal and exit-alert data
         if: steps.qualification.outputs.ready == 'true'
         run: |
