@@ -2,13 +2,6 @@ name: Settlement Qualification
 
 on:
   workflow_dispatch:
-  push:
-    branches: [main]
-    paths:
-      - ".github/workflows/settlement.yml"
-      - "scanner/batch-audit.js"
-      - "scanner/audit-wallet.js"
-      - "scanner/qualify.js"
   workflow_run:
     workflows: ["Fetch Polymarket Top 20,000"]
     types: [completed]
@@ -20,7 +13,7 @@ permissions:
 
 concurrency:
   group: polymarket-settlement-simple
-  # New scanner logic supersedes a stuck older run; preserve checkpoints before replacement.
+  # Serialize qualification; only successful leaderboard refreshes and explicit dispatches start a run.
   cancel-in-progress: false
 
 jobs:
