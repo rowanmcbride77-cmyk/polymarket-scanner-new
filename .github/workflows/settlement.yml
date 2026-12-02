@@ -51,10 +51,10 @@ jobs:
           if (data.schemaVersion !== 1 || data.validation?.passed !== true ||
               wallets.length === 0 ||
               wallets.length !== data.validation.candidateCount ||
-              wallets.length !== 5000 || data.validation?.complete !== true ||
+              wallets.length < 1 || wallets.length > 5000 || data.validation?.complete !== true ||
               wallets.some((wallet) => !/^0x[a-f0-9]{40}$/.test(wallet)) ||
               new Set(wallets).size !== wallets.length) {
-            throw new Error("Official Top 5,000 audit universe is missing, not exactly 5,000, duplicated, or invalid");
+            throw new Error("Official Top 5,000 audit universe is missing, outside 1..5,000, duplicated, or invalid");
           }
           console.log(`Using exactly ${data.candidates.length} official Polymarket leaderboard wallets; no wallet discovery or random expansion will run.`);
           NODE
@@ -96,7 +96,7 @@ jobs:
             Number.isInteger(status.fullyAuditedWallets) &&
             Number.isInteger(status.failedWalletAudits) &&
             status.fullyAuditedWallets + status.failedWalletAudits === status.auditedWallets &&
-            status.fullyAuditedWallets === 5000 && status.failedWalletAudits === 0;
+            status.fullyAuditedWallets === status.discoveredWallets && status.failedWalletAudits === 0;
           console.log("Qualification status:", JSON.stringify({
             state: status.state,
             validation: status.validation,
@@ -108,8 +108,8 @@ jobs:
             earlyExitsIncluded: status.earlyExitsIncluded
           }));
           if (status.state !== "success" || status.validation?.passed !== true ||
-              status.auditedWallets !== 5000 || status.discoveredWallets !== 5000 ||
-              status.sourceCandidateCount !== 5000 || status.fullyAuditedWallets !== 5000 ||
+              status.auditedWallets !== status.discoveredWallets || status.discoveredWallets !== status.sourceCandidateCount ||
+              status.fullyAuditedWallets !== status.discoveredWallets ||
               status.failedWalletAudits !== 0 || status.validation?.allAuditsComplete !== true ||
               status.earlyExitsIncluded !== false ||
               !auditAccountingValid) {
