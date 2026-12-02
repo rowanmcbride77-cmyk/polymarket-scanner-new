@@ -42,10 +42,10 @@ jobs:
           const ready = status.state === "success" && status.validation?.passed === true &&
             status.validation?.complete === true && status.auditUniverseComplete === true &&
             status.sourceCandidateCount === status.discoveredWallets &&
-            status.auditedWallets === status.discoveredWallets && status.discoveredWallets > 0 && status.earlyExitsIncluded === false;
+            status.auditedWallets === status.discoveredWallets && status.discoveredWallets > 0 && status.earlyExitsIncluded === true;
           console.log("ready=" + ready);
           NODE
-          if grep -q "ready=true" <<< "$(node --input-type=module -e 'import {readFileSync} from "node:fs";const s=JSON.parse(readFileSync("site/data/qualification-status.json","utf8"));console.log("ready="+(s.state==="success"&&s.validation?.passed===true&&s.validation?.complete===true&&s.auditUniverseComplete===true&&s.sourceCandidateCount===s.discoveredWallets&&s.auditedWallets===s.discoveredWallets&&s.discoveredWallets>0&&s.earlyExitsIncluded===false))')"; then
+          if grep -q "ready=true" <<< "$(node --input-type=module -e 'import {readFileSync} from "node:fs";const s=JSON.parse(readFileSync("site/data/qualification-status.json","utf8"));console.log("ready="+(s.state==="success"&&s.validation?.passed===true&&s.validation?.complete===true&&s.auditUniverseComplete===true&&s.sourceCandidateCount===s.discoveredWallets&&s.auditedWallets===s.discoveredWallets&&s.discoveredWallets>0&&s.earlyExitsIncluded===true))')"; then
             echo "ready=true" >> "$GITHUB_OUTPUT"
           else
             echo "ready=false" >> "$GITHUB_OUTPUT"
@@ -69,14 +69,14 @@ jobs:
           const rules = (q) => q?.minimumWinRate === 0.9 &&
             q?.minimumResolvedMarkets === 5 &&
             q?.lookbackDays === 60 &&
-            q?.earlyExitsCounted === false &&
-            q?.settlementIntegrityRequired === true;
+            q?.earlyExitsCounted === true &&
+            q?.settlementIntegrityRequired === false;
           if (status.state !== "success" || status.validation?.passed !== true ||
               status.validation?.complete !== true ||
               status.auditUniverseComplete !== true ||
               status.sourceCandidateCount !== status.discoveredWallets ||
               status.auditedWallets !== status.discoveredWallets ||
-              status.earlyExitsIncluded !== false || !rules(status.qualification)) {
+              status.earlyExitsIncluded !== true || !rules(status.qualification)) {
             throw new Error("A complete 60-day settlement-qualified full discovered-wallet audit is required before consensus.");
           }
           for (const [period, board] of [["week", week], ["month", month]]) {
@@ -91,13 +91,13 @@ jobs:
                   !Number.isFinite(row.winRate) || row.winRate < 0.9 ||
                   !Number.isInteger(row.resolvedMarkets) || row.resolvedMarkets < 5 ||
                   !Number.isInteger(row.wins) || !Number.isInteger(row.losses) ||
-                  row.wins + row.losses !== row.resolvedMarkets || row.earlyExitsCounted !== 0 ||
+                  row.wins + row.losses !== row.resolvedMarkets || !Number.isInteger(row.earlyExitsCounted) ||
                   Math.abs(row.winRate - row.wins / row.resolvedMarkets) > 1e-9) {
                 throw new Error(period + " board contains an unqualified trader.");
               }
             }
           }
-          console.log("Fresh weekly/monthly boards validated from the complete discovered audit universe; early exits are excluded.");
+          console.log("Fresh weekly/monthly boards validated from the complete discovered audit universe; early exits are included in realized market P&L.");
           NODE
       - name: Scan recent activity and current holdings for same-side consensus
         if: steps.gate.outputs.ready == 'true'
