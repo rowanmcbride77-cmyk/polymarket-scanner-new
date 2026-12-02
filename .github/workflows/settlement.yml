@@ -60,11 +60,11 @@ jobs:
         env:
           SCANNER_CONCURRENCY: 32
            # Process 200 wallets per run; checkpoint and automatically continue until every discovered candidate has a terminal audit result.
-          SCANNER_RUN_WALLET_LIMIT: 200
-          SCANNER_API_INTERVAL_MS: 52
+          SCANNER_RUN_WALLET_LIMIT: 5000
+          SCANNER_API_INTERVAL_MS: 35
           # Retry high-volume wallets that exceeded the previous 25-page cap.
           # A 100-page ceiling allows up to 100,000 positions per endpoint per wallet.
-          SCANNER_POSITION_MAX_PAGES: 100
+          SCANNER_POSITION_MAX_PAGES: 4
           SCANNER_RETRY_INCOMPLETE: 1
           SCANNER_DIAGNOSTIC_LIMIT: 0
           SCANNER_AUDIT_CHUNK_SIZE: 20
@@ -97,7 +97,7 @@ jobs:
           }));
           if (status.state !== "success" || status.validation?.passed !== true || status.validation?.complete !== true ||
               status.auditedWallets !== status.discoveredWallets || status.discoveredWallets !== status.sourceCandidateCount ||
-              status.earlyExitsIncluded !== false ||
+              status.earlyExitsIncluded !== true ||
               !auditAccountingValid) {
             throw new Error("Qualification status failed full-universe audit validation");
           }
@@ -110,13 +110,13 @@ jobs:
                   Number.isFinite(t.winRate) && t.winRate >= 0.9 &&
                   Number.isInteger(t.resolvedMarkets) && t.resolvedMarkets >= 5 &&
                   Number.isInteger(t.wins) && Number.isInteger(t.losses) &&
-                  t.wins + t.losses === t.resolvedMarkets && t.earlyExitsCounted === 0 &&
+                  t.wins + t.losses === t.resolvedMarkets && Number.isInteger(t.earlyExitsCounted) &&
                   Math.abs(t.winRate - t.wins / t.resolvedMarkets) < 1e-9 &&
                   Number.isFinite(t.leaderboardPnl))) {
               throw new Error(`${period}: settlement-qualified board failed validation`);
             }
           }
-          console.log("Validated weekly and monthly boards: every displayed trader meets 90% / 5 resolved markets, and early exits are excluded.");
+          console.log("Validated weekly and monthly boards: every displayed trader meets 90% / 5 resolved markets, and early exits are included in realized market P&L.");
           NODE
       - name: Commit qualified data for the fast Pages deploy
         run: |
