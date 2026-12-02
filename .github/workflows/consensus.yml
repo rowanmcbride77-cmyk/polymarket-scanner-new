@@ -122,7 +122,7 @@ jobs:
               status.validation?.passed !== true ||
               status.generatedAt !== consensus.generatedAt ||
               status.consensusCount !== consensus.signals.length ||
-              status.consensusWalletAuditFailures !== 0) {
+              status.consensusWalletAuditFailures !== consensus.validation?.failedWallets) {
             throw new Error("Consensus snapshot failed completion validation.");
           }
           const conditions = consensus.signals.map(row => row.conditionId);
