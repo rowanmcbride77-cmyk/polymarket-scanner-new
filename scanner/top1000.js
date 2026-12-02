@@ -3,6 +3,7 @@ import { dirname, resolve } from "node:path";
 import { pathToFileURL } from "node:url";
 import { createDataApiClient } from "./data-api.js";
 
+// Source pool: official daily, weekly, monthly, and all-time overall PNL leaderboards.
 const WALLET_RE = /^0x[a-f0-9]{40}$/i;
 
 export async function fetchTop20000(period, { client = createDataApiClient() } = {}) {
