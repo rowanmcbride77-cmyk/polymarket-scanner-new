@@ -18,7 +18,7 @@ export function checkpointResumeOffset(checkpoint) {
 /**
  * A partial checkpoint is reusable for a larger audit universe when it was
  * created for that same full candidate limit. Requiring results.length to
- * equal candidateCount here defeats batching: the first 1K of a 20K audit
+ * equal candidateCount here defeats batching: the first 1K of a larger audit
  * must be accepted so the next run can continue with the remaining 19K.
  */
 export function isReusableCheckpoint(checkpoint, candidateCount, universeGeneratedAt) {
@@ -188,7 +188,7 @@ export async function runQualification({
   const pacedFetch = createPacedFetch();
   const client = createDataApiClient({ fetchImpl: pacedFetch });
   process.stdout.write(`Auditing ${candidates.length} candidate wallets${diagnosticLimit > 0 ? ` (diagnostic sample of ${discovery.candidates.length})` : ""}; 60-day closed-market window; concurrency ${concurrency}.\n`);
-  // Bound memory: raw histories from all 1,000 wallets must not coexist in
+  // Bound memory: raw histories from all discovered wallets must not coexist in
   // memory. The previous all-at-once batch exceeded the runner's 6 GB heap.
   const chunkSize = Number(process.env.SCANNER_AUDIT_CHUNK_SIZE ?? 25);
   if (!Number.isInteger(chunkSize) || chunkSize < 1 || chunkSize > 100) {
