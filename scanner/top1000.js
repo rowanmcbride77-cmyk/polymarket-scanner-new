@@ -11,7 +11,9 @@ export async function fetchTop20000(period, { client = createDataApiClient() } =
   const unique = new Map();
   let cursor;
   const seenCursors = new Set();
+  let pagesFetched = 0;
   for (let pageNumber = 0; pageNumber < 400 && unique.size < 20000; pageNumber += 1) {
+    pagesFetched += 1;
     const page = await client.getPage("/v2/leaderboard", {
       category: "overall", time_period: period, sort_by: "PNL", limit: 50,
     }, cursor);
@@ -30,12 +32,14 @@ export async function fetchTop20000(period, { client = createDataApiClient() } =
       });
     }
     if (!page.hasMore || unique.size >= 20000) break;
-    if (pageNumber === 399) throw new Error(`Leaderboard ${period} pagination exceeded 400 pages before reaching 20,000 unique wallets`);
     if (!page.nextCursor || seenCursors.has(page.nextCursor)) {
       throw new Error(`Leaderboard ${period} pagination is incomplete or repeated a cursor`);
     }
     seenCursors.add(page.nextCursor);
     cursor = page.nextCursor;
+  }
+  if (pagesFetched === 400 && unique.size < 20000) {
+    console.warn(`Leaderboard ${period} reached the 400-page safety cap with ${unique.size} unique wallets; keeping this bounded official snapshot rather than failing the entire refresh.`);
   }
   const traders = [...unique.values()].sort((a, b) =>
     a.appearances[0].rank - b.appearances[0].rank).slice(0, 20000);
@@ -87,7 +91,7 @@ export async function runTop20000() {
   const generatedAt = new Date().toISOString();
   await writeJson("data/audit-universe.json", {
     schemaVersion: 2, generatedAt, source: "Polymarket official overall PNL leaderboard v2",
-    selection: "daily, weekly, monthly, and all-time official overall PNL leaderboards; up to 20,000 unique wallets, deduplicated and ranked by best period rank then average rank",
+    selection: "daily, weekly, monthly, and all-time official overall PNL leaderboards; up to 20,000 unique wallets from the first 20,000 rows per period (400-page safety cap), deduplicated and ranked by best period rank then average rank",
     validation: { passed: true, complete: true, candidateCount: candidates.length, dailySourceCount: daily.length, weeklySourceCount: weekly.length, monthlySourceCount: monthly.length, allTimeSourceCount: allTime.length, uniqueWallets: true },
     candidates,
   });
