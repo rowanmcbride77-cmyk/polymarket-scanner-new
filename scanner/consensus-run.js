@@ -130,7 +130,9 @@ export async function runConsensus({ nowSeconds = Math.floor(Date.now() / 1000),
       !validQualificationRules(week.qualification) ||
       month.validation?.passed !== true || month.validation?.complete !== true ||
       !validQualificationRules(month.qualification) ||
-      qualification.generatedAt !== status.generatedAt) {
+      qualification.generatedAt !== status.generatedAt ||
+      qualification.validation?.failedWalletAudits !== status.failedWalletAudits ||
+      qualification.auditUniverse?.discoveredCandidateCount !== status.sourceCandidateCount) {
     throw new Error("Fresh validated 90% settlement-qualified trader boards are required before consensus scanning");
   }
   validateQualifiedBoard(week, "week", status.generatedAt);
