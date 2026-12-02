@@ -13,7 +13,7 @@ const board = (period = "week", overrides = {}) => ({
   schemaVersion: 1, period, generatedAt, count: 1,
   validation: { passed: true, complete: true },
   qualification: {
-    minimumResolvedMarkets: 10, minimumWinRate: 0.9,
+    minimumResolvedMarkets: 5, minimumWinRate: 0.9,
     lookbackDays: 60, earlyExitsCounted: false,
     settlementIntegrityRequired: true,
   },
@@ -38,7 +38,7 @@ test("rejects an early-exit count instead of silently counting the trader", () =
   assert.throws(() => validateQualifiedBoard(invalid, "week", generatedAt), /non-qualified trader/);
 });
 
-test("rejects a trader below the 90 percent or 10 resolved-market thresholds", () => {
+test("rejects a trader below the 90 percent or 5 resolved-market thresholds", () => {
   const invalid = board();
   invalid.traders[0].winRate = 0.89;
   assert.throws(() => validateQualifiedBoard(invalid, "week", generatedAt), /non-qualified trader/);
