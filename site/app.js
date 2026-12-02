@@ -54,7 +54,7 @@ async function loadConsensus(){
    data.generatedAt===status.generatedAt&&Array.isArray(data.signals)&&Number.isFinite(Date.parse(status.completedAt||""))&&Date.now()-Date.parse(status.completedAt||"")<=60*60*1000;
   if(!valid)throw new Error("Waiting for a complete, verified consensus scan. Previous signals are hidden.");
   renderConsensus(data);
-  if(statusTarget){statusTarget.className="feed-note";statusTarget.textContent="Last successful consensus scan: "+new Date(status.completedAt).toLocaleString()+" · "+status.qualifiedWallets+" qualified traders checked.";}
+  if(statusTarget){const failures=Number(status.consensusWalletAuditFailures||0);statusTarget.className="feed-note";statusTarget.textContent="Last successful consensus scan: "+new Date(status.completedAt).toLocaleString()+" · "+status.qualifiedWallets+" qualified traders checked."+(failures?" · "+failures+" incomplete activity snapshots excluded.":"");}
  }catch(error){
   if(statusTarget){statusTarget.className="feed-note";statusTarget.textContent=error?.message||"Consensus markets could not be loaded.";}
   const target=$("#consensus-markets");if(target){target.className="empty";target.textContent="No verified consensus markets are available yet.";}
