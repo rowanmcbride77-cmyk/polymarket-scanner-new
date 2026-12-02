@@ -70,7 +70,6 @@ jobs:
         run: npm run qualify
         env:
           SCANNER_CONCURRENCY: 32
-          SCANNER_AUDIT_LIMIT: 5000
            # Process 200 wallets per run; checkpoint and automatically continue until all 5,000 are audited.
           SCANNER_RUN_WALLET_LIMIT: 200
           SCANNER_API_INTERVAL_MS: 52
