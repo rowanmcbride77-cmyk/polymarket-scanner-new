@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { buildTop1000AuditUniverse, fetchTop5000 } from "./top1000.js";
+import { buildTop1000AuditUniverse, fetchTop20000 } from "./top1000.js";
 
 function rows(start) {
   return Array.from({ length: 5000 }, (_, index) => ({
@@ -33,7 +33,7 @@ test("uses the available leaderboard population when fewer than 5,000 are return
 });
 
 test("refuses an empty source leaderboard", () => {
-  assert.throws(() => buildTop1000AuditUniverse([], rows(1000)), /1 to 5,000/);
+  assert.throws(() => buildTop1000AuditUniverse([], rows(1000)), /1 to 20,000/);
 });
 
 
@@ -59,8 +59,23 @@ test("leaderboard pagination continues until it collects unique wallets and dedu
       return pages[calls++];
     },
   };
-  const traders = await fetchTop5000("week", { client });
+  const traders = await fetchTop20000("week", { client });
   assert.equal(calls, 2);
   assert.equal(traders.length, 99);
   assert.equal(new Set(traders.map((trader) => trader.wallet)).size, 99);
+});
+
+test("supports all four official leaderboard periods for the 20,000-wallet universe", async () => {
+  const periods = ["day", "week", "month", "all"];
+  for (const period of periods) {
+    const client = {
+      async getPage(path, params) {
+        assert.equal(path, "/v2/leaderboard");
+        assert.equal(params.time_period, period);
+        return { rows: [ { user_id: "0x" + periods.indexOf(period).toString(16).padStart(40, "0"), pnl: 10, rank: 1 } ], hasMore: false, nextCursor: null };
+      },
+    };
+    const result = await fetchTop20000(period, { client });
+    assert.equal(result.length, 1);
+  }
 });
