@@ -10,7 +10,7 @@ on:
       - "package.json"
       - ".github/workflows/qualified.yml"
   schedule:
-    - cron: "47 * * * *"
+    - cron: "*/30 * * * *"
 
 permissions:
   contents: write
