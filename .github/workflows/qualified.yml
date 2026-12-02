@@ -5,7 +5,7 @@ on:
   push:
     branches: [main]
     paths:
-      - "scanner/top5000.js"
+      - "scanner/top1000.js"
       - "scanner/data-api.js"
       - "package.json"
       - ".github/workflows/qualified.yml"
@@ -22,7 +22,7 @@ concurrency:
 jobs:
   fetch-leaderboard-universe:
     runs-on: ubuntu-latest
-    timeout-minutes: 100
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
         with:
