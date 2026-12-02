@@ -1,4 +1,4 @@
-name: Fetch Polymarket Top 5,000
+name: Fetch Polymarket Top 20,000
 
 on:
   workflow_dispatch:
@@ -51,9 +51,9 @@ jobs:
         run: |
           npm run check
           npm test
-      - name: Fetch and validate up to 5,000 official leaderboard wallets
+      - name: Fetch and validate up to 20,000 official leaderboard wallets
         if: steps.discovery-gate.outputs.should_discover == 'true'
-        run: npm run top5000
+        run: npm run top20000
         env:
           NODE_OPTIONS: --max-old-space-size=2048
       - name: Publish validated available leaderboard universe
@@ -62,7 +62,7 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add data/audit-universe.json site/data/audit-universe-status.json
-          git commit -m "Publish official Polymarket Top 5,000 audit universe"
+          git commit -m "Publish official Polymarket Top 20,000 audit universe"
           git fetch origin main
           git rebase -X theirs origin/main
           git push origin HEAD:main
