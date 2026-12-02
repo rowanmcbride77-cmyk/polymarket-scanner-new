@@ -19,7 +19,7 @@ export async function fetchTop5000(period, { client = createDataApiClient() } = 
       const pnl = Number(row.pnl);
       if (!WALLET_RE.test(wallet) || !Number.isFinite(pnl)) continue;
       if (!unique.has(wallet)) unique.set(wallet, {
-        wallet, username: row.user_name ?? row.username ?? "Polymarket Trader",
+        wallet, username: row.user_name ?? row.username ?? null,
         verified: row.verified === true, appearances: [],
       });
       unique.get(wallet).appearances.push({
