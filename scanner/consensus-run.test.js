@@ -7,21 +7,21 @@ const generatedAt = "2026-11-27T21:38:44.000Z";
 const row = {
   wallet, username: "Trader",
   winRate: 0.95, resolvedMarkets: 20, wins: 19, losses: 1,
-  earlyExitsCounted: 0,
+  earlyExitsCounted: 4,
 };
 const board = (period = "week", overrides = {}) => ({
   schemaVersion: 1, period, generatedAt, count: 1,
   validation: { passed: true, complete: true },
   qualification: {
     minimumResolvedMarkets: 5, minimumWinRate: 0.9,
-    lookbackDays: 60, earlyExitsCounted: false,
-    settlementIntegrityRequired: true,
+    lookbackDays: 60, earlyExitsCounted: true,
+    settlementIntegrityRequired: false,
   },
   traders: [{ ...row }],
   ...overrides,
 });
 
-test("accepts a fresh board containing only settlement-qualified traders", () => {
+test("accepts a fresh board using realized closed-market P&L including early exits", () => {
   assert.equal(validateQualifiedBoard(board(), "week", generatedAt).length, 1);
 });
 
@@ -32,10 +32,10 @@ test("rejects a stale board even when its rows look qualified", () => {
   );
 });
 
-test("rejects an early-exit count instead of silently counting the trader", () => {
-  const invalid = board();
-  invalid.traders[0].earlyExitsCounted = 1;
-  assert.throws(() => validateQualifiedBoard(invalid, "week", generatedAt), /non-qualified trader/);
+test("accepts early exits in the realized-P&L record", () => {
+  const valid = board();
+  valid.traders[0].earlyExitsCounted = 1;
+  assert.equal(validateQualifiedBoard(valid, "week", generatedAt).length, 1);
 });
 
 test("rejects a trader below the 90 percent or 5 resolved-market thresholds", () => {
@@ -59,8 +59,8 @@ test("consensus uses the full verified qualification list rather than only the T
     generatedAt,
     qualification: {
       minimumResolvedMarkets: 5, minimumWinRate: 0.9,
-      lookbackDays: 60, earlyExitsCounted: false,
-      settlementIntegrityRequired: true,
+      lookbackDays: 60, earlyExitsCounted: true,
+      settlementIntegrityRequired: false,
     },
     auditUniverse: { generatedAt: generatedAt, complete: true, auditedCandidateCount: 2, discoveredCandidateCount: 2 },
     validation: { passed: true, allWalletAuditsComplete: false, auditedWallets: 2, discoveredWallets: 2, fullyAuditedWallets: 1, failedWalletAudits: 1 },
