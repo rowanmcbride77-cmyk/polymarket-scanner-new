@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { validateQualifiedBoard, qualifiedWalletsFromBoards } from "./consensus-run.js";
+import { validateQualifiedBoard, qualifiedWalletsFromBoards, qualifiedWalletsFromQualification } from "./consensus-run.js";
 
 const wallet = "0x" + "a".repeat(40);
 const generatedAt = "2026-11-27T21:38:44.000Z";
@@ -48,6 +48,28 @@ test("merges weekly and monthly boards by unique wallet only after validation", 
   const week = board();
   const month = board("month");
   const wallets = qualifiedWalletsFromBoards(week, month);
+  assert.equal(wallets.length, 1);
+  assert.equal(wallets[0].wallet, wallet);
+});
+
+
+test("consensus uses the full verified qualification list rather than only the Top 1000 display boards", () => {
+  const qualification = {
+    schemaVersion: 1,
+    generatedAt,
+    qualification: {
+      minimumResolvedMarkets: 5, minimumWinRate: 0.9,
+      lookbackDays: 60, earlyExitsCounted: false,
+      settlementIntegrityRequired: true,
+    },
+    auditUniverse: { complete: true },
+    validation: { passed: true, allWalletAuditsComplete: true },
+    qualifiedWallets: [{
+      wallet, username: "Trader",
+      summary: { wins: 19, losses: 1, resolvedMarkets: 20, winRate: 0.95 },
+    }],
+  };
+  const wallets = qualifiedWalletsFromQualification(qualification, generatedAt, 1);
   assert.equal(wallets.length, 1);
   assert.equal(wallets[0].wallet, wallet);
 });
