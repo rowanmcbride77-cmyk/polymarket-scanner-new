@@ -482,7 +482,7 @@ export async function runQualification({
   }
 
   const qualificationDiscovery = { ...discovery, candidates };
-  const boards = buildQualifiedLeaderboards(qualificationDiscovery, batch, { topN: 1000 });
+  const boards = buildQualifiedLeaderboards(qualificationDiscovery, batch, { topN: 100 });
   const disqualificationReasons = {};
   for (const row of batch.results) {
     if (!row.qualification.qualified) {
