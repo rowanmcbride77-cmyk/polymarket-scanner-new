@@ -24,6 +24,14 @@ test("combines weekly and monthly leaderboard populations into exactly 5,000 uni
   assert.ok(candidates.every((row) => row.appearances.length >= 1));
 });
 
-test("refuses incomplete source leaderboards", () => {
-  assert.throws(() => buildTop1000AuditUniverse(rows(0).slice(0, 4999), rows(1000)), /exactly 5,000/);
+test("uses the available leaderboard population when fewer than 5,000 are returned", () => {
+  const weekly = rows(0).slice(0, 1000);
+  const monthly = rows(500).slice(0, 1000);
+  const candidates = buildTop1000AuditUniverse(weekly, monthly);
+  assert.equal(candidates.length, 1000);
+  assert.equal(new Set(candidates.map((row) => row.wallet)).size, 1000);
+});
+
+test("refuses an empty source leaderboard", () => {
+  assert.throws(() => buildTop1000AuditUniverse([], rows(1000)), /1 to 5,000/);
 });
