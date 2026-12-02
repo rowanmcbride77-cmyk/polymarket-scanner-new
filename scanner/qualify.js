@@ -494,6 +494,7 @@ export async function runQualification({
     schemaVersion: 1,
     generatedAt,
     auditUniverse: {
+      generatedAt: discovery.generatedAt,
       auditedCandidateCount: candidates.length,
       discoveredCandidateCount: discovery.candidates.length,
       complete: candidates.length === discovery.candidates.length,
