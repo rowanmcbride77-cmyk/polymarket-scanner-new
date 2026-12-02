@@ -171,14 +171,13 @@ export async function runQualification({
   const discovery = JSON.parse(await readFile(resolve(discoveryPath), "utf8"));
   if (discovery.schemaVersion !== 1 || discovery.validation?.passed !== true ||
       !Array.isArray(discovery.candidates) ||
-      discovery.validation.candidateCount !== discovery.candidates.length || discovery.candidates.length !== 1000) {
-    throw new Error("Official Top 1,000 leaderboard audit universe failed validation");
+      discovery.validation.candidateCount !== discovery.candidates.length || discovery.candidates.length < 1) {
+    throw new Error("Validated Polymarket leaderboard audit universe failed validation");
   }
 
   let effectiveNowSeconds = nowSeconds;
-  // Start with a fast 2K candidate screen by default; raise SCANNER_AUDIT_LIMIT
-  // to the full discovery count only when a full-universe run is intended.
-  const auditLimit = Number(process.env.SCANNER_AUDIT_LIMIT ?? Math.min(2000, discovery.candidates.length));
+  // Audit the complete validated leaderboard universe by default.
+  const auditLimit = Number(process.env.SCANNER_AUDIT_LIMIT ?? discovery.candidates.length);
   if (!Number.isInteger(auditLimit) || auditLimit < 1 || auditLimit > discovery.candidates.length) {
     throw new Error(`SCANNER_AUDIT_LIMIT must be between 1 and ${discovery.candidates.length}`);
   }
@@ -273,7 +272,7 @@ export async function runQualification({
       const retryCandidates = wallets.map((wallet) => candidateByWallet.get(wallet));
       const part = await auditCandidatesBatch(retryCandidates, {
         client, concurrency, nowSeconds: effectiveNowSeconds, lookbackDays: 60,
-        minimumResolvedMarkets: 10, minimumWinRate: 0.9,
+        minimumResolvedMarkets: 5, minimumWinRate: 0.9,
         sharedTokenFacts: tokenFactsCache,
         sharedResolutions: resolutionsCache,
         onProgress: (progress) => {
@@ -342,7 +341,7 @@ export async function runQualification({
     const chunk = runCandidates.slice(offset, offset + chunkSize);
     const part = await auditCandidatesBatch(chunk, {
       client, concurrency, nowSeconds: effectiveNowSeconds, lookbackDays: 60,
-      minimumResolvedMarkets: 10, minimumWinRate: 0.9,
+      minimumResolvedMarkets: 5, minimumWinRate: 0.9,
       sharedTokenFacts: tokenFactsCache,
       sharedResolutions: resolutionsCache,
       onProgress: (progress) => {
@@ -501,7 +500,7 @@ export async function runQualification({
     },
     source: "Polymarket Data API v2 closed positions, redeemable positions, tokens and resolutions",
     qualification: {
-      minimumResolvedMarkets: 10,
+      minimumResolvedMarkets: 5,
       minimumWinRate: 0.9,
       maximumEarlyExitRate: null,
       lookbackDays: 60,
