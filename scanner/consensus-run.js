@@ -65,8 +65,13 @@ export function qualifiedWalletsFromQualification(qualification, generatedAt, ex
       qualification.generatedAt !== generatedAt ||
       qualification.validation?.passed !== true ||
       !Number.isInteger(qualification.validation?.auditedWallets) ||
+      !Number.isInteger(qualification.validation?.fullyAuditedWallets) ||
+      !Number.isInteger(qualification.validation?.failedWalletAudits) ||
       qualification.validation.auditedWallets !== qualification.validation.discoveredWallets ||
+      qualification.validation.fullyAuditedWallets + qualification.validation.failedWalletAudits !== qualification.validation.auditedWallets ||
       qualification.auditUniverse?.complete !== true ||
+      qualification.auditUniverse.auditedCandidateCount !== qualification.validation.auditedWallets ||
+      qualification.auditUniverse.discoveredCandidateCount !== qualification.validation.discoveredWallets ||
       !validQualificationRules(qualification.qualification) ||
       !Array.isArray(qualification.qualifiedWallets) ||
       qualification.qualifiedWallets.length !== expectedCount) {
