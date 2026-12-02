@@ -66,7 +66,7 @@ jobs:
         run: npm run qualify
         env:
           SCANNER_CONCURRENCY: 20
-           # Process 200 wallets per run; checkpoint and automatically continue until every discovered candidate has a terminal audit result.
+          # Process the full discovered universe in this run; checkpoints preserve progress.
           SCANNER_RUN_WALLET_LIMIT: 20000
           SCANNER_API_INTERVAL_MS: 35
           # Retry high-volume wallets that exceeded the previous 25-page cap.
@@ -74,7 +74,7 @@ jobs:
           SCANNER_POSITION_MAX_PAGES: 4
           SCANNER_RETRY_INCOMPLETE: 0
           SCANNER_DIAGNOSTIC_LIMIT: 0
-          SCANNER_AUDIT_CHUNK_SIZE: 250
+          SCANNER_AUDIT_CHUNK_SIZE: 100
           SCANNER_PERSIST_CHECKPOINTS: 1
           NODE_OPTIONS: --max-old-space-size=6144 --expose-gc
       - name: Validate settlement-qualified dashboard data
@@ -134,7 +134,18 @@ jobs:
             echo "Qualified data is unchanged; no commit needed."
           else
             git commit -m "Publish verified settlement-qualified trader boards"
-            git fetch origin main
-            git rebase -X theirs origin/main
-            git push origin HEAD:main
+            # Other scanner workflows also publish checkpoints to main. Retry
+            # cleanly if one lands a commit between our fetch and push.
+            for attempt in 1 2 3 4 5 6; do
+              git fetch origin main
+              git rebase -X theirs origin/main
+              if git push origin HEAD:main; then
+                echo "Checkpoint published."
+                exit 0
+              fi
+              echo "Checkpoint push raced with another publisher (attempt $attempt/6); retrying."
+              sleep 2
+            done
+            echo "Could not publish checkpoint after 6 attempts."
+            exit 1
           fi
