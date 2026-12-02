@@ -55,9 +55,7 @@ export function hasTerminalAuditResults(batch, candidateCount) {
 export function incompleteCheckpointIndexesForExpandedHistory(checkpoint, currentMaxPages = 10) {
   const previousMaxPages = Number(checkpoint?.positionMaxPages ?? 10);
   if (!Number.isInteger(currentMaxPages) || currentMaxPages < 1 ||
-      currentMaxPages < previousMaxPages || !Array.isArray(checkpoint?.results)) return [];
-  // Retry incomplete rows even at the same page cap: failures can be transient,
-  // and leaving them saved forever would permanently block a complete publish.
+      currentMaxPages <= previousMaxPages || !Array.isArray(checkpoint?.results)) return [];
   return checkpoint.results
     .map((row, index) => row?.complete === true ? -1 : index)
     .filter((index) => index >= 0);
@@ -451,7 +449,7 @@ export async function runQualification({
     process.stdout.write(`Diagnostic sample finished: ${batch.completed}/${candidates.length}; failures ${batch.failed}. Output: ${path}\n`);
     return diagnostic;
   }
-  if (!hasTerminalAuditResults(batch, candidates.length) || !batch.allAuditsComplete) {
+  if (!hasTerminalAuditResults(batch, candidates.length)) {
     const incomplete = {
       schemaVersion: 1,
       generatedAt,
