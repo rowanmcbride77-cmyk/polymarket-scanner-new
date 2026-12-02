@@ -14,7 +14,7 @@ permissions:
 concurrency:
   group: polymarket-settlement-fast
   # New scanner logic supersedes a stuck older run; preserve checkpoints before replacement.
-  cancel-in-progress: true
+  cancel-in-progress: false
 
 jobs:
   qualify-and-publish:
