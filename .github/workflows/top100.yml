@@ -3,7 +3,7 @@ name: Deploy Polymarket Scanner Website
 on:
   workflow_dispatch:
   schedule:
-    - cron: "*/15 * * * *"
+    - cron: "17 */6 * * *"
   push:
     branches: [main]
     paths:
@@ -14,7 +14,7 @@ on:
       - ".github/workflows/top100.yml"
   workflow_run:
     workflows:
-      - "Settlement Qualification"
+      - "Qualified Trader Live Signals"
     types: [completed]
     branches: [main]
 
