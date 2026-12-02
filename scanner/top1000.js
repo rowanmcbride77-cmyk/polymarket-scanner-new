@@ -10,7 +10,7 @@ export async function fetchTop20000(period, { client = createDataApiClient() } =
   const unique = new Map();
   let cursor;
   const seenCursors = new Set();
-  for (let pageNumber = 0; pageNumber < 100 && unique.size < 20000; pageNumber += 1) {
+  for (let pageNumber = 0; pageNumber < 400 && unique.size < 20000; pageNumber += 1) {
     const page = await client.getPage("/v2/leaderboard", {
       category: "overall", time_period: period, sort_by: "PNL", limit: 50,
     }, cursor);
@@ -29,7 +29,7 @@ export async function fetchTop20000(period, { client = createDataApiClient() } =
       });
     }
     if (!page.hasMore || unique.size >= 20000) break;
-    if (pageNumber === 99) throw new Error(`Leaderboard ${period} pagination exceeded 400 pages before reaching 5,000 unique wallets`);
+    if (pageNumber === 399) throw new Error(`Leaderboard ${period} pagination exceeded 400 pages before reaching 20,000 unique wallets`);
     if (!page.nextCursor || seenCursors.has(page.nextCursor)) {
       throw new Error(`Leaderboard ${period} pagination is incomplete or repeated a cursor`);
     }
