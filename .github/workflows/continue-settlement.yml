@@ -29,6 +29,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
+          SCHEMA=$(node --input-type=module -e 'import {readFileSync} from "node:fs"; const d=JSON.parse(readFileSync("data/audit-universe.json","utf8")); console.log(d.schemaVersion ?? 0)')
           STATE=$(node --input-type=module <<'NODE'
           import { readFileSync } from "node:fs";
           const status = JSON.parse(readFileSync("site/data/qualification-status.json", "utf8"));
@@ -36,6 +37,10 @@ jobs:
           NODE
           )
           if [[ "$STATE" == "partial" || "$STATE" == "in_progress" || "$STATE" == "incomplete" ]]; then
+            if [[ "$SCHEMA" != "2" ]]; then
+              echo "Waiting for the expanded leaderboard discovery before resuming qualification."
+              exit 0
+            fi
             ACTIVE=$(gh run list --workflow settlement.yml --repo "$GITHUB_REPOSITORY" --limit 20 --json status --jq '[.[] | select(.status == "in_progress" or .status == "queued")] | length')
             if [[ "$ACTIVE" == "0" ]]; then
               echo "Qualification is checkpointed as $STATE and no batch is active. Starting a recovery batch."
