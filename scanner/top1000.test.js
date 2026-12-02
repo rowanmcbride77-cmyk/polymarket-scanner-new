@@ -79,3 +79,14 @@ test("supports all four official leaderboard periods for the 20,000-wallet unive
     assert.equal(result.length, 1);
   }
 });
+
+test("combines four complete 20,000-row periods before deduplicating to 20,000 wallets", () => {
+  const make = (start, period) => Array.from({ length: 20000 }, (_, i) => ({
+    wallet: "0x" + (start + i).toString(16).padStart(40, "0"),
+    username: null, verified: false,
+    appearances: [{ category: "overall", timePeriod: period, rank: i + 1, pnl: 1, volumeShares: 0 }],
+  }));
+  const result = buildTop1000AuditUniverse([...make(1, "day"), ...make(30000, "week")], [...make(60000, "month"), ...make(90000, "all")]);
+  assert.equal(result.length, 20000);
+  assert.equal(new Set(result.map(x => x.wallet)).size, 20000);
+});
