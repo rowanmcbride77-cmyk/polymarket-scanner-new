@@ -38,7 +38,7 @@ jobs:
           const path = "site/data/qualification-status.json";
           const status = existsSync(path) ? JSON.parse(readFileSync(path, "utf8")) : null;
           const active = ["partial", "in_progress", "incomplete"].includes(status?.state);
-          appendFileSync(process.env.GITHUB_OUTPUT, `should_discover=${!active}\\n`);
+          appendFileSync(process.env.GITHUB_OUTPUT, `should_discover=${!active}\n`);
           console.log(active ? "Keeping the current leaderboard snapshot so its audit checkpoint remains reusable." : "No active audit checkpoint; a fresh leaderboard snapshot may be created.");
           NODE
       - name: Check scanner syntax and tests
