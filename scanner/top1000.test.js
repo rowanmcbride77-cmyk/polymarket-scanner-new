@@ -33,7 +33,7 @@ test("uses the available leaderboard population when fewer than 5,000 are return
 });
 
 test("refuses an empty source leaderboard", () => {
-  assert.throws(() => buildTop1000AuditUniverse([], rows(1000)), /1 to 20,000/);
+  assert.throws(() => buildTop1000AuditUniverse([], rows(1000)), /1 to 40,000/);
 });
 
 
