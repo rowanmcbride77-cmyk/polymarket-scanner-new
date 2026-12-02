@@ -37,7 +37,10 @@ jobs:
           import { existsSync, readFileSync, appendFileSync } from "node:fs";
           const path = "site/data/qualification-status.json";
           const status = existsSync(path) ? JSON.parse(readFileSync(path, "utf8")) : null;
-          const active = ["partial", "in_progress", "incomplete"].includes(status?.state);
+          const universePath = "data/audit-universe.json";
+          const universe = existsSync(universePath) ? JSON.parse(readFileSync(universePath, "utf8")) : null;
+          const active = ["partial", "in_progress", "incomplete"].includes(status?.state) ||
+            (status && universe && status.sourceCandidateCount !== universe.candidates?.length);
           appendFileSync(process.env.GITHUB_OUTPUT, `should_discover=${!active}\n`);
           console.log(active ? "Keeping the current leaderboard snapshot so its audit checkpoint remains reusable." : "No active audit checkpoint; a fresh leaderboard snapshot may be created.");
           NODE
