@@ -62,8 +62,8 @@ test("consensus uses the full verified qualification list rather than only the T
       lookbackDays: 60, earlyExitsCounted: false,
       settlementIntegrityRequired: true,
     },
-    auditUniverse: { complete: true },
-    validation: { passed: true, allWalletAuditsComplete: false, auditedWallets: 2, discoveredWallets: 2, failedWalletAudits: 1 },
+    auditUniverse: { complete: true, auditedCandidateCount: 2, discoveredCandidateCount: 2 },
+    validation: { passed: true, allWalletAuditsComplete: false, auditedWallets: 2, discoveredWallets: 2, fullyAuditedWallets: 1, failedWalletAudits: 1 },
     qualifiedWallets: [{
       wallet, username: "Trader",
       summary: { wins: 19, losses: 1, resolvedMarkets: 20, winRate: 0.95 },
