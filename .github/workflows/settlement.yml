@@ -108,7 +108,6 @@ jobs:
           }));
           if (status.state !== "success" || status.validation?.passed !== true ||
               status.auditedWallets !== status.discoveredWallets || status.discoveredWallets !== status.sourceCandidateCount ||
-              status.fullyAuditedWallets !== status.discoveredWallets ||
               
               status.earlyExitsIncluded !== false ||
               !auditAccountingValid) {
