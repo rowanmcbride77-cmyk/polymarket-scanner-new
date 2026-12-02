@@ -38,7 +38,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 20
-      - name: Gate consensus on all 5,000 candidate audit attempts and verified boards
+      - name: Gate consensus on all discovered candidate audit attempts and verified boards
         id: gate
         run: |
           node --input-type=module <<'NODE'
@@ -102,7 +102,7 @@ jobs:
               }
             }
           }
-          console.log("Fresh weekly/monthly boards validated from the 5,000-wallet audit universe; early exits are excluded.");
+          console.log("Fresh weekly/monthly boards validated from the complete discovered audit universe; early exits are excluded.");
           NODE
       - name: Scan recent activity and current holdings for same-side consensus
         if: steps.gate.outputs.ready == 'true'
