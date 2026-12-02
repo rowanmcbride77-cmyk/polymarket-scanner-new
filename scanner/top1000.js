@@ -7,35 +7,33 @@ const WALLET_RE = /^0x[a-f0-9]{40}$/i;
 
 export async function fetchTop5000(period, { client = createDataApiClient() } = {}) {
   if (!["week", "month"].includes(period)) throw new TypeError("period must be week or month");
-  const rows = [];
+  const unique = new Map();
   let cursor;
   const seenCursors = new Set();
-  for (let pageNumber = 0; pageNumber < 100 && rows.length < 5000; pageNumber += 1) {
+  for (let pageNumber = 0; pageNumber < 100 && unique.size < 5000; pageNumber += 1) {
     const page = await client.getPage("/v2/leaderboard", {
       category: "overall", time_period: period, sort_by: "PNL", limit: 50,
     }, cursor);
-    rows.push(...page.rows);
-    if (!page.hasMore) break;
+    for (const row of page.rows) {
+      const wallet = String(row.user_id ?? row.proxy_wallet ?? row.proxyWallet ?? "").toLowerCase();
+      const pnl = Number(row.pnl);
+      if (!WALLET_RE.test(wallet) || !Number.isFinite(pnl)) continue;
+      if (!unique.has(wallet)) unique.set(wallet, {
+        wallet, username: row.user_name ?? row.username ?? "Polymarket Trader",
+        verified: row.verified === true, appearances: [],
+      });
+      unique.get(wallet).appearances.push({
+        category: "overall", timePeriod: period,
+        rank: Number.isInteger(row.rank) && row.rank > 0 ? row.rank : unique.size,
+        pnl, volumeShares: Number(row.volume ?? 0),
+      });
+    }
+    if (!page.hasMore || unique.size >= 5000) break;
     if (!page.nextCursor || seenCursors.has(page.nextCursor)) {
       throw new Error(`Leaderboard ${period} pagination is incomplete or repeated a cursor`);
     }
     seenCursors.add(page.nextCursor);
     cursor = page.nextCursor;
-  }
-  const unique = new Map();
-  for (const row of rows) {
-    const wallet = String(row.user_id ?? row.proxy_wallet ?? row.proxyWallet ?? "").toLowerCase();
-    const pnl = Number(row.pnl);
-    if (!WALLET_RE.test(wallet) || !Number.isFinite(pnl)) continue;
-    if (!unique.has(wallet)) unique.set(wallet, {
-      wallet, username: row.user_name ?? row.username ?? "Polymarket Trader",
-      verified: row.verified === true, appearances: [],
-    });
-    unique.get(wallet).appearances.push({
-      category: "overall", timePeriod: period,
-      rank: Number.isInteger(row.rank) && row.rank > 0 ? row.rank : unique.size,
-      pnl, volumeShares: Number(row.volume ?? 0),
-    });
   }
   const traders = [...unique.values()].sort((a, b) =>
     a.appearances[0].rank - b.appearances[0].rank).slice(0, 5000);
