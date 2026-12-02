@@ -105,7 +105,7 @@ test("keeps a bounded official snapshot when 400 pages contain repeated wallets"
       return {
         rows: Array.from({ length: 50 }, (_, i) => row(i)),
         hasMore: true,
-        nextCursor: "cursor-" + (calls + 1),
+        nextCursor: "cursor-" + calls,
       };
     },
   };
