@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { buildTop1000AuditUniverse } from "./top1000.js";
+import { buildTop1000AuditUniverse, fetchTop5000 } from "./top1000.js";
 
 function rows(start) {
   return Array.from({ length: 5000 }, (_, index) => ({
@@ -34,4 +34,33 @@ test("uses the available leaderboard population when fewer than 5,000 are return
 
 test("refuses an empty source leaderboard", () => {
   assert.throws(() => buildTop1000AuditUniverse([], rows(1000)), /1 to 5,000/);
+});
+
+
+test("leaderboard pagination continues until it collects unique wallets and deduplicates repeated rows", async () => {
+  const row = (index, rank) => ({
+    user_id: "0x" + index.toString(16).padStart(40, "0"),
+    user_name: "Trader " + index,
+    pnl: 1000 - index,
+    rank,
+    volume: 10,
+  });
+  const pages = [
+    { rows: Array.from({ length: 50 }, (_, i) => row(i, i + 1)), hasMore: true, nextCursor: "page-2" },
+    { rows: Array.from({ length: 50 }, (_, i) => row(i + 49, i + 50)), hasMore: false, nextCursor: null },
+  ];
+  let calls = 0;
+  const client = {
+    async getPage(path, params, cursor) {
+      assert.equal(path, "/v2/leaderboard");
+      assert.equal(params.category, "overall");
+      assert.equal(params.time_period, "week");
+      assert.equal(cursor, calls === 0 ? undefined : "page-2");
+      return pages[calls++];
+    },
+  };
+  const traders = await fetchTop5000("week", { client });
+  assert.equal(calls, 2);
+  assert.equal(traders.length, 99);
+  assert.equal(new Set(traders.map((trader) => trader.wallet)).size, 99);
 });
