@@ -6,7 +6,7 @@ import { createDataApiClient } from "./data-api.js";
 const WALLET_RE = /^0x[a-f0-9]{40}$/i;
 
 export async function fetchTop20000(period, { client = createDataApiClient() } = {}) {
-  if (!["week", "month"].includes(period)) throw new TypeError("period must be week or month");
+  if (!["day", "week", "month", "all"].includes(period)) throw new TypeError("period must be day, week, month, or all");
   const unique = new Map();
   let cursor;
   const seenCursors = new Set();
@@ -46,7 +46,7 @@ export async function fetchTop20000(period, { client = createDataApiClient() } =
 
 export function buildTop1000AuditUniverse(weekly, monthly) {
   if (!Array.isArray(weekly) || !Array.isArray(monthly) || weekly.length === 0 || monthly.length === 0 || weekly.length > 20000 || monthly.length > 20000) {
-    throw new Error("Weekly and monthly source leaderboards must each contain 1 to 5,000 traders");
+    throw new Error("Weekly and monthly source leaderboards must each contain 1 to 20,000 traders");
   }
   const byWallet = new Map();
   for (const trader of [...weekly, ...monthly]) {
@@ -79,18 +79,20 @@ async function writeJson(path, value) {
 
 export async function runTop20000() {
   const startedAt = new Date().toISOString();
-  const [weekly, monthly] = await Promise.all([fetchTop20000("week"), fetchTop20000("month")]);
-  const candidates = buildTop1000AuditUniverse(weekly, monthly);
+  const [daily, weekly, monthly, allTime] = await Promise.all([
+    fetchTop20000("day"), fetchTop20000("week"), fetchTop20000("month"), fetchTop20000("all"),
+  ]);
+  const candidates = buildTop1000AuditUniverse([...daily, ...weekly], [...monthly, ...allTime]);
   const generatedAt = new Date().toISOString();
   await writeJson("data/audit-universe.json", {
     schemaVersion: 2, generatedAt, source: "Polymarket official overall PNL leaderboard v2",
-    selection: "weekly and monthly Top 5,000 combined, deduplicated, ranked by best period rank then average rank",
-    validation: { passed: true, complete: true, candidateCount: candidates.length, weeklySourceCount: weekly.length, monthlySourceCount: monthly.length, uniqueWallets: true },
+    selection: "daily, weekly, monthly, and all-time official overall PNL leaderboards; up to 20,000 unique wallets, deduplicated and ranked by best period rank then average rank",
+    validation: { passed: true, complete: true, candidateCount: candidates.length, dailySourceCount: daily.length, weeklySourceCount: weekly.length, monthlySourceCount: monthly.length, allTimeSourceCount: allTime.length, uniqueWallets: true },
     candidates,
   });
   await writeJson("site/data/audit-universe-status.json", {
     schemaVersion: 2, state: "success", generatedAt, startedAt, candidateCount: candidates.length,
-    weeklySourceCount: weekly.length, monthlySourceCount: monthly.length,
+    dailySourceCount: daily.length, weeklySourceCount: weekly.length, monthlySourceCount: monthly.length, allTimeSourceCount: allTime.length,
     uniqueWallets: candidates.length, validation: { passed: true, complete: true },
   });
   process.stdout.write(`Prepared ${candidates.length} unique Polymarket leaderboard wallets from weekly/monthly sources.\n`);
@@ -98,7 +100,7 @@ export async function runTop20000() {
 
 if (process.argv[1] && import.meta.url === pathToFileURL(resolve(process.argv[1])).href) {
   runTop20000().catch((error) => {
-    process.stderr.write(`Top 5,000 refresh failed: ${error.message}\n`);
+    process.stderr.write(`Top 20,000 refresh failed: ${error.message}\n`);
     process.exitCode = 1;
   });
 }
