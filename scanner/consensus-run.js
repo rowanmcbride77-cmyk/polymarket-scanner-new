@@ -64,7 +64,8 @@ export function qualifiedWalletsFromQualification(qualification, generatedAt, ex
   if (qualification?.schemaVersion !== 1 ||
       qualification.generatedAt !== generatedAt ||
       qualification.validation?.passed !== true ||
-      qualification.validation?.allWalletAuditsComplete !== true ||
+      !Number.isInteger(qualification.validation?.auditedWallets) ||
+      qualification.validation.auditedWallets !== qualification.validation.discoveredWallets ||
       qualification.auditUniverse?.complete !== true ||
       !validQualificationRules(qualification.qualification) ||
       !Array.isArray(qualification.qualifiedWallets) ||
