@@ -101,10 +101,10 @@ test("legacy 20K checkpoints cannot be reused for the Top 1,000 audit", () => {
   assert.equal(isReusableCheckpoint(legacy, 1000, "leaderboard-snapshot-1"), false);
 });
 
-test("Top 1,000 checkpoints resume only for the exact same source snapshot", () => {
+test("simplified-score checkpoints resume only for the exact same source snapshot", () => {
   const snapshot = "2026-11-24T12:00:00.000Z";
   const base = {
-    schemaVersion: 5, auditUniverseGeneratedAt: snapshot,
+    schemaVersion: 6, auditUniverseGeneratedAt: snapshot,
     candidateCount: 1000, auditLimit: 1000,
     nowSeconds: 1795545600, nextOffset: 1,
     results: [{ wallet: "0x" + "1".repeat(40), complete: true }],
