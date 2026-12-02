@@ -95,7 +95,7 @@ test("skips token and resolution lookups when a wallet cannot reach the minimum 
     client,
     concurrency: 1,
     nowSeconds: 1796000000,
-    minimumResolvedMarkets: 10,
+    minimumResolvedMarkets: 5,
     minimumWinRate: 0.9,
   });
 
