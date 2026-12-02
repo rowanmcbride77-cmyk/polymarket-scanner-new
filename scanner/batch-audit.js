@@ -30,7 +30,7 @@ export async function auditCandidatesBatch(candidates, {
   concurrency = 16,
   nowSeconds = Math.floor(Date.now() / 1000),
   lookbackDays = 60,
-  minimumResolvedMarkets = 10,
+  minimumResolvedMarkets = 5,
   minimumWinRate = 0.9,
   onProgress,
   sharedTokenFacts = new Map(),
