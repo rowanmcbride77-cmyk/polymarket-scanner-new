@@ -5,12 +5,12 @@ import { createDataApiClient } from "./data-api.js";
 
 const WALLET_RE = /^0x[a-f0-9]{40}$/i;
 
-export async function fetchTop1000(period, { client = createDataApiClient() } = {}) {
+export async function fetchTop5000(period, { client = createDataApiClient() } = {}) {
   if (!["week", "month"].includes(period)) throw new TypeError("period must be week or month");
   const rows = [];
   let cursor;
   const seenCursors = new Set();
-  for (let pageNumber = 0; pageNumber < 20 && rows.length < 1000; pageNumber += 1) {
+  for (let pageNumber = 0; pageNumber < 100 && rows.length < 5000; pageNumber += 1) {
     const page = await client.getPage("/v2/leaderboard", {
       category: "overall", time_period: period, sort_by: "PNL", limit: 50,
     }, cursor);
@@ -38,16 +38,16 @@ export async function fetchTop1000(period, { client = createDataApiClient() } = 
     });
   }
   const traders = [...unique.values()].sort((a, b) =>
-    a.appearances[0].rank - b.appearances[0].rank).slice(0, 1000);
-  if (traders.length !== 1000) {
+    a.appearances[0].rank - b.appearances[0].rank).slice(0, 5000);
+  if (traders.length !== 5000) {
     throw new Error(`Polymarket returned only ${traders.length} valid unique ${period} leaderboard wallets; refusing to audit fewer than 1,000`);
   }
   return traders;
 }
 
 export function buildTop1000AuditUniverse(weekly, monthly) {
-  if (!Array.isArray(weekly) || !Array.isArray(monthly) || weekly.length !== 1000 || monthly.length !== 1000) {
-    throw new Error("Weekly and monthly source leaderboards must each contain exactly 1,000 traders");
+  if (!Array.isArray(weekly) || !Array.isArray(monthly) || weekly.length !== 5000 || monthly.length !== 5000) {
+    throw new Error("Weekly and monthly source leaderboards must each contain exactly 5,000 traders");
   }
   const byWallet = new Map();
   for (const trader of [...weekly, ...monthly]) {
@@ -65,9 +65,9 @@ export function buildTop1000AuditUniverse(weekly, monthly) {
     const ranks = row.appearances.map((a) => a.rank);
     return { ...row, bestRank: Math.min(...ranks), averageRank: ranks.reduce((a, b) => a + b, 0) / ranks.length };
   }).sort((a, b) => a.bestRank - b.bestRank || a.averageRank - b.averageRank)
-    .slice(0, 1000).map(({ bestRank, averageRank, ...row }) => row);
-  if (candidates.length !== 1000 || new Set(candidates.map((x) => x.wallet)).size !== 1000) {
-    throw new Error(`Expected exactly 1,000 unique combined leaderboard wallets; got ${candidates.length}`);
+    .slice(0, 5000).map(({ bestRank, averageRank, ...row }) => row);
+  if (candidates.length !== 5000 || new Set(candidates.map((x) => x.wallet)).size !== 1000) {
+    throw new Error(`Expected exactly 5,000 unique combined leaderboard wallets; got ${candidates.length}`);
   }
   return candidates;
 }
@@ -80,21 +80,21 @@ async function writeJson(path, value) {
 
 export async function runTop1000() {
   const startedAt = new Date().toISOString();
-  const [weekly, monthly] = await Promise.all([fetchTop1000("week"), fetchTop1000("month")]);
+  const [weekly, monthly] = await Promise.all([fetchTop5000("week"), fetchTop5000("month")]);
   const candidates = buildTop1000AuditUniverse(weekly, monthly);
   const generatedAt = new Date().toISOString();
   await writeJson("data/audit-universe.json", {
     schemaVersion: 1, generatedAt, source: "Polymarket official overall PNL leaderboard v2",
     selection: "weekly and monthly Top 1,000 combined, deduplicated, ranked by best period rank then average rank",
-    validation: { passed: true, complete: true, candidateCount: 1000, weeklySourceCount: weekly.length, monthlySourceCount: monthly.length, uniqueWallets: true },
+    validation: { passed: true, complete: true, candidateCount: 5000, weeklySourceCount: weekly.length, monthlySourceCount: monthly.length, uniqueWallets: true },
     candidates,
   });
   await writeJson("site/data/audit-universe-status.json", {
-    state: "success", generatedAt, startedAt, candidateCount: 1000,
+    state: "success", generatedAt, startedAt, candidateCount: 5000,
     weeklySourceCount: weekly.length, monthlySourceCount: monthly.length,
-    uniqueWallets: 1000, validation: { passed: true, complete: true },
+    uniqueWallets: 5000, validation: { passed: true, complete: true },
   });
-  process.stdout.write("Prepared exactly 1,000 unique Polymarket leaderboard wallets from weekly/monthly sources.\n");
+  process.stdout.write("Prepared exactly 5,000 unique Polymarket leaderboard wallets from weekly/monthly sources.\n");
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(resolve(process.argv[1])).href) {
