@@ -1,11 +1,11 @@
-name: Fetch Polymarket Top 1,000
+name: Fetch Polymarket Top 5,000
 
 on:
   workflow_dispatch:
   push:
     branches: [main]
     paths:
-      - "scanner/top1000.js"
+      - "scanner/top5000.js"
       - "scanner/data-api.js"
       - "package.json"
       - ".github/workflows/qualified.yml"
@@ -22,7 +22,7 @@ concurrency:
 jobs:
   fetch-leaderboard-universe:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 100
     steps:
       - uses: actions/checkout@v4
         with:
@@ -34,16 +34,16 @@ jobs:
         run: |
           npm run check
           npm test
-      - name: Fetch and validate exactly 1,000 official leaderboard wallets
-        run: npm run top1000
+      - name: Fetch and validate exactly 5,000 official leaderboard wallets
+        run: npm run top5000
         env:
           NODE_OPTIONS: --max-old-space-size=2048
-      - name: Publish validated 1,000-wallet audit universe
+      - name: Publish validated 5,000-wallet audit universe
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add data/audit-universe.json site/data/audit-universe-status.json
-          git commit -m "Publish official Polymarket Top 1,000 audit universe"
+          git commit -m "Publish official Polymarket Top 5,000 audit universe"
           git fetch origin main
           git rebase -X theirs origin/main
           git push origin HEAD:main
