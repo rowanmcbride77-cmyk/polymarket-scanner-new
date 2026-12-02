@@ -169,7 +169,7 @@ export async function runQualification({
   nowSeconds = Math.floor(Date.now() / 1000),
 } = {}) {
   const discovery = JSON.parse(await readFile(resolve(discoveryPath), "utf8"));
-  if (discovery.schemaVersion !== 1 || discovery.validation?.passed !== true ||
+  if (discovery.schemaVersion !== 2 || discovery.validation?.passed !== true ||
       !Array.isArray(discovery.candidates) ||
       discovery.validation.candidateCount !== discovery.candidates.length || discovery.candidates.length < 1) {
     throw new Error("Validated Polymarket leaderboard audit universe failed validation");
