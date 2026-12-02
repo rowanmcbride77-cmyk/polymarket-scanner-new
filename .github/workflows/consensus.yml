@@ -14,10 +14,6 @@ on:
       - "scanner/consensus.js"
       - "scanner/gamma-markets.js"
       - "scanner/wallet-positions.js"
-  workflow_run:
-    workflows: ["Settlement Qualification"]
-    types: [completed]
-    branches: [main]
 
 permissions:
   contents: write
@@ -28,7 +24,6 @@ concurrency:
 
 jobs:
   consensus:
-    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
     runs-on: ubuntu-latest
     timeout-minutes: 35
     steps:
