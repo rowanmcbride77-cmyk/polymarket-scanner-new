@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { buildTop1000AuditUniverse } from "./top1000.js";
 
 function rows(start) {
-  return Array.from({ length: 1000 }, (_, index) => ({
+  return Array.from({ length: 5000 }, (_, index) => ({
     wallet: "0x" + (start + index).toString(16).padStart(40, "0"),
     username: `Trader ${start + index}`,
     verified: false,
@@ -14,16 +14,16 @@ function rows(start) {
   }));
 }
 
-test("combines weekly and monthly leaderboard populations into exactly 1,000 unique wallets", () => {
+test("combines weekly and monthly leaderboard populations into exactly 5,000 unique wallets", () => {
   const weekly = rows(0);
   const monthly = rows(500);
   const candidates = buildTop1000AuditUniverse(weekly, monthly);
-  assert.equal(candidates.length, 1000);
+  assert.equal(candidates.length, 5000);
   assert.equal(new Set(candidates.map((row) => row.wallet)).size, 1000);
   assert.ok(candidates.some((row) => row.appearances.length === 2));
   assert.ok(candidates.every((row) => row.appearances.length >= 1));
 });
 
 test("refuses incomplete source leaderboards", () => {
-  assert.throws(() => buildTop1000AuditUniverse(rows(0).slice(0, 999), rows(1000)), /exactly 1,000/);
+  assert.throws(() => buildTop1000AuditUniverse(rows(0).slice(0, 4999), rows(1000)), /exactly 5,000/);
 });
