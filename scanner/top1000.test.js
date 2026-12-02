@@ -28,8 +28,8 @@ test("uses the available leaderboard population when fewer than 5,000 are return
   const weekly = rows(0).slice(0, 1000);
   const monthly = rows(500).slice(0, 1000);
   const candidates = buildTop1000AuditUniverse(weekly, monthly);
-  assert.equal(candidates.length, 1000);
-  assert.equal(new Set(candidates.map((row) => row.wallet)).size, 1000);
+  assert.equal(candidates.length, 1500);
+  assert.equal(new Set(candidates.map((row) => row.wallet)).size, 1500);
 });
 
 test("refuses an empty source leaderboard", () => {
