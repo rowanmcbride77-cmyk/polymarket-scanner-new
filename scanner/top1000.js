@@ -45,8 +45,8 @@ export async function fetchTop20000(period, { client = createDataApiClient() } =
 }
 
 export function buildTop1000AuditUniverse(weekly, monthly) {
-  if (!Array.isArray(weekly) || !Array.isArray(monthly) || weekly.length === 0 || monthly.length === 0 || weekly.length > 20000 || monthly.length > 20000) {
-    throw new Error("Weekly and monthly source leaderboards must each contain 1 to 20,000 traders");
+  if (!Array.isArray(weekly) || !Array.isArray(monthly) || weekly.length === 0 || monthly.length === 0 || weekly.length > 40000 || monthly.length > 40000) {
+    throw new Error("Combined source groups must each contain 1 to 40,000 trader rows");
   }
   const byWallet = new Map();
   for (const trader of [...weekly, ...monthly]) {
@@ -95,7 +95,7 @@ export async function runTop20000() {
     dailySourceCount: daily.length, weeklySourceCount: weekly.length, monthlySourceCount: monthly.length, allTimeSourceCount: allTime.length,
     uniqueWallets: candidates.length, validation: { passed: true, complete: true },
   });
-  process.stdout.write(`Prepared ${candidates.length} unique Polymarket leaderboard wallets from weekly/monthly sources.\n`);
+  process.stdout.write(`Prepared ${candidates.length} unique Polymarket leaderboard wallets from four official periods.\n`);
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(resolve(process.argv[1])).href) {
