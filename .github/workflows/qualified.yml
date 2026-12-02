@@ -46,12 +46,12 @@ jobs:
         run: |
           npm run check
           npm test
-      - name: Fetch and validate exactly 5,000 official leaderboard wallets
+      - name: Fetch and validate up to 5,000 official leaderboard wallets
         if: steps.discovery-gate.outputs.should_discover == 'true'
         run: npm run top5000
         env:
           NODE_OPTIONS: --max-old-space-size=2048
-      - name: Publish validated 5,000-wallet audit universe
+      - name: Publish validated available leaderboard universe
         if: steps.discovery-gate.outputs.should_discover == 'true'
         run: |
           git config user.name "github-actions[bot]"
