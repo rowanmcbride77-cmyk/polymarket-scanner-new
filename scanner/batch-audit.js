@@ -1,29 +1,11 @@
-import { fetchRedeemablePositionSnapshot, fetchClosedPositionSnapshot } from "./wallet-positions.js";
-import { fetchTokenFacts } from "./tokens.js";
-import { fetchMarketResolutions } from "./resolutions.js";
-import { summarizeSettledEvidence } from "./settlement-evidence.js";
+import { fetchClosedPositionSnapshot } from "./wallet-positions.js";
 import { qualifyWalletAudit } from "./audit-wallet.js";
 
-async function mapLimit(items, concurrency, worker) {
-  const output = new Array(items.length);
-  let next = 0;
-  await Promise.all(Array.from({ length: Math.min(concurrency, items.length) }, async () => {
-    while (true) {
-      const index = next++;
-      if (index >= items.length) return;
-      output[index] = await worker(items[index], index);
-    }
-  }));
-  return output;
-}
-
 /**
- * Audits many wallets in three shared stages:
- * 1) fetch each wallet's position snapshots,
- * 2) resolve all unique token IDs and market IDs in cross-wallet batches,
- * 3) calculate each wallet's settlement record independently.
- *
- * This avoids repeating the same token/resolution requests for every wallet.
+ * Lightweight realized-P&L qualification.
+ * Early exits are intentionally included: all CLOSED position rows in the
+ * 60-day window are grouped by market and net realized P&L determines the
+ * market result. No redeemable-position, token, or on-chain resolution audit.
  */
 export async function auditCandidatesBatch(candidates, {
   client,
@@ -33,207 +15,71 @@ export async function auditCandidatesBatch(candidates, {
   minimumResolvedMarkets = 5,
   minimumWinRate = 0.9,
   onProgress,
-  sharedTokenFacts = new Map(),
-  sharedResolutions = new Map(),
 } = {}) {
   if (!Array.isArray(candidates)) throw new TypeError("candidates must be an array");
-  if (!client || typeof client.collectPages !== "function" || typeof client.getJson !== "function") {
-    throw new TypeError("A Polymarket Data API client is required");
-  }
-  if (!Number.isInteger(concurrency) || concurrency < 1 || concurrency > 32) {
-    throw new RangeError("concurrency must be 1..32");
-  }
-  if (!Number.isInteger(nowSeconds) || !Number.isInteger(lookbackDays) || lookbackDays < 1) {
-    throw new TypeError("Invalid audit time window");
-  }
+  if (!client || typeof client.collectPages !== "function") throw new TypeError("A Polymarket Data API client is required");
+  if (!Number.isInteger(concurrency) || concurrency < 1 || concurrency > 32) throw new RangeError("concurrency must be 1..32");
   const windowStartSeconds = nowSeconds - lookbackDays * 86400;
-  let completed = 0;
-  const failures = new Map();
-  const samples = [];
-
-  const snapshots = await mapLimit(candidates, concurrency, async (candidate) => {
-    try {
-      const [redeemable, closed] = await Promise.all([
-        fetchRedeemablePositionSnapshot(client, candidate.wallet, { includeTokenFacts: false,
-          onPage: (progress) => onProgress?.({ ...progress, stage: "redeemable_positions", wallet: candidate.wallet }),
-        }),
-        fetchClosedPositionSnapshot(client, candidate.wallet, {
-          startSeconds: windowStartSeconds,
-          endSeconds: nowSeconds,
-          maxPages: Number(process.env.SCANNER_POSITION_MAX_PAGES ?? 10),
-          onPage: (progress) => onProgress?.({ ...progress, stage: "closed_positions", wallet: candidate.wallet }),
-        }),
-      ]);
-      if (!redeemable.complete || !closed.complete) {
-        const error = new Error("Wallet position snapshots are incomplete");
-        error.auditStage = "position_snapshot_validation";
-        throw error;
-      }
-      return { candidate, redeemable, closed, error: null };
-    } catch (error) {
-      const stage = error?.auditStage ?? "position_snapshots";
-      const message = error?.message ?? String(error);
-      const key = `${stage}: ${message}`;
-      failures.set(key, (failures.get(key) ?? 0) + 1);
-      if (samples.length < 12) samples.push({ wallet: candidate.wallet, stage, message });
-      return { candidate, error: { stage, message } };
-    } finally {
-      completed += 1;
-      if (onProgress && (completed % 5 === 0 || completed === candidates.length)) {
-        await onProgress({
-          stage: "position_snapshots",
-          completed,
-          total: candidates.length,
-          failed: [...failures.values()].reduce((sum, count) => sum + count, 0),
-          commonErrors: [...failures.entries()].sort((a,b)=>b[1]-a[1]).slice(0,8)
-            .map(([error,count])=>({error,count})),
-          errorSamples: samples.slice(0,5),
+  const results = new Array(candidates.length);
+  let next = 0, completed = 0, failed = 0;
+  const errors = {};
+  async function worker() {
+    while (true) {
+      const index = next++;
+      if (index >= candidates.length) return;
+      const candidate = candidates[index];
+      try {
+        const snapshot = await fetchClosedPositionSnapshot(client, candidate.wallet, {
+          startSeconds: windowStartSeconds, endSeconds: nowSeconds,
+          maxPages: Number(process.env.SCANNER_POSITION_MAX_PAGES ?? 4),
         });
+        if (!snapshot.complete) throw new Error("Closed-position history is incomplete");
+        const markets = new Map();
+        for (const {position} of snapshot.records) {
+          const condition = String(position.condition_id ?? "").toLowerCase();
+          const pnl = Number(position.realized_pnl ?? position.realizedPnl);
+          if (!condition || !Number.isFinite(pnl)) continue;
+          markets.set(condition, (markets.get(condition) ?? 0) + pnl);
+        }
+        let wins = 0, losses = 0;
+        for (const pnl of markets.values()) {
+          if (pnl > 0) wins++;
+          else if (pnl < 0) losses++;
+        }
+        const resolvedMarkets = wins + losses;
+        const summary = {
+          wins, losses, resolvedMarkets,
+          winRate: resolvedMarkets ? wins / resolvedMarkets : null,
+          earlyExitsCounted: snapshot.records.length,
+          integrityPassed: true, integrityFailures: [],
+          exclusions: { zeroNetPnlMarkets: markets.size - resolvedMarkets },
+          complete: true, windowStartSeconds,
+          basis: "60-day realized closed-market net P&L; early exits included",
+        };
+        const audit = {wallet:candidate.wallet, complete:true, summary};
+        results[index] = {
+          wallet:candidate.wallet, username:candidate.username, complete:true,
+          qualification:qualifyWalletAudit(audit,{minimumResolvedMarkets,minimumWinRate}),
+          summary, coverage:"60_DAY_REALIZED_CLOSED_MARKET_PNL",
+          recentBuys:[], currentPositions:[], comboRows:[],
+        };
+      } catch (error) {
+        failed++;
+        const message=error?.message ?? String(error);
+        errors[message]=(errors[message]??0)+1;
+        results[index]={wallet:candidate.wallet,username:candidate.username,complete:false,
+          qualification:{qualified:false,reason:"audit_error"},auditStage:"closed_positions",error:message};
+      }
+      completed++;
+      if (onProgress && (completed%5===0 || completed===candidates.length)) {
+        await onProgress({stage:"closed_positions",completed,total:candidates.length,failed,
+          commonErrors:Object.entries(errors).sort((a,b)=>b[1]-a[1]).slice(0,8).map(([error,count])=>({error,count}))});
       }
     }
-  });
-
-  const usable = snapshots.filter((item) => !item.error);
-
-  // A wallet with fewer than the required number of distinct candidate markets
-  // cannot qualify, regardless of the eventual token outcomes. Do not spend
-  // token/resolution API calls enriching those wallets.
-  const settlementLookupWallets = usable.filter((item) => {
-    const possibleMarkets = new Set([
-      ...item.redeemable.records.map((record) => String(record.position.condition_id ?? "").toLowerCase()),
-      ...item.closed.records.map((record) => String(record.position.condition_id ?? "").toLowerCase()),
-    ].filter(Boolean));
-    item.possibleMarketCount = possibleMarkets.size;
-    return possibleMarkets.size >= minimumResolvedMarkets;
-  });
-
-  const tokenIds = new Set();
-  const conditionIds = new Set();
-  for (const item of settlementLookupWallets) {
-    for (const record of item.redeemable.records) {
-      tokenIds.add(String(record.position.token_id));
-      conditionIds.add(String(record.position.condition_id).toLowerCase());
-    }
-    for (const record of item.closed.records) {
-      tokenIds.add(String(record.position.token_id));
-      conditionIds.add(String(record.position.condition_id).toLowerCase());
-    }
   }
-
-  const missingTokenIds = [...tokenIds].filter((id) => !sharedTokenFacts.has(id));
-  const missingConditionIds = [...conditionIds].filter((id) => !sharedResolutions.has(id));
-  try {
-    const [newTokenFacts, newResolutions] = settlementLookupWallets.length
-      ? await Promise.all([
-      fetchTokenFacts(client, missingTokenIds, {
-        concurrency: 8,
-        onProgress: (progress) => onProgress?.({ ...progress, failed: [...failures.values()].reduce((sum, count) => sum + count, 0) }),
-      }),
-      fetchMarketResolutions(client, missingConditionIds, {
-        concurrency: 8,
-        onProgress: (progress) => onProgress?.({ ...progress, failed: [...failures.values()].reduce((sum, count) => sum + count, 0) }),
-      }),
-    ])
-      : [new Map(), new Map()];
-    for (const [id, fact] of newTokenFacts) sharedTokenFacts.set(id, fact);
-    for (const [id, fact] of newResolutions) sharedResolutions.set(id, fact);
-  } catch (error) {
-    const stage = error?.auditStage ?? "shared_settlement_facts";
-    const message = error?.message ?? String(error);
-    const key = `${stage}: ${message}`;
-    failures.set(key, (failures.get(key) ?? 0) + usable.length);
-    if (samples.length < 12) samples.push({ wallet: "BATCH", stage, message });
-    sharedTokenFacts.clear();
-    sharedResolutions.clear();
-    for (const item of settlementLookupWallets) item.error = { stage, message };
-  }
-
-  const results = snapshots.map((item) => {
-    if (item.error) {
-      return {
-        wallet: item.candidate.wallet,
-        username: item.candidate.username,
-        complete: false,
-        qualification: { qualified: false, reason: "audit_error" },
-        auditStage: item.error.stage,
-        error: item.error.message,
-      };
-    }
-    if (item.possibleMarketCount < minimumResolvedMarkets) {
-      const summary = {
-        wins: 0,
-        losses: 0,
-        resolvedMarkets: 0,
-        winRate: null,
-        earlyExitsCounted: 0,
-        exclusions: { prefilter_insufficient_possible_markets: 1 },
-        integrityPassed: true,
-        integrityFailures: [],
-        complete: true,
-        windowStartSeconds,
-      };
-      const audit = { wallet: item.candidate.wallet, complete: true, summary };
-      return {
-        wallet: item.candidate.wallet,
-        username: item.candidate.username,
-        complete: true,
-        qualification: qualifyWalletAudit(audit, { minimumResolvedMarkets, minimumWinRate }),
-        summary,
-        coverage: "60_DAY_CLOSED_POSITIONS_PLUS_REDEEMABLE_WINS_AND_LOSSES",
-        recentBuys: [],
-        currentPositions: [],
-        comboRows: [],
-      };
-    }
-    const summary = summarizeSettledEvidence({
-      closedPositions: item.closed.records,
-      currentPositions: item.redeemable.records,
-      tokenFacts: sharedTokenFacts,
-      resolutions: sharedResolutions,
-      closedPositionsComplete: item.closed.complete,
-      positionsComplete: item.redeemable.complete,
-      windowStartSeconds,
-    });
-    const audit = {
-      wallet: item.candidate.wallet,
-      complete: true,
-      coverage: "30_DAY_CLOSED_POSITIONS_PLUS_REDEEMABLE_WINS_AND_LOSSES",
-      closedPositions: item.closed.records.length,
-      closedPositionPages: item.closed.pages,
-      positionPartitions: item.redeemable.partitions,
-      tokenFacts: sharedTokenFacts.size,
-      resolutionFacts: sharedResolutions.size,
-      summary,
-    };
-    return {
-      wallet: item.candidate.wallet,
-      username: item.candidate.username,
-      complete: true,
-      qualification: qualifyWalletAudit(audit, { minimumResolvedMarkets, minimumWinRate }),
-      summary,
-      coverage: audit.coverage,
-      recentBuys: [],
-      currentPositions: [],
-      comboRows: [],
-    };
-  });
-
-  const failed = results.filter((row) => row.complete !== true).length;
-  return {
-    results,
-    complete: results.length === candidates.length,
-    allAuditsComplete: failed === 0,
-    completed: results.length,
-    failed,
-    errorCounts: Object.fromEntries(failures),
-    errorSamples: samples,
-    sharedTokenFacts: sharedTokenFacts.size,
-    sharedResolutionFacts: sharedResolutions.size,
-    uniqueTokens: tokenIds.size,
-    uniqueMarkets: conditionIds.size,
-    prefilteredWallets: snapshots.filter((item) => !item.error && item.possibleMarketCount < minimumResolvedMarkets).length,
-    settlementLookupWallets: settlementLookupWallets.length,
-    tokenFactsCache: sharedTokenFacts,
-    resolutionsCache: sharedResolutions,
-  };
+  await Promise.all(Array.from({length:Math.min(concurrency,candidates.length)},worker));
+  return {results,complete:completed===candidates.length,allAuditsComplete:failed===0,
+    completed,failed,errorCounts:errors,errorSamples:[],sharedTokenFacts:0,sharedResolutionFacts:0,
+    uniqueTokens:0,uniqueMarkets:0,prefilteredWallets:0,settlementLookupWallets:0,
+    tokenFactsCache:new Map(),resolutionsCache:new Map()};
 }
