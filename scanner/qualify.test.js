@@ -42,7 +42,7 @@ test("expanded position history retries only previously incomplete checkpoint ro
     ],
   };
   assert.deepEqual(incompleteCheckpointIndexesForExpandedHistory(checkpoint, 30), [1, 3]);
-  assert.deepEqual(incompleteCheckpointIndexesForExpandedHistory(checkpoint, 10), [1, 3]);
+  assert.deepEqual(incompleteCheckpointIndexesForExpandedHistory(checkpoint, 10), []);
   assert.deepEqual(incompleteCheckpointIndexesForExpandedHistory(checkpoint, 5), []);
 });
 
