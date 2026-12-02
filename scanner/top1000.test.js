@@ -19,7 +19,7 @@ test("combines weekly and monthly leaderboard populations into exactly 5,000 uni
   const monthly = rows(500);
   const candidates = buildTop1000AuditUniverse(weekly, monthly);
   assert.equal(candidates.length, 5000);
-  assert.equal(new Set(candidates.map((row) => row.wallet)).size, 1000);
+  assert.equal(new Set(candidates.map((row) => row.wallet)).size, 5000);
   assert.ok(candidates.some((row) => row.appearances.length === 2));
   assert.ok(candidates.every((row) => row.appearances.length >= 1));
 });
