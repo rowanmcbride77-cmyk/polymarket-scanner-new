@@ -16,8 +16,8 @@ export function qualifyWalletAudit(audit, {
   minimumWinRate = 0.9,
 } = {}) {
   if (!audit || audit.complete !== true) return { qualified: false, reason: "incomplete_audit" };
-  if (!audit.summary || audit.summary.integrityPassed !== true) {
-    return { qualified: false, reason: "settlement_integrity_not_verified" };
+  if (!audit.summary || audit.summary.complete !== true) {
+    return { qualified: false, reason: "closed_market_pnl_incomplete" };
   }
   if (audit.summary.resolvedMarkets < minimumResolvedMarkets) {
     return { qualified: false, reason: "insufficient_resolved_markets" };
