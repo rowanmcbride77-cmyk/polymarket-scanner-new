@@ -106,9 +106,8 @@ jobs:
             failedWalletAudits: status.failedWalletAudits,
             earlyExitsIncluded: status.earlyExitsIncluded
           }));
-          if (status.state !== "success" || status.validation?.passed !== true ||
+          if (status.state !== "success" || status.validation?.passed !== true || status.validation?.complete !== true ||
               status.auditedWallets !== status.discoveredWallets || status.discoveredWallets !== status.sourceCandidateCount ||
-              
               status.earlyExitsIncluded !== false ||
               !auditAccountingValid) {
             throw new Error("Qualification status failed full-universe audit validation");
