@@ -10,7 +10,7 @@ A static dashboard for trader performance, same-side consensus and low-cost high
 - Require complete position snapshots and resolution evidence for each counted result. Missing or conflicting evidence is excluded, never guessed. Incomplete wallet audits and histories truncated by the configured pagination cap are excluded from qualification and reported separately.
 - Position history is currently capped at **100 pages per status**. If a checkpoint was created with a lower cap, the next run retries previously incomplete wallets using the expanded cap before final qualification.
 
-The weekly/monthly Top 100 boards are ranked by the corresponding Polymarket leaderboard P&L, but eligibility is based on the same verified settlement criteria. A board can contain fewer than 100 traders if fewer pass.
+The weekly/monthly Top 100 boards are display rankings only. Consensus scanning uses the complete qualified-wallet list from the full audit, not just traders who fit on those Top 100 display boards. A board can contain fewer than 100 traders if fewer pass.
 
 ## Consensus markets
 - Only qualified wallets are considered.
