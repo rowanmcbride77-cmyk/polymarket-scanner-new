@@ -2,17 +2,6 @@ name: Settlement Qualification
 
 on:
   workflow_dispatch:
-  push:
-    branches: [main]
-    paths:
-      - ".github/workflows/settlement.yml"
-      - "scanner/wallet-positions.js"
-      - "scanner/batch-audit.js"
-      - "scanner/audit-wallet.js"
-      - "scanner/settlement-evidence.js"
-      - "scanner/settlement-evidence.test.js"
-      - "scanner/qualify.js"
-      - "scanner/top1000.js"
   workflow_run:
     workflows: ["Fetch Polymarket Top 5,000"]
     types: [completed]
