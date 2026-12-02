@@ -63,7 +63,7 @@ test("consensus uses the full verified qualification list rather than only the T
       settlementIntegrityRequired: true,
     },
     auditUniverse: { complete: true },
-    validation: { passed: true, allWalletAuditsComplete: true },
+    validation: { passed: true, allWalletAuditsComplete: true, auditedWallets: 1, discoveredWallets: 1 },
     qualifiedWallets: [{
       wallet, username: "Trader",
       summary: { wins: 19, losses: 1, resolvedMarkets: 20, winRate: 0.95 },
