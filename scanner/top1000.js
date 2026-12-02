@@ -94,7 +94,7 @@ export async function runTop5000() {
     weeklySourceCount: weekly.length, monthlySourceCount: monthly.length,
     uniqueWallets: candidates.length, validation: { passed: true, complete: true },
   });
-  process.stdout.write("Prepared ${candidates.length} unique Polymarket leaderboard wallets from weekly/monthly sources.\n");
+  process.stdout.write(`Prepared ${candidates.length} unique Polymarket leaderboard wallets from weekly/monthly sources.\n`);
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(resolve(process.argv[1])).href) {
