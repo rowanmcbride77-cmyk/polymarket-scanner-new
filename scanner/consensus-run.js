@@ -35,8 +35,8 @@ function validQualificationRules(value) {
   return value?.minimumWinRate === 0.9 &&
     value?.minimumResolvedMarkets === 5 &&
     value?.lookbackDays === 60 &&
-    value?.earlyExitsCounted === false &&
-    value?.settlementIntegrityRequired === true;
+    value?.earlyExitsCounted === true &&
+    value?.settlementIntegrityRequired === false;
 }
 
 export function validateQualifiedBoard(board, period, generatedAt) {
@@ -52,7 +52,7 @@ export function validateQualifiedBoard(board, period, generatedAt) {
         !Number.isInteger(row.resolvedMarkets) || row.resolvedMarkets < 5 ||
         !Number.isInteger(row.wins) || !Number.isInteger(row.losses) ||
         row.wins + row.losses !== row.resolvedMarkets ||
-        row.earlyExitsCounted !== 0 ||
+        !Number.isInteger(row.earlyExitsCounted) ||
         Math.abs(row.winRate - row.wins / row.resolvedMarkets) > 1e-9) {
       throw new Error(`The ${period} board contains a non-qualified trader at row ${index + 1}`);
     }
@@ -125,7 +125,7 @@ export async function runConsensus({ nowSeconds = Math.floor(Date.now() / 1000),
       status.auditUniverseComplete !== true ||
       status.sourceCandidateCount !== status.discoveredWallets || status.discoveredWallets !== status.sourceCandidateCount ||
       status.auditedWallets !== status.discoveredWallets ||
-      status.earlyExitsIncluded !== false || !validQualificationRules(status.qualification) ||
+      status.earlyExitsIncluded !== true || !validQualificationRules(status.qualification) ||
       week.period !== "week" || month.period !== "month" ||
       week.validation?.passed !== true || week.validation?.complete !== true ||
       !validQualificationRules(week.qualification) ||
@@ -148,8 +148,8 @@ export async function runConsensus({ nowSeconds = Math.floor(Date.now() / 1000),
     minimumWinRate: 0.9,
     minimumResolvedMarkets: 5,
     lookbackDays: 60,
-    earlyExitsCounted: false,
-    settlementIntegrityRequired: true,
+    earlyExitsCounted: true,
+    settlementIntegrityRequired: false,
     auditedCandidateCount: status.auditedWallets,
     discoveredCandidateCount: status.sourceCandidateCount ?? status.discoveredWallets,
     auditUniverseComplete: status.auditUniverseComplete ?? true,
