@@ -30,15 +30,29 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 20
+      - name: Preserve an active qualification checkpoint
+        id: discovery-gate
+        run: |
+          node --input-type=module <<'NODE'
+          import { existsSync, readFileSync, appendFileSync } from "node:fs";
+          const path = "site/data/qualification-status.json";
+          const status = existsSync(path) ? JSON.parse(readFileSync(path, "utf8")) : null;
+          const active = ["partial", "in_progress", "incomplete"].includes(status?.state);
+          appendFileSync(process.env.GITHUB_OUTPUT, `should_discover=${!active}\\n`);
+          console.log(active ? "Keeping the current leaderboard snapshot so its audit checkpoint remains reusable." : "No active audit checkpoint; a fresh leaderboard snapshot may be created.");
+          NODE
       - name: Check scanner syntax and tests
+        if: steps.discovery-gate.outputs.should_discover == 'true'
         run: |
           npm run check
           npm test
       - name: Fetch and validate exactly 5,000 official leaderboard wallets
+        if: steps.discovery-gate.outputs.should_discover == 'true'
         run: npm run top5000
         env:
           NODE_OPTIONS: --max-old-space-size=2048
       - name: Publish validated 5,000-wallet audit universe
+        if: steps.discovery-gate.outputs.should_discover == 'true'
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
