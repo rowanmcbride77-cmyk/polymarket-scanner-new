@@ -29,6 +29,7 @@ export async function fetchTop5000(period, { client = createDataApiClient() } = 
       });
     }
     if (!page.hasMore || unique.size >= 5000) break;
+    if (pageNumber === 99) throw new Error(`Leaderboard ${period} pagination exceeded 100 pages before reaching 5,000 unique wallets`);
     if (!page.nextCursor || seenCursors.has(page.nextCursor)) {
       throw new Error(`Leaderboard ${period} pagination is incomplete or repeated a cursor`);
     }
