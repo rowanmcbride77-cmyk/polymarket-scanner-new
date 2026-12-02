@@ -248,8 +248,9 @@ export async function runConsensus({ nowSeconds = Math.floor(Date.now() / 1000),
   }
   // Incomplete activity/position snapshots are excluded from consensus, not allowed to block every other verified trader.
 
-  const allPositions = batch.results.flatMap(row => row.currentPositions ?? []);
-  const allSells = batch.results.flatMap(row => row.recentSells ?? []);
+  const usableRows = batch.results.filter(row => row.complete === true && row.qualification?.qualified === true);
+  const allPositions = usableRows.flatMap(row => row.currentPositions ?? []);
+  const allSells = usableRows.flatMap(row => row.recentSells ?? []);
   const conditionIds = [...new Set([...allPositions.map(row => row.conditionId), ...allSells.map(row => row.conditionId)].filter(Boolean))];
   const tokenIds = [...new Set([...allPositions.map(row => row.tokenId), ...allSells.map(row => row.tokenId)].filter(Boolean))];
   process.stdout.write(`Enriching ${conditionIds.length} markets for live buy consensus and exit alerts.\n`);
@@ -260,7 +261,7 @@ export async function runConsensus({ nowSeconds = Math.floor(Date.now() / 1000),
   });
 
   const currentHoldings = new Set();
-  for (const row of batch.results) for (const p of row.currentPositions ?? []) {
+  for (const row of usableRows) for (const p of row.currentPositions ?? []) {
     currentHoldings.add(`${row.wallet.toLowerCase()}:${p.conditionId}:${p.tokenId}`);
   }
   const exits = allSells.map(sell => {
@@ -312,7 +313,9 @@ export async function runConsensus({ nowSeconds = Math.floor(Date.now() / 1000),
   const statusOut = {
     schemaVersion: 1, generatedAt, completedAt: new Date().toISOString(),
     validation: { passed: true }, state: "success",
-    message: "Live same-side signals and observed sales from settlement-qualified traders only.",
+    message: batch.failed
+      ? `Live signals from verified activity snapshots; excluded ${batch.failed} incomplete trader snapshots.`
+      : "Live same-side signals and observed sales from settlement-qualified traders only.",
     discoveredWallets: status.discoveredWallets ?? 0,
     sourceCandidateCount: status.sourceCandidateCount ?? status.discoveredWallets ?? 0,
     auditUniverseComplete: status.auditUniverseComplete ?? true,
