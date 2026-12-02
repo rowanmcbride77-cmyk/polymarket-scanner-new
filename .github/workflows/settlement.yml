@@ -48,7 +48,7 @@ jobs:
           const wallets = Array.isArray(data.candidates)
             ? data.candidates.map((row) => String(row?.wallet ?? "").trim().toLowerCase())
             : [];
-          if (data.schemaVersion !== 1 || data.validation?.passed !== true ||
+          if (data.schemaVersion !== 2 || data.validation?.passed !== true ||
               wallets.length === 0 ||
               wallets.length !== data.validation.candidateCount ||
               wallets.length < 1 || wallets.length > 5000 || data.validation?.complete !== true ||
@@ -56,7 +56,7 @@ jobs:
               new Set(wallets).size !== wallets.length) {
             throw new Error("Official Top 5,000 audit universe is missing, outside 1..5,000, duplicated, or invalid");
           }
-          console.log(`Using exactly ${data.candidates.length} official Polymarket leaderboard wallets; no wallet discovery or random expansion will run.`);
+          console.log(`Using ${data.candidates.length} validated official Polymarket leaderboard wallets; no random wallet expansion will run.`);
           NODE
       - name: Check scanner and dashboard syntax
         run: npm run check
