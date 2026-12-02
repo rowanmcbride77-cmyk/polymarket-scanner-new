@@ -83,13 +83,13 @@ export async function runTop5000() {
   const candidates = buildTop1000AuditUniverse(weekly, monthly);
   const generatedAt = new Date().toISOString();
   await writeJson("data/audit-universe.json", {
-    schemaVersion: 1, generatedAt, source: "Polymarket official overall PNL leaderboard v2",
+    schemaVersion: 2, generatedAt, source: "Polymarket official overall PNL leaderboard v2",
     selection: "weekly and monthly Top 5,000 combined, deduplicated, ranked by best period rank then average rank",
     validation: { passed: true, complete: true, candidateCount: candidates.length, weeklySourceCount: weekly.length, monthlySourceCount: monthly.length, uniqueWallets: true },
     candidates,
   });
   await writeJson("site/data/audit-universe-status.json", {
-    state: "success", generatedAt, startedAt, candidateCount: candidates.length,
+    schemaVersion: 2, state: "success", generatedAt, startedAt, candidateCount: candidates.length,
     weeklySourceCount: weekly.length, monthlySourceCount: monthly.length,
     uniqueWallets: candidates.length, validation: { passed: true, complete: true },
   });
