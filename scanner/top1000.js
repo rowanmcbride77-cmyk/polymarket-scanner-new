@@ -40,7 +40,7 @@ export async function fetchTop5000(period, { client = createDataApiClient() } = 
   const traders = [...unique.values()].sort((a, b) =>
     a.appearances[0].rank - b.appearances[0].rank).slice(0, 5000);
   if (traders.length !== 5000) {
-    throw new Error(`Polymarket returned only ${traders.length} valid unique ${period} leaderboard wallets; refusing to audit fewer than 1,000`);
+    throw new Error(`Polymarket returned only ${traders.length} valid unique ${period} leaderboard wallets; refusing to audit fewer than 5,000`);
   }
   return traders;
 }
@@ -66,7 +66,7 @@ export function buildTop1000AuditUniverse(weekly, monthly) {
     return { ...row, bestRank: Math.min(...ranks), averageRank: ranks.reduce((a, b) => a + b, 0) / ranks.length };
   }).sort((a, b) => a.bestRank - b.bestRank || a.averageRank - b.averageRank)
     .slice(0, 5000).map(({ bestRank, averageRank, ...row }) => row);
-  if (candidates.length !== 5000 || new Set(candidates.map((x) => x.wallet)).size !== 1000) {
+  if (candidates.length !== 5000 || new Set(candidates.map((x) => x.wallet)).size !== 5000) {
     throw new Error(`Expected exactly 5,000 unique combined leaderboard wallets; got ${candidates.length}`);
   }
   return candidates;
@@ -78,14 +78,14 @@ async function writeJson(path, value) {
   await writeFile(target, JSON.stringify(value, null, 2) + "\n", "utf8");
 }
 
-export async function runTop1000() {
+export async function runTop5000() {
   const startedAt = new Date().toISOString();
   const [weekly, monthly] = await Promise.all([fetchTop5000("week"), fetchTop5000("month")]);
   const candidates = buildTop1000AuditUniverse(weekly, monthly);
   const generatedAt = new Date().toISOString();
   await writeJson("data/audit-universe.json", {
     schemaVersion: 1, generatedAt, source: "Polymarket official overall PNL leaderboard v2",
-    selection: "weekly and monthly Top 1,000 combined, deduplicated, ranked by best period rank then average rank",
+    selection: "weekly and monthly Top 5,000 combined, deduplicated, ranked by best period rank then average rank",
     validation: { passed: true, complete: true, candidateCount: 5000, weeklySourceCount: weekly.length, monthlySourceCount: monthly.length, uniqueWallets: true },
     candidates,
   });
@@ -99,7 +99,7 @@ export async function runTop1000() {
 
 if (process.argv[1] && import.meta.url === pathToFileURL(resolve(process.argv[1])).href) {
   runTop1000().catch((error) => {
-    process.stderr.write(`Top 1,000 refresh failed: ${error.message}\n`);
+    process.stderr.write(`Top 5,000 refresh failed: ${error.message}\n`);
     process.exitCode = 1;
   });
 }
