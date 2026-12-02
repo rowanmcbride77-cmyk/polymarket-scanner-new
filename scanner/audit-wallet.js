@@ -12,7 +12,7 @@ function atStage(stage, promise) {
 }
 
 export function qualifyWalletAudit(audit, {
-  minimumResolvedMarkets = 10,
+  minimumResolvedMarkets = 5,
   minimumWinRate = 0.9,
 } = {}) {
   if (!audit || audit.complete !== true) return { qualified: false, reason: "incomplete_audit" };
@@ -31,7 +31,7 @@ export function qualifyWalletAudit(audit, {
 export async function auditWallet(client, wallet, {
   nowSeconds = Math.floor(Date.now() / 1000),
   lookbackDays = 60,
-  minimumResolvedMarkets = 10,
+  minimumResolvedMarkets = 5,
   minimumWinRate = 0.9,
 } = {}) {
   if (!Number.isInteger(nowSeconds) || !Number.isInteger(lookbackDays) || lookbackDays < 1) {
