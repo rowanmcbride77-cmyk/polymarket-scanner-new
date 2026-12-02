@@ -19,7 +19,7 @@ permissions:
   actions: write
 
 concurrency:
-  group: polymarket-settlement-fast
+  group: polymarket-settlement-simple
   # New scanner logic supersedes a stuck older run; preserve checkpoints before replacement.
   cancel-in-progress: false
 
