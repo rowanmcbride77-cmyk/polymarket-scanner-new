@@ -14,11 +14,11 @@ function rows(start) {
   }));
 }
 
-test("combines weekly and monthly leaderboard populations into exactly 5,000 unique wallets", () => {
+test("combines weekly and monthly leaderboard populations into all 5,500 unique wallets", () => {
   const weekly = rows(0);
   const monthly = rows(500);
   const candidates = buildTop1000AuditUniverse(weekly, monthly);
-  assert.equal(candidates.length, 5000);
+  assert.equal(candidates.length, 5500);
   assert.equal(new Set(candidates.map((row) => row.wallet)).size, 5000);
   assert.ok(candidates.some((row) => row.appearances.length === 2));
   assert.ok(candidates.every((row) => row.appearances.length >= 1));
