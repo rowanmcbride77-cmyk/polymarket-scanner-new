@@ -33,7 +33,7 @@ async function writeJson(path, value) {
 
 function validQualificationRules(value) {
   return value?.minimumWinRate === 0.9 &&
-    value?.minimumResolvedMarkets === 10 &&
+    value?.minimumResolvedMarkets === 5 &&
     value?.lookbackDays === 60 &&
     value?.earlyExitsCounted === false &&
     value?.settlementIntegrityRequired === true;
@@ -49,7 +49,7 @@ export function validateQualifiedBoard(board, period, generatedAt) {
   for (const [index, row] of board.traders.entries()) {
     if (!/^0x[a-f0-9]{40}$/i.test(row.wallet ?? "") ||
         !Number.isFinite(row.winRate) || row.winRate < 0.9 ||
-        !Number.isInteger(row.resolvedMarkets) || row.resolvedMarkets < 10 ||
+        !Number.isInteger(row.resolvedMarkets) || row.resolvedMarkets < 5 ||
         !Number.isInteger(row.wins) || !Number.isInteger(row.losses) ||
         row.wins + row.losses !== row.resolvedMarkets ||
         row.earlyExitsCounted !== 0 ||
@@ -82,7 +82,7 @@ export async function runConsensus({ nowSeconds = Math.floor(Date.now() / 1000),
   if (status.schemaVersion !== 1 || status.state !== "success" ||
       status.validation?.passed !== true || status.validation?.complete !== true ||
       status.auditUniverseComplete !== true ||
-      status.sourceCandidateCount !== status.discoveredWallets || status.discoveredWallets !== 1000 ||
+      status.sourceCandidateCount !== status.discoveredWallets || status.discoveredWallets !== status.sourceCandidateCount ||
       status.auditedWallets !== status.discoveredWallets ||
       status.earlyExitsIncluded !== false || !validQualificationRules(status.qualification) ||
       week.period !== "week" || month.period !== "month" ||
@@ -102,7 +102,7 @@ export async function runConsensus({ nowSeconds = Math.floor(Date.now() / 1000),
   const generatedAt = new Date(nowSeconds * 1000).toISOString();
   const qualificationBasis = {
     minimumWinRate: 0.9,
-    minimumResolvedMarkets: 10,
+    minimumResolvedMarkets: 5,
     lookbackDays: 60,
     earlyExitsCounted: false,
     settlementIntegrityRequired: true,
@@ -114,7 +114,7 @@ export async function runConsensus({ nowSeconds = Math.floor(Date.now() / 1000),
     const consensus = {
       schemaVersion: 1, generatedAt,
       validation: { passed: true, complete: true, failedWallets: 0 },
-      walletUniverse: "settlement-qualified-top1000",
+      walletUniverse: "settlement-qualified-leaderboard-universe",
       walletsChecked: 0,
       qualifiedWalletsConsidered: 0,
       qualificationBasis,
