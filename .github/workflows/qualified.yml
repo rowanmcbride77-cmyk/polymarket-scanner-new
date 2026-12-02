@@ -41,10 +41,11 @@ jobs:
           const universe = existsSync(universePath) ? JSON.parse(readFileSync(universePath, "utf8")) : null;
           const activeCheckpoint = ["partial", "in_progress", "incomplete"].includes(status?.state);
           const currentUniverse = universe?.schemaVersion === 2;
+          const hasExpandedLeaderboard = String(universe?.selection ?? "").includes("daily, weekly, monthly, and all-time");
           const awaitingQualification = status && universe && currentUniverse && status.auditUniverseGeneratedAt !== universe.generatedAt;
-          const active = awaitingQualification || (activeCheckpoint && currentUniverse);
+          const active = hasExpandedLeaderboard && (awaitingQualification || (activeCheckpoint && currentUniverse));
           appendFileSync(process.env.GITHUB_OUTPUT, `should_discover=${!active}\n`);
-          console.log(active ? "Keeping the current leaderboard snapshot so its audit checkpoint remains reusable." : "No active audit checkpoint; a fresh leaderboard snapshot may be created.");
+          console.log(active ? "Keeping the expanded four-period leaderboard snapshot so its audit checkpoint remains reusable." : "The saved snapshot is not the expanded four-period leaderboard; refreshing official sources now.");
           NODE
       - name: Check scanner syntax and tests
         if: steps.discovery-gate.outputs.should_discover == 'true'
