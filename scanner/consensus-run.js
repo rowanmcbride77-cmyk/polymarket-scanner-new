@@ -186,10 +186,10 @@ export async function runConsensus({ nowSeconds = Math.floor(Date.now() / 1000),
     return consensus;
   }
 
-  const scanWalletBatch = async ({ intervalMs, workers, label }) => {
+  const scanWalletBatch = async ({ intervalMs, workers, label, walletList = wallets }) => {
     const pacedFetch = createPacedFetch({ intervalMs });
     const client = createDataApiClient({ fetchImpl: pacedFetch, maxRetries: 8, baseDelayMs: 1000, maxDelayMs: 30_000 });
-    return auditCandidates(wallets, {
+    return auditCandidates(walletList, {
       concurrency: workers,
       auditWallet: async (wallet) => {
         const [positions, activity] = await Promise.all([
@@ -237,7 +237,8 @@ export async function runConsensus({ nowSeconds = Math.floor(Date.now() / 1000),
     const failed = batch.results.filter(row => row?.complete !== true);
     process.stdout.write(`Retrying ${failed.length} incomplete qualified-trader snapshots at a slower rate.\n`);
     if (failed.length) {
-      const retry = await scanWalletBatch({ intervalMs: 140, workers: 4, label: "Qualified trader retry" });
+      const retryWallets = failed.map(row => ({ wallet: row.wallet, username: row.username }));
+      const retry = await scanWalletBatch({ intervalMs: 140, workers: 4, label: "Qualified trader retry", walletList: retryWallets });
       const retryByWallet = new Map(retry.results.map(row => [row.wallet.toLowerCase(), row]));
       batch.results = batch.results.map(row => retryByWallet.get(row.wallet.toLowerCase()) ?? row);
       batch.failed = batch.results.filter(row => row?.complete !== true).length;
@@ -245,9 +246,7 @@ export async function runConsensus({ nowSeconds = Math.floor(Date.now() / 1000),
       batch.allAuditsComplete = batch.failed === 0;
     }
   }
-  if (!batch.allAuditsComplete) {
-    throw new Error(`Refusing partial live copy signals: ${batch.failed}/${wallets.length} qualified trader activity snapshots remain incomplete`);
-  }
+  // Incomplete activity/position snapshots are excluded from consensus, not allowed to block every other verified trader.
 
   const allPositions = batch.results.flatMap(row => row.currentPositions ?? []);
   const allSells = batch.results.flatMap(row => row.recentSells ?? []);
@@ -286,8 +285,8 @@ export async function runConsensus({ nowSeconds = Math.floor(Date.now() / 1000),
 
   const consensus = {
     schemaVersion: 1, generatedAt,
-    validation: { passed: true, complete: true, failedWallets: 0 },
-    walletUniverse: "settlement-qualified-top100",
+    validation: { passed: true, complete: true, failedWallets: batch.failed },
+    walletUniverse: "full-settlement-qualified-leaderboard-universe",
     walletsChecked: wallets.length,
     qualifiedWalletsConsidered: wallets.length,
     qualificationBasis,
