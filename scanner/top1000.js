@@ -90,7 +90,7 @@ export async function runTop5000() {
     candidates,
   });
   await writeJson("site/data/audit-universe-status.json", {
-    state: "success", generatedAt, startedAt, candidateCount: 5000,
+    state: "success", generatedAt, startedAt, candidateCount: candidates.length,
     weeklySourceCount: weekly.length, monthlySourceCount: monthly.length,
     uniqueWallets: candidates.length, validation: { passed: true, complete: true },
   });
