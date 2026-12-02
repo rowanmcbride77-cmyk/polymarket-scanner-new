@@ -60,7 +60,7 @@ export function validateQualifiedBoard(board, period, generatedAt) {
   return board.traders;
 }
 
-export function qualifiedWalletsFromQualification(qualification, generatedAt, expectedCount) {
+export function qualifiedWalletsFromQualification(qualification, generatedAt, expectedCount, universeGeneratedAt) {
   if (qualification?.schemaVersion !== 1 ||
       qualification.generatedAt !== generatedAt ||
       qualification.validation?.passed !== true ||
@@ -70,6 +70,7 @@ export function qualifiedWalletsFromQualification(qualification, generatedAt, ex
       qualification.validation.auditedWallets !== qualification.validation.discoveredWallets ||
       qualification.validation.fullyAuditedWallets + qualification.validation.failedWalletAudits !== qualification.validation.auditedWallets ||
       qualification.auditUniverse?.complete !== true ||
+      qualification.auditUniverse.generatedAt !== universeGeneratedAt ||
       qualification.auditUniverse.auditedCandidateCount !== qualification.validation.auditedWallets ||
       qualification.auditUniverse.discoveredCandidateCount !== qualification.validation.discoveredWallets ||
       !validQualificationRules(qualification.qualification) ||
@@ -137,7 +138,7 @@ export async function runConsensus({ nowSeconds = Math.floor(Date.now() / 1000),
   }
   validateQualifiedBoard(week, "week", status.generatedAt);
   validateQualifiedBoard(month, "month", status.generatedAt);
-  const wallets = qualifiedWalletsFromQualification(qualification, status.generatedAt, status.qualifiedWallets);
+  const wallets = qualifiedWalletsFromQualification(qualification, status.generatedAt, status.qualifiedWallets, status.auditUniverseGeneratedAt);
   const windowMinutes = 60;
   const startSeconds = nowSeconds - windowMinutes * 60;
   process.stdout.write(`Live copy-signal scan: ${wallets.length} 90%+ qualified traders; checking current holdings and the last ${windowMinutes} minutes of buys and sells.\n`);
