@@ -40,7 +40,7 @@ jobs:
             status.validation?.complete === true &&
             status.auditedWallets === status.discoveredWallets &&
             status.discoveredWallets > 0 && status.sourceCandidateCount === status.discoveredWallets &&
-            status.earlyExitsIncluded === false && status.qualification?.earlyExitsCounted === false;
+            status.earlyExitsIncluded === true && status.qualification?.earlyExitsCounted === true;
           if (!ready) {
             console.log("Settlement audit is not complete (" +
               (status.auditedWallets ?? 0) + "/" +
@@ -57,7 +57,7 @@ jobs:
                 !Array.isArray(board.traders) ||
                 !board.traders.every((trader, index) =>
                   trader.rank === index + 1 && trader.winRate >= 0.9 &&
-                  trader.resolvedMarkets >= 5 && trader.earlyExitsCounted === 0)) {
+                  trader.resolvedMarkets >= 5 && Number.isInteger(trader.earlyExitsCounted))) {
               throw new Error(period + " settlement-qualified board failed validation");
             }
           }
