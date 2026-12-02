@@ -1,21 +1,26 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-11-22T23:11:19.000Z",
+  "generatedAt": "2026-12-02T22:47:22.000Z",
   "validation": {
     "passed": true,
     "complete": true,
     "failedWallets": 0
   },
-  "walletUniverse": "settlement-qualified-top100",
-  "walletsChecked": 0,
-  "qualifiedWalletsConsidered": 0,
+  "walletUniverse": "full-settlement-qualified-leaderboard-universe",
+  "walletsChecked": 3466,
+  "qualifiedWalletsConsidered": 3466,
   "qualificationBasis": {
     "minimumWinRate": 0.9,
-    "minimumResolvedMarkets": 10,
-    "lookbackDays": 30
+    "minimumResolvedMarkets": 5,
+    "lookbackDays": 60,
+    "earlyExitsCounted": true,
+    "settlementIntegrityRequired": false,
+    "auditedCandidateCount": 20000,
+    "discoveredCandidateCount": 20000,
+    "auditUniverseComplete": true
   },
-  "marketsWithRecentQualifiedBuys": 0,
-  "signalCount": 0,
+  "marketsWithRecentQualifiedBuys": 404,
+  "signalCount": 23,
   "thresholds": {
     "windowMinutes": 60,
     "maxResolutionHours": 24,
@@ -27,19 +32,3087 @@
     "excludeDuplicateRepresentations": true,
     "basis": "Only 90%+ settlement-qualified traders; each must have bought within 60 minutes and still hold the same outcome."
   },
-  "exclusions": {},
+  "exclusions": {
+    "recent_buy_not_currently_held": 3297,
+    "wallet_below_minimum_usd": 451,
+    "mixed_outcomes_in_market": 58,
+    "insufficient_qualified_wallets": 117,
+    "outside_24h_resolution_window": 185,
+    "excluded_or_unclassified_category": 19,
+    "missing_market_metadata": 2
+  },
   "scanDiagnostics": {
-    "qualifiedWallets": 0,
-    "activityWalletsChecked": 0,
+    "qualifiedWallets": 3466,
+    "activityWalletsChecked": 3466,
     "positionAndActivitySnapshotsComplete": true,
     "activityWindowMinutes": 60,
-    "uniqueConditions": 0,
-    "marketMetadataReturned": 0,
+    "uniqueConditions": 18981,
+    "marketMetadataReturned": 18674,
     "failedWallets": 0
   },
-  "signals": [],
-  "exitAlerts": [],
-  "exitAlertCount": 0,
+  "signals": [
+    {
+      "conditionId": "0x3ac50c55a94df0e990c132efc49a74964579811458b48a9d43b4a1c4f9ad3774",
+      "tokenId": "237516888681682419363661221890540274440560418161583982018526626399820057715",
+      "outcome": "BetBoom Team",
+      "marketTitle": "Counter-Strike: BetBoom Team vs Legacy (BO3) - PGL Major Singapore Stage 3",
+      "marketSlug": "cs2-bb3-lgc-2026-12-03",
+      "eventId": "1495714",
+      "eventSlug": "cs2-bb3-lgc-2026-12-03",
+      "category": "esports",
+      "endDate": "2026-12-03T12:30:00.000Z",
+      "minutesToResolution": 823,
+      "qualifiedWalletCount": 6,
+      "totalUsd": 1260.13155,
+      "wallets": [
+        {
+          "wallet": "0xa5cfb422b01c59045e949bd2fffa526067268cc5",
+          "username": "phika",
+          "usdSize": 549,
+          "buyCount": 1,
+          "lastBuyAt": 1796248361
+        },
+        {
+          "wallet": "0x6c50b6758dc183dd87ee7633077492a643fe0f5d",
+          "username": "kaban1337",
+          "usdSize": 203.9,
+          "buyCount": 1,
+          "lastBuyAt": 1796250287
+        },
+        {
+          "wallet": "0xf5eae3f635a2a5298fcd8799c5c4344124ead07f",
+          "username": "Perogative",
+          "usdSize": 176.8984,
+          "buyCount": 1,
+          "lastBuyAt": 1796248051
+        },
+        {
+          "wallet": "0xe1d8842d9b51bd0dbd6619c82d4d1865e36cbc7d",
+          "username": "anfrn",
+          "usdSize": 131.00575,
+          "buyCount": 1,
+          "lastBuyAt": 1796248720
+        },
+        {
+          "wallet": "0x3c47e7288308a695b404cd06c82f5a3286c09c27",
+          "username": "0x32Ca6480b1F19D20992d6383C07BD0f587b02E9b-1776994877263",
+          "usdSize": 100.65,
+          "buyCount": 1,
+          "lastBuyAt": 1796248361
+        },
+        {
+          "wallet": "0x4301c42edec733d76dac394d39a4847fa8c0fd19",
+          "username": "0x4301C42EdEC733d76dAc394D39a4847FA8c0Fd19-1775999500292",
+          "usdSize": 98.6774,
+          "buyCount": 1,
+          "lastBuyAt": 1796250589
+        }
+      ]
+    },
+    {
+      "conditionId": "0x0f2c7b46141f8c32afbe3d61acc85bedaeadd729a512ae24cd3da25b2f029175",
+      "tokenId": "98865572545202371405084860814950521777945436672441119603511597079337265895976",
+      "outcome": "Canadiens",
+      "marketTitle": "Lightning vs. Canadiens",
+      "marketSlug": "nhl-tb-mon-2026-12-02",
+      "eventId": "1320506",
+      "eventSlug": "nhl-tb-mon-2026-12-02",
+      "category": "sports",
+      "endDate": "2026-12-03T00:30:00.000Z",
+      "minutesToResolution": 103,
+      "qualifiedWalletCount": 5,
+      "totalUsd": 24662.84717,
+      "wallets": [
+        {
+          "wallet": "0xaf8664f8ab2ee6de30a6a253a38de38f0a02f7a0",
+          "username": "BaggyDaby",
+          "usdSize": 20603.51427,
+          "buyCount": 2,
+          "lastBuyAt": 1796249714
+        },
+        {
+          "wallet": "0xf8cea57063ffbff2f75c27783f688bf5b0226b9d",
+          "username": "dexwatch",
+          "usdSize": 3982.5296,
+          "buyCount": 1,
+          "lastBuyAt": 1796250847
+        },
+        {
+          "wallet": "0x8979856fcfc8400f5a4b3123bf096295e456ed48",
+          "username": "0x8979856fcfc8400f5a4b3123bf096295e456ed48",
+          "usdSize": 46.7565,
+          "buyCount": 1,
+          "lastBuyAt": 1796249705
+        },
+        {
+          "wallet": "0x90085f4f359fe8adb7fae3f494c503c64cf238d0",
+          "username": "Adel8",
+          "usdSize": 20.0312,
+          "buyCount": 1,
+          "lastBuyAt": 1796250635
+        },
+        {
+          "wallet": "0x1c34b233f1a0898d9ef4582a2883e65452839cc1",
+          "username": "0x1c34b233f1a0898d9ef4582a2883e65452839cc1",
+          "usdSize": 10.0156,
+          "buyCount": 1,
+          "lastBuyAt": 1796250649
+        }
+      ]
+    },
+    {
+      "conditionId": "0x6dabe64b11542121d90cf93dec13d88da56dd9050c1c7c374a3d8a367b09ec9c",
+      "tokenId": "31468033904397459981211591901744679965390779465703983189548292391453879842631",
+      "outcome": "Nemiga",
+      "marketTitle": "Counter-Strike: Spirit vs Nemiga (BO3) - PGL Major Singapore Stage 3",
+      "marketSlug": "cs2-ts7-nemi1-2026-12-03",
+      "eventId": "1495717",
+      "eventSlug": "cs2-ts7-nemi1-2026-12-03",
+      "category": "esports",
+      "endDate": "2026-12-03T10:00:00.000Z",
+      "minutesToResolution": 673,
+      "qualifiedWalletCount": 5,
+      "totalUsd": 1727.03,
+      "wallets": [
+        {
+          "wallet": "0x52b7fc8a97df5f18974c06a83909f60c81010aa1",
+          "username": "SimpleTony",
+          "usdSize": 766.59,
+          "buyCount": 1,
+          "lastBuyAt": 1796249834
+        },
+        {
+          "wallet": "0x2acfd7fca0e9c74cd6e06a45085a280ad2872716",
+          "username": "0x2AcFD7fca0E9C74cd6E06A45085A280AD2872716-1791447394206",
+          "usdSize": 690,
+          "buyCount": 1,
+          "lastBuyAt": 1796249834
+        },
+        {
+          "wallet": "0x0682a9569579b8e3ed7fc0fc09ed115e7c9638a8",
+          "username": "Jojic",
+          "usdSize": 176.87,
+          "buyCount": 1,
+          "lastBuyAt": 1796249027
+        },
+        {
+          "wallet": "0x0c3c8c48b622e54fee90d3bdf6b14c9abf2b23c4",
+          "username": "MARKETTRAXER",
+          "usdSize": 67.62,
+          "buyCount": 1,
+          "lastBuyAt": 1796249027
+        },
+        {
+          "wallet": "0x8616dcd864ab04d4019296f82bbe22d6de023bb0",
+          "username": "Allessi",
+          "usdSize": 25.95,
+          "buyCount": 1,
+          "lastBuyAt": 1796249128
+        }
+      ]
+    },
+    {
+      "conditionId": "0x950bc8387bc56bbbf67c7d1b7fad9a5dabdacf60836c7c6ee0e6403befd5d063",
+      "tokenId": "114815627716370516195311913350678390127654606408327246137037577667160836634940",
+      "outcome": "Aurora",
+      "marketTitle": "Dota 2: Aurora vs PlayTime - Game 2 Winner",
+      "marketSlug": "dota2-aur1-playti-2026-12-02-game2",
+      "eventId": "1489736",
+      "eventSlug": "dota2-aur1-playti-2026-12-02",
+      "category": "esports",
+      "endDate": "2026-12-03T01:20:00.000Z",
+      "minutesToResolution": 153,
+      "qualifiedWalletCount": 4,
+      "totalUsd": 91728.20859099996,
+      "wallets": [
+        {
+          "wallet": "0xcd3675803ac7c8242a83fd6ecdfe3d2239ae0f01",
+          "username": "PMATAODA",
+          "usdSize": 90640.21904999997,
+          "buyCount": 83,
+          "lastBuyAt": 1796251298
+        },
+        {
+          "wallet": "0xfa7630f752d65dc7115507ffc1319e485e5be588",
+          "username": "FishingCake",
+          "usdSize": 753.6788,
+          "buyCount": 4,
+          "lastBuyAt": 1796248112
+        },
+        {
+          "wallet": "0x41cdf6d55d7aa18f6907321110b7b803c6741e8c",
+          "username": "q7662504",
+          "usdSize": 240.46615,
+          "buyCount": 1,
+          "lastBuyAt": 1796248204
+        },
+        {
+          "wallet": "0xd76ad548fedec9d7d0a008a625902c3944f518c2",
+          "username": "skxlvrk",
+          "usdSize": 93.844591,
+          "buyCount": 1,
+          "lastBuyAt": 1796248088
+        }
+      ]
+    },
+    {
+      "conditionId": "0x0187031093b0938c300c1e219626d1ba69275916f85cf6af2508cc7d561799e9",
+      "tokenId": "21400426428293457492556350017983241471657842129529870795855247454180517967557",
+      "outcome": "Timberwolves",
+      "marketTitle": "Spread: Timberwolves (-4.5)",
+      "marketSlug": "nba-min-lac-2026-12-02-spread-away-4pt5",
+      "eventId": "1414573",
+      "eventSlug": "nba-min-lac-2026-12-02",
+      "category": "sports",
+      "endDate": "2026-12-03T03:30:00.000Z",
+      "minutesToResolution": 283,
+      "qualifiedWalletCount": 4,
+      "totalUsd": 6896.837952,
+      "wallets": [
+        {
+          "wallet": "0x73e83485b8e20b70c53c27bef8ba4c62575dcd6f",
+          "username": "betabot",
+          "usdSize": 3385.31088,
+          "buyCount": 1,
+          "lastBuyAt": 1796249057
+        },
+        {
+          "wallet": "0x2b344112f63e69a2e411b0cb7f200cbc0051176e",
+          "username": "MAGATheeStallion",
+          "usdSize": 3073.31559,
+          "buyCount": 1,
+          "lastBuyAt": 1796249011
+        },
+        {
+          "wallet": "0x7fe3113e54b7692b880461ecee520090293c6580",
+          "username": "qwertyuioppp",
+          "usdSize": 255,
+          "buyCount": 3,
+          "lastBuyAt": 1796251040
+        },
+        {
+          "wallet": "0x84fe9cc95aa59870df9e26d742380b23149dced4",
+          "username": "WUDI900",
+          "usdSize": 183.211482,
+          "buyCount": 7,
+          "lastBuyAt": 1796251223
+        }
+      ]
+    },
+    {
+      "conditionId": "0x6cb4733188263169ccf324c7c80ed8418a3ae1bafbf6f14c38c3a8f706dba21d",
+      "tokenId": "37351016843354935355158867355225065110288065993786606237318230682007709836081",
+      "outcome": "Under",
+      "marketTitle": "Timberwolves vs. Clippers: O/U 216.5",
+      "marketSlug": "nba-min-lac-2026-12-02-total-216pt5",
+      "eventId": "1414573",
+      "eventSlug": "nba-min-lac-2026-12-02",
+      "category": "sports",
+      "endDate": "2026-12-03T03:30:00.000Z",
+      "minutesToResolution": 283,
+      "qualifiedWalletCount": 4,
+      "totalUsd": 3145.84868,
+      "wallets": [
+        {
+          "wallet": "0x2b344112f63e69a2e411b0cb7f200cbc0051176e",
+          "username": "MAGATheeStallion",
+          "usdSize": 3073.31559,
+          "buyCount": 1,
+          "lastBuyAt": 1796249009
+        },
+        {
+          "wallet": "0x126266f57f9812c42daaf69767f622ad36ce056f",
+          "username": "0x8g68hBa8tyH1946Bhjb674g3fuyUIGYUi4uhflks",
+          "usdSize": 42.504999999999995,
+          "buyCount": 6,
+          "lastBuyAt": 1796251043
+        },
+        {
+          "wallet": "0x90085f4f359fe8adb7fae3f494c503c64cf238d0",
+          "username": "Adel8",
+          "usdSize": 20.01873,
+          "buyCount": 1,
+          "lastBuyAt": 1796248469
+        },
+        {
+          "wallet": "0x1c34b233f1a0898d9ef4582a2883e65452839cc1",
+          "username": "0x1c34b233f1a0898d9ef4582a2883e65452839cc1",
+          "usdSize": 10.00936,
+          "buyCount": 1,
+          "lastBuyAt": 1796248088
+        }
+      ]
+    },
+    {
+      "conditionId": "0x149fff8842223f0c5eaeaa82fbc00007b0b0511584142d76c94b6f3b2e68d02c",
+      "tokenId": "16517320565632967461767705867415026722799100752146350756455796867206480080391",
+      "outcome": "Lakers",
+      "marketTitle": "Lakers vs. Pelicans",
+      "marketSlug": "nba-lal-nop-2026-12-02",
+      "eventId": "1414569",
+      "eventSlug": "nba-lal-nop-2026-12-02",
+      "category": "sports",
+      "endDate": "2026-12-03T01:00:00.000Z",
+      "minutesToResolution": 133,
+      "qualifiedWalletCount": 4,
+      "totalUsd": 1126.748659,
+      "wallets": [
+        {
+          "wallet": "0x0235dc24b38772bf3339a9e5ec5db3d3a05fcee5",
+          "username": "darkumbreon88",
+          "usdSize": 685.5074999999999,
+          "buyCount": 5,
+          "lastBuyAt": 1796251435
+        },
+        {
+          "wallet": "0xa07d4220b1a3528e867d6179145c4f621c80c79a",
+          "username": "ishalom",
+          "usdSize": 202.48728,
+          "buyCount": 1,
+          "lastBuyAt": 1796249500
+        },
+        {
+          "wallet": "0x9507b0f30ac85f83eb43df5771575ac830b44bdf",
+          "username": "BrunoBorba",
+          "usdSize": 152.23576,
+          "buyCount": 2,
+          "lastBuyAt": 1796250793
+        },
+        {
+          "wallet": "0xaa3ccfe85303804f4471baebdbb19a8e1c0c5607",
+          "username": "thatsabing0",
+          "usdSize": 86.518119,
+          "buyCount": 1,
+          "lastBuyAt": 1796248903
+        }
+      ]
+    },
+    {
+      "conditionId": "0x8c2517e40b858e2b5d53c52a9ac19e0765043857c7c6b81fe0932e23ba88ead6",
+      "tokenId": "33166369065880736559105233100898859149574142556870496613881163523708411852593",
+      "outcome": "Yes",
+      "marketTitle": "Will Boca Juniors win on 2026-12-01?",
+      "marketSlug": "argcopa-boc-pla-2026-12-01-boc",
+      "eventId": "1456484",
+      "eventSlug": "argcopa-boc-pla-2026-12-01",
+      "category": "sports",
+      "endDate": "2026-12-02T23:00:00.000Z",
+      "minutesToResolution": 13,
+      "qualifiedWalletCount": 4,
+      "totalUsd": 314.62199999999996,
+      "wallets": [
+        {
+          "wallet": "0x98f5831fe5b1ad403e0844dfb80010e5e768e9ab",
+          "username": "0x98f5831fe5b1ad403e0844dfb80010e5e768e9ab",
+          "usdSize": 153.225,
+          "buyCount": 1,
+          "lastBuyAt": 1796249774
+        },
+        {
+          "wallet": "0x62017eb6f53f36ee542446316afdf76e12ed622c",
+          "username": "0x62017Eb6f53F36ee542446316aFDF76e12Ed622c-1776130203489",
+          "usdSize": 102.15,
+          "buyCount": 1,
+          "lastBuyAt": 1796249188
+        },
+        {
+          "wallet": "0x4ede851c406c8c3a990c76caa6c46fc840b055bc",
+          "username": "Vinzr07",
+          "usdSize": 45.9675,
+          "buyCount": 1,
+          "lastBuyAt": 1796250658
+        },
+        {
+          "wallet": "0x1ed5f5c3ac5ada71a8493bd8bfeae109a5602aa3",
+          "username": "laynoir",
+          "usdSize": 13.2795,
+          "buyCount": 1,
+          "lastBuyAt": 1796249054
+        }
+      ]
+    },
+    {
+      "conditionId": "0xf5595721d5d6f6990b56f788b2a446964759a965b01ffc45b7e76f1d6ab2193b",
+      "tokenId": "111382228829669020706558572034083902071953063847039802810195140755523443541344",
+      "outcome": "Mavericks",
+      "marketTitle": "Magic vs. Mavericks",
+      "marketSlug": "nba-orl-dal-2026-12-02",
+      "eventId": "1414566",
+      "eventSlug": "nba-orl-dal-2026-12-02",
+      "category": "sports",
+      "endDate": "2026-12-03T01:00:00.000Z",
+      "minutesToResolution": 133,
+      "qualifiedWalletCount": 4,
+      "totalUsd": 195.67950000000002,
+      "wallets": [
+        {
+          "wallet": "0x723e73abb3d469f8740dfe0da6eb361da4aaf37e",
+          "username": "KimJongChun",
+          "usdSize": 102.45,
+          "buyCount": 1,
+          "lastBuyAt": 1796251159
+        },
+        {
+          "wallet": "0x073db8170ead2dc0bb4a83cb70b0ce85d54c26cc",
+          "username": "Egosafer",
+          "usdSize": 52.2495,
+          "buyCount": 1,
+          "lastBuyAt": 1796251477
+        },
+        {
+          "wallet": "0x832edf81fa4bd356dc498598faf3184b64b7cb3e",
+          "username": "jesuzz00",
+          "usdSize": 25.6125,
+          "buyCount": 1,
+          "lastBuyAt": 1796251117
+        },
+        {
+          "wallet": "0x715b82a4baefe3f4c93828661603ffbf2ce9920f",
+          "username": "Ming1997",
+          "usdSize": 15.3675,
+          "buyCount": 1,
+          "lastBuyAt": 1796248969
+        }
+      ]
+    },
+    {
+      "conditionId": "0x50cc5cf7eacb1ebf9fcf6c83f18e1cddde6dca16fca7373dff6ece442ba9c435",
+      "tokenId": "34515993816152879616315229013193647286391383046072563090976294008816455468294",
+      "outcome": "Virginia Cavaliers",
+      "marketTitle": "Kentucky Wildcats vs. Virginia Cavaliers",
+      "marketSlug": "cbb-uk-vir-2026-12-02",
+      "eventId": "1414405",
+      "eventSlug": "cbb-uk-vir-2026-12-02",
+      "category": "sports",
+      "endDate": "2026-12-03T00:15:00.000Z",
+      "minutesToResolution": 88,
+      "qualifiedWalletCount": 3,
+      "totalUsd": 329.40704800000003,
+      "wallets": [
+        {
+          "wallet": "0xb4f978be63cdf75554b0b46a4262a6db597cc9a7",
+          "username": "0xb4F978BE63cDF75554b0B46a4262a6dB597cc9A7-1779258330186",
+          "usdSize": 163.133488,
+          "buyCount": 3,
+          "lastBuyAt": 1796249074
+        },
+        {
+          "wallet": "0x32ed517a571c01b6e9adecf61ba81ca48ff2f960",
+          "username": "sportmaster777",
+          "usdSize": 146.16,
+          "buyCount": 1,
+          "lastBuyAt": 1796248057
+        },
+        {
+          "wallet": "0xb12c46cff64e257a07928c1ff974a8a248e10e9f",
+          "username": "pcocoa",
+          "usdSize": 20.11356,
+          "buyCount": 1,
+          "lastBuyAt": 1796250452
+        }
+      ]
+    },
+    {
+      "conditionId": "0xc8aa871d4847dada742252347741a9bafadbf256526daaa98d969638eeb3c201",
+      "tokenId": "42974623717735056779156157201514419506345394808830956127478586664193993659346",
+      "outcome": "CSD Tristan Suarez",
+      "marketTitle": "Spread: Colon de Santa Fe (-1.5)",
+      "marketSlug": "argpn-col-tri-2026-12-02-spread-home-1pt5",
+      "eventId": "1488354",
+      "eventSlug": "argpn-col-tri-2026-12-02-more-markets",
+      "category": "sports",
+      "endDate": "2026-12-02T23:00:00.000Z",
+      "minutesToResolution": 13,
+      "qualifiedWalletCount": 3,
+      "totalUsd": 140.23243599999998,
+      "wallets": [
+        {
+          "wallet": "0x5213eb85fcd465c8927a8382f95dd2dc22306a35",
+          "username": "Notradecopy",
+          "usdSize": 97.45443599999999,
+          "buyCount": 2,
+          "lastBuyAt": 1796251196
+        },
+        {
+          "wallet": "0x3df8c8f2da78cbd928560b9542a88fe056ba63a5",
+          "username": "O-.",
+          "usdSize": 24.5,
+          "buyCount": 1,
+          "lastBuyAt": 1796251172
+        },
+        {
+          "wallet": "0x0b9a9ba58017dbce5934c41ae7069438ef511c3c",
+          "username": "JR717",
+          "usdSize": 18.278,
+          "buyCount": 1,
+          "lastBuyAt": 1796251196
+        }
+      ]
+    },
+    {
+      "conditionId": "0xb012f2676eaca8e41f4796eb63042d9036d04627bff7113dee5aa82895ff4e8f",
+      "tokenId": "84279487767169468598402871628291293212956831658086028387230671394397805947264",
+      "outcome": "Timberwolves",
+      "marketTitle": "Spread: Timberwolves (-6.5)",
+      "marketSlug": "nba-min-lac-2026-12-02-spread-away-6pt5",
+      "eventId": "1414573",
+      "eventSlug": "nba-min-lac-2026-12-02",
+      "category": "sports",
+      "endDate": "2026-12-03T03:30:00.000Z",
+      "minutesToResolution": 283,
+      "qualifiedWalletCount": 2,
+      "totalUsd": 2742.962834,
+      "wallets": [
+        {
+          "wallet": "0x84fe9cc95aa59870df9e26d742380b23149dced4",
+          "username": "WUDI900",
+          "usdSize": 1537.5037,
+          "buyCount": 3,
+          "lastBuyAt": 1796248606
+        },
+        {
+          "wallet": "0xfadc44c5e3fb26151728ee7166e0afa7a88fb06b",
+          "username": "0xFAdC44c5E3fb26151728EE7166E0AfA7a88Fb06b-1787929785163",
+          "usdSize": 1205.459134,
+          "buyCount": 5,
+          "lastBuyAt": 1796248607
+        }
+      ]
+    },
+    {
+      "conditionId": "0x5c4e70f38a4dcec4e0b84bee565c49c60dcfb213d653e65f92865c8703f251e1",
+      "tokenId": "5714079724878958610480194536021932942593540892373035882256737777170194158993",
+      "outcome": "76ers",
+      "marketTitle": "Spread: Nuggets (-8.5)",
+      "marketSlug": "nba-den-phi-2026-12-02-spread-away-8pt5",
+      "eventId": "1414564",
+      "eventSlug": "nba-den-phi-2026-12-02",
+      "category": "sports",
+      "endDate": "2026-12-03T00:00:00.000Z",
+      "minutesToResolution": 73,
+      "qualifiedWalletCount": 2,
+      "totalUsd": 1341.445,
+      "wallets": [
+        {
+          "wallet": "0x27345a76c9f81b87cd0296b7ce8301f3ec006d9e",
+          "username": "Iulii",
+          "usdSize": 1331.2,
+          "buyCount": 1,
+          "lastBuyAt": 1796250125
+        },
+        {
+          "wallet": "0xd7ead003520c6a568de585c36257b00a0345811f",
+          "username": "IndioRaider",
+          "usdSize": 10.245,
+          "buyCount": 1,
+          "lastBuyAt": 1796251577
+        }
+      ]
+    },
+    {
+      "conditionId": "0xc6593c8f405d8e946f18dd3797354f113d0905d2bb57e0bd720d552b187f6ce3",
+      "tokenId": "114889449984323914185940231288335581037252541349789130875638739663461689053383",
+      "outcome": "Wildcard",
+      "marketTitle": "Valorant: Shopify Rebellion Black vs Wildcard (BO3) - VCT Americas Kickoff: North America Qualifier Playoffs",
+      "marketSlug": "val-srb-wld-2026-12-02",
+      "eventId": "1493178",
+      "eventSlug": "val-srb-wld-2026-12-02",
+      "category": "esports",
+      "endDate": "2026-12-03T06:30:00.000Z",
+      "minutesToResolution": 463,
+      "qualifiedWalletCount": 2,
+      "totalUsd": 772.8,
+      "wallets": [
+        {
+          "wallet": "0x52b7fc8a97df5f18974c06a83909f60c81010aa1",
+          "username": "SimpleTony",
+          "usdSize": 756,
+          "buyCount": 1,
+          "lastBuyAt": 1796249017
+        },
+        {
+          "wallet": "0x2253ce389b36070ae6a155f5ea8512a65b85e358",
+          "username": "0x2253Ce389B36070aE6a155F5ea8512A65b85e358-1760791126659",
+          "usdSize": 16.8,
+          "buyCount": 1,
+          "lastBuyAt": 1796249017
+        }
+      ]
+    },
+    {
+      "conditionId": "0x5a8851ba710b72adcebfb8b170061552b2812ac20131d54805e07db8ce45b5a8",
+      "tokenId": "14298115270518839172499909260445184479091727375897319860017551230875209032769",
+      "outcome": "Nuggets",
+      "marketTitle": "Spread: Nuggets (-6.5)",
+      "marketSlug": "nba-den-phi-2026-12-02-spread-away-6pt5",
+      "eventId": "1414564",
+      "eventSlug": "nba-den-phi-2026-12-02",
+      "category": "sports",
+      "endDate": "2026-12-03T00:00:00.000Z",
+      "minutesToResolution": 73,
+      "qualifiedWalletCount": 2,
+      "totalUsd": 270.4583,
+      "wallets": [
+        {
+          "wallet": "0xdbd6488fae6a2318f8737895a6a75dde22f34a3c",
+          "username": "0xdbd6488fae6a2318f8737895a6a75dde22f34a3c",
+          "usdSize": 255.9879,
+          "buyCount": 1,
+          "lastBuyAt": 1796249669
+        },
+        {
+          "wallet": "0xb18e755438ca03e8b759e942250e405e1ef5312e",
+          "username": "lawinx700ourien",
+          "usdSize": 14.4704,
+          "buyCount": 1,
+          "lastBuyAt": 1796251046
+        }
+      ]
+    },
+    {
+      "conditionId": "0xa121e812b29329df9d500b4db9b948c65cccaa708fa8e1396540b36788ac7ca6",
+      "tokenId": "9404931404217659152461882836776007658214734657171852959375813944267976410576",
+      "outcome": "California Golden Bears",
+      "marketTitle": "Spread: Utah Utes (-1.5)",
+      "marketSlug": "cbb-cah-utah-2026-12-02-spread-home-1pt5",
+      "eventId": "1414373",
+      "eventSlug": "cbb-cah-utah-2026-12-02",
+      "category": "sports",
+      "endDate": "2026-12-03T02:00:00.000Z",
+      "minutesToResolution": 193,
+      "qualifiedWalletCount": 2,
+      "totalUsd": 261.858334,
+      "wallets": [
+        {
+          "wallet": "0x9e44c14faac82cf5e63e3a2d00f7f45571939b22",
+          "username": "0x9e44c14FAaC82cf5E63e3A2D00f7F45571939b22-1762330807720",
+          "usdSize": 153.525,
+          "buyCount": 1,
+          "lastBuyAt": 1796249864
+        },
+        {
+          "wallet": "0x10251a3689408681fde34475c97fa4f749367e11",
+          "username": "dovetail",
+          "usdSize": 108.333334,
+          "buyCount": 1,
+          "lastBuyAt": 1796249404
+        }
+      ]
+    },
+    {
+      "conditionId": "0xc74717656aca4981f39935b32428802bf8269e983cf5c1f411b604927ed012ff",
+      "tokenId": "83234091825857406301972724680053963182526022798969892449811969770291372945764",
+      "outcome": "FURIA",
+      "marketTitle": "Counter-Strike: FURIA vs Natus Vincere (BO3) - PGL Major Singapore Stage 3",
+      "marketSlug": "cs2-furia-navi-2026-12-03",
+      "eventId": "1495716",
+      "eventSlug": "cs2-furia-navi-2026-12-03",
+      "category": "esports",
+      "endDate": "2026-12-03T17:30:00.000Z",
+      "minutesToResolution": 1123,
+      "qualifiedWalletCount": 2,
+      "totalUsd": 219.23371,
+      "wallets": [
+        {
+          "wallet": "0x8cd2e26a9f9c787a54cc30e8e0d1058e7d5b648c",
+          "username": "GOHARDNIGA",
+          "usdSize": 117.03371,
+          "buyCount": 1,
+          "lastBuyAt": 1796249993
+        },
+        {
+          "wallet": "0x415fb90defd75d6671632c0f16ce132b572c83b7",
+          "username": "DisneyCriminoso",
+          "usdSize": 102.2,
+          "buyCount": 1,
+          "lastBuyAt": 1796248961
+        }
+      ]
+    },
+    {
+      "conditionId": "0x491354b3f58ee125afe8b67a37ba65c3aee40ecf2bc27ef45604fe43a4aaf648",
+      "tokenId": "18475918038603434264717507157736039693802417885996650553555526362594937146783",
+      "outcome": "Bucks",
+      "marketTitle": "Spread: Knicks (-7.5)",
+      "marketSlug": "nba-nyk-mil-2026-12-02-spread-away-7pt5",
+      "eventId": "1414568",
+      "eventSlug": "nba-nyk-mil-2026-12-02",
+      "category": "sports",
+      "endDate": "2026-12-03T01:00:00.000Z",
+      "minutesToResolution": 133,
+      "qualifiedWalletCount": 2,
+      "totalUsd": 176.465687,
+      "wallets": [
+        {
+          "wallet": "0x0d135b516fbbed454a43de121e24a914759d92f3",
+          "username": "739633786",
+          "usdSize": 166.215687,
+          "buyCount": 6,
+          "lastBuyAt": 1796251591
+        },
+        {
+          "wallet": "0x715b82a4baefe3f4c93828661603ffbf2ce9920f",
+          "username": "Ming1997",
+          "usdSize": 10.25,
+          "buyCount": 1,
+          "lastBuyAt": 1796249318
+        }
+      ]
+    },
+    {
+      "conditionId": "0x456eba74c194931e97dd5f743796c3b4cfeafb23e4ab279f916832cd845bbc0d",
+      "tokenId": "101477412564468288964630182251694622384452629705424941798791132879495011106406",
+      "outcome": "No",
+      "marketTitle": "Boca Juniors vs. CA Platense: Both Teams to Score",
+      "marketSlug": "argcopa-boc-pla-2026-12-01-btts",
+      "eventId": "1456566",
+      "eventSlug": "argcopa-boc-pla-2026-12-01-more-markets",
+      "category": "sports",
+      "endDate": "2026-12-02T23:00:00.000Z",
+      "minutesToResolution": 13,
+      "qualifiedWalletCount": 2,
+      "totalUsd": 106.68799999999999,
+      "wallets": [
+        {
+          "wallet": "0xeaac36f714563e13d88db7a4f0a0898388f2d71d",
+          "username": "GamblingAddict12345",
+          "usdSize": 56.6951,
+          "buyCount": 1,
+          "lastBuyAt": 1796250029
+        },
+        {
+          "wallet": "0x806553dfdc9cf1b1066ba299ce1744fca76b90b6",
+          "username": "0x806553dfdc9cf1b1066ba299ce1744fca76b90b6",
+          "usdSize": 49.9929,
+          "buyCount": 2,
+          "lastBuyAt": 1796250029
+        }
+      ]
+    },
+    {
+      "conditionId": "0x979b1bcdf7bb9cf58a64799aa42424293d7e3acecb4a2e6f55fe80713f3e1a85",
+      "tokenId": "64369765498441953970963107797246022741141325675663112072159728203808528028431",
+      "outcome": "NIP",
+      "marketTitle": "Counter-Strike: Aurora Gaming vs NIP (BO3) - PGL Major Singapore Stage 3",
+      "marketSlug": "cs2-aur1-nip-2026-12-03",
+      "eventId": "1495715",
+      "eventSlug": "cs2-aur1-nip-2026-12-03",
+      "category": "esports",
+      "endDate": "2026-12-03T17:30:00.000Z",
+      "minutesToResolution": 1123,
+      "qualifiedWalletCount": 2,
+      "totalUsd": 79.40210599999999,
+      "wallets": [
+        {
+          "wallet": "0xc0f1388fdb14503c3bdf7c244346c98b57208680",
+          "username": "backbox",
+          "usdSize": 58.842105999999994,
+          "buyCount": 2,
+          "lastBuyAt": 1796249548
+        },
+        {
+          "wallet": "0xd13a7d366485cc76e0ebeed084caaf3eda6fc0c3",
+          "username": "0xD13A7d366485cc76e0eBEED084CaAF3eda6Fc0C3-1769110811539",
+          "usdSize": 20.56,
+          "buyCount": 1,
+          "lastBuyAt": 1796249831
+        }
+      ]
+    },
+    {
+      "conditionId": "0x01dd0c68631fc0e381ab37c85154efa7f7000000000000000000000000000000",
+      "tokenId": "842871685128883691335683472272213973835075029496185687154563876887986176000",
+      "outcome": "Up",
+      "marketTitle": "Dogecoin Up or Down - December 2, 5:45PM-6:00PM ET",
+      "marketSlug": "doge-updown-15m-1796251500",
+      "eventId": "1492189",
+      "eventSlug": "doge-updown-15m-1796251500",
+      "category": "crypto",
+      "endDate": "2026-12-02T23:00:00.000Z",
+      "minutesToResolution": 13,
+      "qualifiedWalletCount": 2,
+      "totalUsd": 59.38648,
+      "wallets": [
+        {
+          "wallet": "0x19aa89e073637dff5503c400879ad8a838c440fc",
+          "username": "MonsterCoke",
+          "usdSize": 47.61188,
+          "buyCount": 4,
+          "lastBuyAt": 1796251616
+        },
+        {
+          "wallet": "0xaa1fe6264cc42715984b3a722f467d515e7ac94d",
+          "username": "0xAA1fe6264cC42715984b3a722F467D515E7AC94D-1779074542623",
+          "usdSize": 11.7746,
+          "buyCount": 1,
+          "lastBuyAt": 1796251507
+        }
+      ]
+    },
+    {
+      "conditionId": "0x837db313285e952cda432bf8586a8580f458ccf1234e320b275974a7879825de",
+      "tokenId": "44495563688924483796219970040920831335104446904895950858836779118534482739809",
+      "outcome": "Over",
+      "marketTitle": "Once Caldas vs. Independiente Medellín: O/U 0.5",
+      "marketSlug": "col1-onc-inm-2026-12-02-total-0pt5",
+      "eventId": "1478633",
+      "eventSlug": "col1-onc-inm-2026-12-02-more-markets",
+      "category": "sports",
+      "endDate": "2026-12-02T23:20:00.000Z",
+      "minutesToResolution": 33,
+      "qualifiedWalletCount": 2,
+      "totalUsd": 44.30618,
+      "wallets": [
+        {
+          "wallet": "0x096bbeb8b91bcb722048d8db8a32b1576a827676",
+          "username": "Matija36",
+          "usdSize": 29.25104,
+          "buyCount": 1,
+          "lastBuyAt": 1796249951
+        },
+        {
+          "wallet": "0x317149007acf6c4ac806df15ad95b2fa41aeb991",
+          "username": "Epikur369",
+          "usdSize": 15.05514,
+          "buyCount": 1,
+          "lastBuyAt": 1796249752
+        }
+      ]
+    },
+    {
+      "conditionId": "0x015780e73f36b75a5177512320c813b6ff000000000000000000000000000000",
+      "tokenId": "606918201156238452251392396730338944151951891434333083727970953884856221696",
+      "outcome": "Up",
+      "marketTitle": "Bitcoin Up or Down - December 2, 4:00PM-8:00PM ET",
+      "marketSlug": "btc-updown-4h-1796245200",
+      "eventId": "1491812",
+      "eventSlug": "btc-updown-4h-1796245200",
+      "category": "crypto",
+      "endDate": "2026-12-03T01:00:00.000Z",
+      "minutesToResolution": 133,
+      "qualifiedWalletCount": 2,
+      "totalUsd": 33.17993,
+      "wallets": [
+        {
+          "wallet": "0x280b8ad17c3f2813900916a3cee5f751d4e71fa2",
+          "username": "doroc",
+          "usdSize": 17.1479,
+          "buyCount": 1,
+          "lastBuyAt": 1796251381
+        },
+        {
+          "wallet": "0xa0bdc373dddfddc3c14806e6c4ca34d892583e0f",
+          "username": "almostwar",
+          "usdSize": 16.03203,
+          "buyCount": 1,
+          "lastBuyAt": 1796250491
+        }
+      ]
+    }
+  ],
+  "exitAlerts": [
+    {
+      "trader": "cdd8902",
+      "conditionId": "0x1480d6da54d8bc659ed562a23ff98b9714f8341945902859810591f5d6dda0dd",
+      "tokenId": "46776281806059326035264416794444996400843826078710804106627425077600410957755",
+      "marketTitle": "Will the highest temperature in Dallas be between 74-75°F on December 2?",
+      "timestamp": 1796251616,
+      "usdSize": 10.593,
+      "size": 10.7,
+      "price": 0.99,
+      "status": "not_currently_held"
+    },
+    {
+      "trader": "Gmoney16",
+      "conditionId": "0x7b08a92d1b4d458fcb0a51d9b0596377c5735d063b1285f408e65e9ee7b08b88",
+      "tokenId": "13625754834634645249003521100030685260192341910275808112502138797088295351951",
+      "marketTitle": "Will the Big Ten conference win the 2026-27 College Football Playoff National Championship?",
+      "timestamp": 1796251610,
+      "usdSize": 38.75,
+      "size": 41.443851,
+      "price": 0.9349999835,
+      "status": "sale_observed_still_holding"
+    },
+    {
+      "trader": "Gmoney16",
+      "conditionId": "0x7b08a92d1b4d458fcb0a51d9b0596377c5735d063b1285f408e65e9ee7b08b88",
+      "tokenId": "13625754834634645249003521100030685260192341910275808112502138797088295351951",
+      "marketTitle": "Will the Big Ten conference win the 2026-27 College Football Playoff National Championship?",
+      "timestamp": 1796251606,
+      "usdSize": 24.5718,
+      "size": 26.28,
+      "price": 0.935,
+      "status": "sale_observed_still_holding"
+    },
+    {
+      "trader": "runechiters",
+      "conditionId": "0xf56a109b9e4db6e1394a1479ee6a4aca989eff2a3ca7f4125cfd84ec7b622696",
+      "tokenId": "67001546415902637965650162505930309006671270375017451699411951061286582000620",
+      "marketTitle": "US x Iran Effective Ceasefire by November 30?",
+      "timestamp": 1796251604,
+      "usdSize": 31.32568,
+      "size": 56.24,
+      "price": 0.557,
+      "status": "not_currently_held"
+    },
+    {
+      "trader": "temparal",
+      "conditionId": "0xe1ee6ffe89d8258b9baafe0ffd3ea4962086fce45f45aaf70ea998f1784b44d9",
+      "tokenId": "85723854888250811847889031182827425025056191369838331246352672326965939415946",
+      "marketTitle": "M25 Port St. Lucie, FL: Noah Johnston vs Brendan McDonald",
+      "timestamp": 1796251583,
+      "usdSize": 209.77952,
+      "size": 210,
+      "price": 0.999,
+      "status": "not_currently_held"
+    },
+    {
+      "trader": "Dbzfighter",
+      "conditionId": "0x0391f968df9e85d454bda86e15c959b7ff0000000000000000000000000000",
+      "tokenId": "1614852732367322654644894765393581547866187011566404729377268375729179983872",
+      "marketTitle": "Market details unavailable",
+      "timestamp": 1796251576,
+      "usdSize": 1267.992943,
+      "size": 1268.259274,
+      "price": 0.9998000007,
+      "status": "not_currently_held"
+    },
+    {
+      "trader": "OnlyLuckNoBrain",
+      "conditionId": "0x020c5c79b6dd61e514a4c4d879dc4ff53c000b00000000000000000000000600",
+      "tokenId": "926466104019233367219682482151379079359167831718833936049050054440809137665",
+      "marketTitle": "Will the highest temperature in Denver be between 42-43°F on December 3?",
+      "timestamp": 1796251534,
+      "usdSize": 18.56,
+      "size": 29.460318,
+      "price": 0.6299999885,
+      "status": "sale_observed_still_holding"
+    },
+    {
+      "trader": "2200FCA4fE3bAb3706522A8F4436B7656911474f.",
+      "conditionId": "0xc6cd73f79018a1c7db6a02e1a41848468b55988420ebc60b5853e42120fa3a65",
+      "tokenId": "40166006528195305890537996928413462888959028672678321841739925443712364372748",
+      "marketTitle": "Will Kate O'Flynn win Best Supporting Actress at the 99th Academy Awards?",
+      "timestamp": 1796251529,
+      "usdSize": 1.00006,
+      "size": 32.26,
+      "price": 0.031,
+      "status": "sale_observed_still_holding"
+    },
+    {
+      "trader": "Kidzo",
+      "conditionId": "0x0120e60bdd2d9b16e0d85e2abc15353759000000000000000000000000000000",
+      "tokenId": "510439676168127459275425505910531418573868931212453374655942377907226148864",
+      "marketTitle": "Market details unavailable",
+      "timestamp": 1796251516,
+      "usdSize": 992.37457,
+      "size": 1002.9,
+      "price": 0.99,
+      "status": "not_currently_held"
+    },
+    {
+      "trader": "mashuuuu",
+      "conditionId": "0xd68b3c5f8c7b6e871a5e157efb64326b50f823d46754b7f7a6348a6268bb4dac",
+      "tokenId": "15234313800783472706836902960357022057295998164033625716618832016665643883945",
+      "marketTitle": "Will the highest temperature in Paris be 9°C on December 2?",
+      "timestamp": 1796251514,
+      "usdSize": 21.978,
+      "size": 22,
+      "price": 0.999,
+      "status": "not_currently_held"
+    },
+    {
+      "trader": "BipBop",
+      "conditionId": "0x9180e05ee29f7d3aa3c89d552c3e75b47f6668349391640885f0631b43ba4545",
+      "tokenId": "14249377516606820265127916012531126349479231492108186740517405411883485918536",
+      "marketTitle": "Will Salesforce say \"Europe\" during earnings call?",
+      "timestamp": 1796251508,
+      "usdSize": 117.909,
+      "size": 119.1,
+      "price": 0.99,
+      "status": "not_currently_held"
+    },
+    {
+      "trader": "chattyraven7980",
+      "conditionId": "0x0120e60bdd2d9b16e0d85e2abc15353759000000000000000000000000000000",
+      "tokenId": "510439676168127459275425505910531418573868931212453374655942377907226148864",
+      "marketTitle": "Market details unavailable",
+      "timestamp": 1796251498,
+      "usdSize": 216.83308,
+      "size": 441.3,
+      "price": 0.5038499887,
+      "status": "not_currently_held"
+    },
+    {
+      "trader": "runechiters",
+      "conditionId": "0x9b05b254a608cb891a5ca1bb06288430e91c085496a5372567a77f1165e5681c",
+      "tokenId": "66476560148139560607876866245029776638150800757918314272061389534563013010146",
+      "marketTitle": "Will Elon Musk post 360-379 tweets from November 27 to December 4, 2026?",
+      "timestamp": 1796251487,
+      "usdSize": 1.21,
+      "size": 1.479218,
+      "price": 0.817999781,
+      "status": "sale_observed_still_holding"
+    },
+    {
+      "trader": "charliealmanack",
+      "conditionId": "0xf73413da9d0ec2fb44ddf80fe3b11f863b4b7ec950e625fec988940ad959333a",
+      "tokenId": "82944105130405201314729810656036969356804706582062704140293693513492155244361",
+      "marketTitle": "Will Dwayne 'The Rock' Johnson announce a Presidential run before 2027?",
+      "timestamp": 1796251483,
+      "usdSize": 200,
+      "size": 203.252033,
+      "price": 0.9839999977,
+      "status": "sale_observed_still_holding"
+    },
+    {
+      "trader": "runechiters",
+      "conditionId": "0x82206d156b087469157276eb2f20d46e273795d208d57eca44dedbd675253ef7",
+      "tokenId": "47749294763210975399772211538905568749154187819345394767334399567488682953705",
+      "marketTitle": "US x Iran effective ceasefire continues through December 7, 2026?",
+      "timestamp": 1796251477,
+      "usdSize": 38,
+      "size": 100,
+      "price": 0.38,
+      "status": "not_currently_held"
+    },
+    {
+      "trader": "OnlyLuckNoBrain",
+      "conditionId": "0x020c5c79b6dd61e514a4c4d879dc4ff53c000b00000000000000000000000600",
+      "tokenId": "926466104019233367219682482151379079359167831718833936049050054440809137665",
+      "marketTitle": "Will the highest temperature in Denver be between 42-43°F on December 3?",
+      "timestamp": 1796251475,
+      "usdSize": 32,
+      "size": 50.793651,
+      "price": 0.6299999974,
+      "status": "sale_observed_still_holding"
+    },
+    {
+      "trader": "aiitraderr01",
+      "conditionId": "0x0120e60bdd2d9b16e0d85e2abc15353759000000000000000000000000000000",
+      "tokenId": "510439676168127459275425505910531418573868931212453374655942377907226148864",
+      "marketTitle": "Market details unavailable",
+      "timestamp": 1796251441,
+      "usdSize": 4.67947,
+      "size": 16.73,
+      "price": 0.29,
+      "status": "not_currently_held"
+    },
+    {
+      "trader": "Trader #3272",
+      "conditionId": "0x0120e60bdd2d9b16e0d85e2abc15353759000000000000000000000000000000",
+      "tokenId": "510439676168127459275425505910531418573868931212453374655942377907226148865",
+      "marketTitle": "Market details unavailable",
+      "timestamp": 1796251441,
+      "usdSize": 143.78901,
+      "size": 304,
+      "price": 0.4854796053,
+      "status": "not_currently_held"
+    },
+    {
+      "trader": "tosse",
+      "conditionId": "0x01baa6783efac5a92d74049bdd4ff18314000000000000000000000000000000",
+      "tokenId": "782095334351736912363849385650870400917425616928237782791824563475304153089",
+      "marketTitle": "Market details unavailable",
+      "timestamp": 1796251424,
+      "usdSize": 3.29473,
+      "size": 5,
+      "price": 0.67,
+      "status": "not_currently_held"
+    },
+    {
+      "trader": "tiruriruray",
+      "conditionId": "0x0120e60bdd2d9b16e0d85e2abc15353759000000000000000000000000000000",
+      "tokenId": "510439676168127459275425505910531418573868931212453374655942377907226148865",
+      "marketTitle": "Market details unavailable",
+      "timestamp": 1796251420,
+      "usdSize": 474.5451,
+      "size": 500,
+      "price": 0.951402,
+      "status": "not_currently_held"
+    },
+    {
+      "trader": "biggbet",
+      "conditionId": "0x85b219d21197de500e7af7be868434f1a326b7adcb663652019848f2bf82e53f",
+      "tokenId": "17063382847720028128647040105320176105482058313191919872813634272837063286322",
+      "marketTitle": "Will the highest temperature in Miami be between 86-87°F on December 2?",
+      "timestamp": 1796251418,
+      "usdSize": 74.92426,
+      "size": 75,
+      "price": 0.999,
+      "status": "sale_observed_still_holding"
+    },
+    {
+      "trader": "Kidzo",
+      "conditionId": "0x0120e60bdd2d9b16e0d85e2abc15353759000000000000000000000000000000",
+      "tokenId": "510439676168127459275425505910531418573868931212453374655942377907226148865",
+      "marketTitle": "Market details unavailable",
+      "timestamp": 1796251417,
+      "usdSize": 188.00595,
+      "size": 190,
+      "price": 0.99,
+      "status": "not_currently_held"
+    },
+    {
+      "trader": "letmeseewhatspringislike",
+      "conditionId": "0x0183073bb078738d8fb22412e6719bbbc2000000000000000000000000000000",
+      "tokenId": "683819735515029788238543882149339776073848300547777355336772719438383284225",
+      "marketTitle": "Market details unavailable",
+      "timestamp": 1796251415,
+      "usdSize": 121.27033,
+      "size": 127.15,
+      "price": 0.9541950452,
+      "status": "not_currently_held"
+    },
+    {
+      "trader": "2200FCA4fE3bAb3706522A8F4436B7656911474f.",
+      "conditionId": "0xc6cd73f79018a1c7db6a02e1a41848468b55988420ebc60b5853e42120fa3a65",
+      "tokenId": "40166006528195305890537996928413462888959028672678321841739925443712364372748",
+      "marketTitle": "Will Kate O'Flynn win Best Supporting Actress at the 99th Academy Awards?",
+      "timestamp": 1796251388,
+      "usdSize": 0.7,
+      "size": 50,
+      "price": 0.014,
+      "status": "sale_observed_still_holding"
+    },
+    {
+      "trader": "ENORMOUZ",
+      "conditionId": "0x0fcfcfc35d71424c0693c717d2e3bc9b8992910835d124d80cd2f01498f1d3dc",
+      "tokenId": "21275820052009278915970165572803516066396758597545413537036789986793691057073",
+      "marketTitle": "Pete Hegseth out as Secretary of Defense by December 31?",
+      "timestamp": 1796251387,
+      "usdSize": 1.17,
+      "size": 13,
+      "price": 0.09,
+      "status": "not_currently_held"
+    },
+    {
+      "trader": "greendesk002",
+      "conditionId": "0x1f1efd5ceb5072cc13330ebd62e428bf4ee5424ac6609ac21c629814a29dd354",
+      "tokenId": "104701242641837123219873992918527370820675304173531458756706822194259813787539",
+      "marketTitle": "Harvard Crimson vs. New Hampshire Wildcats: O/U 132.5",
+      "timestamp": 1796251336,
+      "usdSize": 120,
+      "size": 240,
+      "price": 0.5,
+      "status": "not_currently_held"
+    },
+    {
+      "trader": "snortyoriole0763",
+      "conditionId": "0x0651d9bcffee6b6dd416038bd5b9ec92e2eea03ec778ef8fa743cf8735391e48",
+      "tokenId": "72824538604941352991124458004672439430456868192055154749031540066604865063696",
+      "marketTitle": "Dota 2: Aurora vs PlayTime (BO3) - DreamLeague Group Stage",
+      "timestamp": 1796251324,
+      "usdSize": 272.442,
+      "size": 302.713334,
+      "price": 0.899999998,
+      "status": "not_currently_held"
+    },
+    {
+      "trader": "runechiters",
+      "conditionId": "0xf56a109b9e4db6e1394a1479ee6a4aca989eff2a3ca7f4125cfd84ec7b622696",
+      "tokenId": "67001546415902637965650162505930309006671270375017451699411951061286582000620",
+      "marketTitle": "US x Iran Effective Ceasefire by November 30?",
+      "timestamp": 1796251303,
+      "usdSize": 25.33704,
+      "size": 43.76,
+      "price": 0.579,
+      "status": "not_currently_held"
+    },
+    {
+      "trader": "Trader #1321",
+      "conditionId": "0xc2af04905bfe5191ed0883ebe5318c83277af413e45400c05a3e550ed1da6f2c",
+      "tokenId": "30779204538813177078184602867154374823754413254682178488403504794214587927333",
+      "marketTitle": "Eintracht Frankfurt vs. BV Borussia 09 Dortmund: O/U 4.5",
+      "timestamp": 1796251301,
+      "usdSize": 344.27679,
+      "size": 348.12,
+      "price": 0.999,
+      "status": "not_currently_held"
+    },
+    {
+      "trader": "biggbet",
+      "conditionId": "0x85b219d21197de500e7af7be868434f1a326b7adcb663652019848f2bf82e53f",
+      "tokenId": "17063382847720028128647040105320176105482058313191919872813634272837063286322",
+      "marketTitle": "Will the highest temperature in Miami be between 86-87°F on December 2?",
+      "timestamp": 1796251297,
+      "usdSize": 23.4463,
+      "size": 23.47,
+      "price": 0.999,
+      "status": "sale_observed_still_holding"
+    },
+    {
+      "trader": "snortyoriole0763",
+      "conditionId": "0x0651d9bcffee6b6dd416038bd5b9ec92e2eea03ec778ef8fa743cf8735391e48",
+      "tokenId": "72824538604941352991124458004672439430456868192055154749031540066604865063696",
+      "marketTitle": "Dota 2: Aurora vs PlayTime (BO3) - DreamLeague Group Stage",
+      "timestamp": 1796251289,
+      "usdSize": 180.3254,
+      "size": 228.26,
+      "price": 0.79,
+      "status": "not_currently_held"
+    },
+    {
+      "trader": "snortyoriole0763",
+      "conditionId": "0x0651d9bcffee6b6dd416038bd5b9ec92e2eea03ec778ef8fa743cf8735391e48",
+      "tokenId": "72824538604941352991124458004672439430456868192055154749031540066604865063696",
+      "marketTitle": "Dota 2: Aurora vs PlayTime (BO3) - DreamLeague Group Stage",
+      "timestamp": 1796251282,
+      "usdSize": 361.4358,
+      "size": 457.513671,
+      "price": 0.7899999998,
+      "status": "not_currently_held"
+    },
+    {
+      "trader": "snortyoriole0763",
+      "conditionId": "0x0651d9bcffee6b6dd416038bd5b9ec92e2eea03ec778ef8fa743cf8735391e48",
+      "tokenId": "72824538604941352991124458004672439430456868192055154749031540066604865063696",
+      "marketTitle": "Dota 2: Aurora vs PlayTime (BO3) - DreamLeague Group Stage",
+      "timestamp": 1796251282,
+      "usdSize": 159.5521,
+      "size": 201.964684,
+      "price": 0.7899999982,
+      "status": "not_currently_held"
+    },
+    {
+      "trader": "NoEscrow",
+      "conditionId": "0x01b270a8d757402b962ec07ccdb36e1a02000000000000000000000000000000",
+      "tokenId": "767589173653734973985035121398838684951263152082048533615444700311922409473",
+      "marketTitle": "Market details unavailable",
+      "timestamp": 1796251276,
+      "usdSize": 392.75143,
+      "size": 1112.8,
+      "price": 0.3552302301,
+      "status": "not_currently_held"
+    },
+    {
+      "trader": "Trader #697",
+      "conditionId": "0x434cce0c8469aa7ccaa1d7af44bd700811216c0732a047b65b4112178190b4d4",
+      "tokenId": "46176090100608732611995238513554082294287311047081667527272169613373817749049",
+      "marketTitle": "Spread: Nuggets (-7.5)",
+      "timestamp": 1796251237,
+      "usdSize": 389.71139,
+      "size": 753,
+      "price": 0.53,
+      "status": "sale_observed_still_holding"
+    },
+    {
+      "trader": "runechiters",
+      "conditionId": "0x9b05b254a608cb891a5ca1bb06288430e91c085496a5372567a77f1165e5681c",
+      "tokenId": "66476560148139560607876866245029776638150800757918314272061389534563013010146",
+      "marketTitle": "Will Elon Musk post 360-379 tweets from November 27 to December 4, 2026?",
+      "timestamp": 1796251225,
+      "usdSize": 4.09,
+      "size": 5,
+      "price": 0.818,
+      "status": "sale_observed_still_holding"
+    },
+    {
+      "trader": "fweather",
+      "conditionId": "0xf532b3348c2e2e508cdc7a71117faabc5dc228a252c7b35f75caa74f1475cedb",
+      "tokenId": "14911596958555375822613503852411828774327558862303455642816306535718715938890",
+      "marketTitle": "Will the lowest temperature in Warsaw be -9°C on December 2?",
+      "timestamp": 1796251207,
+      "usdSize": 10.95821,
+      "size": 11.07,
+      "price": 0.99,
+      "status": "not_currently_held"
+    },
+    {
+      "trader": "MonoWave",
+      "conditionId": "0xf8c5a0a023a304d23a929ad415b614b7ff71fc92519ef3e7f9d8627e273ac79c",
+      "tokenId": "70001970608906929553727726907992513049318857981243258259590856973432705972386",
+      "marketTitle": "Will the highest temperature in Miami be between 84-85°F on December 2?",
+      "timestamp": 1796251105,
+      "usdSize": 14.97,
+      "size": 15,
+      "price": 0.998,
+      "status": "sale_observed_still_holding"
+    },
+    {
+      "trader": "Kidzo",
+      "conditionId": "0x01072a9b01367253c900920e7bacec9077000000000000000000000000000000",
+      "tokenId": "464974830302724010766091011758847558055983375405729300927225581920386547712",
+      "marketTitle": "Market details unavailable",
+      "timestamp": 1796251099,
+      "usdSize": 19.58245,
+      "size": 686.02,
+      "price": 0.03,
+      "status": "not_currently_held"
+    },
+    {
+      "trader": "runechiters",
+      "conditionId": "0x9b05b254a608cb891a5ca1bb06288430e91c085496a5372567a77f1165e5681c",
+      "tokenId": "66476560148139560607876866245029776638150800757918314272061389534563013010146",
+      "marketTitle": "Will Elon Musk post 360-379 tweets from November 27 to December 4, 2026?",
+      "timestamp": 1796251075,
+      "usdSize": 4.09,
+      "size": 5,
+      "price": 0.818,
+      "status": "sale_observed_still_holding"
+    },
+    {
+      "trader": "herb.star",
+      "conditionId": "0x01072a9b01367253c900920e7bacec9077000000000000000000000000000000",
+      "tokenId": "464974830302724010766091011758847558055983375405729300927225581920386547713",
+      "marketTitle": "Market details unavailable",
+      "timestamp": 1796251073,
+      "usdSize": 712.16429,
+      "size": 795.27,
+      "price": 0.9,
+      "status": "not_currently_held"
+    },
+    {
+      "trader": "DrNee",
+      "conditionId": "0x3c7507dd1bc657badd37831e75cfe4865eba54f0f237129b22698791b9383f53",
+      "tokenId": "34627102538755532489941179589572165314877427108812536479353490053118265661852",
+      "marketTitle": "US x Iran Effective Ceasefire by November 22?",
+      "timestamp": 1796251066,
+      "usdSize": 7.45,
+      "size": 50,
+      "price": 0.149,
+      "status": "sale_observed_still_holding"
+    },
+    {
+      "trader": "letmeseewhatspringislike",
+      "conditionId": "0x01d0c0104515f3a4a9f1b3eead5c090e14000000000000000000000000000000",
+      "tokenId": "821142611990479335196914457336554757476615547305944697994752948956062285825",
+      "marketTitle": "Market details unavailable",
+      "timestamp": 1796251060,
+      "usdSize": 193.19303,
+      "size": 222.35,
+      "price": 0.87,
+      "status": "not_currently_held"
+    },
+    {
+      "trader": "Lilymei",
+      "conditionId": "0x01072a9b01367253c900920e7bacec9077000000000000000000000000000000",
+      "tokenId": "464974830302724010766091011758847558055983375405729300927225581920386547713",
+      "marketTitle": "Market details unavailable",
+      "timestamp": 1796251060,
+      "usdSize": 33.50164,
+      "size": 39.23,
+      "price": 0.86,
+      "status": "not_currently_held"
+    },
+    {
+      "trader": "runechiters",
+      "conditionId": "0x9b05b254a608cb891a5ca1bb06288430e91c085496a5372567a77f1165e5681c",
+      "tokenId": "66476560148139560607876866245029776638150800757918314272061389534563013010146",
+      "marketTitle": "Will Elon Musk post 360-379 tweets from November 27 to December 4, 2026?",
+      "timestamp": 1796251049,
+      "usdSize": 36.81,
+      "size": 45,
+      "price": 0.818,
+      "status": "sale_observed_still_holding"
+    },
+    {
+      "trader": "betabot",
+      "conditionId": "0x434cce0c8469aa7ccaa1d7af44bd700811216c0732a047b65b4112178190b4d4",
+      "tokenId": "46176090100608732611995238513554082294287311047081667527272169613373817749049",
+      "marketTitle": "Spread: Nuggets (-7.5)",
+      "timestamp": 1796251048,
+      "usdSize": 176.0448,
+      "size": 332.16,
+      "price": 0.53,
+      "status": "not_currently_held"
+    },
+    {
+      "trader": "rustysnake7125",
+      "conditionId": "0x01ed98e711c513ec441324bb99510aa99a000000000000000000000000000000",
+      "tokenId": "872110897999517824679629092642488323621543798950988794788769913726369267712",
+      "marketTitle": "Bitcoin Up or Down on December 3?",
+      "timestamp": 1796251004,
+      "usdSize": 1,
+      "size": 2.631579,
+      "price": 0.3799999924,
+      "status": "not_currently_held"
+    },
+    {
+      "trader": "rustysnake7125",
+      "conditionId": "0x01ed98e711c513ec441324bb99510aa99a000000000000000000000000000000",
+      "tokenId": "872110897999517824679629092642488323621543798950988794788769913726369267712",
+      "marketTitle": "Bitcoin Up or Down on December 3?",
+      "timestamp": 1796251003,
+      "usdSize": 1.9,
+      "size": 5,
+      "price": 0.38,
+      "status": "not_currently_held"
+    },
+    {
+      "trader": "daffybear2186",
+      "conditionId": "0x01baa6783efac5a92d74049bdd4ff18314000000000000000000000000000000",
+      "tokenId": "782095334351736912363849385650870400917425616928237782791824563475304153089",
+      "marketTitle": "Market details unavailable",
+      "timestamp": 1796250983,
+      "usdSize": 13.19563,
+      "size": 113.5,
+      "price": 0.1216017621,
+      "status": "not_currently_held"
+    },
+    {
+      "trader": "Dubravko",
+      "conditionId": "0x01d0c0104515f3a4a9f1b3eead5c090e14000000000000000000000000000000",
+      "tokenId": "821142611990479335196914457336554757476615547305944697994752948956062285824",
+      "marketTitle": "Market details unavailable",
+      "timestamp": 1796250982,
+      "usdSize": 52.9422,
+      "size": 98.58,
+      "price": 0.5395323595,
+      "status": "not_currently_held"
+    },
+    {
+      "trader": "runechiters",
+      "conditionId": "0xf56a109b9e4db6e1394a1479ee6a4aca989eff2a3ca7f4125cfd84ec7b622696",
+      "tokenId": "67001546415902637965650162505930309006671270375017451699411951061286582000620",
+      "marketTitle": "US x Iran Effective Ceasefire by November 30?",
+      "timestamp": 1796250818,
+      "usdSize": 52.4,
+      "size": 100,
+      "price": 0.524,
+      "status": "not_currently_held"
+    },
+    {
+      "trader": "Trader #457",
+      "conditionId": "0x01a6ce5e57f11a438cdcfa88056273b2e2000000000000000000000000000000",
+      "tokenId": "747033764580256984536504275260288805490197373694031090052918219671146070016",
+      "marketTitle": "Market details unavailable",
+      "timestamp": 1796250817,
+      "usdSize": 279.53517,
+      "size": 282.5,
+      "price": 0.99,
+      "status": "not_currently_held"
+    },
+    {
+      "trader": "cdd8902",
+      "conditionId": "0xf532b3348c2e2e508cdc7a71117faabc5dc228a252c7b35f75caa74f1475cedb",
+      "tokenId": "14911596958555375822613503852411828774327558862303455642816306535718715938890",
+      "marketTitle": "Will the lowest temperature in Warsaw be -9°C on December 2?",
+      "timestamp": 1796250800,
+      "usdSize": 4.86042,
+      "size": 4.91,
+      "price": 0.99,
+      "status": "not_currently_held"
+    },
+    {
+      "trader": "Newbatya",
+      "conditionId": "0x60a98dd92887d6c51ebe3b92255820bf6db3a463f547bef5d521b6999a62acbb",
+      "tokenId": "25081557438100671809831375199693665909320495105024194611309555811968332546030",
+      "marketTitle": "Market details unavailable",
+      "timestamp": 1796250791,
+      "usdSize": 99.89501,
+      "size": 100,
+      "price": 0.999,
+      "status": "not_currently_held"
+    },
+    {
+      "trader": "Tiradentes",
+      "conditionId": "0x01a6ce5e57f11a438cdcfa88056273b2e2000000000000000000000000000000",
+      "tokenId": "747033764580256984536504275260288805490197373694031090052918219671146070016",
+      "marketTitle": "Market details unavailable",
+      "timestamp": 1796250776,
+      "usdSize": 49.47525,
+      "size": 50,
+      "price": 0.99,
+      "status": "not_currently_held"
+    },
+    {
+      "trader": "ED2026",
+      "conditionId": "0xd9bb402470f2eb5f19db38c9608741b2113300c1bc1ce9ff53696674355546ef",
+      "tokenId": "8636542099732018218821707851063324170916937994183939040486325065169461088486",
+      "marketTitle": "Quito: Tatjana Maria vs Laura Pigossi",
+      "timestamp": 1796250758,
+      "usdSize": 66.34987,
+      "size": 175.48,
+      "price": 0.39,
+      "status": "not_currently_held"
+    },
+    {
+      "trader": "Tomyumtummy",
+      "conditionId": "0x01a6ce5e57f11a438cdcfa88056273b2e2000000000000000000000000000000",
+      "tokenId": "747033764580256984536504275260288805490197373694031090052918219671146070017",
+      "marketTitle": "Market details unavailable",
+      "timestamp": 1796250745,
+      "usdSize": 1.399,
+      "size": 49.01,
+      "price": 0.03,
+      "status": "not_currently_held"
+    },
+    {
+      "trader": "erw322",
+      "conditionId": "0x1a07b8c7bd025a908791484b5cee1d154cbd09e58fd1ffef23aaf20893c42760",
+      "tokenId": "76992659010832516513582524040473802394502696686190724552480452791120135206624",
+      "marketTitle": "Market details unavailable",
+      "timestamp": 1796250731,
+      "usdSize": 4195.59021,
+      "size": 4200,
+      "price": 0.999,
+      "status": "not_currently_held"
+    },
+    {
+      "trader": "Kidzo",
+      "conditionId": "0x01a6ce5e57f11a438cdcfa88056273b2e2000000000000000000000000000000",
+      "tokenId": "747033764580256984536504275260288805490197373694031090052918219671146070016",
+      "marketTitle": "Market details unavailable",
+      "timestamp": 1796250718,
+      "usdSize": 345.24959,
+      "size": 372.54,
+      "price": 0.93,
+      "status": "not_currently_held"
+    },
+    {
+      "trader": "CyberScore.live",
+      "conditionId": "0x0651d9bcffee6b6dd416038bd5b9ec92e2eea03ec778ef8fa743cf8735391e48",
+      "tokenId": "28541127670090922018504451790660342696786540618884804768194785924729699468945",
+      "marketTitle": "Dota 2: Aurora vs PlayTime (BO3) - DreamLeague Group Stage",
+      "timestamp": 1796250643,
+      "usdSize": 340.075,
+      "size": 680.15,
+      "price": 0.5,
+      "status": "sale_observed_still_holding"
+    },
+    {
+      "trader": "Lilymei",
+      "conditionId": "0x01a6ce5e57f11a438cdcfa88056273b2e2000000000000000000000000000000",
+      "tokenId": "747033764580256984536504275260288805490197373694031090052918219671146070016",
+      "marketTitle": "Market details unavailable",
+      "timestamp": 1796250643,
+      "usdSize": 33.08523,
+      "size": 37.38,
+      "price": 0.89,
+      "status": "not_currently_held"
+    },
+    {
+      "trader": "CyberScore.live",
+      "conditionId": "0x0651d9bcffee6b6dd416038bd5b9ec92e2eea03ec778ef8fa743cf8735391e48",
+      "tokenId": "28541127670090922018504451790660342696786540618884804768194785924729699468945",
+      "marketTitle": "Dota 2: Aurora vs PlayTime (BO3) - DreamLeague Group Stage",
+      "timestamp": 1796250634,
+      "usdSize": 25.48,
+      "size": 50.96,
+      "price": 0.5,
+      "status": "sale_observed_still_holding"
+    },
+    {
+      "trader": "CyberScore.live",
+      "conditionId": "0x0651d9bcffee6b6dd416038bd5b9ec92e2eea03ec778ef8fa743cf8735391e48",
+      "tokenId": "28541127670090922018504451790660342696786540618884804768194785924729699468945",
+      "marketTitle": "Dota 2: Aurora vs PlayTime (BO3) - DreamLeague Group Stage",
+      "timestamp": 1796250634,
+      "usdSize": 4.125,
+      "size": 8.25,
+      "price": 0.5,
+      "status": "sale_observed_still_holding"
+    },
+    {
+      "trader": "CyberScore.live",
+      "conditionId": "0x0651d9bcffee6b6dd416038bd5b9ec92e2eea03ec778ef8fa743cf8735391e48",
+      "tokenId": "28541127670090922018504451790660342696786540618884804768194785924729699468945",
+      "marketTitle": "Dota 2: Aurora vs PlayTime (BO3) - DreamLeague Group Stage",
+      "timestamp": 1796250632,
+      "usdSize": 25.965,
+      "size": 51.93,
+      "price": 0.5,
+      "status": "sale_observed_still_holding"
+    },
+    {
+      "trader": "CyberScore.live",
+      "conditionId": "0x0651d9bcffee6b6dd416038bd5b9ec92e2eea03ec778ef8fa743cf8735391e48",
+      "tokenId": "28541127670090922018504451790660342696786540618884804768194785924729699468945",
+      "marketTitle": "Dota 2: Aurora vs PlayTime (BO3) - DreamLeague Group Stage",
+      "timestamp": 1796250632,
+      "usdSize": 10,
+      "size": 20,
+      "price": 0.5,
+      "status": "sale_observed_still_holding"
+    },
+    {
+      "trader": "CyberScore.live",
+      "conditionId": "0x0651d9bcffee6b6dd416038bd5b9ec92e2eea03ec778ef8fa743cf8735391e48",
+      "tokenId": "28541127670090922018504451790660342696786540618884804768194785924729699468945",
+      "marketTitle": "Dota 2: Aurora vs PlayTime (BO3) - DreamLeague Group Stage",
+      "timestamp": 1796250629,
+      "usdSize": 184.12,
+      "size": 368.24,
+      "price": 0.5,
+      "status": "sale_observed_still_holding"
+    },
+    {
+      "trader": "CyberScore.live",
+      "conditionId": "0x0651d9bcffee6b6dd416038bd5b9ec92e2eea03ec778ef8fa743cf8735391e48",
+      "tokenId": "28541127670090922018504451790660342696786540618884804768194785924729699468945",
+      "marketTitle": "Dota 2: Aurora vs PlayTime (BO3) - DreamLeague Group Stage",
+      "timestamp": 1796250628,
+      "usdSize": 654.99,
+      "size": 1309.98,
+      "price": 0.5,
+      "status": "sale_observed_still_holding"
+    },
+    {
+      "trader": "CyberScore.live",
+      "conditionId": "0x0651d9bcffee6b6dd416038bd5b9ec92e2eea03ec778ef8fa743cf8735391e48",
+      "tokenId": "28541127670090922018504451790660342696786540618884804768194785924729699468945",
+      "marketTitle": "Dota 2: Aurora vs PlayTime (BO3) - DreamLeague Group Stage",
+      "timestamp": 1796250626,
+      "usdSize": 39.08,
+      "size": 78.16,
+      "price": 0.5,
+      "status": "sale_observed_still_holding"
+    },
+    {
+      "trader": "CyberScore.live",
+      "conditionId": "0x0651d9bcffee6b6dd416038bd5b9ec92e2eea03ec778ef8fa743cf8735391e48",
+      "tokenId": "28541127670090922018504451790660342696786540618884804768194785924729699468945",
+      "marketTitle": "Dota 2: Aurora vs PlayTime (BO3) - DreamLeague Group Stage",
+      "timestamp": 1796250625,
+      "usdSize": 200,
+      "size": 400,
+      "price": 0.5,
+      "status": "sale_observed_still_holding"
+    },
+    {
+      "trader": "CyberScore.live",
+      "conditionId": "0x0651d9bcffee6b6dd416038bd5b9ec92e2eea03ec778ef8fa743cf8735391e48",
+      "tokenId": "28541127670090922018504451790660342696786540618884804768194785924729699468945",
+      "marketTitle": "Dota 2: Aurora vs PlayTime (BO3) - DreamLeague Group Stage",
+      "timestamp": 1796250625,
+      "usdSize": 200,
+      "size": 400,
+      "price": 0.5,
+      "status": "sale_observed_still_holding"
+    },
+    {
+      "trader": "CyberScore.live",
+      "conditionId": "0x0651d9bcffee6b6dd416038bd5b9ec92e2eea03ec778ef8fa743cf8735391e48",
+      "tokenId": "28541127670090922018504451790660342696786540618884804768194785924729699468945",
+      "marketTitle": "Dota 2: Aurora vs PlayTime (BO3) - DreamLeague Group Stage",
+      "timestamp": 1796250625,
+      "usdSize": 300,
+      "size": 600,
+      "price": 0.5,
+      "status": "sale_observed_still_holding"
+    },
+    {
+      "trader": "CyberScore.live",
+      "conditionId": "0x0651d9bcffee6b6dd416038bd5b9ec92e2eea03ec778ef8fa743cf8735391e48",
+      "tokenId": "28541127670090922018504451790660342696786540618884804768194785924729699468945",
+      "marketTitle": "Dota 2: Aurora vs PlayTime (BO3) - DreamLeague Group Stage",
+      "timestamp": 1796250625,
+      "usdSize": 555.5,
+      "size": 1111,
+      "price": 0.5,
+      "status": "sale_observed_still_holding"
+    },
+    {
+      "trader": "CyberScore.live",
+      "conditionId": "0x0651d9bcffee6b6dd416038bd5b9ec92e2eea03ec778ef8fa743cf8735391e48",
+      "tokenId": "28541127670090922018504451790660342696786540618884804768194785924729699468945",
+      "marketTitle": "Dota 2: Aurora vs PlayTime (BO3) - DreamLeague Group Stage",
+      "timestamp": 1796250625,
+      "usdSize": 200,
+      "size": 400,
+      "price": 0.5,
+      "status": "sale_observed_still_holding"
+    },
+    {
+      "trader": "CyberScore.live",
+      "conditionId": "0x0651d9bcffee6b6dd416038bd5b9ec92e2eea03ec778ef8fa743cf8735391e48",
+      "tokenId": "28541127670090922018504451790660342696786540618884804768194785924729699468945",
+      "marketTitle": "Dota 2: Aurora vs PlayTime (BO3) - DreamLeague Group Stage",
+      "timestamp": 1796250625,
+      "usdSize": 200,
+      "size": 400,
+      "price": 0.5,
+      "status": "sale_observed_still_holding"
+    },
+    {
+      "trader": "CyberScore.live",
+      "conditionId": "0x0651d9bcffee6b6dd416038bd5b9ec92e2eea03ec778ef8fa743cf8735391e48",
+      "tokenId": "28541127670090922018504451790660342696786540618884804768194785924729699468945",
+      "marketTitle": "Dota 2: Aurora vs PlayTime (BO3) - DreamLeague Group Stage",
+      "timestamp": 1796250623,
+      "usdSize": 9.99,
+      "size": 19.98,
+      "price": 0.5,
+      "status": "sale_observed_still_holding"
+    },
+    {
+      "trader": "CyberScore.live",
+      "conditionId": "0x0651d9bcffee6b6dd416038bd5b9ec92e2eea03ec778ef8fa743cf8735391e48",
+      "tokenId": "28541127670090922018504451790660342696786540618884804768194785924729699468945",
+      "marketTitle": "Dota 2: Aurora vs PlayTime (BO3) - DreamLeague Group Stage",
+      "timestamp": 1796250623,
+      "usdSize": 1.83,
+      "size": 3.66,
+      "price": 0.5,
+      "status": "sale_observed_still_holding"
+    },
+    {
+      "trader": "CyberScore.live",
+      "conditionId": "0x0651d9bcffee6b6dd416038bd5b9ec92e2eea03ec778ef8fa743cf8735391e48",
+      "tokenId": "28541127670090922018504451790660342696786540618884804768194785924729699468945",
+      "marketTitle": "Dota 2: Aurora vs PlayTime (BO3) - DreamLeague Group Stage",
+      "timestamp": 1796250620,
+      "usdSize": 279.605,
+      "size": 559.21,
+      "price": 0.5,
+      "status": "sale_observed_still_holding"
+    },
+    {
+      "trader": "CyberScore.live",
+      "conditionId": "0x0651d9bcffee6b6dd416038bd5b9ec92e2eea03ec778ef8fa743cf8735391e48",
+      "tokenId": "28541127670090922018504451790660342696786540618884804768194785924729699468945",
+      "marketTitle": "Dota 2: Aurora vs PlayTime (BO3) - DreamLeague Group Stage",
+      "timestamp": 1796250616,
+      "usdSize": 1338.0207,
+      "size": 2676.0414,
+      "price": 0.5,
+      "status": "sale_observed_still_holding"
+    },
+    {
+      "trader": "CyberScore.live",
+      "conditionId": "0x0651d9bcffee6b6dd416038bd5b9ec92e2eea03ec778ef8fa743cf8735391e48",
+      "tokenId": "28541127670090922018504451790660342696786540618884804768194785924729699468945",
+      "marketTitle": "Dota 2: Aurora vs PlayTime (BO3) - DreamLeague Group Stage",
+      "timestamp": 1796250616,
+      "usdSize": 227.5,
+      "size": 455,
+      "price": 0.5,
+      "status": "sale_observed_still_holding"
+    },
+    {
+      "trader": "CyberScore.live",
+      "conditionId": "0x0651d9bcffee6b6dd416038bd5b9ec92e2eea03ec778ef8fa743cf8735391e48",
+      "tokenId": "28541127670090922018504451790660342696786540618884804768194785924729699468945",
+      "marketTitle": "Dota 2: Aurora vs PlayTime (BO3) - DreamLeague Group Stage",
+      "timestamp": 1796250616,
+      "usdSize": 208.5,
+      "size": 417,
+      "price": 0.5,
+      "status": "sale_observed_still_holding"
+    },
+    {
+      "trader": "cleaningLady",
+      "conditionId": "0x0240b66caac6421c1777e768b0b5c44f3c000b00000000000000000000000500",
+      "tokenId": "1018962956806353602205724306940136261994669901965094472982904222954645619969",
+      "marketTitle": "Will the highest temperature in Helsinki be 5°C on December 3?",
+      "timestamp": 1796250608,
+      "usdSize": 19.97981,
+      "size": 20,
+      "price": 0.999,
+      "status": "not_currently_held"
+    },
+    {
+      "trader": "tedm",
+      "conditionId": "0xab13f33f7d481e659ef649c12462b5c7863f1846baebff9c1f983bad52deb68f",
+      "tokenId": "94557238788122404323945401455098351821215790890991870012530145049050143176333",
+      "marketTitle": "Dota 2: Aurora vs PlayTime - Game 1 Winner",
+      "timestamp": 1796250601,
+      "usdSize": 2160.86882,
+      "size": 2163.14,
+      "price": 0.999,
+      "status": "not_currently_held"
+    },
+    {
+      "trader": "cctvgg",
+      "conditionId": "0x696df2f9492b89142e10aff7e05991e9d13b6251818abb8788d2763dcf9c299b",
+      "tokenId": "96230413313005350650014984352204788056976075020694847259591981305582776837691",
+      "marketTitle": "Market details unavailable",
+      "timestamp": 1796250593,
+      "usdSize": 94.23096,
+      "size": 94.33,
+      "price": 0.999,
+      "status": "not_currently_held"
+    },
+    {
+      "trader": "Seenu232",
+      "conditionId": "0x1a07b8c7bd025a908791484b5cee1d154cbd09e58fd1ffef23aaf20893c42760",
+      "tokenId": "76992659010832516513582524040473802394502696686190724552480452791120135206624",
+      "marketTitle": "Market details unavailable",
+      "timestamp": 1796250589,
+      "usdSize": 142.70002,
+      "size": 142.85,
+      "price": 0.999,
+      "status": "not_currently_held"
+    },
+    {
+      "trader": "temparal",
+      "conditionId": "0x50fc577de8596d28799a17c830533b9c2c49d9a4231fc5e3eb056d0c364b69f6",
+      "tokenId": "4460071775688647787685091946254439072716345186236543627836390766108846129393",
+      "marketTitle": "W35 Boca Raton, FL: Rasheeda McAdoo vs Mariella Thamm",
+      "timestamp": 1796250563,
+      "usdSize": 119.87401,
+      "size": 120,
+      "price": 0.999,
+      "status": "not_currently_held"
+    },
+    {
+      "trader": "runechiters",
+      "conditionId": "0x3c7507dd1bc657badd37831e75cfe4865eba54f0f237129b22698791b9383f53",
+      "tokenId": "64443007855130745231609600262908866699894696895905874861358413007539308268810",
+      "marketTitle": "US x Iran Effective Ceasefire by November 22?",
+      "timestamp": 1796250554,
+      "usdSize": 91.3,
+      "size": 100,
+      "price": 0.913,
+      "status": "sale_observed_still_holding"
+    },
+    {
+      "trader": "zaeda",
+      "conditionId": "0x39d1be6fa740c55cb9f3d6b45edd0214a1d600f88078f44720ccc15dd2a01094",
+      "tokenId": "25016387162941901972425152870386660917773156675150119801403023855541067913965",
+      "marketTitle": "Fermín López: Anytime Goalscorer",
+      "timestamp": 1796250542,
+      "usdSize": 12.27771,
+      "size": 12.29,
+      "price": 0.999,
+      "status": "sale_observed_still_holding"
+    },
+    {
+      "trader": "zaeda",
+      "conditionId": "0x39d1be6fa740c55cb9f3d6b45edd0214a1d600f88078f44720ccc15dd2a01094",
+      "tokenId": "25016387162941901972425152870386660917773156675150119801403023855541067913965",
+      "marketTitle": "Fermín López: Anytime Goalscorer",
+      "timestamp": 1796250536,
+      "usdSize": 4.995,
+      "size": 5,
+      "price": 0.999,
+      "status": "sale_observed_still_holding"
+    },
+    {
+      "trader": "kingfurion",
+      "conditionId": "0x0651d9bcffee6b6dd416038bd5b9ec92e2eea03ec778ef8fa743cf8735391e48",
+      "tokenId": "28541127670090922018504451790660342696786540618884804768194785924729699468945",
+      "marketTitle": "Dota 2: Aurora vs PlayTime (BO3) - DreamLeague Group Stage",
+      "timestamp": 1796250533,
+      "usdSize": 5.2515,
+      "size": 12,
+      "price": 0.45,
+      "status": "not_currently_held"
+    },
+    {
+      "trader": "Trader #2278",
+      "conditionId": "0x6dabe64b11542121d90cf93dec13d88da56dd9050c1c7c374a3d8a367b09ec9c",
+      "tokenId": "113206882024927120336252111023379136260837033044633251145534349955532238327533",
+      "marketTitle": "Counter-Strike: Spirit vs Nemiga (BO3) - PGL Major Singapore Stage 3",
+      "timestamp": 1796250532,
+      "usdSize": 98.84991,
+      "size": 129.87,
+      "price": 0.77,
+      "status": "not_currently_held"
+    },
+    {
+      "trader": "Trader #1810",
+      "conditionId": "0x0651d9bcffee6b6dd416038bd5b9ec92e2eea03ec778ef8fa743cf8735391e48",
+      "tokenId": "28541127670090922018504451790660342696786540618884804768194785924729699468945",
+      "marketTitle": "Dota 2: Aurora vs PlayTime (BO3) - DreamLeague Group Stage",
+      "timestamp": 1796250530,
+      "usdSize": 1.028,
+      "size": 2.57,
+      "price": 0.4,
+      "status": "not_currently_held"
+    },
+    {
+      "trader": "Trader #1810",
+      "conditionId": "0x0651d9bcffee6b6dd416038bd5b9ec92e2eea03ec778ef8fa743cf8735391e48",
+      "tokenId": "28541127670090922018504451790660342696786540618884804768194785924729699468945",
+      "marketTitle": "Dota 2: Aurora vs PlayTime (BO3) - DreamLeague Group Stage",
+      "timestamp": 1796250529,
+      "usdSize": 9.2,
+      "size": 23,
+      "price": 0.4,
+      "status": "not_currently_held"
+    },
+    {
+      "trader": "Trader #1810",
+      "conditionId": "0x0651d9bcffee6b6dd416038bd5b9ec92e2eea03ec778ef8fa743cf8735391e48",
+      "tokenId": "28541127670090922018504451790660342696786540618884804768194785924729699468945",
+      "marketTitle": "Dota 2: Aurora vs PlayTime (BO3) - DreamLeague Group Stage",
+      "timestamp": 1796250529,
+      "usdSize": 9.2,
+      "size": 23,
+      "price": 0.4,
+      "status": "not_currently_held"
+    },
+    {
+      "trader": "Trader #1810",
+      "conditionId": "0x0651d9bcffee6b6dd416038bd5b9ec92e2eea03ec778ef8fa743cf8735391e48",
+      "tokenId": "28541127670090922018504451790660342696786540618884804768194785924729699468945",
+      "marketTitle": "Dota 2: Aurora vs PlayTime (BO3) - DreamLeague Group Stage",
+      "timestamp": 1796250529,
+      "usdSize": 0.668,
+      "size": 1.67,
+      "price": 0.4,
+      "status": "not_currently_held"
+    },
+    {
+      "trader": "Sisyphus-",
+      "conditionId": "0x0651d9bcffee6b6dd416038bd5b9ec92e2eea03ec778ef8fa743cf8735391e48",
+      "tokenId": "28541127670090922018504451790660342696786540618884804768194785924729699468945",
+      "marketTitle": "Dota 2: Aurora vs PlayTime (BO3) - DreamLeague Group Stage",
+      "timestamp": 1796250526,
+      "usdSize": 316.53298,
+      "size": 800,
+      "price": 0.407740625,
+      "status": "not_currently_held"
+    },
+    {
+      "trader": "raihanhyder",
+      "conditionId": "0x1a07b8c7bd025a908791484b5cee1d154cbd09e58fd1ffef23aaf20893c42760",
+      "tokenId": "76992659010832516513582524040473802394502696686190724552480452791120135206624",
+      "marketTitle": "Market details unavailable",
+      "timestamp": 1796250526,
+      "usdSize": 5192.77212,
+      "size": 5198.23,
+      "price": 0.999,
+      "status": "not_currently_held"
+    },
+    {
+      "trader": "letmeseewhatspringislike",
+      "conditionId": "0x01662024e99c1200cd8796caefef218126000000000000000000000000000000",
+      "tokenId": "632753100233806471888771446972162061073974973117593299538055277526078455809",
+      "marketTitle": "Market details unavailable",
+      "timestamp": 1796250523,
+      "usdSize": 67.31776,
+      "size": 70.87,
+      "price": 0.9503485255,
+      "status": "not_currently_held"
+    },
+    {
+      "trader": "NoEscrow",
+      "conditionId": "0x018f27196e952a2239649408e69b972ffb000000000000000000000000000000",
+      "tokenId": "705241832598481692785533284313093246539184998016047117372864422836688650241",
+      "marketTitle": "Market details unavailable",
+      "timestamp": 1796250520,
+      "usdSize": 207.87938,
+      "size": 245.79,
+      "price": 0.8470556166,
+      "status": "not_currently_held"
+    },
+    {
+      "trader": "hammypelican6967",
+      "conditionId": "0x018ac484430e0039e3d4323afd81f043ff000000000000000000000000000000",
+      "tokenId": "697494051581297611367712134213268017316848766603712641486846865657126977537",
+      "marketTitle": "Market details unavailable",
+      "timestamp": 1796250518,
+      "usdSize": 26.7102,
+      "size": 26.98,
+      "price": 0.99,
+      "status": "not_currently_held"
+    },
+    {
+      "trader": "cukkerman",
+      "conditionId": "0x0651d9bcffee6b6dd416038bd5b9ec92e2eea03ec778ef8fa743cf8735391e48",
+      "tokenId": "28541127670090922018504451790660342696786540618884804768194785924729699468945",
+      "marketTitle": "Dota 2: Aurora vs PlayTime (BO3) - DreamLeague Group Stage",
+      "timestamp": 1796250517,
+      "usdSize": 287.945,
+      "size": 822.7,
+      "price": 0.35,
+      "status": "sale_observed_still_holding"
+    },
+    {
+      "trader": "cukkerman",
+      "conditionId": "0x0651d9bcffee6b6dd416038bd5b9ec92e2eea03ec778ef8fa743cf8735391e48",
+      "tokenId": "28541127670090922018504451790660342696786540618884804768194785924729699468945",
+      "marketTitle": "Dota 2: Aurora vs PlayTime (BO3) - DreamLeague Group Stage",
+      "timestamp": 1796250517,
+      "usdSize": 7,
+      "size": 20,
+      "price": 0.35,
+      "status": "sale_observed_still_holding"
+    },
+    {
+      "trader": "cukkerman",
+      "conditionId": "0x0651d9bcffee6b6dd416038bd5b9ec92e2eea03ec778ef8fa743cf8735391e48",
+      "tokenId": "28541127670090922018504451790660342696786540618884804768194785924729699468945",
+      "marketTitle": "Dota 2: Aurora vs PlayTime (BO3) - DreamLeague Group Stage",
+      "timestamp": 1796250515,
+      "usdSize": 17.5,
+      "size": 50,
+      "price": 0.35,
+      "status": "sale_observed_still_holding"
+    },
+    {
+      "trader": "cukkerman",
+      "conditionId": "0x0651d9bcffee6b6dd416038bd5b9ec92e2eea03ec778ef8fa743cf8735391e48",
+      "tokenId": "28541127670090922018504451790660342696786540618884804768194785924729699468945",
+      "marketTitle": "Dota 2: Aurora vs PlayTime (BO3) - DreamLeague Group Stage",
+      "timestamp": 1796250515,
+      "usdSize": 129.6,
+      "size": 370.285715,
+      "price": 0.3499999993,
+      "status": "sale_observed_still_holding"
+    },
+    {
+      "trader": "letmeseewhatspringislike",
+      "conditionId": "0x01662024e99c1200cd8796caefef218126000000000000000000000000000000",
+      "tokenId": "632753100233806471888771446972162061073974973117593299538055277526078455809",
+      "marketTitle": "Market details unavailable",
+      "timestamp": 1796250515,
+      "usdSize": 67.15991,
+      "size": 70.73,
+      "price": 0.95,
+      "status": "not_currently_held"
+    },
+    {
+      "trader": "cukkerman",
+      "conditionId": "0x0651d9bcffee6b6dd416038bd5b9ec92e2eea03ec778ef8fa743cf8735391e48",
+      "tokenId": "28541127670090922018504451790660342696786540618884804768194785924729699468945",
+      "marketTitle": "Dota 2: Aurora vs PlayTime (BO3) - DreamLeague Group Stage",
+      "timestamp": 1796250511,
+      "usdSize": 19.943,
+      "size": 56.98,
+      "price": 0.35,
+      "status": "sale_observed_still_holding"
+    },
+    {
+      "trader": "cukkerman",
+      "conditionId": "0x0651d9bcffee6b6dd416038bd5b9ec92e2eea03ec778ef8fa743cf8735391e48",
+      "tokenId": "28541127670090922018504451790660342696786540618884804768194785924729699468945",
+      "marketTitle": "Dota 2: Aurora vs PlayTime (BO3) - DreamLeague Group Stage",
+      "timestamp": 1796250511,
+      "usdSize": 41.034,
+      "size": 117.24,
+      "price": 0.35,
+      "status": "sale_observed_still_holding"
+    },
+    {
+      "trader": "letmeseewhatspringislike",
+      "conditionId": "0x01662024e99c1200cd8796caefef218126000000000000000000000000000000",
+      "tokenId": "632753100233806471888771446972162061073974973117593299538055277526078455809",
+      "marketTitle": "Market details unavailable",
+      "timestamp": 1796250511,
+      "usdSize": 128.29148,
+      "size": 141.59,
+      "price": 0.9069213928,
+      "status": "not_currently_held"
+    },
+    {
+      "trader": "LeshaBotinok",
+      "conditionId": "0x1a07b8c7bd025a908791484b5cee1d154cbd09e58fd1ffef23aaf20893c42760",
+      "tokenId": "76992659010832516513582524040473802394502696686190724552480452791120135206624",
+      "marketTitle": "Market details unavailable",
+      "timestamp": 1796250511,
+      "usdSize": 682.58257,
+      "size": 683.3,
+      "price": 0.999,
+      "status": "not_currently_held"
+    },
+    {
+      "trader": "hequi",
+      "conditionId": "0xb4a10382b886d5af156312dedfe7b11c73812f33d06041cbcea6143d06a06135",
+      "tokenId": "115208318232544690040584058585815459391103433731511064654408819444198845729098",
+      "marketTitle": "Market details unavailable",
+      "timestamp": 1796250508,
+      "usdSize": 1280.35428,
+      "size": 1281.7,
+      "price": 0.999,
+      "status": "not_currently_held"
+    },
+    {
+      "trader": "Kidzo",
+      "conditionId": "0x018ac484430e0039e3d4323afd81f043ff000000000000000000000000000000",
+      "tokenId": "697494051581297611367712134213268017316848766603712641486846865657126977537",
+      "marketTitle": "Market details unavailable",
+      "timestamp": 1796250505,
+      "usdSize": 126.41866,
+      "size": 131.95,
+      "price": 0.96,
+      "status": "not_currently_held"
+    },
+    {
+      "trader": "letmeseewhatspringislike",
+      "conditionId": "0x01662024e99c1200cd8796caefef218126000000000000000000000000000000",
+      "tokenId": "632753100233806471888771446972162061073974973117593299538055277526078455809",
+      "marketTitle": "Market details unavailable",
+      "timestamp": 1796250505,
+      "usdSize": 81.00747,
+      "size": 94.39,
+      "price": 0.8594289649,
+      "status": "not_currently_held"
+    },
+    {
+      "trader": "SOP24",
+      "conditionId": "0x3186b5b0fd8a2ee98ada1cc38ec59c4e08206e312468718425930f10a86716df",
+      "tokenId": "110550423416774429588357767876529749692010901942876738541091303614864886285149",
+      "marketTitle": "W15 Lima: Jasmine Li vs Judith Hernandez Miranda",
+      "timestamp": 1796250493,
+      "usdSize": 320.17349,
+      "size": 320.51,
+      "price": 0.999,
+      "status": "not_currently_held"
+    },
+    {
+      "trader": "Trader #457",
+      "conditionId": "0x03f8d841a3d7fe444778c410e4e650def9b53db190f644f3f7a75c540ce4b737",
+      "tokenId": "18818784754013122452738738531143500066760193456474822562202025771482359021897",
+      "marketTitle": "Market details unavailable",
+      "timestamp": 1796250487,
+      "usdSize": 247.37625,
+      "size": 250,
+      "price": 0.99,
+      "status": "not_currently_held"
+    },
+    {
+      "trader": "dodepfactory",
+      "conditionId": "0x950bc8387bc56bbbf67c7d1b7fad9a5dabdacf60836c7c6ee0e6403befd5d063",
+      "tokenId": "114815627716370516195311913350678390127654606408327246137037577667160836634940",
+      "marketTitle": "Dota 2: Aurora vs PlayTime - Game 2 Winner",
+      "timestamp": 1796250484,
+      "usdSize": 16.89225,
+      "size": 16.91,
+      "price": 0.999,
+      "status": "not_currently_held"
+    },
+    {
+      "trader": "cristiur2",
+      "conditionId": "0x018ac484430e0039e3d4323afd81f043ff000000000000000000000000000000",
+      "tokenId": "697494051581297611367712134213268017316848766603712641486846865657126977536",
+      "marketTitle": "Market details unavailable",
+      "timestamp": 1796250484,
+      "usdSize": 0.93198,
+      "size": 49,
+      "price": 0.02,
+      "status": "not_currently_held"
+    },
+    {
+      "trader": "SOP24",
+      "conditionId": "0x7e2beb3f4ae13ab3d4e2f01d8cd260d204ba63d55ec247f41a0cfae8921a4386",
+      "tokenId": "34689401180540403652588108202944335498019931985835753066545039152284071373957",
+      "marketTitle": "Counter-Strike: Butterfly vs MOUZ NXT (BO3) - CCT Europe Group Stage",
+      "timestamp": 1796250481,
+      "usdSize": 436.06168,
+      "size": 436.52,
+      "price": 0.999,
+      "status": "not_currently_held"
+    },
+    {
+      "trader": "dodepfactory",
+      "conditionId": "0x950bc8387bc56bbbf67c7d1b7fad9a5dabdacf60836c7c6ee0e6403befd5d063",
+      "tokenId": "114815627716370516195311913350678390127654606408327246137037577667160836634940",
+      "marketTitle": "Dota 2: Aurora vs PlayTime - Game 2 Winner",
+      "timestamp": 1796250475,
+      "usdSize": 1999.89801,
+      "size": 2002,
+      "price": 0.999,
+      "status": "not_currently_held"
+    },
+    {
+      "trader": "Sepulrose1",
+      "conditionId": "0xb4a10382b886d5af156312dedfe7b11c73812f33d06041cbcea6143d06a06135",
+      "tokenId": "115208318232544690040584058585815459391103433731511064654408819444198845729098",
+      "marketTitle": "Market details unavailable",
+      "timestamp": 1796250472,
+      "usdSize": 153.21743,
+      "size": 153.84,
+      "price": 0.999,
+      "status": "not_currently_held"
+    },
+    {
+      "trader": "Lilymei",
+      "conditionId": "0x018ac484430e0039e3d4323afd81f043ff000000000000000000000000000000",
+      "tokenId": "697494051581297611367712134213268017316848766603712641486846865657126977537",
+      "marketTitle": "Market details unavailable",
+      "timestamp": 1796250455,
+      "usdSize": 22.9196,
+      "size": 29.32,
+      "price": 0.79,
+      "status": "not_currently_held"
+    },
+    {
+      "trader": "Arrais19",
+      "conditionId": "0xb4a10382b886d5af156312dedfe7b11c73812f33d06041cbcea6143d06a06135",
+      "tokenId": "115208318232544690040584058585815459391103433731511064654408819444198845729098",
+      "marketTitle": "Market details unavailable",
+      "timestamp": 1796250439,
+      "usdSize": 1229.31375,
+      "size": 1249.97,
+      "price": 0.9870737698,
+      "status": "not_currently_held"
+    },
+    {
+      "trader": "0x0dD9",
+      "conditionId": "0x83b43ec06e9566d0c8ccc8ff4c3de1dbb225a5495d68db2ab5da0d542c873f12",
+      "tokenId": "54246164114862133976447646207545261179292315436750696040289597077103935309192",
+      "marketTitle": "US x Iran effective ceasefire continues through December 3, 2026?",
+      "timestamp": 1796250380,
+      "usdSize": 181.52613,
+      "size": 218.97,
+      "price": 0.829,
+      "status": "not_currently_held"
+    },
+    {
+      "trader": "0x0dD9",
+      "conditionId": "0x83b43ec06e9566d0c8ccc8ff4c3de1dbb225a5495d68db2ab5da0d542c873f12",
+      "tokenId": "54246164114862133976447646207545261179292315436750696040289597077103935309192",
+      "marketTitle": "US x Iran effective ceasefire continues through December 3, 2026?",
+      "timestamp": 1796250380,
+      "usdSize": 20.13825,
+      "size": 24.41,
+      "price": 0.825,
+      "status": "not_currently_held"
+    },
+    {
+      "trader": "Kidzo",
+      "conditionId": "0x018ac484430e0039e3d4323afd81f043ff000000000000000000000000000000",
+      "tokenId": "697494051581297611367712134213268017316848766603712641486846865657126977536",
+      "marketTitle": "Market details unavailable",
+      "timestamp": 1796250371,
+      "usdSize": 83.28769,
+      "size": 226.19,
+      "price": 0.38,
+      "status": "not_currently_held"
+    },
+    {
+      "trader": "MonoWave",
+      "conditionId": "0xdb1947ed9c272d0847eb4713c6e55bec60045978ded957842687c29cef96d429",
+      "tokenId": "31563261955956193122822857380515611027311501577947051819935989165959486738579",
+      "marketTitle": "Will the highest temperature in Atlanta be between 62-63°F on December 2?",
+      "timestamp": 1796250332,
+      "usdSize": 44.7104,
+      "size": 44.8,
+      "price": 0.998,
+      "status": "not_currently_held"
+    },
+    {
+      "trader": "temparal",
+      "conditionId": "0x3127f52e0540d702b970bbcd1844a13a4586ae4a7242c099a5b5a5f6fbfdb4b1",
+      "tokenId": "102167581707079609705853315407963477711493270163003669769060338323358015430622",
+      "marketTitle": "M15 Lima: Joaquin Sabina vs Vicente Monge",
+      "timestamp": 1796250323,
+      "usdSize": 89.90551,
+      "size": 90,
+      "price": 0.999,
+      "status": "not_currently_held"
+    },
+    {
+      "trader": "Kidzo",
+      "conditionId": "0x018ac484430e0039e3d4323afd81f043ff000000000000000000000000000000",
+      "tokenId": "697494051581297611367712134213268017316848766603712641486846865657126977537",
+      "marketTitle": "Market details unavailable",
+      "timestamp": 1796250316,
+      "usdSize": 95.93626,
+      "size": 175.92,
+      "price": 0.5576739427,
+      "status": "not_currently_held"
+    },
+    {
+      "trader": "mashuuuu",
+      "conditionId": "0xc9a6a607a5ba4bef7a98c8f238b6ee050c1f8559e3d63fadd183899f6426d12c",
+      "tokenId": "114509190425743028491265620875579574776060819924509082716622600405798739147455",
+      "marketTitle": "Will the highest temperature in Houston be between 74-75°F on December 2?",
+      "timestamp": 1796250286,
+      "usdSize": 87.00291,
+      "size": 87.09,
+      "price": 0.999,
+      "status": "not_currently_held"
+    },
+    {
+      "trader": "MatrixAttack",
+      "conditionId": "0x3127f52e0540d702b970bbcd1844a13a4586ae4a7242c099a5b5a5f6fbfdb4b1",
+      "tokenId": "102167581707079609705853315407963477711493270163003669769060338323358015430622",
+      "marketTitle": "M15 Lima: Joaquin Sabina vs Vicente Monge",
+      "timestamp": 1796250283,
+      "usdSize": 62.33449,
+      "size": 62.4,
+      "price": 0.999,
+      "status": "not_currently_held"
+    },
+    {
+      "trader": "MatrixAttack",
+      "conditionId": "0x60a98dd92887d6c51ebe3b92255820bf6db3a463f547bef5d521b6999a62acbb",
+      "tokenId": "25081557438100671809831375199693665909320495105024194611309555811968332546030",
+      "marketTitle": "Market details unavailable",
+      "timestamp": 1796250280,
+      "usdSize": 1124.22838,
+      "size": 1125.41,
+      "price": 0.999,
+      "status": "not_currently_held"
+    },
+    {
+      "trader": "fwwnder",
+      "conditionId": "0x010f85e21630400a6fae214bbcaf203091000000000000000000000000000000",
+      "tokenId": "479739582103731455285748976121307816282907530772330907307474638823783137281",
+      "marketTitle": "Market details unavailable",
+      "timestamp": 1796250257,
+      "usdSize": 5.33344,
+      "size": 5.39,
+      "price": 0.99,
+      "status": "not_currently_held"
+    },
+    {
+      "trader": "Violet-VinyI",
+      "conditionId": "0xf67bf9a1bf610947347f2b2edc5e39d2a11e236e2158b9c4df34085c19f93d18",
+      "tokenId": "110839933176713338351841675927089559440216813812424953218747945948819160811487",
+      "marketTitle": "Will exactly 3 Israeli legislative elections occur before a government is formed?",
+      "timestamp": 1796250230,
+      "usdSize": 0.53973,
+      "size": 19.99,
+      "price": 0.027,
+      "status": "sale_observed_still_holding"
+    },
+    {
+      "trader": "Wezwez12",
+      "conditionId": "0x034cd15678789d60ce231b7075370f51b60000000000000000000000000000",
+      "tokenId": "1492663718901942010830581042521256640117907956546299402351093500265703145472",
+      "marketTitle": "Market details unavailable",
+      "timestamp": 1796250208,
+      "usdSize": 54.631531,
+      "size": 61.165107,
+      "price": 0.8977702107,
+      "status": "not_currently_held"
+    },
+    {
+      "trader": "DM134",
+      "conditionId": "0xf1a19cee5cb755810a11feeac1eff9ae59bde27627924799ef2949c539a99d22",
+      "tokenId": "58838860093108483970142501153495240537203853643188263119356479455505583364661",
+      "marketTitle": "Market details unavailable",
+      "timestamp": 1796250184,
+      "usdSize": 388.34184,
+      "size": 388.75,
+      "price": 0.999,
+      "status": "not_currently_held"
+    },
+    {
+      "trader": "mashuuuu",
+      "conditionId": "0x6636ca3959af332ca73b66785eedb68091ffac19ea5ff19dc8cbe858ae01d867",
+      "tokenId": "70000450854460623519542467709872321790099278538534891233548749839444886663883",
+      "marketTitle": "Will the highest temperature in Toronto be 8°C on December 2?",
+      "timestamp": 1796250157,
+      "usdSize": 4.995,
+      "size": 5,
+      "price": 0.999,
+      "status": "not_currently_held"
+    },
+    {
+      "trader": "mashuuuu",
+      "conditionId": "0x99646a9ff1a69c921a05a807f572e05176a749ff8731758b938e8f7dd8d9b9dd",
+      "tokenId": "53854566591470175858068557774120008039893048067634110405920096134354131173169",
+      "marketTitle": "Will the highest temperature in Austin be between 80-81°F on December 2?",
+      "timestamp": 1796250154,
+      "usdSize": 19.98,
+      "size": 20,
+      "price": 0.999,
+      "status": "not_currently_held"
+    },
+    {
+      "trader": "MonoWave",
+      "conditionId": "0xdb1947ed9c272d0847eb4713c6e55bec60045978ded957842687c29cef96d429",
+      "tokenId": "31563261955956193122822857380515611027311501577947051819935989165959486738579",
+      "marketTitle": "Will the highest temperature in Atlanta be between 62-63°F on December 2?",
+      "timestamp": 1796250127,
+      "usdSize": 6.99598,
+      "size": 7.01,
+      "price": 0.998,
+      "status": "not_currently_held"
+    },
+    {
+      "trader": "MonoWave",
+      "conditionId": "0xdb1947ed9c272d0847eb4713c6e55bec60045978ded957842687c29cef96d429",
+      "tokenId": "31563261955956193122822857380515611027311501577947051819935989165959486738579",
+      "marketTitle": "Will the highest temperature in Atlanta be between 62-63°F on December 2?",
+      "timestamp": 1796250124,
+      "usdSize": 6.99598,
+      "size": 7.01,
+      "price": 0.998,
+      "status": "not_currently_held"
+    },
+    {
+      "trader": "Trader #2920",
+      "conditionId": "0x0240b66caac6421c1777e768b0b5c44f3c000b00000000000000000000000600",
+      "tokenId": "1018962956806353602205724306940136261994669901965094472982904222954645620225",
+      "marketTitle": "Will the highest temperature in Helsinki be 6°C on December 3?",
+      "timestamp": 1796250122,
+      "usdSize": 34.61535,
+      "size": 34.65,
+      "price": 0.999,
+      "status": "not_currently_held"
+    },
+    {
+      "trader": "MonoWave",
+      "conditionId": "0xdb1947ed9c272d0847eb4713c6e55bec60045978ded957842687c29cef96d429",
+      "tokenId": "31563261955956193122822857380515611027311501577947051819935989165959486738579",
+      "marketTitle": "Will the highest temperature in Atlanta be between 62-63°F on December 2?",
+      "timestamp": 1796250121,
+      "usdSize": 6.99598,
+      "size": 7.01,
+      "price": 0.998,
+      "status": "not_currently_held"
+    },
+    {
+      "trader": "MonoWave",
+      "conditionId": "0xdb1947ed9c272d0847eb4713c6e55bec60045978ded957842687c29cef96d429",
+      "tokenId": "31563261955956193122822857380515611027311501577947051819935989165959486738579",
+      "marketTitle": "Will the highest temperature in Atlanta be between 62-63°F on December 2?",
+      "timestamp": 1796250119,
+      "usdSize": 5.09978,
+      "size": 5.11,
+      "price": 0.998,
+      "status": "not_currently_held"
+    },
+    {
+      "trader": "Greendog26",
+      "conditionId": "0x034ca4792852b0e2f259e122a7c49c0ef10000000000000000000000000000",
+      "tokenId": "1492354075473885507687442990578448271698135955382162959205919757287106281472",
+      "marketTitle": "Market details unavailable",
+      "timestamp": 1796250083,
+      "usdSize": 26.269147,
+      "size": 26.274661,
+      "price": 0.9998000355,
+      "status": "not_currently_held"
+    },
+    {
+      "trader": "valeron88",
+      "conditionId": "0x60a98dd92887d6c51ebe3b92255820bf6db3a463f547bef5d521b6999a62acbb",
+      "tokenId": "25081557438100671809831375199693665909320495105024194611309555811968332546030",
+      "marketTitle": "Market details unavailable",
+      "timestamp": 1796250073,
+      "usdSize": 176.81416,
+      "size": 177,
+      "price": 0.999,
+      "status": "not_currently_held"
+    },
+    {
+      "trader": "Turi1999",
+      "conditionId": "0x9a1bb02679b1144351527bec990edcc72cac7c21057722cbc1f2e59672777a6e",
+      "tokenId": "44480388509538632640537157976274663307142048304148249688819249766523138467684",
+      "marketTitle": "Market details unavailable",
+      "timestamp": 1796250056,
+      "usdSize": 1486.04941,
+      "size": 1487.85,
+      "price": 0.9988473636,
+      "status": "not_currently_held"
+    },
+    {
+      "trader": "Trader #457",
+      "conditionId": "0x22e861099b4deb2ab96ba9f90e2e3ebff851a2d73d27c2e6274ba61bd3e11530",
+      "tokenId": "92624713446447747631812906165110682058522781756802219537775720767151476235762",
+      "marketTitle": "Market details unavailable",
+      "timestamp": 1796250050,
+      "usdSize": 229.67699,
+      "size": 232.06,
+      "price": 0.9902154615,
+      "status": "not_currently_held"
+    },
+    {
+      "trader": "Trader #1674",
+      "conditionId": "0x1a07b8c7bd025a908791484b5cee1d154cbd09e58fd1ffef23aaf20893c42760",
+      "tokenId": "76992659010832516513582524040473802394502696686190724552480452791120135206624",
+      "marketTitle": "Market details unavailable",
+      "timestamp": 1796250047,
+      "usdSize": 143.04731,
+      "size": 154,
+      "price": 0.9320454545,
+      "status": "not_currently_held"
+    },
+    {
+      "trader": "jackodaniels",
+      "conditionId": "0x8156b340be04f4c0817ffe3094cd968310a71501b9e1ff45a6d3624822c41811",
+      "tokenId": "7905990127618031258386937361171607780336663897434932920631911774554012401124",
+      "marketTitle": "Market details unavailable",
+      "timestamp": 1796250046,
+      "usdSize": 1770.48913,
+      "size": 1772.35,
+      "price": 0.999,
+      "status": "not_currently_held"
+    },
+    {
+      "trader": "dlpalha",
+      "conditionId": "0x8156b340be04f4c0817ffe3094cd968310a71501b9e1ff45a6d3624822c41811",
+      "tokenId": "7905990127618031258386937361171607780336663897434932920631911774554012401124",
+      "marketTitle": "Market details unavailable",
+      "timestamp": 1796250038,
+      "usdSize": 86.43915,
+      "size": 86.53,
+      "price": 0.999,
+      "status": "not_currently_held"
+    },
+    {
+      "trader": "fomoboyxx",
+      "conditionId": "0x8156b340be04f4c0817ffe3094cd968310a71501b9e1ff45a6d3624822c41811",
+      "tokenId": "7905990127618031258386937361171607780336663897434932920631911774554012401124",
+      "marketTitle": "Market details unavailable",
+      "timestamp": 1796250037,
+      "usdSize": 1084.99961,
+      "size": 1086.14,
+      "price": 0.999,
+      "status": "not_currently_held"
+    },
+    {
+      "trader": "vinidc",
+      "conditionId": "0x8156b340be04f4c0817ffe3094cd968310a71501b9e1ff45a6d3624822c41811",
+      "tokenId": "7905990127618031258386937361171607780336663897434932920631911774554012401124",
+      "marketTitle": "Market details unavailable",
+      "timestamp": 1796250037,
+      "usdSize": 482.87859,
+      "size": 483.87,
+      "price": 0.999,
+      "status": "not_currently_held"
+    },
+    {
+      "trader": "zaeda",
+      "conditionId": "0x39d1be6fa740c55cb9f3d6b45edd0214a1d600f88078f44720ccc15dd2a01094",
+      "tokenId": "25016387162941901972425152870386660917773156675150119801403023855541067913965",
+      "marketTitle": "Fermín López: Anytime Goalscorer",
+      "timestamp": 1796250037,
+      "usdSize": 144.855,
+      "size": 145,
+      "price": 0.999,
+      "status": "sale_observed_still_holding"
+    },
+    {
+      "trader": "Trader #1674",
+      "conditionId": "0x034cd15678789d60ce231b7075370f51b60000000000000000000000000000",
+      "tokenId": "1492663718901942010830581042521256640117907956546299402351093500265703145472",
+      "marketTitle": "Market details unavailable",
+      "timestamp": 1796250020,
+      "usdSize": 564.444702,
+      "size": 624.595608,
+      "price": 0.907878001,
+      "status": "not_currently_held"
+    },
+    {
+      "trader": "Trader #1321",
+      "conditionId": "0x696df2f9492b89142e10aff7e05991e9d13b6251818abb8788d2763dcf9c299b",
+      "tokenId": "96230413313005350650014984352204788056976075020694847259591981305582776837691",
+      "marketTitle": "Market details unavailable",
+      "timestamp": 1796250007,
+      "usdSize": 413.32094,
+      "size": 507.2,
+      "price": 0.8302563091,
+      "status": "not_currently_held"
+    },
+    {
+      "trader": "fwwnder",
+      "conditionId": "0x0127b87f05adeb520195f16b6a2f830b4a000000000000000000000000000000",
+      "tokenId": "522493229948767244743767558914175883338678051447287823590862898160738500609",
+      "marketTitle": "Market details unavailable",
+      "timestamp": 1796249977,
+      "usdSize": 5.28671,
+      "size": 5.4,
+      "price": 0.98,
+      "status": "not_currently_held"
+    },
+    {
+      "trader": "messi6789",
+      "conditionId": "0x8156b340be04f4c0817ffe3094cd968310a71501b9e1ff45a6d3624822c41811",
+      "tokenId": "7905990127618031258386937361171607780336663897434932920631911774554012401124",
+      "marketTitle": "Market details unavailable",
+      "timestamp": 1796249974,
+      "usdSize": 30.57571,
+      "size": 30.9,
+      "price": 0.99,
+      "status": "not_currently_held"
+    },
+    {
+      "trader": "D4lle",
+      "conditionId": "0x74b7eb622c57d0482c261b92622e3cb2fdbb199ab608791a3f48786afef0db78",
+      "tokenId": "70868676253150745842226481237778852703112819814873309726026784761514428566846",
+      "marketTitle": "Market details unavailable",
+      "timestamp": 1796249972,
+      "usdSize": 1261.82376,
+      "size": 1263.15,
+      "price": 0.999,
+      "status": "not_currently_held"
+    },
+    {
+      "trader": "TronOG",
+      "conditionId": "0xa7ba4563954892f7bdfd3cca6338d99bb4094ced275b459f121d2b40c046f585",
+      "tokenId": "97544291047499305738780271996235356650826345502504793599135836265513317588351",
+      "marketTitle": "US x Iran Effective Ceasefire by December 31?",
+      "timestamp": 1796249963,
+      "usdSize": 0.09372,
+      "size": 0.33,
+      "price": 0.284,
+      "status": "sale_observed_still_holding"
+    },
+    {
+      "trader": "Hero-B",
+      "conditionId": "0x0127b87f05adeb520195f16b6a2f830b4a000000000000000000000000000000",
+      "tokenId": "522493229948767244743767558914175883338678051447287823590862898160738500609",
+      "marketTitle": "Market details unavailable",
+      "timestamp": 1796249959,
+      "usdSize": 225.76965,
+      "size": 249.22,
+      "price": 0.91,
+      "status": "not_currently_held"
+    },
+    {
+      "trader": "Tishkaw",
+      "conditionId": "0xb4a10382b886d5af156312dedfe7b11c73812f33d06041cbcea6143d06a06135",
+      "tokenId": "36842534050549118076126773898451879865784816190511967721967667970341731984316",
+      "marketTitle": "Market details unavailable",
+      "timestamp": 1796249930,
+      "usdSize": 130.10845,
+      "size": 588.23,
+      "price": 0.2300425004,
+      "status": "not_currently_held"
+    },
+    {
+      "trader": "Wezwez12",
+      "conditionId": "0x03248449bf21963226dccb96a71c923a650000000000000000000000000000",
+      "tokenId": "1421458058804168534208571090118459103498641432089068967765646381408713703424",
+      "marketTitle": "Market details unavailable",
+      "timestamp": 1796249923,
+      "usdSize": 96.020115,
+      "size": 107.277027,
+      "price": 0.8995835147,
+      "status": "not_currently_held"
+    },
+    {
+      "trader": "wgrigg",
+      "conditionId": "0x03c415772b491b5e99aa4676b6aaff734e0000000000000000000000000000",
+      "tokenId": "1703388719911801467545657856100091302699328437517010117170944233768266760192",
+      "marketTitle": "Market details unavailable",
+      "timestamp": 1796249921,
+      "usdSize": 3454.331685,
+      "size": 3455.057236,
+      "price": 0.9998000001,
+      "status": "not_currently_held"
+    },
+    {
+      "trader": "BipBop",
+      "conditionId": "0x85026f4e9f75be236ed498d571d81a1c60dd58f7078e36c6b4cb7246a459372c",
+      "tokenId": "111144319079575663927931392603821533871547266052628602764573054640880291241390",
+      "marketTitle": "Will Salesforce say \"Fabric\" during earnings call?",
+      "timestamp": 1796249911,
+      "usdSize": 3.5937,
+      "size": 3.63,
+      "price": 0.99,
+      "status": "not_currently_held"
+    },
+    {
+      "trader": "BipBop",
+      "conditionId": "0x85026f4e9f75be236ed498d571d81a1c60dd58f7078e36c6b4cb7246a459372c",
+      "tokenId": "111144319079575663927931392603821533871547266052628602764573054640880291241390",
+      "marketTitle": "Will Salesforce say \"Fabric\" during earnings call?",
+      "timestamp": 1796249909,
+      "usdSize": 19.9881,
+      "size": 20.19,
+      "price": 0.99,
+      "status": "not_currently_held"
+    },
+    {
+      "trader": "Tellnet",
+      "conditionId": "0x03b3d7433a910c46af91d00df9197a5b90c5d0ea2f1bd533e2a5b094e3baaf34",
+      "tokenId": "71351919900465244249481906162297670241574943062691478417908509969697254895037",
+      "marketTitle": "Will the Republican Party candidate win the 2026 Mississippi Senate election by 10%-15%?",
+      "timestamp": 1796249873,
+      "usdSize": 7.74225,
+      "size": 7.75,
+      "price": 0.999,
+      "status": "not_currently_held"
+    },
+    {
+      "trader": "Tomyumtummy",
+      "conditionId": "0x0127b87f05adeb520195f16b6a2f830b4a000000000000000000000000000000",
+      "tokenId": "522493229948767244743767558914175883338678051447287823590862898160738500608",
+      "marketTitle": "Market details unavailable",
+      "timestamp": 1796249870,
+      "usdSize": 60.02028,
+      "size": 329.23,
+      "price": 0.19,
+      "status": "not_currently_held"
+    },
+    {
+      "trader": "Tellnet",
+      "conditionId": "0x03b3d7433a910c46af91d00df9197a5b90c5d0ea2f1bd533e2a5b094e3baaf34",
+      "tokenId": "71351919900465244249481906162297670241574943062691478417908509969697254895037",
+      "marketTitle": "Will the Republican Party candidate win the 2026 Mississippi Senate election by 10%-15%?",
+      "timestamp": 1796249858,
+      "usdSize": 4.995,
+      "size": 5,
+      "price": 0.999,
+      "status": "not_currently_held"
+    },
+    {
+      "trader": "Tellnet",
+      "conditionId": "0x9df148ff23fb8003cb3a6c43b3625e3e1661d932dd9c94dbd30fd69597afbff0",
+      "tokenId": "2919711812357420452559506066749149592586005339521105222891558175985117303609",
+      "marketTitle": "Will the Republican Party candidate win the 2026 Mississippi Senate election by 15%-20%?",
+      "timestamp": 1796249848,
+      "usdSize": 12.95703,
+      "size": 12.97,
+      "price": 0.999,
+      "status": "not_currently_held"
+    },
+    {
+      "trader": "nonkenny90",
+      "conditionId": "0x5db999fad322cea2914535aae5517060c3f80ad6d8c0231cde2124a434d16846",
+      "tokenId": "1910830010387565971650098373488592514702818137344973088263643820608151819241",
+      "marketTitle": "Will the U.S. invade Iran before 2027?",
+      "timestamp": 1796249839,
+      "usdSize": 23.22232,
+      "size": 23.99,
+      "price": 0.968,
+      "status": "sale_observed_still_holding"
+    },
+    {
+      "trader": "abellll",
+      "conditionId": "0x1a07b8c7bd025a908791484b5cee1d154cbd09e58fd1ffef23aaf20893c42760",
+      "tokenId": "76992659010832516513582524040473802394502696686190724552480452791120135206624",
+      "marketTitle": "Market details unavailable",
+      "timestamp": 1796249828,
+      "usdSize": 1272.77724,
+      "size": 1280.46,
+      "price": 0.994,
+      "status": "not_currently_held"
+    },
+    {
+      "trader": "abellll",
+      "conditionId": "0x1a07b8c7bd025a908791484b5cee1d154cbd09e58fd1ffef23aaf20893c42760",
+      "tokenId": "76992659010832516513582524040473802394502696686190724552480452791120135206624",
+      "marketTitle": "Market details unavailable",
+      "timestamp": 1796249828,
+      "usdSize": 5,
+      "size": 5.030182,
+      "price": 0.9939998195,
+      "status": "not_currently_held"
+    },
+    {
+      "trader": "Trader #2566",
+      "conditionId": "0x4f385952598d24496450d7ef0365437d7661210f632c9b8bd5121bfa6953b13c",
+      "tokenId": "98466596222252605717186940424732196776573293655723473902907156174232420142480",
+      "marketTitle": "Will the lowest temperature in Milan be -4°C on December 2?",
+      "timestamp": 1796249824,
+      "usdSize": 12.3453,
+      "size": 12.47,
+      "price": 0.99,
+      "status": "not_currently_held"
+    },
+    {
+      "trader": "cdd8902",
+      "conditionId": "0x4f385952598d24496450d7ef0365437d7661210f632c9b8bd5121bfa6953b13c",
+      "tokenId": "98466596222252605717186940424732196776573293655723473902907156174232420142480",
+      "marketTitle": "Will the lowest temperature in Milan be -4°C on December 2?",
+      "timestamp": 1796249824,
+      "usdSize": 2.2671,
+      "size": 2.29,
+      "price": 0.99,
+      "status": "not_currently_held"
+    },
+    {
+      "trader": "letmeseewhatspringislike",
+      "conditionId": "0x0127b87f05adeb520195f16b6a2f830b4a000000000000000000000000000000",
+      "tokenId": "522493229948767244743767558914175883338678051447287823590862898160738500609",
+      "marketTitle": "Market details unavailable",
+      "timestamp": 1796249813,
+      "usdSize": 54.05799,
+      "size": 169.49,
+      "price": 0.33,
+      "status": "not_currently_held"
+    },
+    {
+      "trader": "ivanplay",
+      "conditionId": "0x5aadf43217a9ab0ace72c613892464919ff8631c02436776c65fe5380a5c2747",
+      "tokenId": "108268810691915343846941851714274953726669256429074023715437663386380000585124",
+      "marketTitle": "Market details unavailable",
+      "timestamp": 1796249780,
+      "usdSize": 1659.78548,
+      "size": 1661.53,
+      "price": 0.999,
+      "status": "not_currently_held"
+    },
+    {
+      "trader": "0x0dD9",
+      "conditionId": "0x83b43ec06e9566d0c8ccc8ff4c3de1dbb225a5495d68db2ab5da0d542c873f12",
+      "tokenId": "54246164114862133976447646207545261179292315436750696040289597077103935309192",
+      "marketTitle": "US x Iran effective ceasefire continues through December 3, 2026?",
+      "timestamp": 1796249759,
+      "usdSize": 1,
+      "size": 1.212122,
+      "price": 0.8249994638,
+      "status": "not_currently_held"
+    },
+    {
+      "trader": "runechiters",
+      "conditionId": "0xb598dfa814345579ff96e04c4d2b08605867d9740e18f91073960f3004261d4d",
+      "tokenId": "107611718827122648054453932630630837300321715041050162540262769353155932472932",
+      "marketTitle": "Marco Rubio out as Secretary of State by March 31, 2027?",
+      "timestamp": 1796249747,
+      "usdSize": 166,
+      "size": 200,
+      "price": 0.83,
+      "status": "not_currently_held"
+    },
+    {
+      "trader": "Trader #457",
+      "conditionId": "0x01e0d13e4244f0bee69d3b92996bd98139000000000000000000000000000000",
+      "tokenId": "849530734575768760405054131258519228523121788620330874494514700628053196800",
+      "marketTitle": "Market details unavailable",
+      "timestamp": 1796249726,
+      "usdSize": 156.69531,
+      "size": 156.86,
+      "price": 0.999,
+      "status": "not_currently_held"
+    },
+    {
+      "trader": "jv6000",
+      "conditionId": "0x8715e08c49db26dfdaa915c5bf9919e53c57d9ec5b20729f2b70514df3fbef1c",
+      "tokenId": "114802316518415579416464234749380818618474758480710224519857047611528293223832",
+      "marketTitle": "Will the average Ornn H100 rental price in December 2026 be above $3.20?",
+      "timestamp": 1796249725,
+      "usdSize": 2.874,
+      "size": 9.58,
+      "price": 0.3,
+      "status": "sale_observed_still_holding"
+    },
+    {
+      "trader": "cleaningLady",
+      "conditionId": "0x79d6959576aa8e67f7fe052ef6d50bae5a130fe87bb866d8b941429f69941924",
+      "tokenId": "61118042107305537391074614169664607889021257306842067067554371059991014023981",
+      "marketTitle": "Will the highest temperature in Buenos Aires be 25°C on December 2?",
+      "timestamp": 1796249714,
+      "usdSize": 51.39804,
+      "size": 51.45,
+      "price": 0.999,
+      "status": "not_currently_held"
+    },
+    {
+      "trader": "cleaningLady",
+      "conditionId": "0x80b96309ca41c8e2ea6359c188d25ee66049fd1c1a05bafdf2cc75fdf3e05748",
+      "tokenId": "29702673199675702087271276219864750144724770554237061001735924820281745571925",
+      "marketTitle": "Will the highest temperature in Buenos Aires be 26°C on December 2?",
+      "timestamp": 1796249710,
+      "usdSize": 249.74751,
+      "size": 250,
+      "price": 0.999,
+      "status": "sale_observed_still_holding"
+    },
+    {
+      "trader": "cleaningLady",
+      "conditionId": "0x02ae659de6b584142bcd052484626e9828000b00000000000000000000000600",
+      "tokenId": "1212758419827122647111929122276758633899508176436081397851603101305928680961",
+      "marketTitle": "Will the highest temperature in Moscow be -6°C on December 3?",
+      "timestamp": 1796249707,
+      "usdSize": 29.96971,
+      "size": 30,
+      "price": 0.999,
+      "status": "not_currently_held"
+    },
+    {
+      "trader": "0x0dD9",
+      "conditionId": "0x83b43ec06e9566d0c8ccc8ff4c3de1dbb225a5495d68db2ab5da0d542c873f12",
+      "tokenId": "54246164114862133976447646207545261179292315436750696040289597077103935309192",
+      "marketTitle": "US x Iran effective ceasefire continues through December 3, 2026?",
+      "timestamp": 1796249629,
+      "usdSize": 69.92111,
+      "size": 84.752861,
+      "price": 0.8249999962,
+      "status": "not_currently_held"
+    },
+    {
+      "trader": "0x0dD9",
+      "conditionId": "0x83b43ec06e9566d0c8ccc8ff4c3de1dbb225a5495d68db2ab5da0d542c873f12",
+      "tokenId": "54246164114862133976447646207545261179292315436750696040289597077103935309192",
+      "marketTitle": "US x Iran effective ceasefire continues through December 3, 2026?",
+      "timestamp": 1796249629,
+      "usdSize": 39.774,
+      "size": 48.21091,
+      "price": 0.8249999844,
+      "status": "not_currently_held"
+    },
+    {
+      "trader": "Itaioso",
+      "conditionId": "0x03e5c02dcf4edcb2b6ba2c92227ae1798b0000000000000000000000000000",
+      "tokenId": "1762872893912319349053931833957336966926446629421383982963346032409786187776",
+      "marketTitle": "Market details unavailable",
+      "timestamp": 1796249614,
+      "usdSize": 161.204069,
+      "size": 161.237926,
+      "price": 0.9998000036,
+      "status": "not_currently_held"
+    },
+    {
+      "trader": "Trader #2566",
+      "conditionId": "0x2806d1d5bdc78ab1f0e7a3c76e9c0c3aa5db052fa9fc4e0b25d78c264781d381",
+      "tokenId": "41053840973762764379848618881337220676425565332924795805363243521137078066488",
+      "marketTitle": "Will the highest temperature in Los Angeles be between 68-69°F on December 2?",
+      "timestamp": 1796249609,
+      "usdSize": 24.3441,
+      "size": 24.59,
+      "price": 0.99,
+      "status": "not_currently_held"
+    },
+    {
+      "trader": "ceoofeth",
+      "conditionId": "0xe0841435a30f18a24da7a573df2e61a9a2714519db6e207da32f559d6e085ffe",
+      "tokenId": "26376890704148932518207815803083717807465086987438144643754802447882643513546",
+      "marketTitle": "Market details unavailable",
+      "timestamp": 1796249606,
+      "usdSize": 111.52279,
+      "size": 111.64,
+      "price": 0.999,
+      "status": "not_currently_held"
+    },
+    {
+      "trader": "Kidzo",
+      "conditionId": "0x01e0d13e4244f0bee69d3b92996bd98139000000000000000000000000000000",
+      "tokenId": "849530734575768760405054131258519228523121788620330874494514700628053196800",
+      "marketTitle": "Market details unavailable",
+      "timestamp": 1796249597,
+      "usdSize": 178.46157,
+      "size": 186.27,
+      "price": 0.96,
+      "status": "not_currently_held"
+    },
+    {
+      "trader": "conormurphy",
+      "conditionId": "0x950bc8387bc56bbbf67c7d1b7fad9a5dabdacf60836c7c6ee0e6403befd5d063",
+      "tokenId": "114815627716370516195311913350678390127654606408327246137037577667160836634940",
+      "marketTitle": "Dota 2: Aurora vs PlayTime - Game 2 Winner",
+      "timestamp": 1796249569,
+      "usdSize": 19.989,
+      "size": 20.01,
+      "price": 0.999,
+      "status": "not_currently_held"
+    },
+    {
+      "trader": "drochka",
+      "conditionId": "0xeb9a89e60ea8577265e967ff9b2c34143b3e99ac5a9f7b8fc603317e9af4bc7f",
+      "tokenId": "83394000734260144909384321068210252463014110688506690790095094215992309651000",
+      "marketTitle": "Will Russia target Kyiv on November 30, 2026?",
+      "timestamp": 1796249561,
+      "usdSize": 198.7722,
+      "size": 200.78,
+      "price": 0.99,
+      "status": "not_currently_held"
+    },
+    {
+      "trader": "Lilymei",
+      "conditionId": "0x01e0d13e4244f0bee69d3b92996bd98139000000000000000000000000000000",
+      "tokenId": "849530734575768760405054131258519228523121788620330874494514700628053196800",
+      "marketTitle": "Market details unavailable",
+      "timestamp": 1796249554,
+      "usdSize": 34.29778,
+      "size": 39.21,
+      "price": 0.88,
+      "status": "not_currently_held"
+    },
+    {
+      "trader": "zghtew",
+      "conditionId": "0xa1a89b6403826f23dfd09b0a78f969d0e066c9abe65f514d5a2d4d5b71c1abff",
+      "tokenId": "84588908000744441695000317898762025827045417714195153045770913268774298515917",
+      "marketTitle": "Market details unavailable",
+      "timestamp": 1796249540,
+      "usdSize": 106.98756,
+      "size": 107.1,
+      "price": 0.999,
+      "status": "not_currently_held"
+    },
+    {
+      "trader": "letmeseewhatspringislike",
+      "conditionId": "0x01e0d13e4244f0bee69d3b92996bd98139000000000000000000000000000000",
+      "tokenId": "849530734575768760405054131258519228523121788620330874494514700628053196800",
+      "marketTitle": "Market details unavailable",
+      "timestamp": 1796249528,
+      "usdSize": 182.33986,
+      "size": 227.27,
+      "price": 0.81,
+      "status": "not_currently_held"
+    },
+    {
+      "trader": "greendesk002",
+      "conditionId": "0x98a03fa594211fc79c2cb0d9218e134eb0db7a89ac59dbe75fcfe588de9b934c",
+      "tokenId": "96177660625972176769582301807654933121997273970963735969868723158458872732183",
+      "marketTitle": "Navy Midshipmen vs. NJIT Highlanders",
+      "timestamp": 1796249527,
+      "usdSize": 5,
+      "size": 10.638298,
+      "price": 0.4699999944,
+      "status": "sale_observed_still_holding"
+    },
+    {
+      "trader": "Hero-B",
+      "conditionId": "0x01e0d13e4244f0bee69d3b92996bd98139000000000000000000000000000000",
+      "tokenId": "849530734575768760405054131258519228523121788620330874494514700628053196800",
+      "marketTitle": "Market details unavailable",
+      "timestamp": 1796249527,
+      "usdSize": 406.38312,
+      "size": 513.11,
+      "price": 0.8,
+      "status": "not_currently_held"
+    },
+    {
+      "trader": "0xc127",
+      "conditionId": "0xe00d6644c0e3868f1a29ce2199565c8f7e6233114d976f017bd37b807e80982c",
+      "tokenId": "31271126092777985818073047879961030144823221276452951525284602187925980115903",
+      "marketTitle": "Market details unavailable",
+      "timestamp": 1796249500,
+      "usdSize": 262.2144,
+      "size": 262.49,
+      "price": 0.999,
+      "status": "not_currently_held"
+    },
+    {
+      "trader": "tiltedinv",
+      "conditionId": "0xe00d6644c0e3868f1a29ce2199565c8f7e6233114d976f017bd37b807e80982c",
+      "tokenId": "31271126092777985818073047879961030144823221276452951525284602187925980115903",
+      "marketTitle": "Market details unavailable",
+      "timestamp": 1796249483,
+      "usdSize": 998.95005,
+      "size": 1000,
+      "price": 0.999,
+      "status": "not_currently_held"
+    },
+    {
+      "trader": "Renoracer",
+      "conditionId": "0xe00d6644c0e3868f1a29ce2199565c8f7e6233114d976f017bd37b807e80982c",
+      "tokenId": "31271126092777985818073047879961030144823221276452951525284602187925980115903",
+      "marketTitle": "Market details unavailable",
+      "timestamp": 1796249479,
+      "usdSize": 420.60792,
+      "size": 421.05,
+      "price": 0.999,
+      "status": "not_currently_held"
+    },
+    {
+      "trader": "runechiters",
+      "conditionId": "0xf56a109b9e4db6e1394a1479ee6a4aca989eff2a3ca7f4125cfd84ec7b622696",
+      "tokenId": "67001546415902637965650162505930309006671270375017451699411951061286582000620",
+      "marketTitle": "US x Iran Effective Ceasefire by November 30?",
+      "timestamp": 1796249474,
+      "usdSize": 5.54553,
+      "size": 10.81,
+      "price": 0.513,
+      "status": "not_currently_held"
+    },
+    {
+      "trader": "greendesk002",
+      "conditionId": "0x98a03fa594211fc79c2cb0d9218e134eb0db7a89ac59dbe75fcfe588de9b934c",
+      "tokenId": "96177660625972176769582301807654933121997273970963735969868723158458872732183",
+      "marketTitle": "Navy Midshipmen vs. NJIT Highlanders",
+      "timestamp": 1796249473,
+      "usdSize": 2.81,
+      "size": 5.978724,
+      "price": 0.4699999532,
+      "status": "sale_observed_still_holding"
+    },
+    {
+      "trader": "ownage1903",
+      "conditionId": "0x74b7eb622c57d0482c261b92622e3cb2fdbb199ab608791a3f48786afef0db78",
+      "tokenId": "70868676253150745842226481237778852703112819814873309726026784761514428566846",
+      "marketTitle": "Market details unavailable",
+      "timestamp": 1796249468,
+      "usdSize": 377.44329,
+      "size": 377.84,
+      "price": 0.999,
+      "status": "not_currently_held"
+    },
+    {
+      "trader": "greendesk002",
+      "conditionId": "0x04d5b320e40781552714b1e8fe62ba60e9da60c6a60d9c0a8aca97fdb1a8de20",
+      "tokenId": "10285457282520024956348968523351336760384424245046446842017240007583474030511",
+      "marketTitle": "Chisinau 2: Kilian Feldbausch vs Lorenzo Rottoli",
+      "timestamp": 1796249464,
+      "usdSize": 1.0673,
+      "size": 8.21,
+      "price": 0.13,
+      "status": "not_currently_held"
+    }
+  ],
+  "exitAlertCount": 200,
   "combos": {
     "validation": {
       "passed": true,
