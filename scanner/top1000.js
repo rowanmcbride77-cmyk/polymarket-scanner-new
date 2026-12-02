@@ -102,3 +102,6 @@ if (process.argv[1] && import.meta.url === pathToFileURL(resolve(process.argv[1]
     process.exitCode = 1;
   });
 }
+
+// Backward-compatible export name used by the leaderboard tests.
+export const fetchTop5000 = fetchTop20000;
