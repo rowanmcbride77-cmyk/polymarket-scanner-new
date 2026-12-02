@@ -63,9 +63,9 @@ async function loadConsensus(){
 async function start(){
  try{
   const status=await json("./data/qualification-status.json");
-  const validQualification=q=>q?.minimumWinRate===0.9&&q?.minimumResolvedMarkets===5&&q?.lookbackDays===60&&q?.earlyExitsCounted===false;
+  const validQualification=q=>q?.minimumWinRate===0.9&&q?.minimumResolvedMarkets===5&&q?.lookbackDays===60&&q?.earlyExitsCounted===true;
   if(status.schemaVersion!==1||status.state!=="success"||status.validation?.passed!==true||status.validation?.complete!==true||
-     status.earlyExitsIncluded!==false||!validQualification(status.qualification)||!Number.isFinite(Date.parse(status.completedAt||""))) {
+     status.earlyExitsIncluded!==true||!validQualification(status.qualification)||!Number.isFinite(Date.parse(status.completedAt||""))) {
    throw new Error("The latest scan is still running or has not passed validation. The previous results are hidden until a complete scan is published.");
   }
   const [week,month]=await Promise.all([json("./data/qualified-week.json"),json("./data/qualified-month.json")]);
@@ -89,7 +89,7 @@ async function start(){
    ? checked.toLocaleString()+" of "+total.toLocaleString()+" discovered wallets checked so far."
    : "The full discovered wallet list was checked.";
   const failed=Number(status.failedWalletAudits||0);
-  set("#status-detail","Showing traders with at least 90% wins across 5 or more resolved markets in the last 60 days. Early exits are excluded from wins, losses, and the resolved-market count. "+coverage+(failed?" "+failed+" wallet histories could not be fully checked and were excluded.":""));
+  set("#status-detail","Showing traders with at least 90% wins across 5 or more resolved markets in the last 60 days. Early exits are included in realized performance calculations. "+coverage+(failed?" "+failed+" wallet histories could not be fully checked and were excluded.":""));
   set("#last-scan",new Date(status.completedAt||status.generatedAt).toLocaleString());
  }catch(error){
   const panel=$(".status");if(panel)panel.classList.remove("status-success");
