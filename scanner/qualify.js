@@ -306,7 +306,7 @@ export async function runQualification({
         };
         await writeJsonAtomic(checkpointPath, saved);
         await writeJsonAtomic("site/data/qualification-status.json", {
-          schemaVersion: 1, generatedAt: new Date(effectiveNowSeconds * 1000).toISOString(),
+          schemaVersion: 1, generatedAt: new Date(effectiveNowSeconds * 1000).toISOString(), auditUniverseGeneratedAt: discovery.generatedAt,
           completedAt: null, validation: { passed: false, complete: false },
           state: "in_progress", discoveredWallets: candidates.length,
        sourceCandidateCount: discovery.candidates.length,
@@ -328,7 +328,7 @@ export async function runQualification({
     !resultsByWallet.has(candidate.wallet.toLowerCase()));
   const runCandidates = pendingCandidates.slice(0, runWalletLimit);
   await writeJsonAtomic("site/data/qualification-status.json", {
-    schemaVersion: 1, generatedAt: new Date(effectiveNowSeconds * 1000).toISOString(),
+    schemaVersion: 1, generatedAt: new Date(effectiveNowSeconds * 1000).toISOString(), auditUniverseGeneratedAt: discovery.generatedAt,
     completedAt: null, validation: { passed: false, complete: false },
     state: "in_progress", discoveredWallets: candidates.length,
        sourceCandidateCount: discovery.candidates.length,
@@ -380,7 +380,7 @@ export async function runQualification({
       };
       await writeJsonAtomic(checkpointPath, saved);
       await writeJsonAtomic("site/data/qualification-status.json", {
-        schemaVersion: 1, generatedAt: new Date(effectiveNowSeconds * 1000).toISOString(),
+        schemaVersion: 1, generatedAt: new Date(effectiveNowSeconds * 1000).toISOString(), auditUniverseGeneratedAt: discovery.generatedAt,
         completedAt: null, validation: { passed: false, complete: false },
         state: "in_progress", discoveredWallets: candidates.length,
        sourceCandidateCount: discovery.candidates.length,
@@ -405,7 +405,7 @@ export async function runQualification({
   const generatedAt = new Date(effectiveNowSeconds * 1000).toISOString();
   if (batch.completed < candidates.length) {
     const status = {
-      schemaVersion: 1, generatedAt, completedAt: new Date().toISOString(),
+      schemaVersion: 1, generatedAt, auditUniverseGeneratedAt: discovery.generatedAt, completedAt: new Date().toISOString(),
       validation: { passed: false, complete: false, allAuditsComplete: false },
       state: "partial", discoveredWallets: candidates.length,
        sourceCandidateCount: discovery.candidates.length,
@@ -468,7 +468,7 @@ export async function runQualification({
     };
     const path = await writeJsonAtomic("data/qualification-incomplete.json", incomplete);
     await writeJsonAtomic("site/data/qualification-status.json", {
-      schemaVersion: 1, generatedAt, completedAt: new Date().toISOString(),
+      schemaVersion: 1, generatedAt, auditUniverseGeneratedAt: discovery.generatedAt, completedAt: new Date().toISOString(),
       validation: { passed: false, complete: false, allAuditsComplete: false },
       state: "incomplete", discoveredWallets: candidates.length,
        sourceCandidateCount: discovery.candidates.length,
@@ -558,7 +558,7 @@ export async function runQualification({
     count: boards.monthly.length, traders: boards.monthly,
   });
   await writeJsonAtomic("site/data/qualification-status.json", {
-    schemaVersion: 1, generatedAt, completedAt: new Date().toISOString(),
+    schemaVersion: 1, generatedAt, auditUniverseGeneratedAt: discovery.generatedAt, completedAt: new Date().toISOString(),
     validation: { passed: true, complete: batch.complete, allAuditsComplete: batch.allAuditsComplete },
     state: "success",
     discoveredWallets: candidates.length,
