@@ -47,14 +47,14 @@ jobs:
           const ready = status.state === "success" && status.validation?.passed === true &&
             status.validation?.complete === true && status.auditUniverseComplete === true &&
             status.sourceCandidateCount === status.discoveredWallets &&
-            status.auditedWallets === status.discoveredWallets && status.discoveredWallets === 1000 && status.earlyExitsIncluded === false;
+            status.auditedWallets === status.discoveredWallets && status.discoveredWallets === 5000 && status.earlyExitsIncluded === false;
           console.log("ready=" + ready);
           NODE
           if grep -q "ready=true" <<< "$(node --input-type=module -e 'import {readFileSync} from "node:fs";const s=JSON.parse(readFileSync("site/data/qualification-status.json","utf8"));console.log("ready="+(s.state==="success"&&s.validation?.passed===true&&s.validation?.complete===true&&s.auditUniverseComplete===true&&s.sourceCandidateCount===s.discoveredWallets&&s.auditedWallets===s.discoveredWallets&&s.discoveredWallets===1000&&s.earlyExitsIncluded===false))')"; then
             echo "ready=true" >> "$GITHUB_OUTPUT"
           else
             echo "ready=false" >> "$GITHUB_OUTPUT"
-            echo "Skipping consensus: the full Top 1,000 candidate audit pass is not ready yet."
+            echo "Skipping consensus: the full 5,000-wallet candidate audit pass is not ready yet."
           fi
       - name: Check scanner and dashboard syntax
         if: steps.gate.outputs.ready == 'true'
@@ -72,7 +72,7 @@ jobs:
           const week = read("site/data/qualified-week.json");
           const month = read("site/data/qualified-month.json");
           const rules = (q) => q?.minimumWinRate === 0.9 &&
-            q?.minimumResolvedMarkets === 10 &&
+            q?.minimumResolvedMarkets === 5 &&
             q?.lookbackDays === 60 &&
             q?.earlyExitsCounted === false &&
             q?.settlementIntegrityRequired === true;
@@ -82,7 +82,7 @@ jobs:
               status.sourceCandidateCount !== status.discoveredWallets ||
               status.auditedWallets !== status.discoveredWallets ||
               status.earlyExitsIncluded !== false || !rules(status.qualification)) {
-            throw new Error("A complete 60-day settlement-qualified Top 1,000 audit is required before consensus.");
+            throw new Error("A complete 60-day settlement-qualified 5,000-wallet audit is required before consensus.");
           }
           for (const [period, board] of [["week", week], ["month", month]]) {
             if (board.period !== period || board.generatedAt !== status.generatedAt ||
@@ -94,7 +94,7 @@ jobs:
             for (const row of board.traders) {
               if (!/^0x[a-f0-9]{40}$/i.test(row.wallet ?? "") ||
                   !Number.isFinite(row.winRate) || row.winRate < 0.9 ||
-                  !Number.isInteger(row.resolvedMarkets) || row.resolvedMarkets < 10 ||
+                  !Number.isInteger(row.resolvedMarkets) || row.resolvedMarkets < 5 ||
                   !Number.isInteger(row.wins) || !Number.isInteger(row.losses) ||
                   row.wins + row.losses !== row.resolvedMarkets || row.earlyExitsCounted !== 0 ||
                   Math.abs(row.winRate - row.wins / row.resolvedMarkets) > 1e-9) {
@@ -102,7 +102,7 @@ jobs:
               }
             }
           }
-          console.log("Fresh weekly/monthly boards validated from the Top 1,000 audit universe; early exits are excluded.");
+          console.log("Fresh weekly/monthly boards validated from the 5,000-wallet audit universe; early exits are excluded.");
           NODE
       - name: Scan recent activity and current holdings for same-side consensus
         if: steps.gate.outputs.ready == 'true'
