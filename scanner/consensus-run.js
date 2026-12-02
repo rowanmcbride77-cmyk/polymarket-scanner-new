@@ -60,6 +60,39 @@ export function validateQualifiedBoard(board, period, generatedAt) {
   return board.traders;
 }
 
+export function qualifiedWalletsFromQualification(qualification, generatedAt, expectedCount) {
+  if (qualification?.schemaVersion !== 1 ||
+      qualification.generatedAt !== generatedAt ||
+      qualification.validation?.passed !== true ||
+      qualification.validation?.allWalletAuditsComplete !== true ||
+      qualification.auditUniverse?.complete !== true ||
+      !validQualificationRules(qualification.qualification) ||
+      !Array.isArray(qualification.qualifiedWallets) ||
+      qualification.qualifiedWallets.length !== expectedCount) {
+    throw new Error("The complete settlement qualification record is missing or stale");
+  }
+  const seen = new Set();
+  return qualification.qualifiedWallets.map((row, index) => {
+    const wallet = String(row?.wallet ?? "").toLowerCase();
+    const summary = row?.summary;
+    if (!/^0x[a-f0-9]{40}$/.test(wallet) || seen.has(wallet) ||
+        !summary || !Number.isFinite(summary.winRate) || summary.winRate < 0.9 ||
+        !Number.isInteger(summary.resolvedMarkets) || summary.resolvedMarkets < 5 ||
+        !Number.isInteger(summary.wins) || !Number.isInteger(summary.losses) ||
+        summary.wins + summary.losses !== summary.resolvedMarkets ||
+        Math.abs(summary.winRate - summary.wins / summary.resolvedMarkets) > 1e-9) {
+      throw new Error("The complete qualification record contains an invalid trader at row " + (index + 1));
+    }
+    seen.add(wallet);
+    return {
+      wallet,
+      username: row.username ?? null,
+      winRate: summary.winRate,
+      resolvedMarkets: summary.resolvedMarkets,
+    };
+  });
+}
+
 export function qualifiedWalletsFromBoards(week, month) {
   const byWallet = new Map();
   for (const row of [...week.traders, ...month.traders]) {
@@ -74,10 +107,11 @@ export function qualifiedWalletsFromBoards(week, month) {
 }
 
 export async function runConsensus({ nowSeconds = Math.floor(Date.now() / 1000), concurrency = Number(process.env.SCANNER_CONCURRENCY ?? 16) } = {}) {
-  const [status, week, month] = await Promise.all([
+  const [status, week, month, qualification] = await Promise.all([
     readFile(resolve("site/data/qualification-status.json"), "utf8").then(JSON.parse),
     readFile(resolve("site/data/qualified-week.json"), "utf8").then(JSON.parse),
     readFile(resolve("site/data/qualified-month.json"), "utf8").then(JSON.parse),
+    readFile(resolve("site/data/qualification.json"), "utf8").then(JSON.parse),
   ]);
   if (status.schemaVersion !== 1 || status.state !== "success" ||
       status.validation?.passed !== true || status.validation?.complete !== true ||
@@ -89,12 +123,13 @@ export async function runConsensus({ nowSeconds = Math.floor(Date.now() / 1000),
       week.validation?.passed !== true || week.validation?.complete !== true ||
       !validQualificationRules(week.qualification) ||
       month.validation?.passed !== true || month.validation?.complete !== true ||
-      !validQualificationRules(month.qualification)) {
+      !validQualificationRules(month.qualification) ||
+      qualification.generatedAt !== status.generatedAt) {
     throw new Error("Fresh validated 90% settlement-qualified trader boards are required before consensus scanning");
   }
   validateQualifiedBoard(week, "week", status.generatedAt);
   validateQualifiedBoard(month, "month", status.generatedAt);
-  const wallets = qualifiedWalletsFromBoards(week, month);
+  const wallets = qualifiedWalletsFromQualification(qualification, status.generatedAt, status.qualifiedWallets);
   const windowMinutes = 60;
   const startSeconds = nowSeconds - windowMinutes * 60;
   process.stdout.write(`Live copy-signal scan: ${wallets.length} 90%+ qualified traders; checking current holdings and the last ${windowMinutes} minutes of buys and sells.\n`);
