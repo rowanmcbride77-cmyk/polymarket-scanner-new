@@ -73,7 +73,7 @@ async function loadConsensus(){
  try{
   const [status,data]=await Promise.all([json("./data/consensus-status.json"),json("./data/consensus.json")]);
   const valid=status.state==="success"&&status.validation?.passed===true&&data.validation?.passed===true&&data.validation?.complete===true&&
-   data.generatedAt===status.generatedAt&&Array.isArray(data.signals)&&data.signalCount===data.signals.length&&
+   data.generatedAt===status.generatedAt&&data.thresholds?.valueBasis==="current_marked_position_value"&&Array.isArray(data.signals)&&data.signalCount===data.signals.length&&
    data.walletsChecked===data.qualifiedWalletsConsidered&&Number.isFinite(Date.parse(status.completedAt||""));
   if(!valid)throw new Error("Waiting for a complete, verified consensus scan. Previous signals are hidden.");
   renderConsensus(data);
