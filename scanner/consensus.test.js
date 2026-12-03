@@ -19,7 +19,7 @@ function audit(wallet, tokenId="yes-token", usdSize=12, qualified=true) {
       conditionId:condition, tokenId, timestamp:now-120,
       usdSize, size:20, price:.6,
     }],
-    currentPositions:[{conditionId:condition,tokenId,currentSize:20}],
+    currentPositions:[{conditionId:condition,tokenId,currentSize:20,currentValue:usdSize}],
   };
 }
 
@@ -143,7 +143,7 @@ test("nets same-token sells against recent buys before counting consensus", () =
   const results = Array.from({length:2},(_,i)=>({
     ...audit(`wallet-${i}`,"yes-token",30),
     recentSells:[{conditionId:condition,tokenId:"yes-token",timestamp:now-60,size:10,usdSize:8}],
-    currentPositions:[{conditionId:condition,tokenId:"yes-token",currentSize:10}],
+    currentPositions:[{conditionId:condition,tokenId:"yes-token",currentSize:10,currentValue:30}],
   }));
   const result = buildConsensusSignals({complete:true,results},new Map([[condition,market()]]),{nowSeconds:now});
   assert.equal(result.signals.length,1);
@@ -165,7 +165,7 @@ test("rejects consensus when recent sells fully offset recent buys", () => {
 test("rejects a recent net buy larger than the current held share count", () => {
   const results = Array.from({length:2},(_,i)=>({
     ...audit(`wallet-${i}`),
-    currentPositions:[{conditionId:condition,tokenId:"yes-token",currentSize:5}],
+    currentPositions:[{conditionId:condition,tokenId:"yes-token",currentSize:5,currentValue:8}],
   }));
   const result = buildConsensusSignals({complete:true,results},new Map([[condition,market()]]),{nowSeconds:now});
   assert.equal(result.signals.length,0);
@@ -194,4 +194,27 @@ test("uses current position value, not historical entry cost, for the per-trader
   const result=buildConsensusSignals({complete:true,results},new Map([[condition,market()]]),{nowSeconds:now,requireRecentBuy:false});
   assert.equal(result.signals.length,0);
   assert.equal(result.exclusions.wallet_below_minimum_usd,2);
+});
+
+
+test("uses current marked value, not retained buy cost, for the minimum and displayed total", () => {
+  const results = Array.from({length:2},(_,i)=>({
+    wallet:`marked-${i}`, complete:true, qualification:{qualified:true},
+    recentBuys:[{conditionId:condition,tokenId:"yes-token",timestamp:now-60,size:20,usdSize:40}],
+    currentPositions:[{conditionId:condition,tokenId:"yes-token",currentSize:20,currentValue:7,initialValue:40}],
+  }));
+  const result=buildConsensusSignals({complete:true,results},new Map([[condition,market()]]),{nowSeconds:now});
+  assert.equal(result.signals.length,0);
+  assert.equal(result.exclusions.wallet_below_minimum_usd,2);
+});
+
+test("fails closed when a held position has no usable current market value", () => {
+  const results = Array.from({length:2},(_,i)=>({
+    wallet:`unpriced-${i}`, complete:true, qualification:{qualified:true},
+    recentBuys:[{conditionId:condition,tokenId:"yes-token",timestamp:now-60,size:20,usdSize:40}],
+    currentPositions:[{conditionId:condition,tokenId:"yes-token",currentSize:20}],
+  }));
+  const result=buildConsensusSignals({complete:true,results},new Map([[condition,market()]]),{nowSeconds:now});
+  assert.equal(result.signals.length,0);
+  assert.equal(result.exclusions.missing_current_position_value,2);
 });
