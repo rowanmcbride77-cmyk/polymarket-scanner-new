@@ -201,7 +201,7 @@ export async function runConsensus({ nowSeconds = Math.floor(Date.now() / 1000),
       concurrency: workers,
       auditWallet: async (wallet) => {
         const [positions, activity] = await Promise.all([
-          fetchCurrentPositionSnapshot(client, wallet, { limit: 1000, maxPages: 10 }),
+          fetchCurrentPositionSnapshot(client, wallet, { limit: 1000, maxPages: 100 }),
           fetchRecentWalletActivity(client, wallet, { startSeconds, endSeconds: nowSeconds, maxPages: 20 }),
         ]);
         const recentBuys = activity.rows.filter(row =>
