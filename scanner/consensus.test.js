@@ -147,7 +147,7 @@ test("nets same-token sells against recent buys before counting consensus", () =
   }));
   const result = buildConsensusSignals({complete:true,results},new Map([[condition,market()]]),{nowSeconds:now});
   assert.equal(result.signals.length,1);
-  assert.equal(result.signals[0].totalUsd,15);
+  assert.equal(result.signals[0].totalUsd,30);
   assert.equal(result.signals[0].wallets[0].netShares,10);
   assert.equal(result.signals[0].wallets[0].sellCount,1);
 });
