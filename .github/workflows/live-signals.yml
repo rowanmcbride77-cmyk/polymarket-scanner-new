@@ -40,7 +40,7 @@ jobs:
             status.validation?.complete === true &&
             status.auditedWallets === status.discoveredWallets &&
             status.discoveredWallets > 0 && status.sourceCandidateCount === status.discoveredWallets &&
-            status.earlyExitsIncluded === true && status.qualification?.earlyExitsCounted === true;
+            status.earlyExitsIncluded === false && status.qualification?.earlyExitsCounted === false;
           if (!ready) {
             console.log("Settlement audit is not complete (" +
               (status.auditedWallets ?? 0) + "/" +
