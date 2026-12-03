@@ -84,9 +84,9 @@ async function loadConsensus(){
 async function start(){
  try{
   const status=await json("./data/qualification-status.json");
-  const validQualification=q=>q?.minimumWinRate===0.9&&q?.minimumResolvedMarkets===5&&q?.lookbackDays===60&&q?.earlyExitsCounted===true;
+  const validQualification=q=>q?.minimumWinRate===0.9&&q?.minimumResolvedMarkets===5&&q?.lookbackDays===60&&q?.earlyExitsCounted===false;
   if(status.schemaVersion!==1||status.state!=="success"||status.validation?.passed!==true||status.validation?.complete!==true||
-     status.earlyExitsIncluded!==true||!validQualification(status.qualification)||!Number.isFinite(Date.parse(status.completedAt||""))) {
+     status.earlyExitsIncluded!==false||!validQualification(status.qualification)||!Number.isFinite(Date.parse(status.completedAt||""))) {
    throw new Error("The latest scan is still running or has not passed validation. The previous results are hidden until a complete scan is published.");
   }
   const [week,month]=await Promise.all([json("./data/qualified-week.json"),json("./data/qualified-month.json")]);
