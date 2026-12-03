@@ -193,7 +193,7 @@ export async function fetchCurrentPositionSnapshot(client, wallet, {
     // A deliberate per-wallet page cap is the same bounded discovery model
     // used by the previous scanner. Hitting that cap does not make fetched
     // rows incomplete; record hasMore separately for diagnostics.
-    complete: true,
+    complete: result.complete === true,
     hasMore: result.hasMore === true || result.complete !== true,
   };
 }
