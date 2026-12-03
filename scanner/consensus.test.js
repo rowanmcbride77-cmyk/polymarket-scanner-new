@@ -171,3 +171,27 @@ test("rejects a recent net buy larger than the current held share count", () => 
   assert.equal(result.signals.length,0);
   assert.equal(result.exclusions.net_buy_exceeds_current_holding,2);
 });
+
+
+test("builds consensus from existing current holdings even when the entry was older than the recent-trade window", () => {
+  const results = Array.from({length:3},(_,i)=>({
+    wallet:`holder-${i}`, complete:true, qualification:{qualified:true},
+    recentBuys:[],
+    currentPositions:[{conditionId:condition,tokenId:"yes-token",currentSize:25,currentValue:18,initialValue:30,lastEventAt:now-7*86400}],
+  }));
+  const result=buildConsensusSignals({complete:true,results},new Map([[condition,market()]]),{nowSeconds:now});
+  assert.equal(result.signals.length,1);
+  assert.equal(result.signals[0].qualifiedWalletCount,3);
+  assert.equal(result.signals[0].totalUsd,54);
+});
+
+test("uses current position value, not historical entry cost, for the per-trader minimum", () => {
+  const results = Array.from({length:2},(_,i)=>({
+    wallet:`holder-${i}`, complete:true, qualification:{qualified:true},
+    recentBuys:[],
+    currentPositions:[{conditionId:condition,tokenId:"yes-token",currentSize:25,currentValue:8,initialValue:40}],
+  }));
+  const result=buildConsensusSignals({complete:true,results},new Map([[condition,market()]]),{nowSeconds:now});
+  assert.equal(result.signals.length,0);
+  assert.equal(result.exclusions.insufficient_qualified_wallets,1);
+});
