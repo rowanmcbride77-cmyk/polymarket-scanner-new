@@ -141,13 +141,13 @@ test("does not create consensus from only one qualified wallet", () => {
 
 test("nets same-token sells against recent buys before counting consensus", () => {
   const results = Array.from({length:2},(_,i)=>({
-    ...audit(`wallet-${i}`),
+    ...audit(`wallet-${i}`,"yes-token",30),
     recentSells:[{conditionId:condition,tokenId:"yes-token",timestamp:now-60,size:10,usdSize:8}],
     currentPositions:[{conditionId:condition,tokenId:"yes-token",currentSize:10}],
   }));
   const result = buildConsensusSignals({complete:true,results},new Map([[condition,market()]]),{nowSeconds:now});
   assert.equal(result.signals.length,1);
-  assert.equal(result.signals[0].totalUsd,6);
+  assert.equal(result.signals[0].totalUsd,15);
   assert.equal(result.signals[0].wallets[0].netShares,10);
   assert.equal(result.signals[0].wallets[0].sellCount,1);
 });
