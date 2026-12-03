@@ -79,37 +79,89 @@ export function buildConsensusSignals(auditBatch, marketFacts, {
         : Number.isFinite(position.currentValue) ? position.currentValue
         : Number.isFinite(position.avgPrice) && Number.isFinite(position.currentSize) ? position.avgPrice * position.currentSize : 0,
     }));
+    const recentSells = requireRecentBuy ? (audit.recentSells ?? []) : [];
     const heldByCondition = new Map();
     for (const position of audit.currentPositions ?? []) {
       if (!position?.conditionId || !position?.tokenId ||
           !Number.isFinite(position.currentSize) || position.currentSize <= 0) continue;
       const conditionId = String(position.conditionId).toLowerCase();
-      const tokens = heldByCondition.get(conditionId) ?? new Set();
-      tokens.add(String(position.tokenId));
+      const tokens = heldByCondition.get(conditionId) ?? new Map();
+      tokens.set(String(position.tokenId), (tokens.get(String(position.tokenId)) ?? 0) + position.currentSize);
       heldByCondition.set(conditionId, tokens);
     }
     heldByWallet.set(wallet, heldByCondition);
-    for (const buy of recentBuys) {
-      if (!buy || !buy.conditionId || !buy.tokenId ||
-          !Number.isInteger(buy.timestamp) || buy.timestamp < cutoff ||
-          buy.timestamp > nowSeconds || !Number.isFinite(buy.size) || buy.size <= 0 ||
-          !Number.isFinite(buy.usdSize) || buy.usdSize <= 0) continue;
-      const conditionId = buy.conditionId.toLowerCase();
-      const tokenId = String(buy.tokenId);
-      const heldTokens = heldByCondition.get(conditionId);
-      if (!heldTokens?.has(tokenId)) {
+
+    // Reconcile directional trades by shares, not dollars: share quantities are
+    // the inventory unit. USD shown below is the retained share count at the
+    // trader's volume-weighted buy cost, not gross historical buy volume.
+    const tradesByToken = new Map();
+    const aggregateTrade = (trade, side) => {
+      if (!trade || !trade.conditionId || !trade.tokenId ||
+          !Number.isInteger(trade.timestamp) || trade.timestamp < cutoff ||
+          trade.timestamp > nowSeconds || !Number.isFinite(trade.size) || trade.size <= 0 ||
+          !Number.isFinite(trade.usdSize) || trade.usdSize <= 0) return;
+      const conditionId = String(trade.conditionId).toLowerCase();
+      const tokenId = String(trade.tokenId);
+      const key = conditionId + ":" + tokenId;
+      const totals = tradesByToken.get(key) ?? {
+        conditionId, tokenId, buyShares: 0, buyUsd: 0, buyCount: 0,
+        sellShares: 0, sellUsd: 0, sellCount: 0, lastBuyAt: 0, lastSellAt: 0,
+      };
+      if (side === "BUY") {
+        totals.buyShares += trade.size;
+        totals.buyUsd += trade.usdSize;
+        totals.buyCount += 1;
+        totals.lastBuyAt = Math.max(totals.lastBuyAt, trade.timestamp);
+      } else {
+        totals.sellShares += trade.size;
+        totals.sellUsd += trade.usdSize;
+        totals.sellCount += 1;
+        totals.lastSellAt = Math.max(totals.lastSellAt, trade.timestamp);
+      }
+      tradesByToken.set(key, totals);
+    };
+    for (const buy of recentBuys) aggregateTrade(buy, "BUY");
+    for (const sell of recentSells) aggregateTrade(sell, "SELL");
+
+    for (const totals of tradesByToken.values()) {
+      if (totals.buyShares <= 0) continue;
+      const netShares = totals.buyShares - totals.sellShares;
+      if (netShares <= 1e-8) {
+        count(exclusions, "recent_buys_fully_or_over_sold");
+        continue;
+      }
+      const heldTokens = heldByCondition.get(totals.conditionId);
+      const currentSize = heldTokens?.get(totals.tokenId) ?? 0;
+      if (currentSize <= 0) {
         count(exclusions, "recent_buy_not_currently_held");
         continue;
       }
-      const tokens = byCondition.get(conditionId) ?? new Map();
-      const walletBuys = tokens.get(tokenId) ?? new Map();
-      const existing = walletBuys.get(wallet) ?? { wallet, username: audit.username ?? null, usdSize: 0, buyCount: 0, lastBuyAt: 0 };
-      existing.usdSize += buy.usdSize;
-      existing.buyCount += 1;
-      existing.lastBuyAt = Math.max(existing.lastBuyAt, buy.timestamp);
-      walletBuys.set(wallet, existing);
-      tokens.set(tokenId, walletBuys);
-      byCondition.set(conditionId, tokens);
+      if (netShares > currentSize + 1e-6) {
+        count(exclusions, "net_buy_exceeds_current_holding");
+        continue;
+      }
+      const retainedUsd = totals.buyUsd * (netShares / totals.buyShares);
+      if (!Number.isFinite(retainedUsd) || retainedUsd <= 0) {
+        count(exclusions, "invalid_net_buy_value");
+        continue;
+      }
+      const tokens = byCondition.get(totals.conditionId) ?? new Map();
+      const walletBuys = tokens.get(totals.tokenId) ?? new Map();
+      walletBuys.set(wallet, {
+        wallet,
+        username: audit.username ?? null,
+        usdSize: retainedUsd,
+        grossBuyUsd: totals.buyUsd,
+        grossSellUsd: totals.sellUsd,
+        netShares,
+        buyCount: totals.buyCount,
+        sellCount: totals.sellCount,
+        lastBuyAt: totals.lastBuyAt,
+        lastSellAt: totals.lastSellAt,
+        currentSize,
+      });
+      tokens.set(totals.tokenId, walletBuys);
+      byCondition.set(totals.conditionId, tokens);
     }
   }
 
@@ -220,7 +272,7 @@ export function buildConsensusSignals(auditBatch, marketFacts, {
     qualifiedWalletsConsidered: qualified.size,
     marketsWithRecentQualifiedBuys: byCondition.size,
     exclusions,
-    thresholds: { windowMinutes, maxResolutionHours, minWallets, minUsdPerWallet, requireCurrentHoldings: true, requireRecentBuy, sameSideOnly: true, excludeDuplicateRepresentations: true },
+    thresholds: { windowMinutes, maxResolutionHours, minWallets, minUsdPerWallet, requireCurrentHoldings: true, requireRecentBuy, netBuysAfterSells: true, shareInventoryReconciled: true, sameSideOnly: true, excludeDuplicateRepresentations: true },
     complete: true,
   };
 }
