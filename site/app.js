@@ -45,15 +45,22 @@ function renderConsensus(data){
   const title=node("strong",signal.marketTitle||"Untitled market");
   const count=node("span",String(signal.qualifiedWalletCount||0)+" qualified traders");count.className="signal-count";
   heading.append(title,count);card.append(heading);
-  const detail=node("p",String(signal.outcome||"Same-side")+" · "+String(signal.category||"").toUpperCase()+" · "+money(signal.totalUsd)+" current held value");
+  const detail=node("p",String(signal.outcome||"Same-side")+" · "+String(signal.category||"").toUpperCase()+" · "+money(signal.totalUsd)+" current marked value");
   card.append(detail);
   const minutes=Number(signal.minutesToResolution);
   const timing=node("small",Number.isFinite(minutes)?"Resolves in approximately "+(minutes<60?minutes+" minutes":(minutes/60).toFixed(1)+" hours"):"Resolution time unavailable");
   card.append(timing);
+  const positionValues=(signal.wallets||[]).map(t=>Number(t.currentValueUsd??t.usdSize)).filter(v=>Number.isFinite(v)&&v>0);
+  const largest=positionValues.length?Math.max(...positionValues):0;
+  const smallest=positionValues.length?Math.min(...positionValues):0;
+  const concentration=Number(signal.totalUsd)>0?largest/Number(signal.totalUsd):0;
+  const risk=node("small", "Smallest trader position: "+money(smallest)+" · Largest trader share: "+percent(concentration));
+  risk.className="signal-risk";
+  card.append(risk);
   const traders=node("div","");traders.className="signal-wallets";
   (signal.wallets||[]).forEach((trader,index)=>{
    const name=trader.username&&!/^0x[a-f0-9]{40}(?:-|$)/i.test(trader.username)?trader.username:"Trader #"+(index+1);
-   traders.append(node("span",name+" ("+money(trader.usdSize)+" net retained)"));
+   traders.append(node("span",name+" ("+money(trader.currentValueUsd??trader.usdSize)+" current value)"));
   });
   card.append(traders);
   const slug=signal.eventSlug||signal.marketSlug;
@@ -73,7 +80,7 @@ async function loadConsensus(){
   if(statusTarget){
    const failures=Number(status.consensusWalletAuditFailures||0);
    const ageMinutes=Math.max(0,Math.round((Date.now()-Date.parse(status.completedAt))/60000));
-   statusTarget.className="feed-note"+(ageMinutes>120?" feed-stale":"");
+   statusTarget.className="feed-note"+(ageMinutes>30?" feed-stale":"");
    statusTarget.textContent="Last successful scan: "+new Date(status.completedAt).toLocaleString()+" · "+ageMinutes+" min ago · "+Number(status.qualifiedWallets||0).toLocaleString()+" qualified traders checked."+(failures?" · "+failures+" incomplete activity snapshots excluded.":"");
   }
  }catch(error){
