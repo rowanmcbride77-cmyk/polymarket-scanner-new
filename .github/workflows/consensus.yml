@@ -71,14 +71,14 @@ jobs:
           const rules = (q) => q?.minimumWinRate === 0.9 &&
             q?.minimumResolvedMarkets === 5 &&
             q?.lookbackDays === 60 &&
-            q?.earlyExitsCounted === true &&
+            q?.earlyExitsCounted === false &&
             q?.settlementIntegrityRequired === false;
           if (status.state !== "success" || status.validation?.passed !== true ||
               status.validation?.complete !== true ||
               status.auditUniverseComplete !== true ||
               status.sourceCandidateCount !== status.discoveredWallets ||
               status.auditedWallets !== status.discoveredWallets ||
-              status.earlyExitsIncluded !== true || !rules(status.qualification)) {
+              status.earlyExitsIncluded !== false || !rules(status.qualification)) {
             throw new Error("A complete 60-day settlement-qualified full discovered-wallet audit is required before consensus.");
           }
           for (const [period, board] of [["week", week], ["month", month]]) {
@@ -99,7 +99,7 @@ jobs:
               }
             }
           }
-          console.log("Fresh weekly/monthly boards validated from the complete discovered audit universe; early exits are included in realized market P&L.");
+          console.log("Fresh weekly/monthly boards validated from the complete discovered audit universe; early exits are excluded from the settled-market win-rate denominator.");
           NODE
       - name: Scan recent activity and current holdings for same-side consensus
         if: steps.gate.outputs.ready == 'true'
