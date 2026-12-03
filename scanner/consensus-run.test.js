@@ -7,21 +7,21 @@ const generatedAt = "2026-11-27T21:38:44.000Z";
 const row = {
   wallet, username: "Trader",
   winRate: 0.95, resolvedMarkets: 20, wins: 19, losses: 1,
-  earlyExitsCounted: 4,
+  earlyExitsCounted: 0,
 };
 const board = (period = "week", overrides = {}) => ({
   schemaVersion: 1, period, generatedAt, count: 1,
   validation: { passed: true, complete: true },
   qualification: {
     minimumResolvedMarkets: 5, minimumWinRate: 0.9,
-    lookbackDays: 60, earlyExitsCounted: true,
+    lookbackDays: 60, earlyExitsCounted: false,
     settlementIntegrityRequired: false,
   },
   traders: [{ ...row }],
   ...overrides,
 });
 
-test("accepts a fresh board using realized closed-market P&L including early exits", () => {
+test("accepts a fresh board using settled outcomes and excludes early exits", () => {
   assert.equal(validateQualifiedBoard(board(), "week", generatedAt).length, 1);
 });
 
@@ -32,9 +32,9 @@ test("rejects a stale board even when its rows look qualified", () => {
   );
 });
 
-test("accepts early exits in the realized-P&L record", () => {
+test("requires the board to report zero early exits counted", () => {
   const valid = board();
-  valid.traders[0].earlyExitsCounted = 1;
+  valid.traders[0].earlyExitsCounted = 0;
   assert.equal(validateQualifiedBoard(valid, "week", generatedAt).length, 1);
 });
 
@@ -59,7 +59,7 @@ test("consensus uses the full verified qualification list rather than only the T
     generatedAt,
     qualification: {
       minimumResolvedMarkets: 5, minimumWinRate: 0.9,
-      lookbackDays: 60, earlyExitsCounted: true,
+      lookbackDays: 60, earlyExitsCounted: false,
       settlementIntegrityRequired: false,
     },
     auditUniverse: { generatedAt: generatedAt, complete: true, auditedCandidateCount: 2, discoveredCandidateCount: 2 },
