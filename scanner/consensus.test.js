@@ -59,9 +59,9 @@ test("only qualified wallets with at least ten dollars count", () => {
     audit("unqualified","yes-token",100,false),
     audit("small-position","yes-token",9),
   ];
-  const result = buildConsensusSignals({complete:true,results},new Map([[condition,market()]]),{nowSeconds:now,requireRecentBuy:false});
+  const result = buildConsensusSignals({complete:true,results},new Map([[condition,market()]]),{nowSeconds:now});
   assert.equal(result.signals.length,0);
-  assert.equal(result.exclusions.insufficient_qualified_wallets,1);
+  assert.equal(result.exclusions.wallet_below_minimum_usd,2);
 });
 
 test("requires open market, allowed category and resolution within 24 hours", () => {
