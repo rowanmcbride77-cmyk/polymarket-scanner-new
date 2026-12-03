@@ -64,7 +64,7 @@ export function buildConsensusSignals(auditBatch, marketFacts, {
     .map((row) => row.wallet.toLowerCase()));
   const byCondition = new Map();
   const heldByWallet = new Map();
-  const heldValueByCondition = new Map();
+  const heldValueByWallet = new Map();
   const exclusions = {};
   const mixedCurrentHoldings = new Set();
 
@@ -82,6 +82,7 @@ export function buildConsensusSignals(auditBatch, marketFacts, {
     }));
     const recentSells = requireRecentBuy ? (audit.recentSells ?? []) : [];
     const heldByCondition = new Map();
+    const heldValueByCondition = new Map();
     for (const position of audit.currentPositions ?? []) {
       if (!position?.conditionId || !position?.tokenId ||
           !Number.isFinite(position.currentSize) || position.currentSize <= 0) continue;
@@ -97,10 +98,10 @@ export function buildConsensusSignals(auditBatch, marketFacts, {
       }
     }
     heldByWallet.set(wallet, heldByCondition);
+    heldValueByWallet.set(wallet, heldValueByCondition);
 
-    // Reconcile directional trades by shares, not dollars: share quantities are
-    // the inventory unit. USD shown below is the retained share count at the
-    // trader's volume-weighted buy cost, not gross historical buy volume.
+    // Reconcile directional trades by shares, then value only the retained
+    // shares at the current marked value from the open-position snapshot.
     const tradesByToken = new Map();
     const aggregateTrade = (trade, side) => {
       if (!trade || !trade.conditionId || !trade.tokenId ||
@@ -147,7 +148,7 @@ export function buildConsensusSignals(auditBatch, marketFacts, {
         count(exclusions, "net_buy_exceeds_current_holding");
         continue;
       }
-      const currentPositionValue = heldValueByCondition.get(totals.conditionId)?.get(totals.tokenId);
+      const currentPositionValue = heldValueByWallet.get(wallet)?.get(totals.conditionId)?.get(totals.tokenId);
       if (!Number.isFinite(currentPositionValue) || currentPositionValue <= 0) {
         count(exclusions, "missing_current_position_value");
         continue;
