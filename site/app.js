@@ -19,13 +19,27 @@ function render(rows){
  }
  table.append(body);target.append(table);
 }
+let latestConsensus=null;
 function renderConsensus(data){
+ latestConsensus=data;
  const target=$("#consensus-markets");if(!target)return;
- target.replaceChildren();
  const signals=Array.isArray(data.signals)?data.signals:[];
- if(!signals.length){target.className="empty";target.textContent="No markets currently meet the same-side consensus rules. The next successful scan will refresh this list.";return;}
+ const category=$("#consensus-category")?.value||"all";
+ const minTraders=Number($("#consensus-min-traders")?.value||2);
+ const sort=$("#consensus-sort")?.value||"traders";
+ const filtered=signals.filter(s=>(category==="all"||s.category===category)&&Number(s.qualifiedWalletCount)>=minTraders);
+ filtered.sort((a,b)=>sort==="volume"?Number(b.totalUsd)-Number(a.totalUsd):sort==="soonest"?Number(a.minutesToResolution)-Number(b.minutesToResolution):Number(b.qualifiedWalletCount)-Number(a.qualifiedWalletCount)||Number(b.totalUsd)-Number(a.totalUsd));
+ const summary=$("#consensus-summary");
+ if(summary){
+  summary.replaceChildren();
+  for(const [value,label] of [[signals.length,"Verified signals"],[Number(data.walletsChecked||0).toLocaleString(),"Qualified traders checked"],[Number(data.marketsWithRecentQualifiedBuys||0).toLocaleString(),"Markets with recent buys"]]){
+   const item=node("div","");item.className="summary-item";item.append(node("strong",value),node("span",label));summary.append(item);
+  }
+ }
+ target.replaceChildren();
+ if(!filtered.length){target.className="empty";target.textContent=signals.length?"No markets match these filters. Try lowering the minimum trader count or changing category.":"No markets currently meet the same-side consensus rules. The next successful scan will refresh this list.";return;}
  target.className="signal-list";
- for(const signal of signals){
+ for(const signal of filtered){
   const card=node("article","");card.className="signal";
   const heading=node("div","");heading.className="signal-heading";
   const title=node("strong",signal.marketTitle||"Untitled market");
@@ -33,7 +47,8 @@ function renderConsensus(data){
   heading.append(title,count);card.append(heading);
   const detail=node("p",String(signal.outcome||"Same-side")+" · "+String(signal.category||"").toUpperCase()+" · "+money(signal.totalUsd)+" combined recent buys");
   card.append(detail);
-  const timing=node("small","Resolves in approximately "+String(signal.minutesToResolution??"—")+" minutes · "+String(signal.minutesToResolution<=60?"≤1 hour":"within 24 hours"));
+  const minutes=Number(signal.minutesToResolution);
+  const timing=node("small",Number.isFinite(minutes)?"Resolves in approximately "+(minutes<60?minutes+" minutes":(minutes/60).toFixed(1)+" hours"):"Resolution time unavailable");
   card.append(timing);
   const traders=node("div","");traders.className="signal-wallets";
   (signal.wallets||[]).forEach((trader,index)=>{
@@ -51,10 +66,16 @@ async function loadConsensus(){
  try{
   const [status,data]=await Promise.all([json("./data/consensus-status.json"),json("./data/consensus.json")]);
   const valid=status.state==="success"&&status.validation?.passed===true&&data.validation?.passed===true&&data.validation?.complete===true&&
-   data.generatedAt===status.generatedAt&&Array.isArray(data.signals)&&Number.isFinite(Date.parse(status.completedAt||""));
+   data.generatedAt===status.generatedAt&&Array.isArray(data.signals)&&data.signalCount===data.signals.length&&
+   data.walletsChecked===data.qualifiedWalletsConsidered&&Number.isFinite(Date.parse(status.completedAt||""));
   if(!valid)throw new Error("Waiting for a complete, verified consensus scan. Previous signals are hidden.");
   renderConsensus(data);
-  if(statusTarget){const failures=Number(status.consensusWalletAuditFailures||0);statusTarget.className="feed-note";statusTarget.textContent="Last successful consensus scan: "+new Date(status.completedAt).toLocaleString()+" · "+status.qualifiedWallets+" qualified traders checked."+(failures?" · "+failures+" incomplete activity snapshots excluded.":"");}
+  if(statusTarget){
+   const failures=Number(status.consensusWalletAuditFailures||0);
+   const ageMinutes=Math.max(0,Math.round((Date.now()-Date.parse(status.completedAt))/60000));
+   statusTarget.className="feed-note"+(ageMinutes>120?" feed-stale":"");
+   statusTarget.textContent="Last successful scan: "+new Date(status.completedAt).toLocaleString()+" · "+ageMinutes+" min ago · "+Number(status.qualifiedWallets||0).toLocaleString()+" qualified traders checked."+(failures?" · "+failures+" incomplete activity snapshots excluded.":"");
+  }
  }catch(error){
   if(statusTarget){statusTarget.className="feed-note";statusTarget.textContent=error?.message||"Consensus markets could not be loaded.";}
   const target=$("#consensus-markets");if(target){target.className="empty";target.textContent="No verified consensus markets are available yet.";}
@@ -85,9 +106,7 @@ async function start(){
   set("#status-title","Top 100 scan complete");
   const total=Number(status.sourceCandidateCount||status.discoveredWallets||0);
   const checked=Number(status.auditedWallets||0);
-  const coverage=status.auditUniverseComplete===false
-   ? checked.toLocaleString()+" of "+total.toLocaleString()+" discovered wallets checked so far."
-   : "The full discovered wallet list was checked.";
+  const coverage=status.auditUniverseComplete===false?checked.toLocaleString()+" of "+total.toLocaleString()+" discovered wallets checked so far.":"The full discovered wallet list was checked.";
   const failed=Number(status.failedWalletAudits||0);
   set("#status-detail","Showing traders with at least 90% wins across 5 or more resolved markets in the last 60 days. Early exits are included in realized performance calculations. "+coverage+(failed?" "+failed+" wallet histories could not be fully checked and were excluded.":""));
   set("#last-scan",new Date(status.completedAt||status.generatedAt).toLocaleString());
@@ -99,5 +118,14 @@ async function start(){
   const target=$("#leaderboard");if(target){target.className="empty";target.textContent="Waiting for a complete, verified Top 100 scan.";}
  }
 }
+for(const selector of ["#consensus-category","#consensus-min-traders","#consensus-sort"]){
+ $(selector)?.addEventListener("change",()=>{if(latestConsensus)renderConsensus(latestConsensus);});
+}
+$("#consensus-refresh")?.addEventListener("click",async()=>{
+ const button=$("#consensus-refresh");if(button){button.disabled=true;button.textContent="Refreshing…";}
+ await loadConsensus();
+ if(button){button.disabled=false;button.textContent="Refresh now";}
+});
 start();
 loadConsensus();
+setInterval(loadConsensus,5*60*1000);
