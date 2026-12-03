@@ -45,7 +45,7 @@ function renderConsensus(data){
   const title=node("strong",signal.marketTitle||"Untitled market");
   const count=node("span",String(signal.qualifiedWalletCount||0)+" qualified traders");count.className="signal-count";
   heading.append(title,count);card.append(heading);
-  const detail=node("p",String(signal.outcome||"Same-side")+" · "+String(signal.category||"").toUpperCase()+" · "+money(signal.totalUsd)+" net retained buy cost after recent sells");
+  const detail=node("p",String(signal.outcome||"Same-side")+" · "+String(signal.category||"").toUpperCase()+" · "+money(signal.totalUsd)+" current held value");
   card.append(detail);
   const minutes=Number(signal.minutesToResolution);
   const timing=node("small",Number.isFinite(minutes)?"Resolves in approximately "+(minutes<60?minutes+" minutes":(minutes/60).toFixed(1)+" hours"):"Resolution time unavailable");
