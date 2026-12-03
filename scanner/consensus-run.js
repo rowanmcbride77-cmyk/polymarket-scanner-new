@@ -164,7 +164,7 @@ export async function runConsensus({ nowSeconds = Math.floor(Date.now() / 1000),
       qualificationBasis,
       marketsWithRecentQualifiedBuys: 0,
       signalCount: 0,
-      thresholds: { windowMinutes, maxResolutionHours: 24, minWallets: 2, minUsdPerWallet: 10, requireRecentBuy: true },
+      thresholds: { windowMinutes, maxResolutionHours: 24, minWallets: 2, minUsdPerWallet: 10, valueBasis: "current_marked_position_value", requireRecentBuy: true },
       exclusions: { no_settlement_qualified_wallets: 1 },
       scanDiagnostics: {
         qualifiedWallets: 0, activityWalletsChecked: 0, positionAndActivitySnapshotsComplete: true,
