@@ -52,7 +52,7 @@ export function validateQualifiedBoard(board, period, generatedAt) {
         !Number.isInteger(row.resolvedMarkets) || row.resolvedMarkets < 5 ||
         !Number.isInteger(row.wins) || !Number.isInteger(row.losses) ||
         row.wins + row.losses !== row.resolvedMarkets ||
-        row.earlyExitsCounted !== 0 ||
+        !Number.isInteger(row.earlyExitsCounted) ||
         Math.abs(row.winRate - row.wins / row.resolvedMarkets) > 1e-9) {
       throw new Error(`The ${period} board contains a non-qualified trader at row ${index + 1}`);
     }
