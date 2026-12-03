@@ -32,7 +32,7 @@ function renderConsensus(data){
  const summary=$("#consensus-summary");
  if(summary){
   summary.replaceChildren();
-  for(const [value,label] of [[signals.length,"Verified signals"],[Number(data.walletsChecked||0).toLocaleString(),"Qualified traders checked"],[Number(data.marketsWithRecentQualifiedBuys||0).toLocaleString(),"Markets with recent buys"]]){
+  for(const [value,label] of [[signals.length,"Verified signals"],[Number(data.walletsChecked||0).toLocaleString(),"Qualified traders checked"],[Number(data.marketsWithRecentQualifiedBuys||0).toLocaleString(),"Markets with qualified holdings"]]){
    const item=node("div","");item.className="summary-item";item.append(node("strong",value),node("span",label));summary.append(item);
   }
  }
