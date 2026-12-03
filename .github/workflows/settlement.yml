@@ -97,7 +97,7 @@ jobs:
           }));
           if (status.state !== "success" || status.validation?.passed !== true || status.validation?.complete !== true ||
               status.auditedWallets !== status.discoveredWallets || status.discoveredWallets !== status.sourceCandidateCount ||
-              status.earlyExitsIncluded !== true ||
+              status.earlyExitsIncluded !== false ||
               !auditAccountingValid) {
             throw new Error("Qualification status failed full-universe audit validation");
           }
@@ -116,7 +116,7 @@ jobs:
               throw new Error(`${period}: settlement-qualified board failed validation`);
             }
           }
-          console.log("Validated weekly and monthly boards: every displayed trader meets 90% / 5 resolved markets, and early exits are included in realized market P&L.");
+          console.log("Validated weekly and monthly boards: every displayed trader meets 90% / 5 resolved markets, and early exits are excluded from settled-market win-rate calculations.");
           NODE
       - name: Commit qualified data for the fast Pages deploy
         run: |
