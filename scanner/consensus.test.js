@@ -138,3 +138,36 @@ test("does not create consensus from only one qualified wallet", () => {
   assert.equal(result.signals.length,0);
   assert.equal(result.exclusions.insufficient_qualified_wallets,1);
 });
+
+test("nets same-token sells against recent buys before counting consensus", () => {
+  const results = Array.from({length:2},(_,i)=>({
+    ...audit(`wallet-${i}`),
+    recentSells:[{conditionId:condition,tokenId:"yes-token",timestamp:now-60,size:10,usdSize:8}],
+    currentPositions:[{conditionId:condition,tokenId:"yes-token",currentSize:10}],
+  }));
+  const result = buildConsensusSignals({complete:true,results},new Map([[condition,market()]]),{nowSeconds:now});
+  assert.equal(result.signals.length,1);
+  assert.equal(result.signals[0].totalUsd,12);
+  assert.equal(result.signals[0].wallets[0].netShares,10);
+  assert.equal(result.signals[0].wallets[0].sellCount,1);
+});
+
+test("rejects consensus when recent sells fully offset recent buys", () => {
+  const results = Array.from({length:2},(_,i)=>({
+    ...audit(`wallet-${i}`),
+    recentSells:[{conditionId:condition,tokenId:"yes-token",timestamp:now-60,size:20,usdSize:12}],
+  }));
+  const result = buildConsensusSignals({complete:true,results},new Map([[condition,market()]]),{nowSeconds:now});
+  assert.equal(result.signals.length,0);
+  assert.equal(result.exclusions.recent_buys_fully_or_over_sold,2);
+});
+
+test("rejects a recent net buy larger than the current held share count", () => {
+  const results = Array.from({length:2},(_,i)=>({
+    ...audit(`wallet-${i}`),
+    currentPositions:[{conditionId:condition,tokenId:"yes-token",currentSize:5}],
+  }));
+  const result = buildConsensusSignals({complete:true,results},new Map([[condition,market()]]),{nowSeconds:now});
+  assert.equal(result.signals.length,0);
+  assert.equal(result.exclusions.net_buy_exceeds_current_holding,2);
+});
