@@ -226,12 +226,12 @@ export async function runConsensus({ nowSeconds = Math.floor(Date.now() / 1000),
             price: row.price,
           }));
         return {
-          complete: positions.complete === true && activity.complete === true,
+          complete: positions.complete === true && positions.hasMore !== true && activity.complete === true,
           qualification: { qualified: true, reason: "verified_90_percent_settlement_qualification" },
           currentPositions: positions.records,
           recentBuys,
           recentSells,
-          coverage: { positions: positions.coverage, activity: activity.coverage, activityComplete: activity.complete, positionPages: positions.pages, positionHasMore: positions.hasMore },
+          coverage: { positions: positions.coverage, activity: activity.coverage, activityComplete: activity.complete, positionPages: positions.pages, positionHasMore: positions.hasMore, positionSnapshotComplete: positions.complete === true && positions.hasMore !== true },
         };
       },
       onProgress: ({ completed, total, failed, commonErrors }) => {
@@ -254,7 +254,12 @@ export async function runConsensus({ nowSeconds = Math.floor(Date.now() / 1000),
       batch.allAuditsComplete = batch.failed === 0;
     }
   }
-  // Incomplete activity/position snapshots are excluded from consensus, not allowed to block every other verified trader.
+  // Fail closed: a partial wallet universe can create a false consensus. Keep
+  // the previous published snapshot untouched unless every qualified wallet
+  // has a complete activity ledger and an untruncated current-position snapshot.
+  if (!batch.allAuditsComplete || batch.failed !== 0 || batch.results.length !== wallets.length) {
+    throw new Error(`Refusing to publish partial consensus: ${batch.failed} of ${wallets.length} qualified-wallet snapshots were incomplete.`);
+  }
 
   const usableRows = batch.results.filter(row => row.complete === true && row.qualification?.qualified === true);
   const allPositions = usableRows.flatMap(row => row.currentPositions ?? []);
@@ -294,19 +299,19 @@ export async function runConsensus({ nowSeconds = Math.floor(Date.now() / 1000),
 
   const consensus = {
     schemaVersion: 1, generatedAt,
-    validation: { passed: true, complete: true, failedWallets: batch.failed },
+    validation: { passed: true, complete: true, failedWallets: 0, allQualifiedWalletSnapshotsComplete: true },
     walletUniverse: "full-settlement-qualified-leaderboard-universe",
     walletsChecked: wallets.length,
     qualifiedWalletsConsidered: wallets.length,
     qualificationBasis,
     marketsWithRecentQualifiedBuys: result.marketsWithRecentQualifiedBuys,
     signalCount: result.signals.length,
-    thresholds: { ...result.thresholds, basis: "Only 90%+ settlement-qualified traders; each must have bought within 60 minutes and still hold the same outcome." },
+    thresholds: { ...result.thresholds, basis: "Only fully audited 90%+ qualified traders; recent buys are reduced by same-token sells, retained shares must reconcile to current holdings, and every wallet snapshot must be complete." },
     exclusions: result.exclusions,
     scanDiagnostics: {
       qualifiedWallets: wallets.length,
       activityWalletsChecked: batch.completed,
-      positionAndActivitySnapshotsComplete: batch.allAuditsComplete,
+      positionAndActivitySnapshotsComplete: batch.allAuditsComplete, untruncatedPositionSnapshots: true,
       activityWindowMinutes: windowMinutes,
       uniqueConditions: conditionIds.length,
       marketMetadataReturned: marketFacts.size,
@@ -321,9 +326,7 @@ export async function runConsensus({ nowSeconds = Math.floor(Date.now() / 1000),
   const statusOut = {
     schemaVersion: 1, generatedAt, completedAt: new Date().toISOString(),
     validation: { passed: true }, state: "success",
-    message: batch.failed
-      ? `Live signals from verified activity snapshots; excluded ${batch.failed} incomplete trader snapshots.`
-      : "Live same-side signals and observed sales from settlement-qualified traders only.",
+    message: "Complete same-side signals only; recent sells are netted against buys and partial wallet snapshots block publication.",
     discoveredWallets: status.discoveredWallets ?? 0,
     sourceCandidateCount: status.sourceCandidateCount ?? status.discoveredWallets ?? 0,
     auditUniverseComplete: status.auditUniverseComplete ?? true,
