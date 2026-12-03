@@ -1,7 +1,9 @@
-name: Qualified Consensus Refresh # Re-run on explicit repository updates to refresh the live same-side feed
+name: Qualified Consensus Refresh # Refresh the live same-side feed on a regular cadence
 
 on:
   workflow_dispatch:
+  schedule:
+    - cron: "7 * * * *"
   push:
     branches: [main]
     paths:
