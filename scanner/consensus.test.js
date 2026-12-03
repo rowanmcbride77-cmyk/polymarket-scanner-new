@@ -191,7 +191,7 @@ test("uses current position value, not historical entry cost, for the per-trader
     recentBuys:[],
     currentPositions:[{conditionId:condition,tokenId:"yes-token",currentSize:25,currentValue:8,initialValue:40}],
   }));
-  const result=buildConsensusSignals({complete:true,results},new Map([[condition,market()]]),{nowSeconds:now});
+  const result=buildConsensusSignals({complete:true,results},new Map([[condition,market()]]),{nowSeconds:now,requireRecentBuy:false});
   assert.equal(result.signals.length,0);
   assert.equal(result.exclusions.insufficient_qualified_wallets,1);
 });
