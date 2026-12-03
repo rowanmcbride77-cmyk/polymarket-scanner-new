@@ -78,16 +78,18 @@ test("fetches bounded CLOSED positions by last economic event time", async () =>
 test("fetches current held positions for consensus confirmation", async () => {
   let call;
   const client = {
-    async collectPages(path, params) {
-      call = {path,params};
+    async collectPages(path, params, options) {
+      call = {path,params,options};
       return {rows:[
         {proxy_wallet:wallet,condition_id:"0xcondition",token_id:"44",current_size:5,outcome:"Yes"},
         {proxy_wallet:wallet,condition_id:"0xcondition",token_id:"55",current_size:0},
       ],pages:1,complete:true};
     },
   };
-  const snapshot=await fetchCurrentPositionSnapshot(client,wallet);
+  const snapshot=await fetchCurrentPositionSnapshot(client,wallet,{maxPages:100});
   assert.equal(call.params.status,"OPEN");
+  assert.equal(call.options.maxPages,100);
+  assert.equal(call.options.allowTruncated,true);
   assert.equal(snapshot.records.length,1);
   assert.deepEqual(snapshot.records[0],{
     conditionId:"0xcondition",tokenId:"44",currentSize:5,
