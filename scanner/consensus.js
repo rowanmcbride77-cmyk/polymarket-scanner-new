@@ -42,7 +42,7 @@ export function buildConsensusSignals(auditBatch, marketFacts, {
   maxResolutionHours = 24,
   minWallets = 2,
   minUsdPerWallet = 10,
-  requireRecentBuy = true,
+  requireRecentBuy = false,
 } = {}) {
   if (auditBatch?.complete !== true || !Array.isArray(auditBatch.results)) {
     throw new Error("Consensus requires a complete wallet audit batch");
@@ -74,9 +74,9 @@ export function buildConsensusSignals(auditBatch, marketFacts, {
       conditionId: position.conditionId, tokenId: position.tokenId,
       timestamp: Number.isInteger(position.lastEventAt) ? position.lastEventAt : nowSeconds,
       size: position.currentSize,
-      usdSize: Number.isFinite(position.initialValue) && position.initialValue > 0
-        ? position.initialValue
-        : Number.isFinite(position.currentValue) ? position.currentValue
+      usdSize: Number.isFinite(position.currentValue) && position.currentValue > 0
+        ? position.currentValue
+        : Number.isFinite(position.initialValue) && position.initialValue > 0 ? position.initialValue
         : Number.isFinite(position.avgPrice) && Number.isFinite(position.currentSize) ? position.avgPrice * position.currentSize : 0,
     }));
     const recentSells = requireRecentBuy ? (audit.recentSells ?? []) : [];
