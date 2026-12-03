@@ -42,7 +42,7 @@ export function buildConsensusSignals(auditBatch, marketFacts, {
   maxResolutionHours = 24,
   minWallets = 2,
   minUsdPerWallet = 10,
-  requireRecentBuy = false,
+  requireRecentBuy = true,
 } = {}) {
   if (auditBatch?.complete !== true || !Array.isArray(auditBatch.results)) {
     throw new Error("Consensus requires a complete wallet audit batch");
