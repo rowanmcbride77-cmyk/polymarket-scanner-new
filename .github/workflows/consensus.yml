@@ -124,8 +124,12 @@ jobs:
               status.validation?.passed !== true ||
               status.generatedAt !== consensus.generatedAt ||
               status.consensusCount !== consensus.signals.length ||
-              status.consensusWalletAuditFailures !== consensus.validation?.failedWallets) {
-            throw new Error("Consensus snapshot failed completion validation.");
+              status.consensusWalletAuditFailures !== consensus.validation?.failedWallets ||
+              consensus.validation?.allQualifiedWalletSnapshotsComplete !== true ||
+              consensus.scanDiagnostics?.positionAndActivitySnapshotsComplete !== true ||
+              consensus.scanDiagnostics?.untruncatedPositionSnapshots !== true ||
+              consensus.scanDiagnostics?.failedWallets !== 0) {
+            throw new Error("Consensus snapshot failed strict full-wallet snapshot validation.");
           }
           const conditions = consensus.signals.map(row => row.conditionId);
           if (new Set(conditions).size !== conditions.length ||
