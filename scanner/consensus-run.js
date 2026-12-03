@@ -271,7 +271,7 @@ export async function runConsensus({ nowSeconds = Math.floor(Date.now() / 1000),
   const marketFacts = await fetchGammaMarkets(conditionIds, { tokenIds, fetchImpl: createPacedFetch({ intervalMs: 90 }), batchSize: 100 });
   const result = buildConsensusSignals({ complete: true, results: batch.results }, marketFacts, {
     nowSeconds, windowMinutes, maxResolutionHours: 24,
-    minWallets: 2, minUsdPerWallet: 10, requireRecentBuy: true,
+    minWallets: 2, minUsdPerWallet: 10, requireRecentBuy: false,
   });
 
   const currentHoldings = new Set();
@@ -307,7 +307,7 @@ export async function runConsensus({ nowSeconds = Math.floor(Date.now() / 1000),
     qualificationBasis,
     marketsWithRecentQualifiedBuys: result.marketsWithRecentQualifiedBuys,
     signalCount: result.signals.length,
-    thresholds: { ...result.thresholds, basis: "Only fully audited 90%+ qualified traders; recent buys are reduced by same-token sells, retained shares must reconcile to current holdings, and every wallet snapshot must be complete." },
+    thresholds: { ...result.thresholds, basis: "Only fully audited 90%+ qualified traders; positions must be currently held, same-side, worth at least $10 at current value per trader, and every wallet snapshot must be complete." },
     exclusions: result.exclusions,
     scanDiagnostics: {
       qualifiedWallets: wallets.length,
