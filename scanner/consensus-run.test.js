@@ -7,7 +7,7 @@ const generatedAt = "2026-11-27T21:38:44.000Z";
 const row = {
   wallet, username: "Trader",
   winRate: 0.95, resolvedMarkets: 20, wins: 19, losses: 1,
-  earlyExitsCounted: 0,
+  earlyExitsCounted: 4,
 };
 const board = (period = "week", overrides = {}) => ({
   schemaVersion: 1, period, generatedAt, count: 1,
@@ -32,9 +32,9 @@ test("rejects a stale board even when its rows look qualified", () => {
   );
 });
 
-test("requires the board to report zero early exits counted", () => {
+test("accepts an early-exit diagnostic count without adding it to the settled win-rate denominator", () => {
   const valid = board();
-  valid.traders[0].earlyExitsCounted = 0;
+  valid.traders[0].earlyExitsCounted = 1;
   assert.equal(validateQualifiedBoard(valid, "week", generatedAt).length, 1);
 });
 
