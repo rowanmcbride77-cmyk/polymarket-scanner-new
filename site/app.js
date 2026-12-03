@@ -76,6 +76,9 @@ function renderConsensus(data){
   target.append(card);
  }
 }
+function renderHistory(d){const s=$("#history-summary"),t=$("#history-records"),m=$("#history-method");if(!t)return;const x=d?.summary||{};if(s){s.replaceChildren();for(const[v,l]of[[Number(x.totalSignals||0).toLocaleString(),"Archived signals"],[Number(x.tracking||0).toLocaleString(),"Still tracking"],[Number(x.resolved||0).toLocaleString(),"Verified resolutions"],[Number(x.resolved||0)?percent(x.winRate):"—","Resolved signal win rate"]]){const a=node("div","");a.className="summary-item";a.append(node("strong",v),node("span",l));s.append(a)}}if(m)m.textContent="Entry = first observed Gamma outcome-price snapshot (indicative, not executable). No ROI is calculated. Only closed markets with one unambiguous winning outcome are counted; unresolved or ambiguous markets remain unscored.";const rows=Array.isArray(d?.signals)?d.signals:[];t.replaceChildren();if(!rows.length){t.className="empty";t.textContent="No historical signals archived yet.";return}t.className="table-wrap";const table=node("table",""),head=node("thead",""),hr=node("tr","");for(const v of["Market","Side","First observed","Traders","Entry snapshot","Result"])hr.append(node("th",v));head.append(hr);table.append(head);const body=node("tbody","");for(const r of rows.slice(0,30)){const tr=node("tr","");tr.append(node("td",r.marketTitle||"Untitled market"),node("td",r.outcome||"—"),node("td",r.firstSeenAt?new Date(r.firstSeenAt).toLocaleString():"—"),node("td",r.firstObservedTraderCount??"—"),node("td",r.firstObservedPrice==null?"Unavailable":percent(r.firstObservedPrice)),node("td",r.status==="resolved"?(r.result==="win"?"WIN":"LOSS"):"Tracking"));body.append(tr)}table.append(body);t.append(table)}
+async function loadHistory(){try{const d=await json("./data/consensus-history.json");if(d.schemaVersion!==1||!Array.isArray(d.signals)||!d.summary||d.summary.totalSignals!==d.signals.length)throw Error("Historical archive failed validation.");renderHistory(d)}catch(e){const t=$("#history-records");if(t){t.className="empty";t.textContent=e.message||"Historical archive unavailable."}}}
+
 async function loadConsensus(){
  const statusTarget=$("#consensus-status");
  try{
@@ -163,4 +166,6 @@ $("#consensus-refresh")?.addEventListener("click",async()=>{
 });
 start();
 loadConsensus();
+loadHistory();
 setInterval(loadConsensus,5*60*1000);
+setInterval(loadHistory,5*60*1000);

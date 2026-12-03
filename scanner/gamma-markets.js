@@ -70,6 +70,7 @@ export async function fetchGammaMarkets(conditionIds, {
         tags: Array.isArray(market.tags) ? market.tags : [],
         clobTokenIds: market.clobTokenIds ?? market.clob_token_ids ?? [],
         outcomes: market.outcomes ?? [],
+        outcomePrices: market.outcomePrices ?? market.outcome_prices ?? [],
         });
       }
     }

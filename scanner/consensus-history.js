@@ -1,103 +1,12 @@
-function parseArray(value) {
-  if (Array.isArray(value)) return value;
-  if (typeof value !== "string") return [];
-  try { const parsed = JSON.parse(value); return Array.isArray(parsed) ? parsed : []; }
-  catch { return []; }
-}
-
-function marketPriceForToken(market, tokenId) {
-  if (!market) return null;
-  const tokenIds = parseArray(market.clobTokenIds).map(String);
-  const prices = parseArray(market.outcomePrices).map(Number);
-  const index = tokenIds.indexOf(String(tokenId));
-  const price = index >= 0 ? prices[index] : NaN;
-  return Number.isFinite(price) && price >= 0 && price <= 1 ? price : null;
-}
-
-function resolvedResult(market, tokenId) {
-  if (market?.closed !== true) return null;
-  const tokenIds = parseArray(market.clobTokenIds).map(String);
-  const prices = parseArray(market.outcomePrices).map(Number);
-  const index = tokenIds.indexOf(String(tokenId));
-  if (index < 0 || prices.length !== tokenIds.length || prices.some(p => !Number.isFinite(p))) return null;
-  const winners = prices.filter(p => p >= 0.99).length;
-  const losers = prices.filter(p => p <= 0.01).length;
-  if (winners !== 1 || winners + losers !== prices.length) return null;
-  return prices[index] >= 0.99 ? "win" : "loss";
-}
-
-export function updateConsensusHistory(previous, signals, marketFacts, generatedAt) {
-  const rows = Array.isArray(previous?.signals) ? previous.signals : [];
-  const byId = new Map();
-  for (const row of rows) {
-    if (row && typeof row.signalId === "string" && row.signalId) byId.set(row.signalId, row);
-  }
-  const observedAt = generatedAt;
-  for (const signal of signals) {
-    const signalId = String(signal.conditionId).toLowerCase() + ":" + String(signal.tokenId);
-    const market = marketFacts.get(String(signal.conditionId).toLowerCase());
-    const price = marketPriceForToken(market, signal.tokenId);
-    const existing = byId.get(signalId);
-    if (!existing) {
-      byId.set(signalId, {
-        signalId, conditionId: String(signal.conditionId).toLowerCase(),
-        tokenId: String(signal.tokenId), outcome: signal.outcome,
-        marketTitle: signal.marketTitle, marketSlug: signal.marketSlug ?? "",
-        category: signal.category, endDate: signal.endDate,
-        firstSeenAt: observedAt, lastSeenAt: observedAt,
-        firstObservedPrice: price, latestObservedPrice: price,
-        firstObservedTraderCount: signal.qualifiedWalletCount,
-        latestObservedTraderCount: signal.qualifiedWalletCount,
-        firstObservedMarkedValueUsd: signal.totalUsd,
-        latestObservedMarkedValueUsd: signal.totalUsd,
-        observations: 1, status: "tracking", result: null, resolvedAt: null,
-        priceSource: "Gamma outcomePrices snapshot; indicative, not executable",
-      });
-    } else {
-      existing.lastSeenAt = observedAt;
-      existing.latestObservedPrice = price;
-      existing.latestObservedTraderCount = signal.qualifiedWalletCount;
-      existing.latestObservedMarkedValueUsd = signal.totalUsd;
-      existing.observations = Number(existing.observations || 0) + 1;
-      existing.marketTitle = signal.marketTitle || existing.marketTitle;
-      existing.endDate = signal.endDate || existing.endDate;
-    }
-  }
-  for (const row of byId.values()) {
-    const market = marketFacts.get(String(row.conditionId).toLowerCase());
-    if (!market) continue;
-    const price = marketPriceForToken(market, row.tokenId);
-    if (price !== null) row.latestObservedPrice = price;
-    const result = resolvedResult(market, row.tokenId);
-    if (result && row.status !== "resolved") {
-      row.status = "resolved";
-      row.result = result;
-      row.resolvedAt = observedAt;
-    }
-  }
-  const signalsOut = [...byId.values()].sort((a,b) => Date.parse(b.firstSeenAt)-Date.parse(a.firstSeenAt));
-  const resolved = signalsOut.filter(row => row.status === "resolved" && (row.result === "win" || row.result === "loss"));
-  const wins = resolved.filter(row => row.result === "win").length;
-  const losses = resolved.length - wins;
-  return {
-    schemaVersion: 1, generatedAt: observedAt,
-    methodology: {
-      identity: "conditionId + outcome tokenId; each distinct market-side opportunity counted once",
-      entry: "First observed Gamma outcomePrices snapshot at the first successful scanner observation",
-      entryPriceWarning: "Indicative outcome-price snapshot, not a bid/ask quote or guaranteed executable fill; no fees, spread, slippage, or ROI are inferred",
-      resolution: "Counted only when Gamma marks market closed and exactly one outcome price is >=0.99 while all others are <=0.01",
-      strategy: "Equal-weight signal outcome tracking; no hypothetical position size or return calculation",
-    },
-    summary: {
-      totalSignals: signalsOut.length, tracking: signalsOut.filter(row => row.status === "tracking").length,
-      resolved: resolved.length, wins, losses,
-      winRate: resolved.length ? wins / resolved.length : null,
-    },
-    signals: signalsOut,
-  };
-}
-
-export function historyConditionIds(history) {
-  return [...new Set((history?.signals ?? []).filter(row => row?.status !== "resolved")
-    .map(row => String(row.conditionId ?? "").toLowerCase()).filter(Boolean))];
-}
+function arr(v){if(Array.isArray(v))return v;if(typeof v!=="string")return[];try{const x=JSON.parse(v);return Array.isArray(x)?x:[]}catch{return[]}}
+function priceFor(m,t){if(!m)return null;const ids=arr(m.clobTokenIds).map(String),p=arr(m.outcomePrices).map(Number),i=ids.indexOf(String(t));return i>=0&&Number.isFinite(p[i])&&p[i]>=0&&p[i]<=1?p[i]:null}
+function resultFor(m,t){if(m?.closed!==true)return null;const ids=arr(m.clobTokenIds).map(String),p=arr(m.outcomePrices).map(Number),i=ids.indexOf(String(t));if(i<0||p.length!==ids.length||p.some(x=>!Number.isFinite(x)))return null;const w=p.filter(x=>x>=.99).length,l=p.filter(x=>x<=.01).length;if(w!==1||w+l!==p.length)return null;return p[i]>=.99?"win":"loss"}
+export function updateConsensusHistory(previous,signals,marketFacts,generatedAt){
+ const map=new Map((Array.isArray(previous?.signals)?previous.signals:[]).filter(r=>r?.signalId).map(r=>[r.signalId,r]));
+ for(const s of signals){const id=String(s.conditionId).toLowerCase()+":"+String(s.tokenId),m=marketFacts.get(String(s.conditionId).toLowerCase()),p=priceFor(m,s.tokenId),r=map.get(id);
+ if(!r)map.set(id,{signalId:id,conditionId:String(s.conditionId).toLowerCase(),tokenId:String(s.tokenId),outcome:s.outcome,marketTitle:s.marketTitle,marketSlug:s.marketSlug??"",category:s.category,endDate:s.endDate,firstSeenAt:generatedAt,lastSeenAt:generatedAt,firstObservedPrice:p,latestObservedPrice:p,firstObservedTraderCount:s.qualifiedWalletCount,latestObservedTraderCount:s.qualifiedWalletCount,firstObservedMarkedValueUsd:s.totalUsd,latestObservedMarkedValueUsd:s.totalUsd,observations:1,status:"tracking",result:null,resolvedAt:null,priceSource:"Gamma outcomePrices snapshot; indicative, not executable"});
+ else{r.lastSeenAt=generatedAt;r.latestObservedPrice=p;r.latestObservedTraderCount=s.qualifiedWalletCount;r.latestObservedMarkedValueUsd=s.totalUsd;r.observations=Number(r.observations||0)+1;r.marketTitle=s.marketTitle||r.marketTitle;r.endDate=s.endDate||r.endDate}}
+ for(const r of map.values()){const m=marketFacts.get(String(r.conditionId).toLowerCase());if(!m)continue;const p=priceFor(m,r.tokenId);if(p!==null)r.latestObservedPrice=p;const result=resultFor(m,r.tokenId);if(result&&r.status!=="resolved"){r.status="resolved";r.result=result;r.resolvedAt=generatedAt}}
+ const signalsOut=[...map.values()].sort((a,b)=>Date.parse(b.firstSeenAt)-Date.parse(a.firstSeenAt)),resolved=signalsOut.filter(r=>r.status==="resolved"&&(r.result==="win"||r.result==="loss")),wins=resolved.filter(r=>r.result==="win").length,losses=resolved.length-wins;
+ return{schemaVersion:1,generatedAt,methodology:{identity:"conditionId + outcome tokenId; each distinct market-side opportunity counted once",entry:"First observed Gamma outcomePrices snapshot at first successful scanner observation",entryPriceWarning:"Indicative snapshot, not bid/ask or guaranteed executable fill; no fees, spread, slippage, or ROI inferred",resolution:"Closed market with exactly one outcome price >=0.99 and all others <=0.01",strategy:"Equal-weight signal outcome tracking; no hypothetical position size or return calculation"},summary:{totalSignals:signalsOut.length,tracking:signalsOut.filter(r=>r.status==="tracking").length,resolved:resolved.length,wins,losses,winRate:resolved.length?wins/resolved.length:null},signals:signalsOut}}
+export function historyConditionIds(h){return[...new Set((h?.signals??[]).filter(r=>r?.status!=="resolved").map(r=>String(r.conditionId??"").toLowerCase()).filter(Boolean))]}

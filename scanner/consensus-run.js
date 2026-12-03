@@ -7,6 +7,7 @@ import { fetchRecentWalletActivity } from "./activity.js";
 import { fetchGammaMarkets } from "./gamma-markets.js";
 import { buildConsensusSignals } from "./consensus.js";
 import { auditCandidates } from "./qualification-runner.js";
+import { updateConsensusHistory, historyConditionIds } from "./consensus-history.js";
 
 function createPacedFetch({ fetchImpl = globalThis.fetch, sleep = (ms) => new Promise(r => setTimeout(r, ms)), intervalMs = 55 } = {}) {
   const nextStartAtByRoute = new Map();
@@ -139,6 +140,8 @@ export async function runConsensus({ nowSeconds = Math.floor(Date.now() / 1000),
   validateQualifiedBoard(week, "week", status.generatedAt);
   validateQualifiedBoard(month, "month", status.generatedAt);
   const wallets = qualifiedWalletsFromQualification(qualification, status.generatedAt, status.qualifiedWallets, status.auditUniverseGeneratedAt);
+  let previousHistory = { schemaVersion: 1, signals: [] };
+  try { previousHistory = JSON.parse(await readFile(resolve("site/data/consensus-history.json"), "utf8")); } catch (error) { if (error?.code !== "ENOENT") throw error; }
   const windowMinutes = 60;
   const startSeconds = nowSeconds - windowMinutes * 60;
   process.stdout.write(`Live copy-signal scan: ${wallets.length} 90%+ qualified traders; checking current holdings and the last ${windowMinutes} minutes of buys and sells.\n`);
@@ -268,7 +271,8 @@ export async function runConsensus({ nowSeconds = Math.floor(Date.now() / 1000),
   const conditionIds = [...new Set([...allPositions.map(row => row.conditionId), ...allSells.map(row => row.conditionId)].filter(Boolean))];
   const tokenIds = [...new Set([...allPositions.map(row => row.tokenId), ...allSells.map(row => row.tokenId)].filter(Boolean))];
   process.stdout.write(`Enriching ${conditionIds.length} markets for live buy consensus and exit alerts.\n`);
-  const marketFacts = await fetchGammaMarkets(conditionIds, { tokenIds, fetchImpl: createPacedFetch({ intervalMs: 90 }), batchSize: 100 });
+  const historyIds = historyConditionIds(previousHistory);
+  const marketFacts = await fetchGammaMarkets([...new Set([...conditionIds, ...historyIds])], { tokenIds, fetchImpl: createPacedFetch({ intervalMs: 90 }), batchSize: 100 });
   const result = buildConsensusSignals({ complete: true, results: batch.results }, marketFacts, {
     nowSeconds, windowMinutes, maxResolutionHours: 24,
     minWallets: 2, minUsdPerWallet: 10, requireRecentBuy: false,
@@ -339,6 +343,8 @@ export async function runConsensus({ nowSeconds = Math.floor(Date.now() / 1000),
     consensusWalletsChecked: batch.completed, consensusWalletAuditFailures: batch.failed,
     consensusCount: result.signals.length, exitAlertCount: exits.length,
   };
+  const history = updateConsensusHistory(previousHistory, result.signals, marketFacts, generatedAt);
+  await writeJson("site/data/consensus-history.json", history);
   await writeJson("site/data/consensus.json", consensus);
   await writeJson("site/data/consensus-status.json", statusOut);
   process.stdout.write(`Qualified live signals complete: ${result.signals.length} same-side markets; ${exits.length} recent sale observations; ${batch.completed}/${wallets.length} traders.\n`);

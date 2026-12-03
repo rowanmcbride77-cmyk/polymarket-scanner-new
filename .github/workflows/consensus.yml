@@ -14,6 +14,7 @@ on:
       - "scanner/activity.js"
       - "scanner/consensus-run.js"
       - "scanner/consensus.js"
+      - "scanner/consensus-history.js"
       - "scanner/gamma-markets.js"
       - "scanner/wallet-positions.js"
 
@@ -148,7 +149,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add site/data/consensus.json site/data/consensus-status.json
+          git add site/data/consensus.json site/data/consensus-status.json site/data/consensus-history.json
           if git diff --cached --quiet; then
             echo "Consensus data is unchanged."
           else
