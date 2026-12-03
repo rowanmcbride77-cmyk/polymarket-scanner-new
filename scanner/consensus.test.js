@@ -59,7 +59,7 @@ test("only qualified wallets with at least ten dollars count", () => {
     audit("unqualified","yes-token",100,false),
     audit("small-position","yes-token",9),
   ];
-  const result = buildConsensusSignals({complete:true,results},new Map([[condition,market()]]),{nowSeconds:now});
+  const result = buildConsensusSignals({complete:true,results},new Map([[condition,market()]]),{nowSeconds:now,requireRecentBuy:false});
   assert.equal(result.signals.length,0);
   assert.equal(result.exclusions.insufficient_qualified_wallets,1);
 });
@@ -179,7 +179,7 @@ test("builds consensus from existing current holdings even when the entry was ol
     recentBuys:[],
     currentPositions:[{conditionId:condition,tokenId:"yes-token",currentSize:25,currentValue:18,initialValue:30,lastEventAt:now-7*86400}],
   }));
-  const result=buildConsensusSignals({complete:true,results},new Map([[condition,market()]]),{nowSeconds:now});
+  const result=buildConsensusSignals({complete:true,results},new Map([[condition,market()]]),{nowSeconds:now,requireRecentBuy:false});
   assert.equal(result.signals.length,1);
   assert.equal(result.signals[0].qualifiedWalletCount,3);
   assert.equal(result.signals[0].totalUsd,54);
