@@ -20,6 +20,7 @@ function render(rows){
  table.append(body);target.append(table);
 }
 let latestConsensus=null;
+let qualifiedTraderStats=new Map();
 function renderConsensus(data){
  latestConsensus=data;
  const target=$("#consensus-markets");if(!target)return;
@@ -59,10 +60,17 @@ function renderConsensus(data){
   card.append(risk);
   const traders=node("div","");traders.className="signal-wallets";
   (signal.wallets||[]).forEach((trader,index)=>{
-   const name="Trader #"+(index+1);
-   traders.append(node("span",name+" ("+money(trader.currentValueUsd??trader.usdSize)+" current value)"));
+   const stats=qualifiedTraderStats.get(String(trader.wallet||"").toLowerCase());
+   const name=stats?"Trader #"+stats.rank:"Trader #"+(index+1);
+   const history=stats
+    ? percent(stats.winRate)+" historical win rate across "+stats.resolvedMarkets+" resolved markets ("+stats.wins+"–"+stats.losses+")"
+    : "qualification history unavailable";
+   traders.append(node("span",name+" · "+history+" · "+money(trader.currentValueUsd??trader.usdSize)+" current value"));
   });
   card.append(traders);
+  const evidenceNote=node("small","Research signal only · trader win rates describe past resolved markets, not this market's predicted probability. Live entry price, order-book liquidity, fees, and strategy-level ROI are not yet verified.");
+  evidenceNote.className="signal-evidence-note";
+  card.append(evidenceNote);
   const slug=signal.eventSlug||signal.marketSlug;
   if(slug){const link=node("a","Open on Polymarket");link.href="https://polymarket.com/event/"+encodeURIComponent(slug);link.target="_blank";link.rel="noopener noreferrer";card.append(link);}
   target.append(card);
@@ -71,10 +79,30 @@ function renderConsensus(data){
 async function loadConsensus(){
  const statusTarget=$("#consensus-status");
  try{
-  const [status,data]=await Promise.all([json("./data/consensus-status.json"),json("./data/consensus.json")]);
+  const [status,data,qualification,qualificationStatus]=await Promise.all([
+   json("./data/consensus-status.json"),json("./data/consensus.json"),
+   json("./data/qualification.json"),json("./data/qualification-status.json")
+  ]);
+  const qualificationValid=qualification.schemaVersion===1&&qualification.validation?.passed===true&&
+   qualification.generatedAt===qualificationStatus.generatedAt&&qualificationStatus.state==="success"&&
+   qualificationStatus.validation?.passed===true&&qualificationStatus.earlyExitsIncluded===false&&
+   qualification.qualification?.minimumWinRate===0.9&&qualification.qualification?.minimumResolvedMarkets===5&&
+   qualification.qualification?.lookbackDays===60&&qualification.qualification?.earlyExitsCounted===false&&
+   Array.isArray(qualification.qualifiedWallets)&&qualification.qualifiedWallets.length===Number(qualification.validation?.qualifiedWallets);
   const valid=status.state==="success"&&status.validation?.passed===true&&data.validation?.passed===true&&data.validation?.complete===true&&
    data.generatedAt===status.generatedAt&&data.thresholds?.valueBasis==="current_marked_position_value"&&Array.isArray(data.signals)&&data.signalCount===data.signals.length&&
-   data.walletsChecked===data.qualifiedWalletsConsidered&&Number.isFinite(Date.parse(status.completedAt||""));
+   data.walletsChecked===data.qualifiedWalletsConsidered&&Number.isFinite(Date.parse(status.completedAt||""))&&qualificationValid;
+  if(!valid)throw new Error("Waiting for complete, matching consensus and trader-qualification evidence. Previous signals are hidden.");
+  qualifiedTraderStats=new Map();
+  qualification.qualifiedWallets.forEach((row,index)=>{
+   const wallet=String(row.wallet||"").toLowerCase(),s=row.summary;
+   if(/^0x[a-f0-9]{40}$/.test(wallet)&&s&&Number.isFinite(s.winRate)&&s.winRate>=0.9&&
+      Number.isInteger(s.resolvedMarkets)&&s.resolvedMarkets>=5&&Number.isInteger(s.wins)&&
+      Number.isInteger(s.losses)&&s.wins+s.losses===s.resolvedMarkets&&
+      Math.abs(s.winRate-s.wins/s.resolvedMarkets)<1e-9){
+     qualifiedTraderStats.set(wallet,{rank:index+1,winRate:s.winRate,resolvedMarkets:s.resolvedMarkets,wins:s.wins,losses:s.losses});
+   }
+  });
   if(!valid)throw new Error("Waiting for a complete, verified consensus scan. Previous signals are hidden.");
   renderConsensus(data);
   if(statusTarget){
