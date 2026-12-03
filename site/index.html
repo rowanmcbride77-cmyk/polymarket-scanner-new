@@ -29,6 +29,13 @@
 <h2>Consensus markets</h2>
 <p>Markets require at least 2 qualified traders buying the same outcome, at least $10 per trader, and current holdings. Only open sports, esports, and crypto markets resolving within 24 hours qualify.</p>
 <div id="consensus-status" class="feed-note">Checking latest verified consensus scan…</div>
+<div id="consensus-summary" class="consensus-summary" aria-live="polite"></div>
+<div class="filters" aria-label="Consensus market filters">
+<label>Category <select id="consensus-category"><option value="all">All categories</option><option value="sports">Sports</option><option value="esports">Esports</option><option value="crypto">Crypto</option></select></label>
+<label>Minimum traders <select id="consensus-min-traders"><option value="2">2+</option><option value="3">3+</option><option value="4">4+</option><option value="5">5+</option></select></label>
+<label>Sort by <select id="consensus-sort"><option value="traders">Most traders</option><option value="volume">Most combined buys</option><option value="soonest">Resolving soonest</option></select></label>
+<button id="consensus-refresh" type="button">Refresh now</button>
+</div>
 <div id="consensus-markets" class="empty">Loading consensus markets…</div>
 </article>
 <article class="wide">
@@ -41,6 +48,6 @@
 </section>
 <footer>Independent scanner · Public Polymarket data · Past results do not guarantee future performance</footer>
 </main>
-<script type="module" src="./app.js?v=20261202-consensus-feed-fix-3"></script>
+<script type="module" src="./app.js?v=20261203-consensus-controls-1"></script>
 </body>
 </html>
