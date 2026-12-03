@@ -64,6 +64,7 @@ export function buildConsensusSignals(auditBatch, marketFacts, {
     .map((row) => row.wallet.toLowerCase()));
   const byCondition = new Map();
   const heldByWallet = new Map();
+  const heldValueByCondition = new Map();
   const exclusions = {};
   const mixedCurrentHoldings = new Set();
 
@@ -88,6 +89,12 @@ export function buildConsensusSignals(auditBatch, marketFacts, {
       const tokens = heldByCondition.get(conditionId) ?? new Map();
       tokens.set(String(position.tokenId), (tokens.get(String(position.tokenId)) ?? 0) + position.currentSize);
       heldByCondition.set(conditionId, tokens);
+      const value = Number(position.currentValue);
+      if (Number.isFinite(value) && value > 0) {
+        const values = heldValueByCondition.get(conditionId) ?? new Map();
+        values.set(String(position.tokenId), (values.get(String(position.tokenId)) ?? 0) + value);
+        heldValueByCondition.set(conditionId, values);
+      }
     }
     heldByWallet.set(wallet, heldByCondition);
 
@@ -140,8 +147,15 @@ export function buildConsensusSignals(auditBatch, marketFacts, {
         count(exclusions, "net_buy_exceeds_current_holding");
         continue;
       }
-      const retainedUsd = totals.buyUsd * (netShares / totals.buyShares);
-      if (!Number.isFinite(retainedUsd) || retainedUsd <= 0) {
+      const currentPositionValue = heldValueByCondition.get(totals.conditionId)?.get(totals.tokenId);
+      if (!Number.isFinite(currentPositionValue) || currentPositionValue <= 0) {
+        count(exclusions, "missing_current_position_value");
+        continue;
+      }
+      const currentValueUsd = currentPositionValue * (netShares / currentSize);
+      const retainedCostUsd = totals.buyUsd * (netShares / totals.buyShares);
+      if (!Number.isFinite(currentValueUsd) || currentValueUsd <= 0 ||
+          !Number.isFinite(retainedCostUsd) || retainedCostUsd <= 0) {
         count(exclusions, "invalid_net_buy_value");
         continue;
       }
@@ -150,7 +164,9 @@ export function buildConsensusSignals(auditBatch, marketFacts, {
       walletBuys.set(wallet, {
         wallet,
         username: audit.username ?? null,
-        usdSize: retainedUsd,
+        usdSize: currentValueUsd,
+        currentValueUsd,
+        retainedCostUsd,
         grossBuyUsd: totals.buyUsd,
         grossSellUsd: totals.sellUsd,
         netShares,
