@@ -13,7 +13,7 @@ function render(rows){
  thead.append(hr);table.append(thead);const body=node("tbody","");
  for(const t of rows){
   const tr=node("tr","");
-  const displayName=t.username&&!/^0x[a-f0-9]{40}(?:-|$)/i.test(t.username)?t.username:"Trader #"+t.rank;
+  const displayName="Trader #"+t.rank;
   tr.append(node("td",t.rank),node("td",displayName),node("td",percent(t.winRate)),node("td",t.resolvedMarkets),node("td",String(t.wins)+"–"+String(t.losses)),node("td",money(t.leaderboardPnl)));
   body.append(tr);
  }
@@ -59,7 +59,7 @@ function renderConsensus(data){
   card.append(risk);
   const traders=node("div","");traders.className="signal-wallets";
   (signal.wallets||[]).forEach((trader,index)=>{
-   const name=trader.username&&!/^0x[a-f0-9]{40}(?:-|$)/i.test(trader.username)?trader.username:"Trader #"+(index+1);
+   const name="Trader #"+(index+1);
    traders.append(node("span",name+" ("+money(trader.currentValueUsd??trader.usdSize)+" current value)"));
   });
   card.append(traders);
