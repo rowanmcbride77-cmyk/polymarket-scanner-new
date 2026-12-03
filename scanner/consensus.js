@@ -289,7 +289,7 @@ export function buildConsensusSignals(auditBatch, marketFacts, {
     qualifiedWalletsConsidered: qualified.size,
     marketsWithRecentQualifiedBuys: byCondition.size,
     exclusions,
-    thresholds: { windowMinutes, maxResolutionHours, minWallets, minUsdPerWallet, requireCurrentHoldings: true, requireRecentBuy, netBuysAfterSells: true, shareInventoryReconciled: true, sameSideOnly: true, excludeDuplicateRepresentations: true },
+    thresholds: { windowMinutes, maxResolutionHours, minWallets, minUsdPerWallet, valueBasis: "current_marked_position_value", requireCurrentHoldings: true, requireRecentBuy, netBuysAfterSells: true, shareInventoryReconciled: true, sameSideOnly: true, excludeDuplicateRepresentations: true },
     complete: true,
   };
 }
