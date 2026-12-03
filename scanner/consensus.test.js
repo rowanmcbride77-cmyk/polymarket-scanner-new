@@ -92,8 +92,8 @@ test("does not publish duplicate market representations within one event", () =>
       {conditionId:secondCondition,tokenId:"yes-token-2",timestamp:now-120,size:20,usdSize:12},
     ],
     currentPositions:[
-      {conditionId:condition,tokenId:"yes-token",currentSize:20},
-      {conditionId:secondCondition,tokenId:"yes-token-2",currentSize:20},
+      {conditionId:condition,tokenId:"yes-token",currentSize:20,currentValue:12},
+      {conditionId:secondCondition,tokenId:"yes-token-2",currentSize:20,currentValue:12},
     ],
   }));
   const first = market();
@@ -122,7 +122,7 @@ test("requires the recent BUY token to remain in current holdings", () => {
 
 test("excludes a market when a recent buyer currently holds both outcomes", () => {
   const results = Array.from({length:8},(_,i)=>audit(`wallet-${i}`));
-  results[0].currentPositions.push({conditionId:condition,tokenId:"no-token",currentSize:5});
+  results[0].currentPositions.push({conditionId:condition,tokenId:"no-token",currentSize:5,currentValue:5});
   const result = buildConsensusSignals({complete:true,results},new Map([[condition,market()]]),{nowSeconds:now});
   assert.equal(result.signals.length,0);
   assert.equal(result.exclusions.mixed_current_holdings,1);
@@ -143,7 +143,7 @@ test("nets same-token sells against recent buys before counting consensus", () =
   const results = Array.from({length:2},(_,i)=>({
     ...audit(`wallet-${i}`,"yes-token",30),
     recentSells:[{conditionId:condition,tokenId:"yes-token",timestamp:now-60,size:10,usdSize:8}],
-    currentPositions:[{conditionId:condition,tokenId:"yes-token",currentSize:10,currentValue:30}],
+    currentPositions:[{conditionId:condition,tokenId:"yes-token",currentSize:10,currentValue:15}],
   }));
   const result = buildConsensusSignals({complete:true,results},new Map([[condition,market()]]),{nowSeconds:now});
   assert.equal(result.signals.length,1);
