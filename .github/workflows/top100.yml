@@ -15,6 +15,7 @@ on:
   workflow_run:
     workflows:
       - "Qualified Trader Live Signals"
+      - "Qualified Consensus Refresh"
     types: [completed]
     branches: [main]
 
@@ -30,6 +31,7 @@ concurrency:
 
 jobs:
   build-and-deploy:
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
     runs-on: ubuntu-latest
     timeout-minutes: 10
     environment:
