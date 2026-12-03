@@ -194,15 +194,15 @@ export async function runConsensus({ nowSeconds = Math.floor(Date.now() / 1000),
     return consensus;
   }
 
-  const scanWalletBatch = async ({ intervalMs, workers, label, walletList = wallets }) => {
+  const scanWalletBatch = async ({ intervalMs, workers, label, walletList = wallets, positionMaxPages = 100, activityMaxPages = 20 }) => {
     const pacedFetch = createPacedFetch({ intervalMs });
     const client = createDataApiClient({ fetchImpl: pacedFetch, maxRetries: 8, baseDelayMs: 1000, maxDelayMs: 30_000 });
     return auditCandidates(walletList, {
       concurrency: workers,
       auditWallet: async (wallet) => {
         const [positions, activity] = await Promise.all([
-          fetchCurrentPositionSnapshot(client, wallet, { limit: 1000, maxPages: 100 }),
-          fetchRecentWalletActivity(client, wallet, { startSeconds, endSeconds: nowSeconds, maxPages: 20 }),
+          fetchCurrentPositionSnapshot(client, wallet, { limit: 1000, maxPages: positionMaxPages }),
+          fetchRecentWalletActivity(client, wallet, { startSeconds, endSeconds: nowSeconds, maxPages: activityMaxPages }),
         ]);
         const recentBuys = activity.rows.filter(row =>
           String(row.type).toUpperCase() === "TRADE" && String(row.side).toUpperCase() === "BUY")
@@ -246,7 +246,7 @@ export async function runConsensus({ nowSeconds = Math.floor(Date.now() / 1000),
     process.stdout.write(`Retrying ${failed.length} incomplete qualified-trader snapshots at a slower rate.\n`);
     if (failed.length) {
       const retryWallets = failed.map(row => ({ wallet: row.wallet, username: row.username }));
-      const retry = await scanWalletBatch({ intervalMs: 140, workers: 4, label: "Qualified trader retry", walletList: retryWallets });
+      const retry = await scanWalletBatch({ intervalMs: 140, workers: 2, label: "Qualified trader deep retry", walletList: retryWallets, positionMaxPages: 500, activityMaxPages: 100 });
       const retryByWallet = new Map(retry.results.map(row => [row.wallet.toLowerCase(), row]));
       batch.results = batch.results.map(row => retryByWallet.get(row.wallet.toLowerCase()) ?? row);
       batch.failed = batch.results.filter(row => row?.complete !== true).length;
@@ -258,7 +258,8 @@ export async function runConsensus({ nowSeconds = Math.floor(Date.now() / 1000),
   // the previous published snapshot untouched unless every qualified wallet
   // has a complete activity ledger and an untruncated current-position snapshot.
   if (!batch.allAuditsComplete || batch.failed !== 0 || batch.results.length !== wallets.length) {
-    throw new Error(`Refusing to publish partial consensus: ${batch.failed} of ${wallets.length} qualified-wallet snapshots were incomplete.`);
+    const incompleteDetails = batch.results.filter(row => row?.complete !== true).slice(0, 10).map(row => ({ wallet: row.wallet, stage: row.auditStage ?? null, error: row.error ?? null, coverage: row.coverage ?? null }));
+    throw new Error(`Refusing to publish partial consensus: ${batch.failed} of ${wallets.length} qualified-wallet snapshots were incomplete. Diagnostics: ${JSON.stringify(incompleteDetails)}`);
   }
 
   const usableRows = batch.results.filter(row => row.complete === true && row.qualification?.qualified === true);
