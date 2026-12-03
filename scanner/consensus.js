@@ -72,7 +72,7 @@ export function buildConsensusSignals(auditBatch, marketFacts, {
     if (!qualified.has(wallet)) continue;
     const recentBuys = requireRecentBuy ? (audit.recentBuys ?? []) : (audit.currentPositions ?? []).map((position) => ({
       conditionId: position.conditionId, tokenId: position.tokenId,
-      timestamp: Number.isInteger(position.lastEventAt) ? position.lastEventAt : nowSeconds,
+      timestamp: nowSeconds,
       size: position.currentSize,
       usdSize: Number.isFinite(position.currentValue) && position.currentValue > 0
         ? position.currentValue
