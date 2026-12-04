@@ -49,7 +49,7 @@ export function analyzeOrderBook(book, { targetUsd = DEFAULTS.targetUsd, maxSpre
   const askDepthUsd = asks.reduce((sum,x)=>sum+x.price*x.size,0);
   const bidDepthUsd = bids.reduce((sum,x)=>sum+x.price*x.size,0);
   const buy = buyForUsd(asks, targetUsd);
-  const sell = sellForUsd(bids, targetUsd);
+  const sell = sellForShares(bids, targetUsd / mid);
   buy.slippagePct = buy.complete && mid > 0 ? ((buy.vwap-mid)/mid)*100 : null;
   sell.slippagePct = sell.complete && mid > 0 ? ((mid-sell.vwap)/mid)*100 : null;
   const reasons = [];
