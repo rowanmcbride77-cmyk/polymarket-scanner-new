@@ -6,6 +6,7 @@ import { fetchCurrentPositionSnapshot } from "./wallet-positions.js";
 import { fetchRecentWalletActivity } from "./activity.js";
 import { fetchGammaMarkets } from "./gamma-markets.js";
 import { buildConsensusSignals } from "./consensus.js";
+import { attachExecutionQuality } from "./execution-quality.js";
 import { auditCandidates } from "./qualification-runner.js";
 import { updateConsensusHistory, historyConditionIds } from "./consensus-history.js";
 
@@ -278,6 +279,9 @@ export async function runConsensus({ nowSeconds = Math.floor(Date.now() / 1000),
     minWallets: 2, minUsdPerWallet: 10, requireRecentBuy: false,
   });
 
+  process.stdout.write(`Checking live CLOB order books for ${result.signals.length} consensus markets.\\n`);
+  await attachExecutionQuality(result.signals, { fetchImpl: createPacedFetch({ intervalMs: 160 }), concurrency: 3 });
+
   const currentHoldings = new Set();
   for (const row of usableRows) for (const p of row.currentPositions ?? []) {
     currentHoldings.add(`${row.wallet.toLowerCase()}:${p.conditionId}:${p.tokenId}`);
@@ -331,7 +335,7 @@ export async function runConsensus({ nowSeconds = Math.floor(Date.now() / 1000),
   const statusOut = {
     schemaVersion: 1, generatedAt, completedAt: new Date().toISOString(),
     validation: { passed: true }, state: "success",
-    message: "Complete same-side signals only; recent sells are netted against buys and partial wallet snapshots block publication.",
+    message: "Complete same-side signals only; recent sells are netted against buys and partial wallet snapshots block publication. Each signal includes a live CLOB execution-quality snapshot when available.",
     discoveredWallets: status.discoveredWallets ?? 0,
     sourceCandidateCount: status.sourceCandidateCount ?? status.discoveredWallets ?? 0,
     auditUniverseComplete: status.auditUniverseComplete ?? true,
