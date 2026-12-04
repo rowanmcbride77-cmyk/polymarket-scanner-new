@@ -20,8 +20,8 @@ function buyForUsd(asks, targetUsd) {
   return { complete: remaining <= 1e-8, filledUsd: spent, shares, vwap: shares ? spent/shares : null };
 }
 
-function sellForUsd(bids, targetUsd) {
-  let remainingShares = targetUsd, proceeds = 0, shares = 0;
+function sellForShares(bids, targetShares) {
+  let remainingShares = targetShares, proceeds = 0, shares = 0;
   for (const level of [...bids].sort((a,b) => b.price-a.price)) {
     const take = Math.min(remainingShares, level.size);
     proceeds += take * level.price;
@@ -45,6 +45,12 @@ export function analyzeOrderBook(book, { targetUsd = DEFAULTS.targetUsd, maxSpre
   const bestBid = Math.max(...bids.map(x=>x.price));
   const bestAsk = Math.min(...asks.map(x=>x.price));
   const mid = (bestBid + bestAsk) / 2;
+  if (bestAsk <= bestBid) {
+    return { status: "unavailable", reason: "Crossed or locked order book; execution estimate withheld", observedAt,
+      targetUsd, bestBid, bestAsk, spreadPct: null, askDepthUsd: 0,
+      buy: { complete: false, filledUsd: 0, vwap: null, slippagePct: null },
+      sell: { complete: false, proceeds: 0, vwap: null, slippagePct: null } };
+  }
   const spreadPct = mid > 0 ? ((bestAsk-bestBid)/mid)*100 : null;
   const askDepthUsd = asks.reduce((sum,x)=>sum+x.price*x.size,0);
   const bidDepthUsd = bids.reduce((sum,x)=>sum+x.price*x.size,0);
