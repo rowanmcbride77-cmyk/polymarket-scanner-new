@@ -282,7 +282,7 @@ export async function runConsensus({ nowSeconds = Math.floor(Date.now() / 1000),
 
   process.stdout.write(`Checking live CLOB order books for ${result.signals.length} consensus markets.\\n`);
   await attachExecutionQuality(result.signals, { fetchImpl: createPacedFetch({ intervalMs: 160 }), concurrency: 3 });
-  applyTradeGate(result.signals, { nowMs: nowSeconds * 1000 });
+  applyTradeGate(result.signals, { nowMs: Date.now() });
   const tradeGateCounts = result.signals.reduce((counts, signal) => {
     const decision = signal.tradeGate?.decision ?? "rejected";
     counts[decision] = (counts[decision] ?? 0) + 1;
