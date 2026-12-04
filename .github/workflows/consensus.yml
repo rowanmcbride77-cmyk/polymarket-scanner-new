@@ -129,7 +129,7 @@ jobs:
               consensus.validation?.allQualifiedWalletSnapshotsComplete !== true ||
               consensus.scanDiagnostics?.positionAndActivitySnapshotsComplete !== true ||
               consensus.scanDiagnostics?.untruncatedPositionSnapshots !== true ||
-              consensus.scanDiagnostics?.failedWallets !== 0) {
+              consensus.scanDiagnostics?.failedWallets !== 0 ||\n              consensus.signals.some(signal => {\n                const q = signal.executionQuality;\n                return !q || !["pass", "caution", "fail", "unavailable"].includes(q.status) ||\n                  !Number.isFinite(Date.parse(q.observedAt ?? ""));\n              })) {
             throw new Error("Consensus snapshot failed strict full-wallet snapshot validation.");
           }
           const conditions = consensus.signals.map(row => row.conditionId);
@@ -141,7 +141,7 @@ jobs:
                 new Set(row.wallets.map(wallet => String(wallet.wallet).toLowerCase())).size !== row.wallets.length)) {
             throw new Error("Consensus signals contain duplicate markets or invalid same-side wallet groups.");
           }
-          console.log("Validated " + consensus.signals.length + " same-side consensus markets from " +
+          console.log("Validated " + consensus.signals.length + " same-side markets with explicit execution-quality results from " +
             consensus.walletsChecked + " qualified traders.");
           NODE
       - name: Publish fresh consensus data
