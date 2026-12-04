@@ -54,3 +54,21 @@
 .signal-price{display:flex;flex-direction:column;gap:6px;margin-top:12px;padding:12px;border:1px solid #34506c;border-radius:9px;background:#101d2f}.signal-price strong{font-size:12px;color:#67d4bc}.signal-price span{font-size:10px;line-height:1.6;color:#a7bad0}
 
 .signal-execution{display:flex;flex-direction:column;gap:6px;margin-top:12px;padding:12px;border:1px solid #34506c;border-radius:9px;background:#101d2f}.signal-execution strong{font-size:11px;letter-spacing:.06em}.signal-execution span,.signal-execution small{font-size:10px;line-height:1.55;letter-spacing:0;color:#a7bad0}.execution-pass{border-color:#286b58}.execution-pass strong{color:#67d4bc}.execution-caution{border-color:#806b3b}.execution-caution strong{color:#f4c66a}.execution-fail{border-color:#874b4b}.execution-fail strong{color:#ff9292}.execution-unavailable{border-style:dashed}.execution-unavailable strong{color:#9eafc5}
+
+
+/* Expandable per-signal evidence reports */
+.signal-evidence-report{margin-top:13px;border:1px solid #34506c;border-radius:10px;background:#0d1b2d;overflow:hidden}
+.signal-evidence-report>summary{cursor:pointer;list-style:none;padding:12px 14px;color:#7dd3fc;font-size:12px;font-weight:800;letter-spacing:.02em;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.signal-evidence-report>summary::-webkit-details-marker{display:none}
+.signal-evidence-report>summary::after{content:"+";font-size:17px;color:#67d4bc}
+.signal-evidence-report[open]>summary::after{content:"−"}
+.signal-evidence-body{padding:0 12px 12px;border-top:1px solid #263b54}
+.signal-evidence-section{padding:12px 0 3px}
+.signal-evidence-section+h4{margin-top:8px}
+.signal-evidence-section h4{margin:0 0 8px;color:#9db5d0;font-size:10px;letter-spacing:.1em;text-transform:uppercase}
+.signal-evidence-section .signal-price,.signal-evidence-section .signal-execution,.signal-evidence-section .signal-strength{margin-top:0}
+.signal-timing,.signal-risk-list{display:flex;flex-direction:column;gap:6px;color:#a7bad0;font-size:10px;line-height:1.6}
+.signal-risk-list .signal-risk{margin:0 0 3px}
+.signal-risk-list span{color:#f0c978}
+.signal-evidence-section .signal-wallets{margin:0}
+@media(max-width:650px){.signal-evidence-report>summary{padding:13px}}
