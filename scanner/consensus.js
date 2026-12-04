@@ -241,6 +241,10 @@ export function buildConsensusSignals(auditBatch, marketFacts, {
       count(exclusions, "missing_token_outcome"); continue;
     }
     const outcome = String(outcomes[outcomeIndex]);
+    const outcomePrices = parseArray(market.outcomePrices);
+    const rawOutcomePrice = Number(outcomePrices[outcomeIndex]);
+    const marketPrice = Number.isFinite(rawOutcomePrice) && rawOutcomePrice > 0 && rawOutcomePrice < 1
+      ? rawOutcomePrice : null;
 
     const wallets = [...walletBuys.values()]
       .filter((row) => row.usdSize >= minUsdPerWallet)
@@ -253,6 +257,9 @@ export function buildConsensusSignals(auditBatch, marketFacts, {
       conditionId,
       tokenId,
       outcome,
+      marketPrice,
+      marketPriceSource: marketPrice === null ? "unavailable" : "gamma_outcome_price_snapshot",
+      marketPriceObservedAt: marketPrice === null ? null : new Date(nowSeconds * 1000).toISOString(),
       marketTitle: market.title,
       marketSlug: market.slug,
       eventId: market.eventId,
