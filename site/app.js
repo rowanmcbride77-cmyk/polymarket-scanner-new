@@ -188,7 +188,8 @@ async function loadConsensus(){
    Array.isArray(qualification.qualifiedWallets)&&qualification.qualifiedWallets.length===Number(qualification.validation?.qualifiedWallets);
   const valid=status.state==="success"&&status.validation?.passed===true&&data.validation?.passed===true&&data.validation?.complete===true&&
    data.generatedAt===status.generatedAt&&data.thresholds?.valueBasis==="current_marked_position_value"&&Array.isArray(data.signals)&&data.signalCount===data.signals.length&&
-   data.walletsChecked===data.qualifiedWalletsConsidered&&Number.isFinite(Date.parse(status.completedAt||""))&&qualificationValid&&\n   data.signals.every(signal=>{const q=signal.executionQuality;return q&&["pass","caution","fail","unavailable"].includes(q.status)&&Number.isFinite(Date.parse(q.observedAt||""));});
+   data.walletsChecked===data.qualifiedWalletsConsidered&&Number.isFinite(Date.parse(status.completedAt||""))&&qualificationValid&&
+   data.signals.every(signal=>{const q=signal.executionQuality;return q&&["pass","caution","fail","unavailable"].includes(q.status)&&Number.isFinite(Date.parse(q.observedAt||""));});
   if(!valid)throw new Error("Waiting for complete, matching consensus and trader-qualification evidence. Previous signals are hidden.");
   qualifiedTraderStats=new Map();
   qualification.qualifiedWallets.forEach((row,index)=>{
