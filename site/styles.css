@@ -76,3 +76,9 @@
 
 /* Live dashboard usability upgrades */
 .market-search-label input{min-width:210px;background:#0b1727;color:#eef3fb;border:1px solid #38516c;border-radius:8px;padding:9px 12px;font:inherit}.market-search-label input::placeholder{color:#718aa6}.signal-quick-status{display:inline-flex;margin-top:9px;padding:5px 8px;border-radius:6px;border:1px solid #38516c;color:#9eafc5;font-size:9px;font-weight:800;letter-spacing:.08em}.signal-quick-status.execution-pass{color:#67d4bc;border-color:#286b58}.signal-quick-status.execution-caution{color:#f4c66a;border-color:#806b3b}.signal-quick-status.execution-fail{color:#ff9292;border-color:#874b4b}.consensus-summary{grid-template-columns:repeat(6,minmax(0,1fr))}@media(max-width:800px){.consensus-summary{grid-template-columns:repeat(3,minmax(0,1fr))}}@media(max-width:650px){.consensus-summary{grid-template-columns:1fr 1fr}.market-search-label{width:100%;align-items:flex-start!important;flex-direction:column}.market-search-label input{width:100%;min-width:0}}
+
+/* Fail-closed automatic pre-trade gate */
+.signal-gate-status{display:inline-flex;margin:7px 0 0 7px;padding:5px 8px;border:1px solid #806b3b;border-radius:6px;color:#f4c66a;font-size:9px;font-weight:850;letter-spacing:.07em}
+.signal-gate-status.gate-approved{color:#67d4bc;border-color:#286b58}
+.signal-gate-status.gate-rejected{color:#ff9292;border-color:#874b4b}
+.signal-gate-status.gate-research_only{color:#f4c66a;border-color:#806b3b}
