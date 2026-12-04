@@ -21,6 +21,32 @@ function render(rows){
 }
 let latestConsensus=null;
 let qualifiedTraderStats=new Map();
+function reliabilityScore(wins,losses){
+ const n=wins+losses;if(!Number.isInteger(n)||n<=0)return null;
+ const z=1.645,p=wins/n,z2=z*z;
+ const lower=(p+z2/(2*n)-z*Math.sqrt((p*(1-p)+z2/(4*n))/n))/(1+z2/n);
+ return Math.max(0,Math.min(100,lower*100));
+}
+function reliabilityTier(score){
+ return score>=85?"Strong evidence":score>=70?"Moderate evidence":"Limited sample";
+}
+function renderReliability(qualification){
+ const target=$("#reliability-records");if(!target)return;
+ const rows=[...qualifiedTraderStats.values()].sort((a,b)=>b.reliabilityScore-a.reliabilityScore||b.resolvedMarkets-a.resolvedMarkets||b.winRate-a.winRate);
+ const summary=$("#reliability-summary");
+ if(summary){summary.replaceChildren();for(const[v,l]of[[rows.length.toLocaleString(),"Qualified traders scored"],[rows.length?rows.filter(x=>x.reliabilityScore>=85).length.toLocaleString():"0","Strong-evidence records"],["90%","One-sided confidence level"]]){const item=node("div","");item.className="summary-item";item.append(node("strong",v),node("span",l));summary.append(item)}}
+ const audit=qualification.validation||{};
+ const note=$("#reliability-method");
+ if(note)note.textContent="Score = 90% Wilson lower confidence bound of the trader's recorded win rate over the last 60 days. It rewards both winning consistency and larger samples; it is not the probability of winning the next trade. Provisional data-quality warning: "+Number(audit.failedWalletAudits||0).toLocaleString()+" wallet audits were incomplete, and settlement-integrity enforcement is not enabled in this dataset. Treat scores as comparative evidence, not verified lifetime rankings.";
+ target.replaceChildren();
+ if(!rows.length){target.className="empty";target.textContent="No qualified trader reliability records are available.";return;}
+ target.className="table-wrap";
+ const table=node("table",""),head=node("thead",""),hr=node("tr","");
+ for(const label of ["Rank","Trader","Reliability score","Win rate","Resolved markets","Wins–losses","Evidence level"])hr.append(node("th",label));
+ head.append(hr);table.append(head);const body=node("tbody","");
+ rows.slice(0,25).forEach((t,index)=>{const tr=node("tr","");tr.append(node("td",index+1),node("td","Trader #"+t.rank),node("td",t.reliabilityScore.toFixed(1)+"/100"),node("td",percent(t.winRate)),node("td",t.resolvedMarkets),node("td",t.wins+"–"+t.losses),node("td",reliabilityTier(t.reliabilityScore)));body.append(tr)});
+ table.append(body);target.append(table);
+}
 function renderConsensus(data){
  latestConsensus=data;
  const target=$("#consensus-markets");if(!target)return;
@@ -63,7 +89,7 @@ function renderConsensus(data){
    const stats=qualifiedTraderStats.get(String(trader.wallet||"").toLowerCase());
    const name=stats?"Trader #"+stats.rank:"Trader #"+(index+1);
    const history=stats
-    ? percent(stats.winRate)+" historical win rate across "+stats.resolvedMarkets+" resolved markets ("+stats.wins+"–"+stats.losses+")"
+    ? percent(stats.winRate)+" win rate · reliability "+stats.reliabilityScore.toFixed(1)+"/100 · "+stats.resolvedMarkets+" resolved ("+stats.wins+"–"+stats.losses+")"
     : "qualification history unavailable";
    traders.append(node("span",name+" · "+history+" · "+money(trader.currentValueUsd??trader.usdSize)+" current value"));
   });
@@ -103,9 +129,10 @@ async function loadConsensus(){
       Number.isInteger(s.resolvedMarkets)&&s.resolvedMarkets>=5&&Number.isInteger(s.wins)&&
       Number.isInteger(s.losses)&&s.wins+s.losses===s.resolvedMarkets&&
       Math.abs(s.winRate-s.wins/s.resolvedMarkets)<1e-9){
-     qualifiedTraderStats.set(wallet,{rank:index+1,winRate:s.winRate,resolvedMarkets:s.resolvedMarkets,wins:s.wins,losses:s.losses});
+     qualifiedTraderStats.set(wallet,{rank:index+1,winRate:s.winRate,resolvedMarkets:s.resolvedMarkets,wins:s.wins,losses:s.losses,reliabilityScore:reliabilityScore(s.wins,s.losses)});
    }
   });
+  renderReliability(qualification);
   if(!valid)throw new Error("Waiting for a complete, verified consensus scan. Previous signals are hidden.");
   renderConsensus(data);
   if(statusTarget){
