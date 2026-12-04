@@ -77,7 +77,7 @@ function renderConsensus(data){
  const sort=$("#consensus-sort")?.value||"traders";
  const executionFilter=$("#execution-filter")?.value||"all";
  const filtered=signals.filter(s=>(category==="all"||s.category===category)&&Number(s.qualifiedWalletCount)>=minTraders&&
-  (executionFilter==="all"||(executionFilter==="pass"&&s.executionQuality?.status==="pass")||(executionFilter==="pass-caution"&&["pass","caution"].includes(s.executionQuality?.status))||(executionFilter==="hide-unavailable"&&["pass","caution","fail"].includes(s.executionQuality?.status))));
+  (executionFilter==="all"||(executionFilter==="pass"&&s.executionQuality?.status==="pass")||(executionFilter==="pass-caution"&&["pass","caution"].includes(s.executionQuality?.status))||(executionFilter==="measured"&&["pass","caution","fail"].includes(s.executionQuality?.status))));
  filtered.sort((a,b)=>sort==="strength"?(consensusStrength(b)?.score??-1)-(consensusStrength(a)?.score??-1):sort==="volume"?Number(b.totalUsd)-Number(a.totalUsd):sort==="soonest"?Number(a.minutesToResolution)-Number(b.minutesToResolution):Number(b.qualifiedWalletCount)-Number(a.qualifiedWalletCount)||Number(b.totalUsd)-Number(a.totalUsd));
  const summary=$("#consensus-summary");
  if(summary){
@@ -162,7 +162,7 @@ function renderConsensus(data){
    traders.append(node("span",name+" · "+history+" · "+money(trader.currentValueUsd??trader.usdSize)+" current value"));
   });
   card.append(traders);
-  const evidenceNote=node("small","Research signal only · strength is a comparative 0–100 heuristic (50% reliability, 20% trader count, 15% position distribution, 15% entry freshness), not a win probability. Position sizes are sqrt-weighted to limit whale dominance. The price panel uses a Gamma outcome-price snapshot (indicative, not executable); independent fair probability, order-book liquidity, fees, and realized ROI are not verified.");
+  const evidenceNote=node("small","Research signal only · strength is a comparative 0–100 heuristic (50% reliability, 20% trader count, 15% position distribution, 15% entry freshness), not a win probability. Position sizes are sqrt-weighted to limit whale dominance. The price panel uses a Gamma outcome-price snapshot (indicative, not executable); independent fair probability and realized ROI are not verified. Order-book spread, depth, and estimated slippage are shown separately; fees are not included in the execution estimate.");
   evidenceNote.className="signal-evidence-note";
   card.append(evidenceNote);
   const slug=signal.eventSlug||signal.marketSlug;
@@ -188,7 +188,7 @@ async function loadConsensus(){
    Array.isArray(qualification.qualifiedWallets)&&qualification.qualifiedWallets.length===Number(qualification.validation?.qualifiedWallets);
   const valid=status.state==="success"&&status.validation?.passed===true&&data.validation?.passed===true&&data.validation?.complete===true&&
    data.generatedAt===status.generatedAt&&data.thresholds?.valueBasis==="current_marked_position_value"&&Array.isArray(data.signals)&&data.signalCount===data.signals.length&&
-   data.walletsChecked===data.qualifiedWalletsConsidered&&Number.isFinite(Date.parse(status.completedAt||""))&&qualificationValid;
+   data.walletsChecked===data.qualifiedWalletsConsidered&&Number.isFinite(Date.parse(status.completedAt||""))&&qualificationValid&&\n   data.signals.every(signal=>{const q=signal.executionQuality;return q&&["pass","caution","fail","unavailable"].includes(q.status)&&Number.isFinite(Date.parse(q.observedAt||""));});
   if(!valid)throw new Error("Waiting for complete, matching consensus and trader-qualification evidence. Previous signals are hidden.");
   qualifiedTraderStats=new Map();
   qualification.qualifiedWallets.forEach((row,index)=>{
