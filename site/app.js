@@ -95,6 +95,26 @@ function renderConsensus(data){
   heading.append(title,count);card.append(heading);
   const detail=node("p",String(signal.outcome||"Same-side")+" · "+String(signal.category||"").toUpperCase()+" · "+money(signal.totalUsd)+" current marked value");
   card.append(detail);
+  const price = Number(signal.marketPrice);
+  const priceAvailable = signal.marketPriceSource === "gamma_outcome_price_snapshot" && Number.isFinite(price) && price > 0 && price < 1;
+  const traderShares = (signal.wallets || []).reduce((sum, trader) => sum + Math.max(0, Number(trader.netShares) || 0), 0);
+  const traderCost = (signal.wallets || []).reduce((sum, trader) => sum + Math.max(0, Number(trader.retainedCostUsd) || 0), 0);
+  const averageEntry = traderShares > 0 && traderCost > 0 ? traderCost / traderShares : null;
+  const pricePanel = node("div", "");
+  pricePanel.className = "signal-price";
+  if (priceAvailable) {
+   pricePanel.append(node("strong", "Market price snapshot: " + percent(price) + " · implied market probability " + percent(price)));
+   const entryLine = averageEntry !== null && Number.isFinite(averageEntry) && averageEntry > 0 && averageEntry < 1
+    ? "Qualified traders' share-weighted retained entry: " + percent(averageEntry) + " · price move since their average entry: " + (price-averageEntry>=0?"+":"") + ((price-averageEntry)*100).toFixed(1) + "¢ per share."
+    : "Qualified traders' average entry could not be calculated from retained share-cost data.";
+   pricePanel.append(node("span", entryLine));
+   pricePanel.append(node("span", "At this snapshot, buying at " + percent(price) + " costs $" + price.toFixed(2) + " per $1 settlement payout before fees; break-even probability is " + percent(price) + "."));
+   pricePanel.append(node("span", "Expected value: NOT ESTIMATED. A market-implied probability is not an independent fair-probability estimate, and trader win rates are not substituted for one."));
+  } else {
+   pricePanel.append(node("strong", "Market price unavailable · expected value not estimated."));
+   pricePanel.append(node("span", "No valid outcome-price snapshot was returned for this market. No edge or EV claim is made."));
+  }
+  card.append(pricePanel);
   const strength=consensusStrength(signal);
   if(strength){
    const scoreLine=node("div","");
@@ -125,7 +145,7 @@ function renderConsensus(data){
    traders.append(node("span",name+" · "+history+" · "+money(trader.currentValueUsd??trader.usdSize)+" current value"));
   });
   card.append(traders);
-  const evidenceNote=node("small","Research signal only · strength is a comparative 0–100 heuristic (50% reliability, 20% trader count, 15% position distribution, 15% entry freshness), not a win probability. Position sizes are sqrt-weighted to limit whale dominance. Live price, order-book liquidity, fees, and ROI are not yet verified.");
+  const evidenceNote=node("small","Research signal only · strength is a comparative 0–100 heuristic (50% reliability, 20% trader count, 15% position distribution, 15% entry freshness), not a win probability. Position sizes are sqrt-weighted to limit whale dominance. The price panel uses a Gamma outcome-price snapshot (indicative, not executable); independent fair probability, order-book liquidity, fees, and realized ROI are not verified.");
   evidenceNote.className="signal-evidence-note";
   card.append(evidenceNote);
   const slug=signal.eventSlug||signal.marketSlug;
