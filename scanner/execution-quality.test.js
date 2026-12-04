@@ -4,12 +4,12 @@ import { analyzeOrderBook, attachExecutionQuality } from "./execution-quality.js
 
 test("passes a tight, deep two-sided order book", () => {
   const result = analyzeOrderBook({
-    bids: [{price:"0.49",size:"1000"}],
-    asks: [{price:"0.51",size:"1000"}],
+    bids: [{price:"0.495",size:"1000"}],
+    asks: [{price:"0.505",size:"1000"}],
   });
   assert.equal(result.status, "pass");
-  assert.equal(result.bestBid, 0.49);
-  assert.equal(result.bestAsk, 0.51);
+  assert.equal(result.bestBid, 0.495);
+  assert.equal(result.bestAsk, 0.505);
   assert.ok(result.buy.complete);
   assert.ok(result.spreadPct < 3);
 });
@@ -33,7 +33,7 @@ test("marks missing sides unavailable rather than inventing liquidity", () => {
 test("attaches independent book quality to every signal", async () => {
   const signals = [{tokenId:"a"}, {tokenId:"b"}];
   await attachExecutionQuality(signals, {fetchImpl: async url => ({
-    ok:true, json:async()=>({bids:[{price:"0.49",size:"1000"}],asks:[{price:"0.51",size:"1000"}]})
+    ok:true, json:async()=>({bids:[{price:"0.495",size:"1000"}],asks:[{price:"0.505",size:"1000"}]})
   })});
   assert.equal(signals.length, 2);
   assert.equal(signals[0].executionQuality.status, "pass");
