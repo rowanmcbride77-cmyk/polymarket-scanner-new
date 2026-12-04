@@ -97,6 +97,10 @@ function renderConsensus(data){
   heading.append(title,count);card.append(heading);
   const detail=node("p",String(signal.outcome||"Same-side")+" · "+String(signal.category||"").toUpperCase()+" · "+money(signal.totalUsd)+" current marked value");
   card.append(detail);
+  const report=node("details","");report.className="signal-evidence-report";
+  const reportSummary=node("summary","Open full evidence report");report.append(reportSummary);
+  const reportBody=node("div","");reportBody.className="signal-evidence-body";
+  const addReportSection=(heading,content)=>{const section=node("section","");section.className="signal-evidence-section";const label=node("h4",heading);section.append(label,content);reportBody.append(section)};
   const price = Number(signal.marketPrice);
   const priceAvailable = signal.marketPriceSource === "gamma_outcome_price_snapshot" && Number.isFinite(price) && price > 0 && price < 1;
   const traderShares = (signal.wallets || []).reduce((sum, trader) => sum + Math.max(0, Number(trader.netShares) || 0), 0);
@@ -116,7 +120,7 @@ function renderConsensus(data){
    pricePanel.append(node("strong", "Market price unavailable · expected value not estimated."));
    pricePanel.append(node("span", "No valid outcome-price snapshot was returned for this market. No edge or EV claim is made."));
   }
-  card.append(pricePanel);
+  addReportSection("Market price & entry evidence",pricePanel);
   const execution = signal.executionQuality || {status:"unavailable",reason:"No order-book snapshot is attached"};
   const executionPanel = node("div","");
   executionPanel.className = "signal-execution execution-" + execution.status;
@@ -131,27 +135,43 @@ function renderConsensus(data){
   }
   executionPanel.append(node("small", execution.reason || "Live order-book snapshot; estimates are indicative and can change before execution."));
   if (execution.observedAt) executionPanel.append(node("small", "Book checked " + new Date(execution.observedAt).toLocaleTimeString()));
-  card.append(executionPanel);
+  addReportSection("Liquidity & execution quality",executionPanel);
   const strength=consensusStrength(signal);
   if(strength){
    const scoreLine=node("div","");
    scoreLine.className="signal-strength";
    scoreLine.append(node("strong","Consensus strength: "+strength.score.toFixed(0)+"/100 · "+consensusStrengthTier(strength.score)));
    scoreLine.append(node("span","Reliability "+strength.reliability.toFixed(0)+" · trader count "+strength.participation.toFixed(0)+" · position spread "+strength.distribution.toFixed(0)+" · entry freshness "+(strength.knownFreshness?strength.freshness.toFixed(0):"unavailable")));
-   card.append(scoreLine);
+   addReportSection("Consensus strength",scoreLine);
   }else{
-   const scoreLine=node("div","");scoreLine.className="signal-strength";scoreLine.textContent="Consensus strength unavailable · trader reliability records could not be matched.";card.append(scoreLine);
+   const scoreLine=node("div","");scoreLine.className="signal-strength";scoreLine.textContent="Consensus strength unavailable · trader reliability records could not be matched.";addReportSection("Consensus strength",scoreLine);
   }
   const minutes=Number(signal.minutesToResolution);
   const timing=node("small",Number.isFinite(minutes)?"Resolves in approximately "+(minutes<60?minutes+" minutes":(minutes/60).toFixed(1)+" hours"):"Resolution time unavailable");
-  card.append(timing);
+  const timingEvidence=node("div","");timingEvidence.className="signal-timing";
+  const knownBuyTimes=(signal.wallets||[]).map(t=>Number(t.lastBuyAt||0)).filter(t=>Number.isFinite(t)&&t>0).sort((a,b)=>a-b);
+  timingEvidence.append(node("span",knownBuyTimes.length+" of "+(signal.wallets||[]).length+" traders have a recorded latest-buy timestamp."));
+  if(knownBuyTimes.length){timingEvidence.append(node("span","Earliest recorded latest-buy: "+new Date(knownBuyTimes[0]*1000).toLocaleString()));timingEvidence.append(node("span","Most recent recorded latest-buy: "+new Date(knownBuyTimes[knownBuyTimes.length-1]*1000).toLocaleString()));}
+  else timingEvidence.append(node("span","Entry timing unavailable for this signal; no timestamps are inferred."));
+  timingEvidence.append(timing);addReportSection("Trade timing & resolution window",timingEvidence);
   const positionValues=(signal.wallets||[]).map(t=>Number(t.currentValueUsd??t.usdSize)).filter(v=>Number.isFinite(v)&&v>0);
   const largest=positionValues.length?Math.max(...positionValues):0;
   const smallest=positionValues.length?Math.min(...positionValues):0;
   const concentration=Number(signal.totalUsd)>0?largest/Number(signal.totalUsd):0;
   const risk=node("small", "Smallest trader position: "+money(smallest)+" · Largest trader share: "+percent(concentration));
   risk.className="signal-risk";
-  card.append(risk);
+  const riskEvidence=node("div","");riskEvidence.className="signal-risk-list";riskEvidence.append(risk);
+  const warnings=[];
+  if(execution.status==="fail")warnings.push("Execution check failed configured spread, depth, or slippage limits.");
+  else if(execution.status==="caution")warnings.push("Execution check raised a caution; review the order book before acting.");
+  else if(execution.status==="unavailable")warnings.push("Live order-book evidence is unavailable.");
+  if(!priceAvailable)warnings.push("Market price snapshot unavailable; no expected value or edge is estimated.");
+  const unmatched=(signal.wallets||[]).filter(t=>!qualifiedTraderStats.has(String(t.wallet||"").toLowerCase())).length;
+  if(unmatched)warnings.push(unmatched+" trader reliability record(s) could not be matched.");
+  if(!knownBuyTimes.length)warnings.push("Latest-buy timestamps are unavailable.");
+  if(!warnings.length)warnings.push("No automated warning triggered by the available checks. This is not a guarantee of safety or profitability.");
+  warnings.forEach(w=>riskEvidence.append(node("span","• "+w)));
+  addReportSection("Risk warnings & data gaps",riskEvidence);
   const traders=node("div","");traders.className="signal-wallets";
   (signal.wallets||[]).forEach((trader,index)=>{
    const stats=qualifiedTraderStats.get(String(trader.wallet||"").toLowerCase());
@@ -161,10 +181,11 @@ function renderConsensus(data){
     : "qualification history unavailable";
    traders.append(node("span",name+" · "+history+" · "+money(trader.currentValueUsd??trader.usdSize)+" current value"));
   });
-  card.append(traders);
+  addReportSection("Trader-by-trader evidence",traders);
   const evidenceNote=node("small","Research signal only · strength is a comparative 0–100 heuristic (50% reliability, 20% trader count, 15% position distribution, 15% entry freshness), not a win probability. Position sizes are sqrt-weighted to limit whale dominance. The price panel uses a Gamma outcome-price snapshot (indicative, not executable); independent fair probability and realized ROI are not verified. Order-book spread, depth, and estimated slippage are shown separately; fees are not included in the execution estimate.");
   evidenceNote.className="signal-evidence-note";
-  card.append(evidenceNote);
+  addReportSection("Methodology & limitations",evidenceNote);
+  report.append(reportBody);card.append(report);
   const slug=signal.eventSlug||signal.marketSlug;
   if(slug){const link=node("a","Open on Polymarket");link.href="https://polymarket.com/event/"+encodeURIComponent(slug);link.target="_blank";link.rel="noopener noreferrer";card.append(link);}
   target.append(card);
