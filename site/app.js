@@ -47,6 +47,27 @@ function renderReliability(qualification){
  rows.slice(0,25).forEach((t,index)=>{const tr=node("tr","");tr.append(node("td",index+1),node("td","Trader #"+t.rank),node("td",t.reliabilityScore.toFixed(1)+"/100"),node("td",percent(t.winRate)),node("td",t.resolvedMarkets),node("td",t.wins+"–"+t.losses),node("td",reliabilityTier(t.reliabilityScore)));body.append(tr)});
  table.append(body);target.append(table);
 }
+function consensusStrength(signal){
+ const traders=(signal.wallets||[]).map(t=>{
+  const stats=qualifiedTraderStats.get(String(t.wallet||"").toLowerCase());
+  const size=Number(t.currentValueUsd??t.usdSize);
+  const lastBuy=Number(t.lastBuyAt||0);
+  return {stats,size:Number.isFinite(size)&&size>0?size:0,lastBuy};
+ }).filter(t=>t.stats&&Number.isFinite(t.stats.reliabilityScore));
+ if(!traders.length)return null;
+ const totalSize=traders.reduce((sum,t)=>sum+t.size,0);
+ const weighted=traders.reduce((sum,t)=>sum+t.stats.reliabilityScore*Math.sqrt(Math.max(10,t.size)),0);
+ const weightTotal=traders.reduce((sum,t)=>sum+Math.sqrt(Math.max(10,t.size)),0);
+ const reliability=weightTotal?weighted/weightTotal:traders.reduce((sum,t)=>sum+t.stats.reliabilityScore,0)/traders.length;
+ const participation=(1-Math.exp(-traders.length/5))*100;
+ const largestShare=totalSize?Math.max(...traders.map(t=>t.size))/totalSize:0;
+ const distribution=100*(1-.5*largestShare);
+ const now=Date.now(),freshnessValues=traders.filter(t=>t.lastBuy>0).map(t=>Math.max(0,Math.exp(-Math.max(0,now-t.lastBuy*1000)/(6*60*60*1000))*100));
+ const freshness=freshnessValues.length?freshnessValues.reduce((a,b)=>a+b,0)/freshnessValues.length:50;
+ const score=Math.max(0,Math.min(100,.5*reliability+.2*participation+.15*distribution+.15*freshness));
+ return {score,reliability,participation,distribution,freshness,knownFreshness:freshnessValues.length,eligible:traders.length};
+}
+function consensusStrengthTier(score){return score>=80?"Strong signal structure":score>=65?"Moderate signal structure":"Weak signal structure";}
 function renderConsensus(data){
  latestConsensus=data;
  const target=$("#consensus-markets");if(!target)return;
@@ -55,7 +76,7 @@ function renderConsensus(data){
  const minTraders=Number($("#consensus-min-traders")?.value||2);
  const sort=$("#consensus-sort")?.value||"traders";
  const filtered=signals.filter(s=>(category==="all"||s.category===category)&&Number(s.qualifiedWalletCount)>=minTraders);
- filtered.sort((a,b)=>sort==="volume"?Number(b.totalUsd)-Number(a.totalUsd):sort==="soonest"?Number(a.minutesToResolution)-Number(b.minutesToResolution):Number(b.qualifiedWalletCount)-Number(a.qualifiedWalletCount)||Number(b.totalUsd)-Number(a.totalUsd));
+ filtered.sort((a,b)=>sort==="strength"?(consensusStrength(b)?.score??-1)-(consensusStrength(a)?.score??-1):sort==="volume"?Number(b.totalUsd)-Number(a.totalUsd):sort==="soonest"?Number(a.minutesToResolution)-Number(b.minutesToResolution):Number(b.qualifiedWalletCount)-Number(a.qualifiedWalletCount)||Number(b.totalUsd)-Number(a.totalUsd));
  const summary=$("#consensus-summary");
  if(summary){
   summary.replaceChildren();
@@ -74,6 +95,16 @@ function renderConsensus(data){
   heading.append(title,count);card.append(heading);
   const detail=node("p",String(signal.outcome||"Same-side")+" · "+String(signal.category||"").toUpperCase()+" · "+money(signal.totalUsd)+" current marked value");
   card.append(detail);
+  const strength=consensusStrength(signal);
+  if(strength){
+   const scoreLine=node("div","");
+   scoreLine.className="signal-strength";
+   scoreLine.append(node("strong","Consensus strength: "+strength.score.toFixed(0)+"/100 · "+consensusStrengthTier(strength.score)));
+   scoreLine.append(node("span","Reliability "+strength.reliability.toFixed(0)+" · trader count "+strength.participation.toFixed(0)+" · position spread "+strength.distribution.toFixed(0)+" · entry freshness "+(strength.knownFreshness?strength.freshness.toFixed(0):"unavailable")));
+   card.append(scoreLine);
+  }else{
+   const scoreLine=node("div","");scoreLine.className="signal-strength";scoreLine.textContent="Consensus strength unavailable · trader reliability records could not be matched.";card.append(scoreLine);
+  }
   const minutes=Number(signal.minutesToResolution);
   const timing=node("small",Number.isFinite(minutes)?"Resolves in approximately "+(minutes<60?minutes+" minutes":(minutes/60).toFixed(1)+" hours"):"Resolution time unavailable");
   card.append(timing);
@@ -94,7 +125,7 @@ function renderConsensus(data){
    traders.append(node("span",name+" · "+history+" · "+money(trader.currentValueUsd??trader.usdSize)+" current value"));
   });
   card.append(traders);
-  const evidenceNote=node("small","Research signal only · trader win rates describe past resolved markets, not this market's predicted probability. Live entry price, order-book liquidity, fees, and strategy-level ROI are not yet verified.");
+  const evidenceNote=node("small","Research signal only · strength is a comparative 0–100 heuristic (50% reliability, 20% trader count, 15% position distribution, 15% entry freshness), not a win probability. Position sizes are sqrt-weighted to limit whale dominance. Live price, order-book liquidity, fees, and ROI are not yet verified.");
   evidenceNote.className="signal-evidence-note";
   card.append(evidenceNote);
   const slug=signal.eventSlug||signal.marketSlug;
