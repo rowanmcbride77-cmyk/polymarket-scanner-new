@@ -85,7 +85,8 @@ function renderConsensus(data){
  if(summary){
   summary.replaceChildren();
   const qualityCounts=signals.reduce((counts,s)=>{const key=s.executionQuality?.status||"unavailable";counts[key]=(counts[key]||0)+1;return counts;},{pass:0,caution:0,fail:0,unavailable:0});
-  for(const [value,label] of [[signals.length,"Verified signals"],[Number(data.walletsChecked||0).toLocaleString(),"Qualified traders checked"],[Number(data.marketsWithRecentQualifiedBuys||0).toLocaleString(),"Markets with qualified holdings"],[qualityCounts.pass,"Execution pass"],[qualityCounts.caution,"Execution caution"],[qualityCounts.fail+qualityCounts.unavailable,"Fail / unavailable"]]){
+  const gateCounts=signals.reduce((counts,s)=>{const key=s.tradeGate?.decision||"rejected";counts[key]=(counts[key]||0)+1;return counts;},{approved:0,research_only:0,rejected:0});
+  for(const [value,label] of [[signals.length,"Verified signals"],[Number(data.walletsChecked||0).toLocaleString(),"Qualified traders checked"],[Number(data.marketsWithRecentQualifiedBuys||0).toLocaleString(),"Markets with qualified holdings"],[qualityCounts.pass,"Execution pass"],[qualityCounts.caution,"Execution caution"],[qualityCounts.fail+qualityCounts.unavailable,"Fail / unavailable"],[gateCounts.approved,"Gate approved"],[gateCounts.research_only,"Research only"],[gateCounts.rejected,"Gate rejected"]]){
    const item=node("div","");item.className="summary-item";item.append(node("strong",value),node("span",label));summary.append(item);
   }
  }
@@ -101,6 +102,9 @@ function renderConsensus(data){
   const quickStatus=node("span", "Execution: "+String(signal.executionQuality?.status||"unavailable").toUpperCase());
   quickStatus.className="signal-quick-status execution-"+String(signal.executionQuality?.status||"unavailable");
   card.append(quickStatus);
+  const gate=signal.tradeGate||{decision:"rejected",rejectReasons:["No pre-trade gate result was published."],reviewReasons:[]};
+  const gateLabel=gate.decision==="approved"?"TRADE GATE: APPROVED":gate.decision==="research_only"?"TRADE GATE: RESEARCH ONLY":"TRADE GATE: REJECTED";
+  const gateStatus=node("span",gateLabel);gateStatus.className="signal-gate-status gate-"+gate.decision;card.append(gateStatus);
   const detail=node("p",String(signal.outcome||"Same-side")+" · "+String(signal.category||"").toUpperCase()+" · "+money(signal.totalUsd)+" current marked value");
   card.append(detail);
   const report=node("details","");report.className="signal-evidence-report";
@@ -168,6 +172,8 @@ function renderConsensus(data){
   risk.className="signal-risk";
   const riskEvidence=node("div","");riskEvidence.className="signal-risk-list";riskEvidence.append(risk);
   const warnings=[];
+  (gate.rejectReasons||[]).forEach(reason=>warnings.push("GATE REJECT: "+reason));
+  (gate.reviewReasons||[]).forEach(reason=>warnings.push("GATE REVIEW: "+reason));
   if(execution.status==="fail")warnings.push("Execution check failed configured spread, depth, or slippage limits.");
   else if(execution.status==="caution")warnings.push("Execution check raised a caution; review the order book before acting.");
   else if(execution.status==="unavailable")warnings.push("Live order-book evidence is unavailable.");
@@ -216,7 +222,7 @@ async function loadConsensus(){
   const valid=status.state==="success"&&status.validation?.passed===true&&data.validation?.passed===true&&data.validation?.complete===true&&
    data.generatedAt===status.generatedAt&&data.thresholds?.valueBasis==="current_marked_position_value"&&Array.isArray(data.signals)&&data.signalCount===data.signals.length&&
    data.walletsChecked===data.qualifiedWalletsConsidered&&Number.isFinite(Date.parse(status.completedAt||""))&&qualificationValid&&
-   data.signals.every(signal=>{const q=signal.executionQuality;return q&&["pass","caution","fail","unavailable"].includes(q.status)&&Number.isFinite(Date.parse(q.observedAt||""));});
+   data.signals.every(signal=>{const q=signal.executionQuality,g=signal.tradeGate;return q&&["pass","caution","fail","unavailable"].includes(q.status)&&Number.isFinite(Date.parse(q.observedAt||""))&&g&&["approved","research_only","rejected"].includes(g.decision)&&typeof g.eligible==="boolean";});
   if(!valid)throw new Error("Waiting for complete, matching consensus and trader-qualification evidence. Previous signals are hidden.");
   qualifiedTraderStats=new Map();
   qualification.qualifiedWallets.forEach((row,index)=>{
