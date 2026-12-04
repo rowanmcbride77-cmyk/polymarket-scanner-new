@@ -1,0 +1,96 @@
+const DEFAULTS = { targetUsd: 100, maxSpreadPct: 3, maxBuySlippagePct: 1.5, minAskDepthUsd: 100 };
+
+function levels(rows) {
+  if (!Array.isArray(rows)) return [];
+  return rows.map(row => ({ price: Number(row?.price), size: Number(row?.size) }))
+    .filter(row => Number.isFinite(row.price) && row.price > 0 && row.price < 1 &&
+      Number.isFinite(row.size) && row.size > 0);
+}
+
+function buyForUsd(asks, targetUsd) {
+  let remaining = targetUsd, shares = 0, spent = 0;
+  for (const level of [...asks].sort((a,b) => a.price-b.price)) {
+    const availableUsd = level.price * level.size;
+    const takeUsd = Math.min(remaining, availableUsd);
+    shares += takeUsd / level.price;
+    spent += takeUsd;
+    remaining -= takeUsd;
+    if (remaining <= 1e-8) break;
+  }
+  return { complete: remaining <= 1e-8, filledUsd: spent, shares, vwap: shares ? spent/shares : null };
+}
+
+function sellForUsd(bids, targetUsd) {
+  let remainingShares = targetUsd, proceeds = 0, shares = 0;
+  for (const level of [...bids].sort((a,b) => b.price-a.price)) {
+    const take = Math.min(remainingShares, level.size);
+    proceeds += take * level.price;
+    shares += take;
+    remainingShares -= take;
+    if (remainingShares <= 1e-8) break;
+  }
+  return { complete: remainingShares <= 1e-8, filledShares: shares, proceeds, vwap: shares ? proceeds/shares : null };
+}
+
+export function analyzeOrderBook(book, { targetUsd = DEFAULTS.targetUsd, maxSpreadPct = DEFAULTS.maxSpreadPct,
+  maxBuySlippagePct = DEFAULTS.maxBuySlippagePct, minAskDepthUsd = DEFAULTS.minAskDepthUsd,
+  observedAt = new Date().toISOString() } = {}) {
+  const bids = levels(book?.bids), asks = levels(book?.asks);
+  if (!bids.length || !asks.length || !Number.isFinite(targetUsd) || targetUsd <= 0) {
+    return { status: "unavailable", reason: "Missing or invalid two-sided order book", observedAt,
+      targetUsd, bestBid: null, bestAsk: null, spreadPct: null, askDepthUsd: 0,
+      buy: { complete: false, filledUsd: 0, vwap: null, slippagePct: null },
+      sell: { complete: false, proceeds: 0, vwap: null, slippagePct: null } };
+  }
+  const bestBid = Math.max(...bids.map(x=>x.price));
+  const bestAsk = Math.min(...asks.map(x=>x.price));
+  const mid = (bestBid + bestAsk) / 2;
+  const spreadPct = mid > 0 ? ((bestAsk-bestBid)/mid)*100 : null;
+  const askDepthUsd = asks.reduce((sum,x)=>sum+x.price*x.size,0);
+  const bidDepthUsd = bids.reduce((sum,x)=>sum+x.price*x.size,0);
+  const buy = buyForUsd(asks, targetUsd);
+  const sell = sellForUsd(bids, targetUsd);
+  buy.slippagePct = buy.complete && mid > 0 ? ((buy.vwap-mid)/mid)*100 : null;
+  sell.slippagePct = sell.complete && mid > 0 ? ((mid-sell.vwap)/mid)*100 : null;
+  const reasons = [];
+  if (spreadPct > maxSpreadPct) reasons.push("Spread exceeds " + maxSpreadPct + "%");
+  if (!buy.complete) reasons.push("Insufficient ask depth for $" + targetUsd);
+  if (askDepthUsd < minAskDepthUsd) reasons.push("Ask depth below $" + minAskDepthUsd);
+  if (!buy.complete || buy.slippagePct === null || buy.slippagePct > maxBuySlippagePct)
+    reasons.push("Buy slippage exceeds " + maxBuySlippagePct + "% or cannot be estimated");
+  const status = reasons.length === 0 ? "pass" :
+    (spreadPct <= maxSpreadPct*1.5 && buy.complete && buy.slippagePct !== null &&
+      buy.slippagePct <= maxBuySlippagePct*2 && askDepthUsd >= minAskDepthUsd*0.5 ? "caution" : "fail");
+  return { status, reason: reasons.join("; ") || "Spread, depth, and estimated buy slippage pass configured limits",
+    observedAt, targetUsd, bestBid, bestAsk, mid, spreadPct, askDepthUsd, bidDepthUsd, buy, sell,
+    limits: { maxSpreadPct, maxBuySlippagePct, minAskDepthUsd } };
+}
+
+export async function fetchOrderBook(tokenId, { fetchImpl = globalThis.fetch, signal } = {}) {
+  if (!tokenId) throw new TypeError("A CLOB token ID is required");
+  const url = new URL("https://clob.polymarket.com/book");
+  url.searchParams.set("token_id", String(tokenId));
+  const response = await fetchImpl(url, { headers: { accept: "application/json" }, signal });
+  if (!response.ok) throw new Error("CLOB order book returned HTTP " + response.status);
+  return response.json();
+}
+
+export async function attachExecutionQuality(signals, { fetchImpl = globalThis.fetch,
+  concurrency = 4, analyze = analyzeOrderBook } = {}) {
+  let next = 0;
+  const workers = Array.from({ length: Math.max(1, Math.min(concurrency, signals.length)) }, async () => {
+    while (next < signals.length) {
+      const index = next++;
+      const signal = signals[index];
+      try {
+        const book = await fetchOrderBook(signal.tokenId, { fetchImpl });
+        signal.executionQuality = analyze(book);
+      } catch (error) {
+        signal.executionQuality = { status: "unavailable", reason: String(error?.message || error),
+          observedAt: new Date().toISOString(), targetUsd: DEFAULTS.targetUsd };
+      }
+    }
+  });
+  await Promise.all(workers);
+  return signals;
+}
