@@ -8,7 +8,7 @@
 <meta http-equiv="Expires" content="0">
 <meta name="theme-color" content="#101827">
 <title>Polymarket Consensus Scanner</title>
-<link rel="stylesheet" href="./styles.css?v=20261203-risk-display-1">
+<link rel="stylesheet" href="./styles.css?v=20261204-execution-quality-2">
 </head>
 <body>
 <main class="shell">
@@ -32,7 +32,7 @@
   <div class="evidence-item"><strong>Trader track records</strong><span>Shown per trader below from the audited 60-day qualification file. Each win rate includes its resolved-market sample size.</span></div>
   <div class="evidence-item"><strong>Consensus strategy performance</strong><span id="strategy-performance">Not yet established. We need archived signals, executable entry prices, and verified market outcomes before reporting a strategy win rate or ROI.</span></div>
   <div class="evidence-item"><strong>Price & expected-value discipline</strong><span>Shows an indicative market-price snapshot, implied break-even probability, and qualified traders' weighted retained entry when available. EV stays unavailable unless an independent, calibrated probability estimate exists.</span></div>
-  <div class="evidence-item"><strong>Execution & risk checks</strong><span>Live order-book liquidity, spread, fees, and slippage are not yet part of the qualification gate.</span></div>
+  <div class="evidence-item"><strong>Execution & risk checks</strong><span>Each published signal now carries a live order-book check when available: spread, ask/bid depth, and estimated $100 buy VWAP/slippage. Missing or invalid books are explicitly marked unavailable. Fees are not included.</span></div>
 </div>
 <div class="evidence-decision"><strong>Current decision: RESEARCH SIGNAL ONLY</strong><span>Do not treat a consensus listing as a high-confidence trade until the missing strategy-history, price, and execution checks are measured and pass validation. The current price panel is informational and does not claim positive expected value.</span></div>
 </article>
@@ -52,14 +52,14 @@
 <article class="wide">
 <div class="section-kicker">LIVE SAME-SIDE OPPORTUNITIES</div>
 <h2>Consensus markets</h2>
-<p>Markets require at least 2 qualified traders holding the same outcome, at least $10 in current marked value per trader, and complete wallet snapshots. Only open sports, esports, and crypto markets resolving within 24 hours qualify. Dollar amounts are the estimated current value of the retained shares, not guaranteed returns. Each signal also checks the live Polymarket order book for spread, available depth, and estimated $100 buy slippage.</p>
+<p>Markets require at least 2 qualified traders holding the same outcome, at least $10 in current marked value per trader, and complete wallet snapshots. Only open sports, esports, and crypto markets resolving within 24 hours qualify. Dollar amounts are the estimated current value of the retained shares, not guaranteed returns. Each signal displays its Polymarket order-book status, spread, available depth, and estimated $100 buy VWAP/slippage. A missing book is marked unavailable; fees are not included in the estimate.</p>
 <div class="pretrade-note"><strong>Before copying:</strong> Recheck the live market price, bid/ask spread, available liquidity, market rules, and whether the traders still hold the position. Consensus is a research signal, not a guarantee or an instruction to trade.</div>
 <div id="consensus-status" class="feed-note">Checking latest verified consensus scan…</div>
 <div id="consensus-summary" class="consensus-summary" aria-live="polite"></div>
 <div class="filters" aria-label="Consensus market filters">
 <label>Category <select id="consensus-category"><option value="all">All categories</option><option value="sports">Sports</option><option value="esports">Esports</option><option value="crypto">Crypto</option></select></label>
 <label>Minimum traders <select id="consensus-min-traders"><option value="2">2+</option><option value="3" selected>3+</option><option value="4">4+</option><option value="5">5+</option></select></label>
-<label>Execution quality <select id="execution-filter"><option value="all" selected>All statuses</option><option value="pass-caution">Pass + caution</option><option value="pass">Pass only</option><option value="hide-unavailable">Hide unavailable</option></select></label>
+<label>Execution quality <select id="execution-filter"><option value="all" selected>All statuses</option><option value="pass-caution">Pass + caution</option><option value="pass">Pass only</option><option value="measured">Hide unavailable</option></select></label>
 <label>Sort by <select id="consensus-sort"><option value="traders">Most traders</option><option value="volume">Most combined buys</option><option value="strength">Highest consensus strength</option><option value="soonest">Resolving soonest</option></select></label>
 <button id="consensus-refresh" type="button">Refresh now</button>
 </div>
@@ -75,6 +75,6 @@
 </section>
 <footer>Independent scanner · Public Polymarket data · Past results do not guarantee future performance</footer>
 </main>
-<script type="module" src="./app.js?v=20261203-price-value-1"></script>
+<script type="module" src="./app.js?v=20261204-execution-quality-2"></script>
 </body>
 </html>
