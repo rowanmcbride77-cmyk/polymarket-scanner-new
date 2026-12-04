@@ -257,6 +257,7 @@ export function buildConsensusSignals(auditBatch, marketFacts, {
       conditionId,
       tokenId,
       outcome,
+      sameSideConsensus: true,
       marketPrice,
       marketPriceSource: marketPrice === null ? "unavailable" : "gamma_outcome_price_snapshot",
       marketPriceObservedAt: marketPrice === null ? null : new Date(nowSeconds * 1000).toISOString(),
