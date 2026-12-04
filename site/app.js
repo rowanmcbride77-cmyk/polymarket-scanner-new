@@ -76,13 +76,16 @@ function renderConsensus(data){
  const minTraders=Number($("#consensus-min-traders")?.value||2);
  const sort=$("#consensus-sort")?.value||"traders";
  const executionFilter=$("#execution-filter")?.value||"all";
+ const search=String($("#consensus-search")?.value||"").trim().toLowerCase();
  const filtered=signals.filter(s=>(category==="all"||s.category===category)&&Number(s.qualifiedWalletCount)>=minTraders&&
+  (!search||[s.marketTitle,s.outcome,s.category,s.eventSlug,s.marketSlug].some(v=>String(v||"").toLowerCase().includes(search)))&&
   (executionFilter==="all"||(executionFilter==="pass"&&s.executionQuality?.status==="pass")||(executionFilter==="pass-caution"&&["pass","caution"].includes(s.executionQuality?.status))||(executionFilter==="measured"&&["pass","caution","fail"].includes(s.executionQuality?.status))));
  filtered.sort((a,b)=>sort==="strength"?(consensusStrength(b)?.score??-1)-(consensusStrength(a)?.score??-1):sort==="volume"?Number(b.totalUsd)-Number(a.totalUsd):sort==="soonest"?Number(a.minutesToResolution)-Number(b.minutesToResolution):Number(b.qualifiedWalletCount)-Number(a.qualifiedWalletCount)||Number(b.totalUsd)-Number(a.totalUsd));
  const summary=$("#consensus-summary");
  if(summary){
   summary.replaceChildren();
-  for(const [value,label] of [[signals.length,"Verified signals"],[Number(data.walletsChecked||0).toLocaleString(),"Qualified traders checked"],[Number(data.marketsWithRecentQualifiedBuys||0).toLocaleString(),"Markets with qualified holdings"]]){
+  const qualityCounts=signals.reduce((counts,s)=>{const key=s.executionQuality?.status||"unavailable";counts[key]=(counts[key]||0)+1;return counts;},{pass:0,caution:0,fail:0,unavailable:0});
+  for(const [value,label] of [[signals.length,"Verified signals"],[Number(data.walletsChecked||0).toLocaleString(),"Qualified traders checked"],[Number(data.marketsWithRecentQualifiedBuys||0).toLocaleString(),"Markets with qualified holdings"],[qualityCounts.pass,"Execution pass"],[qualityCounts.caution,"Execution caution"],[qualityCounts.fail+qualityCounts.unavailable,"Fail / unavailable"]]){
    const item=node("div","");item.className="summary-item";item.append(node("strong",value),node("span",label));summary.append(item);
   }
  }
@@ -95,6 +98,9 @@ function renderConsensus(data){
   const title=node("strong",signal.marketTitle||"Untitled market");
   const count=node("span",String(signal.qualifiedWalletCount||0)+" qualified traders");count.className="signal-count";
   heading.append(title,count);card.append(heading);
+  const quickStatus=node("span", "Execution: "+String(signal.executionQuality?.status||"unavailable").toUpperCase());
+  quickStatus.className="signal-quick-status execution-"+String(signal.executionQuality?.status||"unavailable");
+  card.append(quickStatus);
   const detail=node("p",String(signal.outcome||"Same-side")+" · "+String(signal.category||"").toUpperCase()+" · "+money(signal.totalUsd)+" current marked value");
   card.append(detail);
   const report=node("details","");report.className="signal-evidence-report";
@@ -273,7 +279,7 @@ async function start(){
   const target=$("#leaderboard");if(target){target.className="empty";target.textContent="Waiting for a complete, verified Top 100 scan.";}
  }
 }
-for(const selector of ["#consensus-category","#consensus-min-traders","#consensus-sort","#execution-filter"]){
+for(const selector of ["#consensus-category","#consensus-min-traders","#consensus-sort","#execution-filter","#consensus-search"]){
  $(selector)?.addEventListener("change",()=>{if(latestConsensus)renderConsensus(latestConsensus);});
 }
 $("#consensus-refresh")?.addEventListener("click",async()=>{
