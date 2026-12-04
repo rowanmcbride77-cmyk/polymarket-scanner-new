@@ -34,7 +34,7 @@
   <div class="evidence-item"><strong>Price & expected-value discipline</strong><span>Shows an indicative market-price snapshot, implied break-even probability, and qualified traders' weighted retained entry when available. EV stays unavailable unless an independent, calibrated probability estimate exists.</span></div>
   <div class="evidence-item"><strong>Execution & risk checks</strong><span>Each published signal now carries a live order-book check when available: spread, ask/bid depth, and estimated $100 buy VWAP/slippage. Missing or invalid books are explicitly marked unavailable. Fees are not included.</span></div>
 </div>
-<div class="evidence-decision"><strong>Current decision: RESEARCH SIGNAL ONLY</strong><span>Do not treat a consensus listing as a high-confidence trade until the missing strategy-history, price, and execution checks are measured and pass validation. The current price panel is informational and does not claim positive expected value.</span></div>
+<div class="evidence-decision"><strong>Automatic pre-trade gate: FAIL-CLOSED</strong><span>Each signal is screened for same-side validation, at least two qualified traders, fresh market-price and order-book evidence, passing execution quality, position concentration, and the 24-hour resolution window. A signal is not approved unless an independent, calibrated expected-value estimate is positive. Because this scanner does not yet have that independent fair-value model, signals without it remain RESEARCH ONLY or are REJECTED; they are never labeled approved. Rejected signals remain visible for auditability.</span></div>
 </article>
 <article class="wide reliability-panel">
 <div class="section-kicker">INDIVIDUAL TRADER RELIABILITY</div>
@@ -52,7 +52,7 @@
 <article class="wide">
 <div class="section-kicker">LIVE SAME-SIDE OPPORTUNITIES</div>
 <h2>Consensus markets</h2>
-<p>Markets require at least 2 qualified traders holding the same outcome, at least $10 in current marked value per trader, and complete wallet snapshots. Only open sports, esports, and crypto markets resolving within 24 hours qualify. Dollar amounts are the estimated current value of the retained shares, not guaranteed returns. Each signal includes an expandable evidence report with trader agreement, reliability, entry timing, market price, liquidity, execution checks, and risk warnings. A missing book is marked unavailable; fees are not included in the estimate.</p>
+<p>Markets require at least 2 qualified traders holding the same outcome, at least $10 in current marked value per trader, and complete wallet snapshots. Only open sports, esports, and crypto markets resolving within 24 hours qualify. Dollar amounts are the estimated current value of the retained shares, not guaranteed returns. Each signal includes an expandable evidence report and an automatic pre-trade gate decision with explicit rejection or review reasons. A missing book is marked unavailable; fees are not included in the estimate.</p>
 <div class="pretrade-note"><strong>Before copying:</strong> Recheck the live market price, bid/ask spread, available liquidity, market rules, and whether the traders still hold the position. Consensus is a research signal, not a guarantee or an instruction to trade.</div>
 <div id="consensus-status" class="feed-note">Checking latest verified consensus scan…</div>
 <div id="consensus-summary" class="consensus-summary" aria-live="polite"></div>
@@ -75,6 +75,6 @@
 </section>
 <footer>Independent scanner · Public Polymarket data · Past results do not guarantee future performance</footer>
 </main>
-<script type="module" src="./app.js?v=20261204-evidence-report-1"></script>
+<script type="module" src="./app.js?v=20261204-trade-gate-1"></script>
 </body>
 </html>
