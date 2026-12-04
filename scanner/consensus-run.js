@@ -7,6 +7,7 @@ import { fetchRecentWalletActivity } from "./activity.js";
 import { fetchGammaMarkets } from "./gamma-markets.js";
 import { buildConsensusSignals } from "./consensus.js";
 import { attachExecutionQuality } from "./execution-quality.js";
+import { applyTradeGate } from "./trade-gate.js";
 import { auditCandidates } from "./qualification-runner.js";
 import { updateConsensusHistory, historyConditionIds } from "./consensus-history.js";
 
@@ -281,6 +282,13 @@ export async function runConsensus({ nowSeconds = Math.floor(Date.now() / 1000),
 
   process.stdout.write(`Checking live CLOB order books for ${result.signals.length} consensus markets.\\n`);
   await attachExecutionQuality(result.signals, { fetchImpl: createPacedFetch({ intervalMs: 160 }), concurrency: 3 });
+  applyTradeGate(result.signals, { nowMs: nowSeconds * 1000 });
+  const tradeGateCounts = result.signals.reduce((counts, signal) => {
+    const decision = signal.tradeGate?.decision ?? "rejected";
+    counts[decision] = (counts[decision] ?? 0) + 1;
+    return counts;
+  }, { approved: 0, research_only: 0, rejected: 0 });
+  process.stdout.write(`Pre-trade gate: ${tradeGateCounts.approved} approved, ${tradeGateCounts.research_only} research-only, ${tradeGateCounts.rejected} rejected.\n`);
 
   const currentHoldings = new Set();
   for (const row of usableRows) for (const p of row.currentPositions ?? []) {
@@ -315,6 +323,7 @@ export async function runConsensus({ nowSeconds = Math.floor(Date.now() / 1000),
     qualificationBasis,
     marketsWithRecentQualifiedBuys: result.marketsWithRecentQualifiedBuys,
     signalCount: result.signals.length,
+    tradeGate: { policyVersion: 1, counts: tradeGateCounts, approvedSignalsOnly: false, note: "All signals remain visible for auditability; only tradeGate.decision=approved is eligible. Independent EV is required for approval." },
     thresholds: { ...result.thresholds, basis: "Only fully audited 90%+ qualified traders; positions must be currently held, same-side, worth at least $10 at current value per trader, and every wallet snapshot must be complete." },
     exclusions: result.exclusions,
     scanDiagnostics: {
@@ -335,7 +344,7 @@ export async function runConsensus({ nowSeconds = Math.floor(Date.now() / 1000),
   const statusOut = {
     schemaVersion: 1, generatedAt, completedAt: new Date().toISOString(),
     validation: { passed: true }, state: "success",
-    message: "Complete same-side signals only; recent sells are netted against buys and partial wallet snapshots block publication. Each signal includes a live CLOB execution-quality snapshot when available.",
+    message: "Complete same-side signals only; recent sells are netted against buys and partial wallet snapshots block publication. Every signal is evaluated by a fail-closed pre-trade gate; signals remain visible for auditability, and approval requires fresh passing execution evidence plus independent positive expected value.",
     discoveredWallets: status.discoveredWallets ?? 0,
     sourceCandidateCount: status.sourceCandidateCount ?? status.discoveredWallets ?? 0,
     auditUniverseComplete: status.auditUniverseComplete ?? true,
@@ -345,7 +354,7 @@ export async function runConsensus({ nowSeconds = Math.floor(Date.now() / 1000),
     qualifiedWallets: wallets.length,
     weeklyCount: week.traders.length, monthlyCount: month.traders.length,
     consensusWalletsChecked: batch.completed, consensusWalletAuditFailures: batch.failed,
-    consensusCount: result.signals.length, exitAlertCount: exits.length,
+    consensusCount: result.signals.length, tradeGateCounts, exitAlertCount: exits.length,
   };
   const history = updateConsensusHistory(previousHistory, result.signals, marketFacts, generatedAt);
   await writeJson("site/data/consensus-history.json", history);
