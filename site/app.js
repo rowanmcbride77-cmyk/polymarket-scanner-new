@@ -75,7 +75,9 @@ function renderConsensus(data){
  const category=$("#consensus-category")?.value||"all";
  const minTraders=Number($("#consensus-min-traders")?.value||2);
  const sort=$("#consensus-sort")?.value||"traders";
- const filtered=signals.filter(s=>(category==="all"||s.category===category)&&Number(s.qualifiedWalletCount)>=minTraders);
+ const executionFilter=$("#execution-filter")?.value||"all";
+ const filtered=signals.filter(s=>(category==="all"||s.category===category)&&Number(s.qualifiedWalletCount)>=minTraders&&
+  (executionFilter==="all"||(executionFilter==="pass"&&s.executionQuality?.status==="pass")||(executionFilter==="pass-caution"&&["pass","caution"].includes(s.executionQuality?.status))||(executionFilter==="hide-unavailable"&&["pass","caution","fail"].includes(s.executionQuality?.status))));
  filtered.sort((a,b)=>sort==="strength"?(consensusStrength(b)?.score??-1)-(consensusStrength(a)?.score??-1):sort==="volume"?Number(b.totalUsd)-Number(a.totalUsd):sort==="soonest"?Number(a.minutesToResolution)-Number(b.minutesToResolution):Number(b.qualifiedWalletCount)-Number(a.qualifiedWalletCount)||Number(b.totalUsd)-Number(a.totalUsd));
  const summary=$("#consensus-summary");
  if(summary){
@@ -115,6 +117,21 @@ function renderConsensus(data){
    pricePanel.append(node("span", "No valid outcome-price snapshot was returned for this market. No edge or EV claim is made."));
   }
   card.append(pricePanel);
+  const execution = signal.executionQuality || {status:"unavailable",reason:"No order-book snapshot is attached"};
+  const executionPanel = node("div","");
+  executionPanel.className = "signal-execution execution-" + execution.status;
+  const qualityLabel = execution.status === "pass" ? "EXECUTION CHECK: PASS" : execution.status === "caution" ? "EXECUTION CHECK: CAUTION" : execution.status === "fail" ? "EXECUTION CHECK: FAIL" : "EXECUTION CHECK: UNAVAILABLE";
+  executionPanel.append(node("strong", qualityLabel));
+  if (execution.status !== "unavailable") {
+   const spread = Number.isFinite(execution.spreadPct) ? execution.spreadPct.toFixed(2) + "%" : "—";
+   const slip = Number.isFinite(execution.buy?.slippagePct) ? execution.buy.slippagePct.toFixed(2) + "%" : "not fillable";
+   const askDepth = money(execution.askDepthUsd);
+   executionPanel.append(node("span", "Best bid " + percent(execution.bestBid) + " · best ask " + percent(execution.bestAsk) + " · spread " + spread));
+   executionPanel.append(node("span", "$" + Number(execution.targetUsd || 100).toFixed(0) + " buy estimate · VWAP " + percent(execution.buy?.vwap) + " · slippage vs midpoint " + slip + " · ask depth " + askDepth));
+  }
+  executionPanel.append(node("small", execution.reason || "Live order-book snapshot; estimates are indicative and can change before execution."));
+  if (execution.observedAt) executionPanel.append(node("small", "Book checked " + new Date(execution.observedAt).toLocaleTimeString()));
+  card.append(executionPanel);
   const strength=consensusStrength(signal);
   if(strength){
    const scoreLine=node("div","");
@@ -234,7 +251,7 @@ async function start(){
   const target=$("#leaderboard");if(target){target.className="empty";target.textContent="Waiting for a complete, verified Top 100 scan.";}
  }
 }
-for(const selector of ["#consensus-category","#consensus-min-traders","#consensus-sort"]){
+for(const selector of ["#consensus-category","#consensus-min-traders","#consensus-sort","#execution-filter"]){
  $(selector)?.addEventListener("change",()=>{if(latestConsensus)renderConsensus(latestConsensus);});
 }
 $("#consensus-refresh")?.addEventListener("click",async()=>{
