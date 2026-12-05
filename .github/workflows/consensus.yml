@@ -52,7 +52,7 @@ jobs:
             echo "ready=true" >> "$GITHUB_OUTPUT"
           else
             echo "ready=false" >> "$GITHUB_OUTPUT"
-            echo "Skipping consensus: the full 5,000-wallet candidate audit pass is not ready yet."
+            echo "Skipping consensus: the complete discovered-wallet candidate audit pass is not ready yet."
           fi
       - name: Check scanner and dashboard syntax
         if: steps.gate.outputs.ready == 'true'
@@ -129,7 +129,17 @@ jobs:
               consensus.validation?.allQualifiedWalletSnapshotsComplete !== true ||
               consensus.scanDiagnostics?.positionAndActivitySnapshotsComplete !== true ||
               consensus.scanDiagnostics?.untruncatedPositionSnapshots !== true ||
-              consensus.scanDiagnostics?.failedWallets !== 0 ||\n              consensus.signals.some(signal => {\n                const q = signal.executionQuality;\n                return !q || !["pass", "caution", "fail", "unavailable"].includes(q.status) ||\n                  !Number.isFinite(Date.parse(q.observedAt ?? ""));\n              })) {
+              consensus.scanDiagnostics?.failedWallets !== 0 ||
+              !consensus.tradeGate?.counts ||
+              Object.values(consensus.tradeGate.counts).reduce((sum, count) => sum + count, 0) !== consensus.signals.length ||
+              consensus.signals.some(signal => {
+                const q = signal.executionQuality;
+                const gate = signal.tradeGate;
+                return !q || !["pass", "caution", "fail", "unavailable"].includes(q.status) ||
+                  !Number.isFinite(Date.parse(q.observedAt ?? "")) ||
+                  !gate || !["approved", "research_only", "rejected"].includes(gate.decision) ||
+                  gate.eligible !== (gate.decision === "approved");
+              })) {
             throw new Error("Consensus snapshot failed strict full-wallet snapshot validation.");
           }
           const conditions = consensus.signals.map(row => row.conditionId);
