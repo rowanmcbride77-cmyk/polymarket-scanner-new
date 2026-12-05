@@ -108,18 +108,38 @@ jobs:
       - name: Publish live signal and exit-alert data
         if: steps.qualification.outputs.ready == 'true'
         run: |
+          set -euo pipefail
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add site/data/consensus.json site/data/consensus-status.json
-          if git diff --cached --quiet; then
-            echo "Live signals unchanged."
-          else
-            git commit -m "Publish qualified trader live copy signals"
-            # The scanner may leave generated intermediate files modified in the workspace.
-            # The consensus snapshot is already committed above, so clear only post-commit
-            # workspace changes before rebasing the committed snapshot onto the latest main.
-            git reset --hard HEAD
+
+          # Preserve only the completed signal snapshot outside the checkout. The
+          # scanner may modify other tracked data files, so never rebase a dirty tree.
+          snapshot_dir="$RUNNER_TEMP/qualified-live-snapshot"
+          mkdir -p "$snapshot_dir"
+          cp site/data/consensus.json "$snapshot_dir/consensus.json"
+          cp site/data/consensus-status.json "$snapshot_dir/consensus-status.json"
+
+          # Rebase-free publish: reset to the newest main, restore the two validated
+          # outputs, then push. Retry if another workflow updates main concurrently.
+          for attempt in 1 2 3; do
             git fetch origin main
-            git rebase -X theirs origin/main
-            git push origin HEAD:main
-          fi
+            git reset --hard origin/main
+            cp "$snapshot_dir/consensus.json" site/data/consensus.json
+            cp "$snapshot_dir/consensus-status.json" site/data/consensus-status.json
+            git add site/data/consensus.json site/data/consensus-status.json
+
+            if git diff --cached --quiet; then
+              echo "Live signals unchanged; published snapshot already matches main."
+              exit 0
+            fi
+
+            git commit -m "Publish qualified trader live copy signals"
+            if git push origin HEAD:main; then
+              echo "Published validated qualified trader live signals."
+              exit 0
+            fi
+            echo "Push attempt $attempt raced with another main update; retrying."
+          done
+
+          echo "Could not publish live signals after three attempts." >&2
+          exit 1
