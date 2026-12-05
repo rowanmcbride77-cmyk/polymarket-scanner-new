@@ -201,7 +201,7 @@ export async function runConsensus({ nowSeconds = Math.floor(Date.now() / 1000),
 
   const scanWalletBatch = async ({ intervalMs, workers, label, walletList = wallets, positionMaxPages = 100, activityMaxPages = 20 }) => {
     const pacedFetch = createPacedFetch({ intervalMs });
-    const client = createDataApiClient({ fetchImpl: pacedFetch, maxRetries: 8, baseDelayMs: 1000, maxDelayMs: 30_000 });
+    const client = createDataApiClient({ fetchImpl: pacedFetch, timeoutMs: 60_000, maxRetries: 8, baseDelayMs: 1000, maxDelayMs: 30_000 });
     return auditCandidates(walletList, {
       concurrency: workers,
       auditWallet: async (wallet) => {
@@ -246,18 +246,26 @@ export async function runConsensus({ nowSeconds = Math.floor(Date.now() / 1000),
   };
 
   let batch = await scanWalletBatch({ intervalMs: 65, workers: concurrency, label: "Qualified trader activity" });
-  if (!batch.allAuditsComplete) {
+  // Retry only incomplete wallets, serially and with a longer request timeout.
+  // A single transient timeout must not invalidate an otherwise complete 3K+ wallet scan.
+  for (let retryAttempt = 1; retryAttempt <= 3 && !batch.allAuditsComplete; retryAttempt++) {
     const failed = batch.results.filter(row => row?.complete !== true);
-    process.stdout.write(`Retrying ${failed.length} incomplete qualified-trader snapshots at a slower rate.\n`);
-    if (failed.length) {
-      const retryWallets = failed.map(row => ({ wallet: row.wallet, username: row.username }));
-      const retry = await scanWalletBatch({ intervalMs: 140, workers: 2, label: "Qualified trader deep retry", walletList: retryWallets, positionMaxPages: 500, activityMaxPages: 100 });
-      const retryByWallet = new Map(retry.results.map(row => [row.wallet.toLowerCase(), row]));
-      batch.results = batch.results.map(row => retryByWallet.get(row.wallet.toLowerCase()) ?? row);
-      batch.failed = batch.results.filter(row => row?.complete !== true).length;
-      batch.completed = wallets.length;
-      batch.allAuditsComplete = batch.failed === 0;
-    }
+    if (!failed.length) break;
+    process.stdout.write(`Retrying ${failed.length} incomplete qualified-trader snapshots (retry ${retryAttempt}/3).\n`);
+    const retryWallets = failed.map(row => ({ wallet: row.wallet, username: row.username }));
+    const retry = await scanWalletBatch({
+      intervalMs: 140 * retryAttempt,
+      workers: 1,
+      label: `Qualified trader deep retry ${retryAttempt}`,
+      walletList: retryWallets,
+      positionMaxPages: 500,
+      activityMaxPages: 100,
+    });
+    const retryByWallet = new Map(retry.results.map(row => [row.wallet.toLowerCase(), row]));
+    batch.results = batch.results.map(row => retryByWallet.get(row.wallet.toLowerCase()) ?? row);
+    batch.failed = batch.results.filter(row => row?.complete !== true).length;
+    batch.completed = wallets.length;
+    batch.allAuditsComplete = batch.failed === 0;
   }
   // Fail closed: a partial wallet universe can create a false consensus. Keep
   // the previous published snapshot untouched unless every qualified wallet
