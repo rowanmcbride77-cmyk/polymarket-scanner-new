@@ -115,6 +115,10 @@ jobs:
             echo "Live signals unchanged."
           else
             git commit -m "Publish qualified trader live copy signals"
+            # The scanner may leave generated intermediate files modified in the workspace.
+            # The consensus snapshot is already committed above, so clear only post-commit
+            # workspace changes before rebasing the committed snapshot onto the latest main.
+            git reset --hard HEAD
             git fetch origin main
             git rebase -X theirs origin/main
             git push origin HEAD:main
