@@ -169,14 +169,24 @@ export async function runConsensus({ nowSeconds = Math.floor(Date.now() / 1000),
   validateQualifiedBoard(week, "week", status.generatedAt);
   validateQualifiedBoard(month, "month", status.generatedAt);
   const wallets = qualifiedWalletsFromQualification(qualification, qualification.generatedAt, qualification.qualifiedWallets.length, qualification.auditUniverse.generatedAt);
+  const outputPaths = provisional ? {
+    consensus: "site/data/provisional-consensus.json",
+    status: "site/data/provisional-consensus-status.json",
+    history: "site/data/provisional-consensus-history.json",
+  } : {
+    consensus: "site/data/consensus.json",
+    status: "site/data/consensus-status.json",
+    history: "site/data/consensus-history.json",
+  };
   let previousHistory = { schemaVersion: 1, signals: [] };
-  try { previousHistory = JSON.parse(await readFile(resolve("site/data/consensus-history.json"), "utf8")); } catch (error) { if (error?.code !== "ENOENT") throw error; }
+  try { previousHistory = JSON.parse(await readFile(resolve(outputPaths.history), "utf8")); } catch (error) { if (error?.code !== "ENOENT") throw error; }
   const windowMinutes = 60;
   const startSeconds = nowSeconds - windowMinutes * 60;
   process.stdout.write(`Live copy-signal scan: ${wallets.length} 90%+ qualified traders; checking current holdings and the last ${windowMinutes} minutes of buys and sells.\n`);
 
   const generatedAt = new Date(nowSeconds * 1000).toISOString();
   const qualificationBasis = {
+    provisional,
     minimumWinRate: 0.9,
     minimumResolvedMarkets: 5,
     lookbackDays: 60,
@@ -221,8 +231,14 @@ export async function runConsensus({ nowSeconds = Math.floor(Date.now() / 1000),
       weeklyCount: week.traders.length, monthlyCount: month.traders.length,
       consensusWalletsChecked: 0, consensusWalletAuditFailures: 0, consensusCount: 0, exitAlertCount: 0,
     };
-    await writeJson("site/data/consensus.json", consensus);
-    await writeJson("site/data/consensus-status.json", statusOut);
+    const history = updateConsensusHistory(previousHistory, [], new Map(), generatedAt);
+    statusOut.provisional = provisional;
+    statusOut.qualificationGeneratedAt = qualification.generatedAt;
+    statusOut.auditUniverseGeneratedAt = qualification.auditUniverse.generatedAt;
+    statusOut.history = history.summary;
+    await writeJson(outputPaths.history, history);
+    await writeJson(outputPaths.consensus, consensus);
+    await writeJson(outputPaths.status, statusOut);
     process.stdout.write("No settlement-qualified wallets; published a validated empty consensus snapshot.\\n");
     return consensus;
   }
@@ -356,7 +372,8 @@ export async function runConsensus({ nowSeconds = Math.floor(Date.now() / 1000),
   const consensus = {
     schemaVersion: 1, generatedAt,
     validation: { passed: true, complete: true, failedWallets: 0, allQualifiedWalletSnapshotsComplete: true },
-    walletUniverse: "full-settlement-qualified-leaderboard-universe",
+    provisional,
+    walletUniverse: provisional ? "provisional-successfully-audited-qualified-wallets" : "full-settlement-qualified-leaderboard-universe",
     walletsChecked: wallets.length,
     qualifiedWalletsConsidered: wallets.length,
     qualificationBasis,
@@ -384,7 +401,9 @@ export async function runConsensus({ nowSeconds = Math.floor(Date.now() / 1000),
     schemaVersion: 1, generatedAt, completedAt: new Date().toISOString(),
     validation: { passed: true }, state: "success",
     provisional,
-    message: provisional ? "PROVISIONAL SAMPLE ONLY: uses successfully audited wallets from the 20,000-candidate qualification artifact; 990 incomplete wallet audits were excluded. This is not the complete official universe. Every scanned wallet snapshot must still be complete; failed snapshots block publication." : "Complete same-side signals only; recent sells are netted against buys and partial wallet snapshots block publication. Every signal is evaluated by a fail-closed pre-trade gate; signals remain visible for auditability, and approval requires fresh passing execution evidence plus independent positive expected value.",
+    qualificationGeneratedAt: qualification.generatedAt,
+    auditUniverseGeneratedAt: qualification.auditUniverse.generatedAt,
+    message: provisional ? `PROVISIONAL SAMPLE ONLY: uses ${wallets.length.toLocaleString()} traders who passed the 90% / 5-market / 60-day qualification rules in the latest available audited qualification artifact. ${Number(qualification.validation.failedWalletAudits || 0).toLocaleString()} incomplete candidate audits were excluded. This is not the complete official universe. Every scanned trader's position and activity snapshot was complete; failed snapshots block publication.` : "Complete same-side signals only; recent sells are netted against buys and partial wallet snapshots block publication. Every signal is evaluated by a fail-closed pre-trade gate; signals remain visible for auditability, and approval requires fresh passing execution evidence plus independent positive expected value.",
     discoveredWallets: status.discoveredWallets ?? 0,
     sourceCandidateCount: status.sourceCandidateCount ?? status.discoveredWallets ?? 0,
     auditUniverseComplete: status.auditUniverseComplete ?? true,
@@ -407,9 +426,9 @@ export async function runConsensus({ nowSeconds = Math.floor(Date.now() / 1000),
     unresolvedMarketsPolled: historyConditionIds(previousHistory).length,
     metadataReturnedForHistory: historyConditionIds(previousHistory).filter(id => marketFacts.has(id)).length,
   };
-  await writeJson("site/data/consensus-history.json", history);
-  await writeJson("site/data/consensus.json", consensus);
-  await writeJson("site/data/consensus-status.json", statusOut);
+  await writeJson(outputPaths.history, history);
+  await writeJson(outputPaths.consensus, consensus);
+  await writeJson(outputPaths.status, statusOut);
   process.stdout.write(`Historical outcomes: ${history.summary.resolved}/${history.summary.totalSignals} resolved; ${history.summary.wins} wins, ${history.summary.losses} losses; ${statusOut.history.metadataReturnedForHistory}/${statusOut.history.unresolvedMarketsPolled} unresolved markets fetched for resolution.\n`);
   process.stdout.write(`Qualified live signals complete: ${result.signals.length} same-side markets; ${exits.length} recent sale observations; ${batch.completed}/${wallets.length} traders.\n`);
   return consensus;
