@@ -63833,13 +63833,11 @@
         "winRate": null,
         "earlyExitsCounted": 0,
         "exclusions": {
-          "token_resolution_state_mismatch": 1,
           "early_exit_before_resolution": 59,
           "redeemable_status_payout_mismatch": 40
         },
         "integrityPassed": true,
         "integrityFailures": [
-          "token_resolution_state_mismatch",
           "redeemable_status_payout_mismatch"
         ],
         "complete": true,
@@ -67045,17 +67043,21 @@
         "winRate": 0.08016877637130802,
         "earlyExitsCounted": 0,
         "exclusions": {
-          "early_exit_before_resolution": 939,
+          "early_exit_before_resolution": 938,
           "missing_resolution_timestamp": 259,
           "same_second_as_resolution_ambiguous": 60,
-          "redeemable_status_payout_mismatch": 9,
+          "token_resolution_state_mismatch": 1,
+          "redeemable_status_payout_mismatch": 8,
+          "missing_current_position_token_resolution": 2,
           "missing_or_nonbinary_token_resolution": 4,
           "multiple_outcomes_held_in_same_market": 15
         },
         "integrityPassed": true,
         "integrityFailures": [
           "missing_resolution_timestamp",
+          "token_resolution_state_mismatch",
           "redeemable_status_payout_mismatch",
+          "missing_current_position_token_resolution",
           "missing_or_nonbinary_token_resolution"
         ],
         "complete": true,
@@ -67155,17 +67157,20 @@
         "reason": "win_rate_below_threshold"
       },
       "summary": {
-        "wins": 513,
+        "wins": 512,
         "losses": 155,
-        "resolvedMarkets": 668,
-        "winRate": 0.7679640718562875,
+        "resolvedMarkets": 667,
+        "winRate": 0.767616191904048,
         "earlyExitsCounted": 0,
         "exclusions": {
           "same_second_as_resolution_ambiguous": 249,
+          "missing_current_position_token_resolution": 1,
           "multiple_outcomes_held_in_same_market": 147
         },
         "integrityPassed": true,
-        "integrityFailures": [],
+        "integrityFailures": [
+          "missing_current_position_token_resolution"
+        ],
         "complete": true,
         "windowStartSeconds": 1791404071
       }
@@ -70264,23 +70269,13 @@
     {
       "wallet": "0x571c285a83eba5322b5f916ba681669dc368a61f",
       "username": "dustedfloor",
-      "complete": true,
+      "complete": false,
       "qualification": {
         "qualified": false,
-        "reason": "insufficient_resolved_markets"
+        "reason": "audit_error"
       },
-      "summary": {
-        "wins": 0,
-        "losses": 0,
-        "resolvedMarkets": 0,
-        "winRate": null,
-        "earlyExitsCounted": 0,
-        "exclusions": {},
-        "integrityPassed": true,
-        "integrityFailures": [],
-        "complete": true,
-        "windowStartSeconds": 1791404071
-      }
+      "auditStage": "position_snapshots",
+      "error": "Polymarket Data API returned invalid JSON"
     },
     {
       "wallet": "0xc2358d03312b05b244bde5286dee03bc60ac99f8",
@@ -70410,13 +70405,15 @@
           "early_exit_before_resolution": 1646,
           "same_second_as_resolution_ambiguous": 11,
           "missing_resolution_timestamp": 973,
-          "redeemable_status_payout_mismatch": 1159,
+          "missing_current_position_token_resolution": 5,
+          "redeemable_status_payout_mismatch": 1156,
           "multiple_outcomes_held_in_same_market": 5,
           "missing_or_nonbinary_token_resolution": 4
         },
         "integrityPassed": true,
         "integrityFailures": [
           "missing_resolution_timestamp",
+          "missing_current_position_token_resolution",
           "redeemable_status_payout_mismatch",
           "missing_or_nonbinary_token_resolution"
         ],
@@ -74141,10 +74138,10 @@
       }
     }
   ],
-  "failed": 270,
+  "failed": 271,
   "errorCounts": {
     "position_snapshots: Pagination page limit reached; history is incomplete": 268,
-    "position_snapshots: Polymarket Data API returned invalid JSON": 2
+    "position_snapshots: Polymarket Data API returned invalid JSON": 3
   },
   "errorSamples": [
     {
