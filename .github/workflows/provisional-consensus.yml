@@ -53,6 +53,9 @@ jobs:
           const data = JSON.parse(readFileSync("site/data/provisional-consensus.json", "utf8"));
           const status = JSON.parse(readFileSync("site/data/provisional-consensus-status.json", "utf8"));
           const history = JSON.parse(readFileSync("site/data/provisional-consensus-history.json", "utf8"));
+          const verifiedHistoryRows = (history.signals ?? []).filter(row =>
+            row.status === "resolved" && row.resolutionEvidence?.verified === true &&
+            (row.result === "win" || row.result === "loss"));
           const qualification = JSON.parse(readFileSync("site/data/qualification.json", "utf8"));
           const week = JSON.parse(readFileSync("site/data/qualified-week.json", "utf8"));
           const month = JSON.parse(readFileSync("site/data/qualified-month.json", "utf8"));
@@ -73,10 +76,14 @@ jobs:
               !Array.isArray(qualification.qualifiedWallets) || qualification.qualifiedWallets.length !== status.qualifiedWallets ||
               week.generatedAt !== qualification.generatedAt || month.generatedAt !== qualification.generatedAt ||
               week.validation?.passed !== true || month.validation?.passed !== true ||
-              !Array.isArray(history.signals) || history.schemaVersion !== 1 ||
+              !Array.isArray(history.signals) || history.schemaVersion !== 2 ||
               history.summary?.totalSignals !== history.signals.length ||
+              history.summary?.resolved !== verifiedHistoryRows.length ||
+              history.signals.some(row => row.status === "resolved" && row.resolutionEvidence?.verified !== true) ||
+              history.summary?.pendingVerification !== history.signals.filter(row => row.resolutionEvidence?.verified !== true).length ||
               history.generatedAt !== data.generatedAt ||
-              status.history?.totalSignals !== history.summary.totalSignals) {
+              status.history?.totalSignals !== history.summary.totalSignals ||
+              status.history?.pendingVerification !== history.summary.pendingVerification) {
             throw new Error("Provisional consensus, qualification, or history snapshot failed cross-file validation.");
           }
           console.log("Validated provisional snapshot: " + data.walletsChecked + " qualified traders, " + data.signalCount + " same-side markets, " + history.signals.length + " historical records.");
