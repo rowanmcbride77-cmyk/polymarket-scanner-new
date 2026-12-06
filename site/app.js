@@ -232,10 +232,11 @@ function renderHistory(d){
  if(summary){
   summary.replaceChildren();
   const metrics=[
-   [Number(x.totalSignals||0).toLocaleString(),"Archived signals"],
+   [Number(x.totalSignals||rows.length).toLocaleString(),"Archived signals"],
    [Number(x.tracking||0).toLocaleString(),"Still tracking"],
-   [Number(x.resolved||0).toLocaleString(),"Verified resolutions"],
-   [Number(x.resolved||0)?percent(x.winRate):"—","Resolved signal win rate"]
+   [Number(verifiedRows.length).toLocaleString(),"Officially verified resolutions"],
+   [verifiedRows.length?percent(verifiedWins/verifiedRows.length):"—","Verified signal win rate"],
+   [Number(pendingVerification).toLocaleString(),"Awaiting official confirmation"]
   ];
   if(benchmark.status==="measured"){
    metrics.push(
@@ -262,14 +263,20 @@ function renderHistory(d){
  }
  if(method){
   const benchmarkText=benchmark.status==="measured"
-   ?"Historical market benchmark: "+Number(benchmark.eligibleSignals).toLocaleString()+" resolved signals with valid pre-resolution first-observed prices. Market Brier "+Number(benchmark.marketBrierScore).toFixed(4)+"; log loss "+Number(benchmark.marketLogLoss).toFixed(4)+"; majority-price accuracy "+percent(benchmark.majorityPriceAccuracy)+". This measures calibration of indicative market prices, not a tradable strategy return."
-   :"Historical market benchmark is collecting resolved signals with valid pre-resolution first-observed prices. No strategy ROI is inferred from indicative prices.";
+   ?"Verified historical calibration: "+Number(benchmark.eligibleSignals).toLocaleString()+" resolved signals. Market Brier "+Number(benchmark.marketBrierScore).toFixed(4)+"; log loss "+Number(benchmark.marketLogLoss).toFixed(4)+"; majority-price accuracy "+percent(benchmark.majorityPriceAccuracy)+". This measures indicative market-price calibration, not a tradable strategy return."
+   :"Verified historical calibration is collecting. Price-only legacy labels are excluded until official resolved/settled metadata is confirmed.";
   const executionText=execution.status==="measured"
-   ?" Separate forward simulation: "+Number(execution.eligibleSignals).toLocaleString()+" resolved signals with complete passing first-observed buy VWAP and token-specific fees; average modeled net ROI "+percent(execution.averageModeledRoi)+", modeled P&L $"+Number(execution.totalModeledPnlUsd).toFixed(2)+" at $100 per signal. These are modeled results, not actual submitted or filled trades."
-   :" Forward execution test is collecting. Only signals with a complete passing first-observed buy VWAP and token-specific fee rate count, and results appear after those signals resolve.";
-  method.textContent=benchmarkText+executionText+" Modeled results exclude unobserved latency, gas, external costs, and market impact beyond the captured order book.";
+   ?" Forward simulation: "+Number(execution.eligibleSignals).toLocaleString()+" resolved signals with complete passing first-observed buy VWAP and token-specific fees; average modeled net ROI "+percent(execution.averageModeledRoi)+", modeled P&L $"+Number(execution.totalModeledPnlUsd).toFixed(2)+" at $100 per signal. These are modeled results, not actual submitted or filled trades."
+   :" Forward execution test is collecting. Only verified resolved signals with complete passing first-observed buy VWAP and token-specific fee evidence count.";
+  const breakdown=(label,groups,valueKey)=>Array.isArray(groups)&&groups.length
+   ?" "+label+": "+groups.map(group=>group.group+" "+(valueKey==="roi"?percent(group.averageModeledRoi):percent(group.observedWinRate))+" ("+group.signals+")").join("; ")+".":"";
+  method.textContent=benchmarkText+executionText+
+   breakdown("accuracy by category",benchmark.categoryBreakdown,"accuracy")+
+   breakdown("accuracy by entry-price range",benchmark.priceRangeBreakdown,"accuracy")+
+   breakdown("modeled ROI by category",execution.categoryBreakdown,"roi")+
+   breakdown("modeled ROI by entry-price range",execution.priceRangeBreakdown,"roi")+
+   " Resolution labels require Polymarket Gamma's explicit resolved/settled lifecycle metadata; this is provider-confirmed, not an independent Polygon contract audit. Modeled results exclude unobserved latency, gas, external costs, and market impact beyond the captured order book.";
  }
- const rows=Array.isArray(d?.signals)?d.signals:[];
  target.replaceChildren();
  if(!rows.length){target.className="empty";target.textContent="No historical signals archived yet.";return;}
  target.className="table-wrap";
@@ -279,19 +286,39 @@ function renderHistory(d){
  const body=node("tbody","");
  for(const row of rows.slice(0,30)){
   const tr=node("tr","");
+  const resultCell=node("td","");
+  if(row.resolutionEvidence?.verified===true){
+   resultCell.append(node("strong",row.result==="win"?"Verified WIN":"Verified LOSS"));
+   const evidence=row.resolutionEvidence;
+   resultCell.append(node("small",(evidence.source||"Polymarket")+" · confirmed "+(evidence.confirmedAt?new Date(evidence.confirmedAt).toLocaleString():"timestamp unavailable")));
+  }else if(row.status==="resolved"){
+   resultCell.textContent="Unverified legacy result";
+  }else{
+   resultCell.textContent="Awaiting official confirmation";
+  }
   tr.append(
    node("td",row.marketTitle||"Untitled market"),
    node("td",row.outcome||"—"),
    node("td",row.firstSeenAt?new Date(row.firstSeenAt).toLocaleString():"—"),
    node("td",row.firstObservedTraderCount??"—"),
    node("td",row.firstObservedPrice==null?"Unavailable":percent(row.firstObservedPrice)),
-   node("td",row.status==="resolved"?(row.result==="win"?"WIN":"LOSS"):"Tracking")
+   resultCell
   );
   body.append(tr);
  }
  table.append(body);target.append(table);
 }
-async function loadHistory(){try{const d=await json(activeHistoryFile);if(d.schemaVersion!==1||!Array.isArray(d.signals)||!d.summary||d.summary.totalSignals!==d.signals.length)throw Error("Historical archive failed validation.");renderHistory(d)}catch(e){const t=$("#history-records");if(t){t.className="empty";t.textContent=e.message||"Historical archive unavailable."}}}
+async function loadHistory(){
+ try{
+  const d=await json(activeHistoryFile);
+  if(![1,2].includes(d.schemaVersion)||!Array.isArray(d.signals)||!d.summary||d.summary.totalSignals!==d.signals.length)
+   throw Error("Historical archive failed validation.");
+  renderHistory(d);
+ }catch(e){
+  const t=$("#history-records");
+  if(t){t.className="empty";t.textContent=e.message||"Historical archive unavailable.";}
+ }
+}
 async function loadConsensus(){
  const statusTarget=$("#consensus-status");
  try{
