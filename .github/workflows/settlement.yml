@@ -73,7 +73,7 @@ jobs:
           SCANNER_POSITION_MAX_PAGES: 100
           SCANNER_RETRY_INCOMPLETE: 1
           SCANNER_DIAGNOSTIC_LIMIT: 0
-          SCANNER_AUDIT_CHUNK_SIZE: 25
+          SCANNER_AUDIT_CHUNK_SIZE: 100
           SCANNER_PERSIST_CHECKPOINTS: 1
           NODE_OPTIONS: --max-old-space-size=6144 --expose-gc
       - name: Validate settlement-qualified dashboard data
