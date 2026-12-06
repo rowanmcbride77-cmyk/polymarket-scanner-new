@@ -1,0 +1,66 @@
+name: Provisional Consensus Scan
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/provisional-consensus.yml"
+      - "scanner/consensus-run.js"
+      - "site/data/qualification.json"
+      - "site/data/qualified-week.json"
+      - "site/data/qualified-month.json"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: polymarket-provisional-consensus
+  cancel-in-progress: false
+
+jobs:
+  provisional:
+    runs-on: ubuntu-latest
+    timeout-minutes: 50
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: main
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - run: npm ci
+      - run: npm run check
+      - run: npm test
+      - name: Run isolated provisional scan
+        run: npm run consensus:provisional
+        env:
+          SCANNER_CONCURRENCY: 16
+          NODE_OPTIONS: --max-old-space-size=4096
+      - name: Validate provisional output and publish
+        run: |
+          node --input-type=module <<'NODE'
+          import { readFileSync } from "node:fs";
+          const data = JSON.parse(readFileSync("site/data/provisional-consensus.json", "utf8"));
+          const status = JSON.parse(readFileSync("site/data/provisional-consensus-status.json", "utf8"));
+          if (data.provisional !== true || data.validation?.passed !== true ||
+              data.validation?.complete !== true || data.walletsChecked !== data.qualifiedWalletsConsidered ||
+              !Array.isArray(data.signals) || data.signalCount !== data.signals.length ||
+              status.state !== "success" || status.provisional !== true ||
+              status.consensusWalletsChecked !== data.walletsChecked ||
+              status.consensusWalletAuditFailures !== 0) {
+            throw new Error("Provisional snapshot failed validation.");
+          }
+          console.log("Validated provisional snapshot: " + data.walletsChecked + " audited qualified traders, " + data.signalCount + " same-side markets.");
+          NODE
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add site/data/provisional-consensus.json site/data/provisional-consensus-status.json site/data/provisional-consensus-history.json
+          if git diff --cached --quiet; then
+            echo "Provisional data is unchanged."
+          else
+            git commit -m "Publish isolated provisional consensus sample"
+            git fetch origin main
+            git rebase -X theirs origin/main
+            git push origin HEAD:main
+          fi
