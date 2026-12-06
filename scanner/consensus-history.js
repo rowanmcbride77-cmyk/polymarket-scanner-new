@@ -1,33 +1,225 @@
 import { summarizeConsensusBacktest, summarizeExecutionBacktest } from "./backtest.js";
-// Recompute probability-calibration benchmarks from the archived event-time sample on each refresh.
-function arr(v){if(Array.isArray(v))return v;if(typeof v!=="string")return[];try{const x=JSON.parse(v);return Array.isArray(x)?x:[]}catch{return[]}}
-function priceFor(m,t){if(!m)return null;const ids=arr(m.clobTokenIds).map(String),p=arr(m.outcomePrices).map(Number),i=ids.indexOf(String(t));return i>=0&&Number.isFinite(p[i])&&p[i]>=0&&p[i]<=1?p[i]:null}
-function resultFor(m,t){if(m?.closed!==true)return null;const ids=arr(m.clobTokenIds).map(String),p=arr(m.outcomePrices).map(Number),i=ids.indexOf(String(t));if(i<0||p.length!==ids.length||p.some(x=>!Number.isFinite(x)))return null;const w=p.filter(x=>x>=.99).length,l=p.filter(x=>x<=.01).length;if(w!==1||w+l!==p.length)return null;return p[i]>=.99?"win":"loss"}
-function firstExecutionSnapshot(s){
- const q=s.executionQuality,b=q?.buy,fee=s.feeRateBps,target=Number(q?.targetUsd),filled=Number(b?.filledUsd),vwap=Number(b?.vwap);
- const complete=b?.complete===true&&Number.isFinite(filled)&&Number.isFinite(target)&&filled>=target;
- const usable=q?.status==="pass"&&complete&&Number.isFinite(vwap)&&vwap>0&&vwap<=1&&Number.isInteger(fee)&&fee>=0&&fee<=10000;
- return{status:q?.status??"unavailable",observedAt:q?.observedAt??null,targetUsd:Number.isFinite(target)?target:null,buyComplete:complete,filledUsd:Number.isFinite(filled)?filled:null,vwap:Number.isFinite(vwap)&&vwap>0&&vwap<=1?vwap:null,slippagePct:Number.isFinite(b?.slippagePct)?b.slippagePct:null,feeRateBps:Number.isInteger(fee)?fee:null,usableForSimulation:usable};
+
+function arr(value) {
+  if (Array.isArray(value)) return value;
+  if (typeof value !== "string") return [];
+  try { const parsed = JSON.parse(value); return Array.isArray(parsed) ? parsed : []; }
+  catch { return []; }
 }
-export function updateConsensusHistory(previous,signals,marketFacts,generatedAt){
- const map=new Map((Array.isArray(previous?.signals)?previous.signals:[]).filter(r=>r?.signalId).map(r=>[r.signalId,r]));
- for(const s of signals){const id=String(s.conditionId).toLowerCase()+":"+String(s.tokenId),m=marketFacts.get(String(s.conditionId).toLowerCase()),p=priceFor(m,s.tokenId),r=map.get(id);
- if(!r){
-   const snapshot=resultFor(m,s.tokenId)===null?firstExecutionSnapshot(s):null;
-   map.set(id,{signalId:id,conditionId:String(s.conditionId).toLowerCase(),tokenId:String(s.tokenId),outcome:s.outcome,marketTitle:s.marketTitle,marketSlug:s.marketSlug??"",category:s.category,endDate:s.endDate,firstSeenAt:generatedAt,lastSeenAt:generatedAt,firstObservedPrice:p,latestObservedPrice:p,firstObservedTraderCount:s.qualifiedWalletCount,latestObservedTraderCount:s.qualifiedWalletCount,firstObservedMarkedValueUsd:s.totalUsd,latestObservedMarkedValueUsd:s.totalUsd,observations:1,status:"tracking",result:null,resolvedAt:null,priceSource:"Gamma outcomePrices snapshot; indicative, not executable",firstExecutionAttempt:snapshot,firstObservedExecution:snapshot?.usableForSimulation?snapshot:null,firstExecutableObservedAt:snapshot?.usableForSimulation?snapshot.observedAt:null});
- }
- else{r.lastSeenAt=generatedAt;r.latestObservedPrice=p;r.latestObservedTraderCount=s.qualifiedWalletCount;r.latestObservedMarkedValueUsd=s.totalUsd;r.observations=Number(r.observations||0)+1;r.marketTitle=s.marketTitle||r.marketTitle;r.endDate=s.endDate||r.endDate;
- if(r.status!=="resolved"&&resultFor(m,s.tokenId)===null){
-   const snapshot=firstExecutionSnapshot(s);
-   if(!r.firstExecutionAttempt)r.firstExecutionAttempt=snapshot;
-   // Preserve the first usable execution snapshot, not an unavailable first attempt.
-   // The original signal timestamp and market price remain unchanged.
-   if(!r.firstObservedExecution&&snapshot.usableForSimulation){
-     r.firstObservedExecution=snapshot;
-     r.firstExecutableObservedAt=snapshot.observedAt;
-   }
- }}}
- for(const r of map.values()){const m=marketFacts.get(String(r.conditionId).toLowerCase());if(!m)continue;const p=priceFor(m,r.tokenId);if(p!==null)r.latestObservedPrice=p;const result=resultFor(m,r.tokenId);if(result&&r.status!=="resolved"){r.status="resolved";r.result=result;r.resolvedAt=generatedAt}}
- const signalsOut=[...map.values()].sort((a,b)=>Date.parse(b.firstSeenAt)-Date.parse(a.firstSeenAt)),resolved=signalsOut.filter(r=>r.status==="resolved"&&(r.result==="win"||r.result==="loss")),wins=resolved.filter(r=>r.result==="win").length,losses=resolved.length-wins;
- return{schemaVersion:1,generatedAt,methodology:{identity:"conditionId + outcome tokenId; each distinct market-side opportunity counted once",entry:"First observed Gamma outcomePrices snapshot at first successful scanner observation",entryPriceWarning:"Indicative snapshot, not bid/ask or guaranteed executable fill; no fees, spread, slippage, or ROI inferred",resolution:"Closed market with exactly one outcome price >=0.99 and all others <=0.01",strategy:"Equal-weight signal outcome tracking; no hypothetical position size or return calculation"},summary:{totalSignals:signalsOut.length,tracking:signalsOut.filter(r=>r.status==="tracking").length,resolved:resolved.length,wins,losses,winRate:resolved.length?wins/resolved.length:null},backtest:summarizeConsensusBacktest(signalsOut),executionBacktest:summarizeExecutionBacktest(signalsOut),signals:signalsOut}}
-export function historyConditionIds(h){return[...new Set((h?.signals??[]).filter(r=>r?.status!=="resolved").map(r=>String(r.conditionId??"").toLowerCase()).filter(Boolean))]}
+function validTime(value) { return Number.isFinite(Date.parse(value ?? "")); }
+function priceFor(market, tokenId) {
+  if (!market) return null;
+  const ids = arr(market.clobTokenIds).map(String);
+  const prices = arr(market.outcomePrices).map(Number);
+  const index = ids.indexOf(String(tokenId));
+  return index >= 0 && Number.isFinite(prices[index]) && prices[index] >= 0 && prices[index] <= 1
+    ? prices[index] : null;
+}
+
+/**
+ * A final 99/1 price is not proof of settlement. Require Polymarket's explicit
+ * market-resolution lifecycle state as well as an unambiguous final payout.
+ * Gamma is the official market metadata source; this is provider-confirmed,
+ * not a claim of an independent Polygon/on-chain audit.
+ */
+export function officialResolutionFor(market, tokenId) {
+  if (market?.closed !== true) return null;
+  const resolutionStatus = String(market.resolutionStatus ?? "").toLowerCase();
+  const umaResolutionStatus = String(market.umaResolutionStatus ?? "").toLowerCase();
+  const officialResolved = resolutionStatus === "resolved" ||
+    umaResolutionStatus === "resolved" || umaResolutionStatus === "settled";
+  if (!officialResolved) return null;
+
+  const ids = arr(market.clobTokenIds).map(String);
+  const outcomes = arr(market.outcomes).map(String);
+  const prices = arr(market.outcomePrices).map(Number);
+  const selectedIndex = ids.indexOf(String(tokenId));
+  if (selectedIndex < 0 || prices.length !== ids.length || prices.length < 2 ||
+      prices.some(price => !Number.isFinite(price) || price < 0 || price > 1)) return null;
+
+  const winnerIndexes = prices.map((price, index) => price >= 0.999 ? index : -1).filter(index => index >= 0);
+  const loserIndexes = prices.map((price, index) => price <= 0.001 ? index : -1).filter(index => index >= 0);
+  if (winnerIndexes.length !== 1 || winnerIndexes.length + loserIndexes.length !== prices.length) return null;
+
+  const winnerIndex = winnerIndexes[0];
+  const closedAt = market.closedTime ?? null;
+  return {
+    result: selectedIndex === winnerIndex ? "win" : "loss",
+    winningTokenId: ids[winnerIndex],
+    winningOutcome: outcomes[winnerIndex] ?? null,
+    resolutionEvidence: {
+      verified: true,
+      verificationLevel: "polymarket_official_metadata",
+      verificationMethod: "Gamma market is closed, reports an explicit resolved/settled lifecycle state, and exposes a single binary payout winner",
+      source: "Polymarket Gamma Markets API",
+      resolutionStatus: resolutionStatus || null,
+      umaResolutionStatus: umaResolutionStatus || null,
+      resolutionMechanism: market.resolutionMechanism ?? null,
+      resolutionSource: market.resolutionSource ?? null,
+      resolvedBy: market.resolvedBy ?? null,
+      marketClosedAt: validTime(closedAt) ? new Date(closedAt).toISOString() : null,
+      confirmedAt: null,
+      winningTokenId: ids[winnerIndex],
+      winningOutcome: outcomes[winnerIndex] ?? null,
+      outcomePayouts: prices,
+    },
+  };
+}
+
+function firstExecutionSnapshot(signal) {
+  const quality = signal.executionQuality;
+  const buy = quality?.buy;
+  const feeRateBps = signal.feeRateBps;
+  const targetUsd = Number(quality?.targetUsd);
+  const filledUsd = Number(buy?.filledUsd);
+  const vwap = Number(buy?.vwap);
+  const complete = buy?.complete === true && Number.isFinite(filledUsd) &&
+    Number.isFinite(targetUsd) && filledUsd >= targetUsd;
+  const usable = quality?.status === "pass" && complete &&
+    Number.isFinite(vwap) && vwap > 0 && vwap <= 1 &&
+    Number.isInteger(feeRateBps) && feeRateBps >= 0 && feeRateBps <= 10000;
+  return {
+    status: quality?.status ?? "unavailable",
+    observedAt: quality?.observedAt ?? null,
+    targetUsd: Number.isFinite(targetUsd) ? targetUsd : null,
+    buyComplete: complete,
+    filledUsd: Number.isFinite(filledUsd) ? filledUsd : null,
+    vwap: Number.isFinite(vwap) && vwap > 0 && vwap <= 1 ? vwap : null,
+    slippagePct: Number.isFinite(buy?.slippagePct) ? buy.slippagePct : null,
+    feeRateBps: Number.isInteger(feeRateBps) ? feeRateBps : null,
+    usableForSimulation: usable,
+  };
+}
+
+export function updateConsensusHistory(previous, signals, marketFacts, generatedAt) {
+  const map = new Map((Array.isArray(previous?.signals) ? previous.signals : [])
+    .filter(row => row?.signalId).map(row => [row.signalId, row]));
+
+  // Older archives used only a 99/1 price threshold. Preserve those labels for
+  // audit comparison, but remove them from verified performance until Gamma's
+  // explicit resolution lifecycle can be checked.
+  for (const row of map.values()) {
+    if (row.status === "resolved" && row.resolutionEvidence?.verified !== true) {
+      row.legacyResult = row.result ?? null;
+      row.legacyResolvedAt = row.resolvedAt ?? null;
+      row.status = "tracking";
+      row.result = null;
+      row.resolvedAt = null;
+      row.resolutionVerificationStatus = "pending_official_confirmation";
+    }
+  }
+
+  for (const signal of signals) {
+    const conditionId = String(signal.conditionId).toLowerCase();
+    const tokenId = String(signal.tokenId);
+    const signalId = conditionId + ":" + tokenId;
+    const market = marketFacts.get(conditionId);
+    const existing = map.get(signalId);
+    const observedPrice = priceFor(market, tokenId);
+    if (!existing) {
+      const execution = officialResolutionFor(market, tokenId) ? null : firstExecutionSnapshot(signal);
+      map.set(signalId, {
+        signalId, conditionId, tokenId,
+        outcome: signal.outcome,
+        marketTitle: signal.marketTitle,
+        marketSlug: signal.marketSlug ?? "",
+        category: signal.category,
+        endDate: signal.endDate,
+        firstSeenAt: generatedAt,
+        lastSeenAt: generatedAt,
+        firstObservedPrice: observedPrice,
+        latestObservedPrice: observedPrice,
+        firstObservedTraderCount: signal.qualifiedWalletCount,
+        latestObservedTraderCount: signal.qualifiedWalletCount,
+        firstObservedMarkedValueUsd: signal.totalUsd,
+        latestObservedMarkedValueUsd: signal.totalUsd,
+        observations: 1,
+        status: "tracking",
+        result: null,
+        resolvedAt: null,
+        resolutionVerificationStatus: "pending_official_confirmation",
+        priceSource: "Gamma outcomePrices snapshot; indicative, not executable",
+        firstExecutionAttempt: execution,
+        firstObservedExecution: execution?.usableForSimulation ? execution : null,
+        firstExecutableObservedAt: execution?.usableForSimulation ? execution.observedAt : null,
+      });
+    } else {
+      existing.lastSeenAt = generatedAt;
+      existing.latestObservedPrice = observedPrice;
+      existing.latestObservedTraderCount = signal.qualifiedWalletCount;
+      existing.latestObservedMarkedValueUsd = signal.totalUsd;
+      existing.observations = Number(existing.observations || 0) + 1;
+      existing.marketTitle = signal.marketTitle || existing.marketTitle;
+      existing.endDate = signal.endDate || existing.endDate;
+      if (existing.status !== "resolved" && !officialResolutionFor(market, tokenId)) {
+        const snapshot = firstExecutionSnapshot(signal);
+        if (!existing.firstExecutionAttempt) existing.firstExecutionAttempt = snapshot;
+        if (!existing.firstObservedExecution && snapshot.usableForSimulation) {
+          existing.firstObservedExecution = snapshot;
+          existing.firstExecutableObservedAt = snapshot.observedAt;
+        }
+      }
+    }
+  }
+
+  for (const row of map.values()) {
+    const market = marketFacts.get(String(row.conditionId).toLowerCase());
+    if (!market) continue;
+    const observedPrice = priceFor(market, row.tokenId);
+    if (observedPrice !== null) row.latestObservedPrice = observedPrice;
+    if (row.status === "resolved" && row.resolutionEvidence?.verified === true) continue;
+
+    const official = officialResolutionFor(market, row.tokenId);
+    if (!official) continue;
+    const firstSeen = Date.parse(row.firstSeenAt ?? "");
+    const marketClosedAt = Date.parse(official.resolutionEvidence.marketClosedAt ?? "");
+    const resolvedAt = Number.isFinite(marketClosedAt) && marketClosedAt > firstSeen
+      ? new Date(marketClosedAt).toISOString()
+      : generatedAt;
+    official.resolutionEvidence.confirmedAt = generatedAt;
+    row.status = "resolved";
+    row.result = official.result;
+    row.resolvedAt = resolvedAt;
+    row.resolutionVerificationStatus = "verified";
+    row.resolutionEvidence = official.resolutionEvidence;
+  }
+
+  const signalsOut = [...map.values()].sort((a, b) => Date.parse(b.firstSeenAt) - Date.parse(a.firstSeenAt));
+  const resolved = signalsOut.filter(row => row.status === "resolved" &&
+    (row.result === "win" || row.result === "loss") && row.resolutionEvidence?.verified === true);
+  const wins = resolved.filter(row => row.result === "win").length;
+  const losses = resolved.length - wins;
+  const pendingVerification = signalsOut.filter(row => row.resolutionEvidence?.verified !== true).length;
+
+  return {
+    schemaVersion: 2,
+    generatedAt,
+    methodology: {
+      identity: "conditionId + outcome tokenId; each distinct market-side opportunity counted once",
+      entry: "First observed Gamma outcomePrices snapshot at first successful scanner observation",
+      entryPriceWarning: "Indicative snapshot, not bid/ask or guaranteed executable fill; no fees, spread, slippage, or ROI inferred",
+      resolution: "Closed Gamma market with explicit resolved/settled lifecycle status and one unambiguous $1/$0 payout winner",
+      verification: "Polymarket Gamma official resolution metadata; not an independent Polygon contract audit",
+      strategy: "Equal-weight signal outcome tracking; execution ROI is reported separately only where first-observed order-book VWAP and fee evidence exist",
+    },
+    summary: {
+      totalSignals: signalsOut.length,
+      tracking: signalsOut.filter(row => row.status === "tracking").length,
+      resolved: resolved.length,
+      wins,
+      losses,
+      winRate: resolved.length ? wins / resolved.length : null,
+      pendingVerification,
+    },
+    backtest: summarizeConsensusBacktest(signalsOut),
+    executionBacktest: summarizeExecutionBacktest(signalsOut),
+    signals: signalsOut,
+  };
+}
+
+export function historyConditionIds(history) {
+  return [...new Set((history?.signals ?? [])
+    .filter(row => row?.resolutionEvidence?.verified !== true)
+    .map(row => String(row.conditionId ?? "").toLowerCase())
+    .filter(Boolean))];
+}
