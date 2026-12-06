@@ -1,5 +1,5 @@
 name: Settlement Qualification
-# Throughput tuning: 12ms request pacing with bounded 429/503 retries.
+# Throughput tuning: 4ms per-route pacing with bounded 429/5xx backoff.
 
 on:
   workflow_dispatch:
@@ -19,7 +19,7 @@ permissions:
   actions: write
 
 concurrency:
-  group: polymarket-settlement-simple
+  group: polymarket-settlement-throughput
   # Serialize qualification; only successful leaderboard refreshes and explicit dispatches start a run.
   cancel-in-progress: false
 
@@ -65,10 +65,10 @@ jobs:
       - name: Qualify candidates using 60-day closed-market results
         run: npm run qualify
         env:
-          SCANNER_CONCURRENCY: 48
+          SCANNER_CONCURRENCY: 64
           # Process the full discovered universe in this run; checkpoints preserve progress.
           SCANNER_RUN_WALLET_LIMIT: 20000
-          SCANNER_API_INTERVAL_MS: 8
+          SCANNER_API_INTERVAL_MS: 4
           # Keep the 60-day history complete for normal active traders without allowing
           # extreme outlier wallets to consume the whole run. A wallet that hits
           # this ceiling is marked incomplete and cannot qualify.
@@ -78,8 +78,8 @@ jobs:
           SCANNER_RETRY_INCOMPLETE: 0
           SCANNER_DIAGNOSTIC_LIMIT: 0
           SCANNER_AUDIT_CHUNK_SIZE: 100
-          # Keep memory bounded per 100-wallet chunk, but publish only every five chunks.
-          SCANNER_CHECKPOINT_EVERY_CHUNKS: 5
+          # Keep memory bounded per 100-wallet chunk and publish each checkpoint promptly.
+          SCANNER_CHECKPOINT_EVERY_CHUNKS: 1
           SCANNER_PERSIST_CHECKPOINTS: 1
           NODE_OPTIONS: --max-old-space-size=6144 --expose-gc
       - name: Validate settlement-qualified dashboard data
