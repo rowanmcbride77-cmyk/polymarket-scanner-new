@@ -84,3 +84,33 @@ export function summarizeConsensusBacktest(signals) {
     ],
   };
 }
+
+/** Fixed-stake forward simulation using first-observed passing VWAP and token fee. Modeled, not an actual fill. */
+export function summarizeExecutionBacktest(signals, stakeUsd = 100) {
+  const eligible = (Array.isArray(signals) ? signals : []).filter(row => {
+    const e = row?.firstObservedExecution;
+    return row?.status === "resolved" && (row?.result === "win" || row?.result === "loss") &&
+      e?.usableForSimulation === true && Number.isFinite(e.vwap) && e.vwap > 0 && e.vwap <= 1 &&
+      Number.isInteger(e.feeRateBps) && e.feeRateBps >= 0 && e.feeRateBps <= 10000 &&
+      Number.isFinite(e.targetUsd) && e.targetUsd >= stakeUsd;
+  });
+  if (!eligible.length) return { status: "collecting_forward_sample", eligibleSignals: 0, stakeUsd,
+    reason: "Waiting for resolved signals with a complete passing first-observed VWAP and token-specific fee rate." };
+  let totalPnl = 0, totalRoi = 0, wins = 0, losses = 0;
+  const returns = eligible.map(row => {
+    const e = row.firstObservedExecution, fee = (e.feeRateBps / 10000) * e.vwap * (1 - e.vwap);
+    const shares = stakeUsd / (e.vwap + fee);
+    const pnl = (row.result === "win" ? shares : 0) - stakeUsd;
+    totalPnl += pnl; totalRoi += pnl / stakeUsd;
+    if (row.result === "win") wins++; else losses++;
+    return pnl / stakeUsd;
+  });
+  const compoundedModeledRoi = returns.reduce((capital, roi) => capital * (1 + roi), 1) - 1;
+  return { status: "measured", eligibleSignals: eligible.length, wins, losses, stakeUsd,
+    totalModeledPnlUsd: totalPnl, averageModeledRoi: totalRoi / eligible.length, compoundedModeledRoi,
+    methodology: "Equal fixed all-in stake per signal; first-observed passing buy VWAP plus token-specific fee; binary $1/$0 settlement payout.",
+    limitations: ["Point-in-time order-book VWAP is not an actual submitted or filled order.",
+      "Assumes captured VWAP remains executable for the modeled stake.",
+      "Excludes gas, external costs, latency, and market impact beyond the captured book.",
+      "Only complete passing execution evidence with a valid token-specific fee rate is included."] };
+}
