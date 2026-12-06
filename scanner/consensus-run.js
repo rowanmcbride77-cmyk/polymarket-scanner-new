@@ -8,6 +8,7 @@ import { fetchGammaMarkets } from "./gamma-markets.js";
 import { buildConsensusSignals } from "./consensus.js";
 import { attachExecutionQuality } from "./execution-quality.js";
 import { applyTradeGate } from "./trade-gate.js";
+import { estimateConsensusCalibration } from "./expected-value.js";
 import { auditCandidates } from "./qualification-runner.js";
 import { updateConsensusHistory, historyConditionIds } from "./consensus-history.js";
 
@@ -290,6 +291,9 @@ export async function runConsensus({ nowSeconds = Math.floor(Date.now() / 1000),
 
   process.stdout.write(`Checking live CLOB order books for ${result.signals.length} consensus markets.\\n`);
   await attachExecutionQuality(result.signals, { fetchImpl: createPacedFetch({ intervalMs: 160 }), concurrency: 3 });
+  for (const signal of result.signals) {
+    signal.expectedValue = estimateConsensusCalibration(signal, previousHistory);
+  }
   applyTradeGate(result.signals, { nowMs: Date.now() });
   const tradeGateCounts = result.signals.reduce((counts, signal) => {
     const decision = signal.tradeGate?.decision ?? "rejected";
