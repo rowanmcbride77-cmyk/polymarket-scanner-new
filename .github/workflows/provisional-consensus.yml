@@ -27,6 +27,7 @@ jobs:
     timeout-minutes: 60
     environment:
       name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v7
         with:
@@ -113,6 +114,29 @@ jobs:
         with:
           path: site
           name: provisional-pages-${{ github.run_id }}-${{ github.run_attempt }}
+      - name: Wait for Pages artifact to become visible
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          node --input-type=module <<'NODE'
+          const artifactName = `provisional-pages-${process.env.GITHUB_RUN_ID}-${process.env.GITHUB_RUN_ATTEMPT}`;
+          const url = `https://api.github.com/repos/${process.env.GITHUB_REPOSITORY}/actions/runs/${process.env.GITHUB_RUN_ID}/artifacts?name=${encodeURIComponent(artifactName)}`;
+          for (let attempt = 1; attempt <= 15; attempt++) {
+            const response = await fetch(url, { headers: { Authorization: `Bearer ${process.env.GH_TOKEN}`, Accept: "application/vnd.github+json", "X-GitHub-Api-Version": "2022-11-28" } });
+            if (!response.ok) throw new Error(`Artifact list returned HTTP ${response.status}`);
+            const payload = await response.json();
+            const matches = (payload.artifacts ?? []).filter(item => item.name === artifactName);
+            if (matches.length === 1) {
+              console.log(`Pages artifact ${matches[0].id} is visible after attempt ${attempt}.`);
+              await new Promise(resolve => setTimeout(resolve, 10000));
+              process.exit(0);
+            }
+            if (matches.length > 1) throw new Error(`Expected one artifact named ${artifactName}, found ${matches.length}.`);
+            console.log(`Pages artifact not visible yet (attempt ${attempt}/15).`);
+            await new Promise(resolve => setTimeout(resolve, 2000));
+          }
+          throw new Error("Uploaded Pages artifact did not become visible within 30 seconds.");
+          NODE
       - name: Deploy validated provisional dashboard
         id: deployment
         uses: actions/deploy-pages@v5
