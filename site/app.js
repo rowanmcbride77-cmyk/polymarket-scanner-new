@@ -154,7 +154,10 @@ function renderConsensus(data){
    const slip = Number.isFinite(execution.buy?.slippagePct) ? execution.buy.slippagePct.toFixed(2) + "%" : "not fillable";
    const askDepth = money(execution.askDepthUsd);
    executionPanel.append(node("span", "Best bid " + percent(execution.bestBid) + " · best ask " + percent(execution.bestAsk) + " · spread " + spread));
-   executionPanel.append(node("span", "$" + Number(execution.targetUsd || 100).toFixed(0) + " buy estimate · VWAP " + percent(execution.buy?.vwap) + " · slippage vs midpoint " + slip + " · ask depth " + askDepth));
+   const bidDepth = money(execution.bidDepthUsd);
+   const sellSlip = Number.isFinite(execution.sell?.slippagePct) ? execution.sell.slippagePct.toFixed(2) + "%" : "not fillable";
+   executionPanel.append(node("span", "$" + Number(execution.targetUsd || 100).toFixed(0) + " entry · buy VWAP " + percent(execution.buy?.vwap) + " · buy slippage " + slip + " · ask depth " + askDepth));
+   executionPanel.append(node("span", "Exit same modeled shares · sell VWAP " + percent(execution.sell?.vwap) + " · sell slippage " + sellSlip + " · bid depth " + bidDepth));
   }
   executionPanel.append(node("small", execution.reason || "Live order-book snapshot; estimates are indicative and can change before execution."));
   if (execution.observedAt) executionPanel.append(node("small", "Book checked " + new Date(execution.observedAt).toLocaleTimeString()));
