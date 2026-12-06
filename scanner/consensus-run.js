@@ -369,9 +369,20 @@ export async function runConsensus({ nowSeconds = Math.floor(Date.now() / 1000),
     consensusCount: result.signals.length, tradeGateCounts, exitAlertCount: exits.length,
   };
   const history = updateConsensusHistory(previousHistory, result.signals, marketFacts, generatedAt);
+  statusOut.history = {
+    totalSignals: history.summary.totalSignals,
+    tracking: history.summary.tracking,
+    resolved: history.summary.resolved,
+    wins: history.summary.wins,
+    losses: history.summary.losses,
+    winRate: history.summary.winRate,
+    unresolvedMarketsPolled: historyConditionIds(previousHistory).length,
+    metadataReturnedForHistory: historyConditionIds(previousHistory).filter(id => marketFacts.has(id)).length,
+  };
   await writeJson("site/data/consensus-history.json", history);
   await writeJson("site/data/consensus.json", consensus);
   await writeJson("site/data/consensus-status.json", statusOut);
+  process.stdout.write(`Historical outcomes: ${history.summary.resolved}/${history.summary.totalSignals} resolved; ${history.summary.wins} wins, ${history.summary.losses} losses; ${statusOut.history.metadataReturnedForHistory}/${statusOut.history.unresolvedMarketsPolled} unresolved markets fetched for resolution.\n`);
   process.stdout.write(`Qualified live signals complete: ${result.signals.length} same-side markets; ${exits.length} recent sale observations; ${batch.completed}/${wallets.length} traders.\n`);
   return consensus;
 }
