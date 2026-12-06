@@ -21,7 +21,7 @@ test("calibrates only from resolved same-category signals and reports conservati
   assert.equal(result.sampleCount, 100);
   assert.ok(result.probability > 0.7);
   assert.ok(result.conservativeProbability < result.probability);
-  assert.ok(result.grossEdgePct < 0);
+  assert.ok(result.grossEdgePct > 0);
   assert.equal(result.netExpectedValue, null);
 });
 
