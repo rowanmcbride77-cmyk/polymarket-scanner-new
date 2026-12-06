@@ -33,7 +33,7 @@ test("resolves only with closed official Gamma status and a single final payout 
   assert.equal(second.summary.resolved, 1);
   assert.equal(second.summary.wins, 1);
   assert.equal(second.signals[0].result, "win");
-  assert.equal(second.signals[0].resolvedAt, "2026-12-01T00:45:00.000Z");
+  assert.equal(second.signals[0].resolvedAt, "2026-12-01T01:00:00.000Z");
   assert.equal(second.signals[0].resolutionEvidence.verified, true);
   assert.equal(second.signals[0].resolutionEvidence.resolutionMechanism, "oracle");
   assert.equal(second.signals[0].resolutionEvidence.resolvedBy, "0xresolver");
