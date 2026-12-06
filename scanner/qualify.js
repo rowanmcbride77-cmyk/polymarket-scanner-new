@@ -28,7 +28,7 @@ export function isReusableCheckpoint(checkpoint, candidateCount, universeGenerat
     ? results.map((row) => String(row?.wallet ?? "").toLowerCase())
     : [];
   const savedAuditLimit = Number(checkpoint?.auditLimit ?? checkpoint?.candidateCount);
-  return checkpoint?.schemaVersion === 6 &&
+  return checkpoint?.schemaVersion === 7 &&
     checkpoint?.auditUniverseGeneratedAt === universeGeneratedAt &&
     Number.isInteger(savedAuditLimit) &&
     savedAuditLimit === candidateCount &&
@@ -288,7 +288,7 @@ export async function runQualification({
       if (global.gc) global.gc();
       if (persistCheckpoints) {
         const saved = {
-          schemaVersion: 6,
+          schemaVersion: 7,
           auditUniverseGeneratedAt: discovery.generatedAt,
           discoveryGeneratedAt: discovery.generatedAt,
           candidateCount: candidates.length,
@@ -364,7 +364,7 @@ export async function runQualification({
     if (global.gc) global.gc();
     if (persistCheckpoints) {
       const saved = {
-        schemaVersion: 6,
+        schemaVersion: 7,
         auditUniverseGeneratedAt: discovery.generatedAt,
         discoveryGeneratedAt: discovery.generatedAt,
         candidateCount: candidates.length,
