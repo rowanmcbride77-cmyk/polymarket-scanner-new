@@ -119,12 +119,12 @@ function renderConsensus(data){
   const pricePanel = node("div", "");
   pricePanel.className = "signal-price";
   if (priceAvailable) {
-   pricePanel.append(node("strong", "Market price snapshot: " + percent(price) + " · implied market probability " + percent(price)));
+   pricePanel.append(node("strong", "Market price snapshot: " + (price*100).toFixed(2) + "% · implied market probability " + (price*100).toFixed(2) + "%"));
    const entryLine = averageEntry !== null && Number.isFinite(averageEntry) && averageEntry > 0 && averageEntry < 1
-    ? "Qualified traders' share-weighted retained entry: " + percent(averageEntry) + " · price move since their average entry: " + (price-averageEntry>=0?"+":"") + ((price-averageEntry)*100).toFixed(1) + "¢ per share."
+    ? "Qualified traders' share-weighted retained entry: " + (averageEntry*100).toFixed(2) + "% · price move since their average entry: " + (price-averageEntry>=0?"+":"") + ((price-averageEntry)*100).toFixed(2) + "¢ per share."
     : "Qualified traders' average entry could not be calculated from retained share-cost data.";
    pricePanel.append(node("span", entryLine));
-   pricePanel.append(node("span", "At this snapshot, buying at " + percent(price) + " costs $" + price.toFixed(2) + " per $1 settlement payout before fees; break-even probability is " + percent(price) + "."));
+   pricePanel.append(node("span", "At this snapshot, buying at " + (price*100).toFixed(2) + "% costs $" + price.toFixed(4) + " per $1 settlement payout before fees; break-even probability is " + (price*100).toFixed(2) + "%."));
    const calibration = signal.expectedValue || {};
    if (calibration.status === "calibrated_gross_only") {
     pricePanel.append(node("span", "Historical consensus calibration: " + percent(calibration.probability) + " estimated outcome rate · conservative 90% lower bound " + percent(calibration.conservativeProbability) + " · sample " + String(calibration.sampleCount) + " resolved signals."));
