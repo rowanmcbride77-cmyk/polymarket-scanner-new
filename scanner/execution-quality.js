@@ -3,7 +3,7 @@ const DEFAULTS = { targetUsd: 100, maxSpreadPct: 3, maxBuySlippagePct: 1.5, minA
 function levels(rows) {
   if (!Array.isArray(rows)) return [];
   return rows.map(row => ({ price: Number(row?.price), size: Number(row?.size) }))
-    .filter(row => Number.isFinite(row.price) && row.price > 0 && row.price < 1 &&
+    .filter(row => Number.isFinite(row.price) && row.price > 0 && row.price <= 1 &&
       Number.isFinite(row.size) && row.size > 0);
 }
 
