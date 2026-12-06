@@ -193,7 +193,7 @@ export async function auditCandidatesBatch(candidates, {
     const missingCondition = [...new Set([
       ...item.redeemable.records.map((record) => String(record.position.condition_id).toLowerCase()),
       ...item.closed.records.map((record) => String(record.position.condition_id).toLowerCase()),
-    ])].find((id) => !sharedResolutions.has(id));
+    ])].find((id) => resolutionLookupErrors.some((entry) => entry.conditionId === id));
     if (missingToken || missingCondition) {
       const stage = missingToken ? "shared_token_facts" : "shared_market_resolutions";
       const message = missingToken
