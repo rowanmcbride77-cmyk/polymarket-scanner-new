@@ -1,38 +1,42 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-06T18:08:15.000Z",
-  "completedAt": "2026-12-06T18:12:21.732Z",
+  "generatedAt": "2026-12-06T22:33:13.000Z",
+  "completedAt": "2026-12-06T22:38:12.456Z",
   "validation": {
     "passed": true
   },
   "state": "success",
+  "provisional": false,
+  "qualificationGeneratedAt": "2026-12-06T20:14:31.000Z",
+  "auditUniverseGeneratedAt": "2026-12-06T18:07:31.296Z",
   "message": "Complete same-side signals only; recent sells are netted against buys and partial wallet snapshots block publication. Every signal is evaluated by a fail-closed pre-trade gate; signals remain visible for auditability, and approval requires fresh passing execution evidence plus independent positive expected value.",
   "discoveredWallets": 20000,
   "sourceCandidateCount": 20000,
   "auditUniverseComplete": true,
   "auditedWallets": 20000,
-  "fullyAuditedWallets": 19010,
-  "failedWalletAudits": 990,
-  "qualifiedWallets": 2554,
+  "fullyAuditedWallets": 18952,
+  "failedWalletAudits": 1048,
+  "qualifiedWallets": 2522,
   "weeklyCount": 100,
   "monthlyCount": 100,
-  "consensusWalletsChecked": 2554,
+  "consensusWalletsChecked": 2522,
   "consensusWalletAuditFailures": 0,
-  "consensusCount": 120,
+  "consensusCount": 113,
   "tradeGateCounts": {
-    "approved": 1,
-    "research_only": 25,
-    "rejected": 94
+    "approved": 0,
+    "research_only": 22,
+    "rejected": 91
   },
   "exitAlertCount": 200,
   "history": {
-    "totalSignals": 884,
-    "tracking": 225,
-    "resolved": 659,
-    "wins": 514,
-    "losses": 145,
-    "winRate": 0.779969650986343,
-    "unresolvedMarketsPolled": 220,
-    "metadataReturnedForHistory": 220
+    "totalSignals": 936,
+    "tracking": 173,
+    "resolved": 763,
+    "wins": 589,
+    "losses": 174,
+    "winRate": 0.7719528178243774,
+    "unresolvedMarketsPolled": 120,
+    "metadataReturnedForHistory": 120,
+    "pendingVerification": 173
   }
 }
