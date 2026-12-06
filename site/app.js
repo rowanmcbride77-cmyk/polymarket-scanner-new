@@ -269,6 +269,14 @@ async function loadConsensus(){
    }catch(e){lastError=e;}
   }
   if(!selected)throw lastError||new Error("No complete consensus snapshot is available.");
+  // Older published snapshots predate the required same-share exit-liquidity check.
+  // Keep their consensus visible for research, but fail closed until a v2 book snapshot arrives.
+  for(const signal of selected.data.signals){
+   if(signal.executionQuality?.modelVersion!==2){
+    signal.executionQuality={modelVersion:2,status:"unavailable",reason:"Awaiting refreshed two-sided entry/exit order-book evidence; this snapshot predates exit-liquidity validation.",observedAt:signal.executionQuality?.observedAt||null};
+    signal.tradeGate={decision:"rejected",eligible:false,rejectReasons:["Execution evidence predates the required two-sided entry/exit liquidity check."],reviewReasons:[],largestTraderShare:signal.tradeGate?.largestTraderShare??null,checkedAt:new Date().toISOString(),policy:{requiresExecutionPass:true,requiresIndependentPositiveExpectedValue:true}};
+   }
+  }
   activeHistoryFile=selected.isProvisional?"./data/provisional-consensus-history.json":"./data/consensus-history.json";
   renderConsensus(selected.data);
   await loadHistory();
