@@ -38,7 +38,7 @@ test("returns insufficient data when no eligible resolved records exist", () => 
 });
 
 test("models fixed-stake net returns only from complete passing execution snapshots", () => {
-  const base = { status: "resolved", resolutionEvidence: { verified: true }, firstObservedExecution: { usableForSimulation: true, vwap: 0.5, feeRateBps: 1000, targetUsd: 100 } };
+  const base = { status: "resolved", resolutionEvidence: { verified: true }, firstObservedPrice: 0.5, firstSeenAt: "2026-12-01T00:00:00.000Z", resolvedAt: "2026-12-01T01:00:00.000Z", firstObservedExecution: { usableForSimulation: true, vwap: 0.5, feeRateBps: 1000, targetUsd: 100 } };
   const result = summarizeExecutionBacktest([{ ...base, result: "win" }, { ...base, result: "loss" }]);
   assert.equal(result.status, "measured"); assert.equal(result.eligibleSignals, 2);
   assert.equal(result.wins, 1); assert.equal(result.losses, 1);
