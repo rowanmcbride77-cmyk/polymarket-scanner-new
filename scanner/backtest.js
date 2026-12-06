@@ -12,7 +12,8 @@ export function summarizeConsensusBacktest(signals) {
   const resolved = (Array.isArray(signals) ? signals : []).filter(row =>
     row?.status === "resolved" &&
     (row?.result === "win" || row?.result === "loss") &&
-    validProbability(Number(row?.firstObservedPrice)) &&
+    row?.firstObservedPrice !== null && row?.firstObservedPrice !== undefined &&
+    validProbability(Number(row.firstObservedPrice)) &&
     Number.isFinite(Date.parse(row?.firstSeenAt ?? "")) &&
     Number.isFinite(Date.parse(row?.resolvedAt ?? "")) &&
     Date.parse(row.firstSeenAt) < Date.parse(row.resolvedAt)
