@@ -36,3 +36,20 @@ test("returns insufficient data when no eligible resolved records exist", () => 
   assert.equal(result.eligibleSignals, 0);
   assert.equal(result.marketBenchmark, null);
 });
+
+test("models fixed-stake net returns only from complete passing execution snapshots", () => {
+  const base = { status: "resolved", firstObservedExecution: { usableForSimulation: true, vwap: 0.5, feeRateBps: 1000, targetUsd: 100 } };
+  const result = summarizeExecutionBacktest([{ ...base, result: "win" }, { ...base, result: "loss" }]);
+  assert.equal(result.status, "measured"); assert.equal(result.eligibleSignals, 2);
+  assert.equal(result.wins, 1); assert.equal(result.losses, 1);
+  assert.ok(result.totalModeledPnlUsd < 0); assert.ok(result.averageModeledRoi < 0);
+});
+
+test("excludes incomplete, failed, or fee-missing books from execution simulation", () => {
+  const rows = [
+    { status: "resolved", result: "win", firstObservedExecution: { usableForSimulation: false, vwap: 0.5, feeRateBps: 1000, targetUsd: 100 } },
+    { status: "resolved", result: "win", firstObservedExecution: { usableForSimulation: true, vwap: 0.5, feeRateBps: null, targetUsd: 100 } },
+  ];
+  const result = summarizeExecutionBacktest(rows);
+  assert.equal(result.status, "collecting_forward_sample"); assert.equal(result.eligibleSignals, 0);
+});
