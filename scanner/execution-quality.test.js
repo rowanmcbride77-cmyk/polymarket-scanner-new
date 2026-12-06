@@ -35,6 +35,28 @@ test("keeps valid 1.00 ask levels instead of treating them as a missing book", (
   assert.equal(result.buy.vwap, 1);
 });
 
+test("fails when entry liquidity exists but the modeled position cannot be exited", () => {
+  const result = analyzeOrderBook({
+    bids: [{price:"0.495",size:"10"}],
+    asks: [{price:"0.505",size:"1000"}],
+  });
+  assert.equal(result.buy.complete, true);
+  assert.equal(result.sell.complete, false);
+  assert.equal(result.status, "fail");
+  assert.match(result.reason, /bid depth|exit/i);
+});
+
+test("measures exit liquidity using the exact shares filled by the modeled buy", () => {
+  const result = analyzeOrderBook({
+    bids: [{price:"0.495",size:"1000"}],
+    asks: [{price:"0.505",size:"1000"}],
+  });
+  assert.equal(result.buy.complete, true);
+  assert.equal(result.sell.complete, true);
+  assert.ok(Math.abs(result.sell.filledShares-result.buy.shares)<1e-8);
+  assert.ok(result.sell.slippagePct >= 0);
+});
+
 test("marks missing sides unavailable rather than inventing liquidity", () => {
   const result = analyzeOrderBook({ bids: [], asks: [{price:"0.5",size:"500"}] });
   assert.equal(result.status, "unavailable");
