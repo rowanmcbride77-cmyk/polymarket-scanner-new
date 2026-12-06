@@ -57,7 +57,7 @@ test("normalizes numeric epoch seconds and milliseconds", async () => {
 
 test("rejects a malformed data envelope", async () => {
   const client = { async getJson() { return { data: {} }; } };
-  await assert.rejects(fetchMarketResolutions(client, ["0x1"]), /malformed data envelope/);
+  const result = await fetchMarketResolutions(client, ["0x1"]);\n  assert.equal(result.errors.length, 1);\n  assert.match(result.errors[0].message, /malformed data envelope/);
 });
 
 
