@@ -86,6 +86,24 @@ jobs:
             git commit -m "Publish isolated provisional consensus sample"
             git fetch origin main
             git rebase -X theirs origin/main
+            node --input-type=module <<'NODE'
+            import { readFileSync } from "node:fs";
+            const read = path => JSON.parse(readFileSync(path, "utf8"));
+            const data = read("site/data/provisional-consensus.json");
+            const status = read("site/data/provisional-consensus-status.json");
+            const history = read("site/data/provisional-consensus-history.json");
+            const qualification = read("site/data/qualification.json");
+            const week = read("site/data/qualified-week.json");
+            const month = read("site/data/qualified-month.json");
+            if (status.qualificationGeneratedAt !== qualification.generatedAt ||
+                week.generatedAt !== qualification.generatedAt || month.generatedAt !== qualification.generatedAt ||
+                status.generatedAt !== data.generatedAt || history.generatedAt !== data.generatedAt ||
+                status.history?.totalSignals !== history.summary?.totalSignals ||
+                data.walletsChecked !== qualification.qualifiedWallets?.length) {
+              throw new Error("The main branch changed qualification data during the scan; refusing to push or deploy a mismatched provisional snapshot.");
+            }
+            console.log("Post-rebase qualification, consensus, and history timestamps still match.");
+            NODE
             git push origin HEAD:main
           fi
       - name: Configure GitHub Pages
