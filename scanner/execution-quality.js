@@ -38,7 +38,7 @@ export function analyzeOrderBook(book, { targetUsd = DEFAULTS.targetUsd, maxSpre
   observedAt = new Date().toISOString() } = {}) {
   const bids = levels(book?.bids), asks = levels(book?.asks);
   if (!bids.length || !asks.length || !Number.isFinite(targetUsd) || targetUsd <= 0) {
-    return { status: "unavailable", reason: "Missing or invalid two-sided order book", observedAt,
+    return { modelVersion: 2, status: "unavailable", reason: "Missing or invalid two-sided order book", observedAt,
       targetUsd, bestBid: null, bestAsk: null, spreadPct: null, askDepthUsd: 0, bidDepthUsd: 0,
       buy: { complete: false, filledUsd: 0, vwap: null, slippagePct: null },
       sell: { complete: false, proceeds: 0, vwap: null, slippagePct: null } };
@@ -47,7 +47,7 @@ export function analyzeOrderBook(book, { targetUsd = DEFAULTS.targetUsd, maxSpre
   const bestAsk = Math.min(...asks.map(x=>x.price));
   const mid = (bestBid + bestAsk) / 2;
   if (bestAsk <= bestBid) {
-    return { status: "unavailable", reason: "Crossed or locked order book; execution estimate withheld", observedAt,
+    return { modelVersion: 2, status: "unavailable", reason: "Crossed or locked order book; execution estimate withheld", observedAt,
       targetUsd, bestBid, bestAsk, spreadPct: null, askDepthUsd: 0,
       buy: { complete: false, filledUsd: 0, vwap: null, slippagePct: null },
       sell: { complete: false, proceeds: 0, vwap: null, slippagePct: null } };
@@ -76,7 +76,7 @@ export function analyzeOrderBook(book, { targetUsd = DEFAULTS.targetUsd, maxSpre
       buy.slippagePct <= maxBuySlippagePct*2 && askDepthUsd >= minAskDepthUsd*0.5 &&
       sell.complete && sell.slippagePct !== null && sell.slippagePct <= maxSellSlippagePct*2 &&
       bidDepthUsd >= minBidDepthUsd*0.5 ? "caution" : "fail");
-  return { status, reason: reasons.join("; ") || "Spread, entry and exit depth, and buy/sell slippage pass configured limits",
+  return { modelVersion: 2, status, reason: reasons.join("; ") || "Spread, entry and exit depth, and buy/sell slippage pass configured limits",
     observedAt, targetUsd, bestBid, bestAsk, mid, spreadPct, askDepthUsd, bidDepthUsd, buy, sell,
     limits: { maxSpreadPct, maxBuySlippagePct, maxSellSlippagePct, minAskDepthUsd, minBidDepthUsd } };
 }
@@ -120,7 +120,7 @@ export async function attachExecutionQuality(signals, { fetchImpl = globalThis.f
       if (bookResult.status === "fulfilled") {
         signal.executionQuality = analyze(bookResult.value);
       } else {
-        signal.executionQuality = { status: "unavailable", reason: String(bookResult.reason?.message || bookResult.reason),
+        signal.executionQuality = { modelVersion: 2, status: "unavailable", reason: String(bookResult.reason?.message || bookResult.reason),
           observedAt: new Date().toISOString(), targetUsd: DEFAULTS.targetUsd };
       }
     }
