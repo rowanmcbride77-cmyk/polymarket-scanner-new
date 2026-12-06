@@ -46,7 +46,7 @@
 </article>
 <article class="wide history-panel">
 <div class="section-kicker">HISTORICAL SIGNAL TRACKER</div><h2>How consensus signals actually perform</h2>
-<p>Every distinct market-side signal is archived when first observed. Results are counted only after verified market resolution. The benchmark compares those outcomes with the first-observed market-implied probability using Brier score and log loss. This is calibration research, not executable trade returns or ROI.</p>
+<p>Every distinct market-side signal is archived when first observed. Results are counted only after verified market resolution. The benchmark compares those outcomes with the first-observed market-implied probability using Brier score and log loss. This is calibration research, not executable trade returns or ROI. New signals also capture a first-observed order-book VWAP and token fee when available for a separate, fee-adjusted forward simulation; modeled results remain hidden until eligible signals resolve.</p>
 <div id="history-summary" class="consensus-summary" aria-live="polite"></div><div id="history-method" class="feed-note">Waiting for first archived signal snapshot.</div>
 <div id="history-records" class="table-wrap empty">No historical signals have been archived yet. New qualifying signals will appear after the next successful scan.</div></article>
 <article class="wide">
@@ -75,6 +75,6 @@
 </section>
 <footer>Independent scanner · Public Polymarket data · Past results do not guarantee future performance</footer>
 </main>
-<script type="module" src="./app.js?v=20261206-backtest-2"></script>
+<script type="module" src="./app.js?v=20261206-forward-test-1"></script>
 </body>
 </html>
