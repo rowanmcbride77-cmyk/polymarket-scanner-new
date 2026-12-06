@@ -22,7 +22,7 @@ test("calibrates only from resolved same-category signals and reports conservati
   assert.ok(result.probability > 0.7);
   assert.ok(result.conservativeProbability < result.probability);
   assert.ok(result.grossEdgePct > 0);
-  assert.equal(result.netExpectedValue, null);
+  assert.equal(result.netExpectedValuePerShare, null);
 });
 
 test("does not use unresolved signals or a different category", () => {
