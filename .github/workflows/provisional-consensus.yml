@@ -105,7 +105,7 @@ jobs:
               throw new Error("The main branch changed qualification data during the scan; refusing to push or deploy a mismatched provisional snapshot.");
             }
             console.log("Post-rebase qualification, consensus, and history timestamps still match.");
-            NODE
+          NODE
             git push origin HEAD:main
           fi
       - name: Configure GitHub Pages
