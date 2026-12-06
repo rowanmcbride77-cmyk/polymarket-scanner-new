@@ -129,7 +129,12 @@ function renderConsensus(data){
    if (calibration.status === "calibrated_gross_only") {
     pricePanel.append(node("span", "Historical consensus calibration: " + percent(calibration.probability) + " estimated outcome rate · conservative 90% lower bound " + percent(calibration.conservativeProbability) + " · sample " + String(calibration.sampleCount) + " resolved signals."));
     pricePanel.append(node("span", Number.isFinite(calibration.grossEdgePct) ? "Conservative gross edge vs estimated executable buy VWAP: " + (calibration.grossEdgePct >= 0 ? "+" : "") + calibration.grossEdgePct.toFixed(2) + " percentage points, before fees." : "Gross edge unavailable because executable buy VWAP is missing."));
-    pricePanel.append(node("span", "NET EXPECTED VALUE: NOT ESTIMATED. This is a historical, category-and-price-matched research calibration, not a guaranteed fair probability. Market-specific taker fees and full execution costs are not verified, so this signal cannot be trade-approved."));
+    if (calibration.status === "validated" && Number.isFinite(calibration.edgePct)) {
+     pricePanel.append(node("span", "NET EDGE ESTIMATE: " + (calibration.edgePct >= 0 ? "+" : "") + calibration.edgePct.toFixed(2) + " percentage points after the current token-specific CLOB taker fee (" + String(calibration.feeRateBps) + " bps)."));
+     pricePanel.append(node("span", "This is a conservative historical calibration using the 90% lower confidence bound, less the executable buy VWAP and estimated taker fee. It excludes unmodeled external costs and is not a guarantee."));
+    } else {
+     pricePanel.append(node("span", "NET EXPECTED VALUE: NOT ESTIMATED. A valid executable buy VWAP and the token-specific CLOB fee rate are both required; gross edge alone cannot approve a trade."));
+    }
    } else {
     pricePanel.append(node("span", "Independent probability: NOT YET CALIBRATED. " + String(calibration.reason || "Not enough resolved historical consensus outcomes are available for this category and price range.") + " Market-implied probability and trader win rates are not substituted."));
    }
