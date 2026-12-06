@@ -257,3 +257,5 @@ export async function auditCandidatesBatch(candidates, {
     resolutionsCache: sharedResolutions,
   };
 }
+
+// Re-run the full settlement qualification after the resilient lookup tests passed.
