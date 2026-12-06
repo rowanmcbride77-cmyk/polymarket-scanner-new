@@ -122,7 +122,17 @@ jobs:
           import { readFileSync } from "node:fs";
           const consensus = JSON.parse(readFileSync("site/data/consensus.json", "utf8"));
           const status = JSON.parse(readFileSync("site/data/consensus-status.json", "utf8"));
+          const history = JSON.parse(readFileSync("site/data/consensus-history.json", "utf8"));
+          const verifiedHistoryRows = (history.signals ?? []).filter(row =>
+            row.status === "resolved" && row.resolutionEvidence?.verified === true &&
+            (row.result === "win" || row.result === "loss"));
           if (consensus.schemaVersion !== 1 ||
+              history.schemaVersion !== 2 ||
+              history.generatedAt !== consensus.generatedAt ||
+              history.summary?.totalSignals !== history.signals?.length ||
+              history.summary?.resolved !== verifiedHistoryRows.length ||
+              history.signals.some(row => row.status === "resolved" && row.resolutionEvidence?.verified !== true) ||
+              history.summary?.pendingVerification !== history.signals.filter(row => row.resolutionEvidence?.verified !== true).length ||
               consensus.validation?.passed !== true ||
               consensus.validation?.complete !== true ||
               consensus.walletsChecked !== consensus.qualifiedWalletsConsidered ||
@@ -158,8 +168,9 @@ jobs:
                 new Set(row.wallets.map(wallet => String(wallet.wallet).toLowerCase())).size !== row.wallets.length)) {
             throw new Error("Consensus signals contain duplicate markets or invalid same-side wallet groups.");
           }
-          console.log("Validated " + consensus.signals.length + " same-side markets with explicit execution-quality results from " +
-            consensus.walletsChecked + " qualified traders.");
+          console.log("Validated " + consensus.signals.length + " same-side markets; history refreshed at " +
+            history.generatedAt + " with " + verifiedHistoryRows.length + " official-status-confirmed resolutions and " +
+            history.summary.pendingVerification + " records still awaiting confirmation.");
           NODE
       - name: Publish fresh consensus data
         if: steps.gate.outputs.ready == 'true'
