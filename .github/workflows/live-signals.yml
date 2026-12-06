@@ -97,8 +97,19 @@ jobs:
               status.validation?.passed !== true ||
               status.generatedAt !== consensus.generatedAt ||
               status.consensusCount !== consensus.signals.length ||
-              status.consensusWalletAuditFailures !== consensus.validation.failedWallets) {
-            throw new Error("Live consensus snapshot failed completion validation.");
+              status.consensusWalletAuditFailures !== consensus.validation.failedWallets ||
+              !consensus.tradeGate?.counts ||
+              Object.values(consensus.tradeGate.counts).reduce((sum, count) => sum + count, 0) !== consensus.signals.length ||
+              consensus.signals.some(signal => {
+                const execution = signal.executionQuality;
+                const gate = signal.tradeGate;
+                return !execution || execution.modelVersion !== 2 ||
+                  !["pass", "caution", "fail", "unavailable"].includes(execution.status) ||
+                  !Number.isFinite(Date.parse(execution.observedAt ?? "")) ||
+                  !gate || !["approved", "research_only", "rejected"].includes(gate.decision) ||
+                  gate.eligible !== (gate.decision === "approved");
+              })) {
+            throw new Error("Live consensus snapshot failed execution-quality / trade-gate validation.");
           }
           const conditions = consensus.signals.map(row => row.conditionId);
           if (new Set(conditions).size !== conditions.length ||
