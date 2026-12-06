@@ -1,4 +1,5 @@
 import { summarizeConsensusBacktest } from "./backtest.js";
+// Recompute probability-calibration benchmarks from the archived event-time sample on each refresh.
 function arr(v){if(Array.isArray(v))return v;if(typeof v!=="string")return[];try{const x=JSON.parse(v);return Array.isArray(x)?x:[]}catch{return[]}}
 function priceFor(m,t){if(!m)return null;const ids=arr(m.clobTokenIds).map(String),p=arr(m.outcomePrices).map(Number),i=ids.indexOf(String(t));return i>=0&&Number.isFinite(p[i])&&p[i]>=0&&p[i]<=1?p[i]:null}
 function resultFor(m,t){if(m?.closed!==true)return null;const ids=arr(m.clobTokenIds).map(String),p=arr(m.outcomePrices).map(Number),i=ids.indexOf(String(t));if(i<0||p.length!==ids.length||p.some(x=>!Number.isFinite(x)))return null;const w=p.filter(x=>x>=.99).length,l=p.filter(x=>x<=.01).length;if(w!==1||w+l!==p.length)return null;return p[i]>=.99?"win":"loss"}
