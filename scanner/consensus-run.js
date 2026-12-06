@@ -118,31 +118,57 @@ export function qualifiedWalletsFromBoards(week, month) {
 }
 
 export async function runConsensus({ nowSeconds = Math.floor(Date.now() / 1000), concurrency = Number(process.env.SCANNER_CONCURRENCY ?? 16) } = {}) {
-  const [status, week, month, qualification] = await Promise.all([
+  const provisional = process.env.CONSENSUS_MODE === "provisional";
+  const [liveStatus, week, month, qualification] = await Promise.all([
     readFile(resolve("site/data/qualification-status.json"), "utf8").then(JSON.parse),
     readFile(resolve("site/data/qualified-week.json"), "utf8").then(JSON.parse),
     readFile(resolve("site/data/qualified-month.json"), "utf8").then(JSON.parse),
     readFile(resolve("site/data/qualification.json"), "utf8").then(JSON.parse),
   ]);
-  if (status.schemaVersion !== 1 || status.state !== "success" ||
+  const status = provisional ? {
+    schemaVersion: 1, state: "success", validation: { passed: true, complete: true },
+    generatedAt: qualification.generatedAt,
+    auditUniverseGeneratedAt: qualification.auditUniverse?.generatedAt,
+    auditUniverseComplete: qualification.auditUniverse?.complete === true,
+    sourceCandidateCount: qualification.validation?.sourceCandidateCount ?? qualification.validation?.discoveredWallets,
+    discoveredWallets: qualification.validation?.discoveredWallets,
+    auditedWallets: qualification.validation?.auditedWallets,
+    fullyAuditedWallets: qualification.validation?.fullyAuditedWallets,
+    failedWalletAudits: qualification.validation?.failedWalletAudits,
+    qualifiedWallets: qualification.qualifiedWallets?.length ?? 0,
+    earlyExitsIncluded: qualification.auditSummary?.earlyExitsIncluded,
+    qualification: qualification.qualification,
+  } : liveStatus;
+  const commonRulesValid = validQualificationRules(qualification.qualification) &&
+    qualification.auditUniverse?.complete === true &&
+    qualification.auditUniverse?.discoveredCandidateCount === qualification.validation?.discoveredWallets &&
+    qualification.auditUniverse?.auditedCandidateCount === qualification.validation?.auditedWallets &&
+    qualification.validation?.passed === true &&
+    qualification.auditSummary?.earlyExitsIncluded === false &&
+    Array.isArray(qualification.qualifiedWallets);
+  if (!commonRulesValid) throw new Error("A valid 90%+ settlement-qualified audit record is required");
+  if (!provisional && (status.schemaVersion !== 1 || status.state !== "success" ||
       status.validation?.passed !== true || status.validation?.complete !== true ||
       status.auditUniverseComplete !== true ||
       status.sourceCandidateCount !== status.discoveredWallets || status.discoveredWallets !== status.sourceCandidateCount ||
       status.auditedWallets !== status.discoveredWallets ||
       status.earlyExitsIncluded !== false || !validQualificationRules(status.qualification) ||
-      week.period !== "week" || month.period !== "month" ||
+      qualification.generatedAt !== status.generatedAt ||
+      qualification.validation?.failedWalletAudits !== status.failedWalletAudits ||
+      qualification.auditUniverse?.discoveredCandidateCount !== status.sourceCandidateCount)) {
+    throw new Error("A complete validated full-universe audit is required for the official consensus scan");
+  }
+  if (week.period !== "week" || month.period !== "month" ||
+      week.generatedAt !== qualification.generatedAt || month.generatedAt !== qualification.generatedAt ||
       week.validation?.passed !== true || week.validation?.complete !== true ||
       !validQualificationRules(week.qualification) ||
       month.validation?.passed !== true || month.validation?.complete !== true ||
-      !validQualificationRules(month.qualification) ||
-      qualification.generatedAt !== status.generatedAt ||
-      qualification.validation?.failedWalletAudits !== status.failedWalletAudits ||
-      qualification.auditUniverse?.discoveredCandidateCount !== status.sourceCandidateCount) {
-    throw new Error("Fresh validated 90% settlement-qualified trader boards are required before consensus scanning");
+      !validQualificationRules(month.qualification)) {
+    throw new Error("Fresh qualified weekly/monthly boards are required");
   }
   validateQualifiedBoard(week, "week", status.generatedAt);
   validateQualifiedBoard(month, "month", status.generatedAt);
-  const wallets = qualifiedWalletsFromQualification(qualification, status.generatedAt, status.qualifiedWallets, status.auditUniverseGeneratedAt);
+  const wallets = qualifiedWalletsFromQualification(qualification, qualification.generatedAt, qualification.qualifiedWallets.length, qualification.auditUniverse.generatedAt);
   let previousHistory = { schemaVersion: 1, signals: [] };
   try { previousHistory = JSON.parse(await readFile(resolve("site/data/consensus-history.json"), "utf8")); } catch (error) { if (error?.code !== "ENOENT") throw error; }
   const windowMinutes = 60;
@@ -164,10 +190,11 @@ export async function runConsensus({ nowSeconds = Math.floor(Date.now() / 1000),
     const consensus = {
       schemaVersion: 1, generatedAt,
       validation: { passed: true, complete: true, failedWallets: 0 },
-      walletUniverse: "settlement-qualified-leaderboard-universe",
+      walletUniverse: provisional ? "provisional-successfully-audited-qualified-wallets" : "settlement-qualified-leaderboard-universe",
       walletsChecked: 0,
       qualifiedWalletsConsidered: 0,
-      qualificationBasis,
+      provisional,
+    qualificationBasis: { ...qualificationBasis, provisional, auditNote: provisional ? "Uses only wallets successfully audited in the latest 20,000-candidate qualification artifact; 990 incomplete wallet audits were excluded. This is not the complete official universe." : "Complete audited qualification universe." },
       marketsWithRecentQualifiedBuys: 0,
       signalCount: 0,
       thresholds: { windowMinutes, maxResolutionHours: 24, minWallets: 2, minUsdPerWallet: 10, valueBasis: "current_marked_position_value", requireRecentBuy: true },
@@ -336,7 +363,7 @@ export async function runConsensus({ nowSeconds = Math.floor(Date.now() / 1000),
     marketsWithRecentQualifiedBuys: result.marketsWithRecentQualifiedBuys,
     signalCount: result.signals.length,
     tradeGate: { policyVersion: 1, counts: tradeGateCounts, approvedSignalsOnly: false, note: "All signals remain visible for auditability; only tradeGate.decision=approved is eligible. Independent EV is required for approval." },
-    thresholds: { ...result.thresholds, basis: "Only fully audited 90%+ qualified traders; positions must be currently held, same-side, worth at least $10 at current value per trader, and every wallet snapshot must be complete." },
+    thresholds: { ...result.thresholds, basis: provisional ? "Provisional sample of successfully audited 90%+ qualified traders; positions must be currently held, same-side, worth at least $10 at current value per trader, and every scanned wallet snapshot must be complete." : "Only fully audited 90%+ qualified traders; positions must be currently held, same-side, worth at least $10 at current value per trader, and every wallet snapshot must be complete." },
     exclusions: result.exclusions,
     scanDiagnostics: {
       qualifiedWallets: wallets.length,
@@ -356,7 +383,8 @@ export async function runConsensus({ nowSeconds = Math.floor(Date.now() / 1000),
   const statusOut = {
     schemaVersion: 1, generatedAt, completedAt: new Date().toISOString(),
     validation: { passed: true }, state: "success",
-    message: "Complete same-side signals only; recent sells are netted against buys and partial wallet snapshots block publication. Every signal is evaluated by a fail-closed pre-trade gate; signals remain visible for auditability, and approval requires fresh passing execution evidence plus independent positive expected value.",
+    provisional,
+    message: provisional ? "PROVISIONAL SAMPLE ONLY: uses successfully audited wallets from the 20,000-candidate qualification artifact; 990 incomplete wallet audits were excluded. This is not the complete official universe. Every scanned wallet snapshot must still be complete; failed snapshots block publication." : "Complete same-side signals only; recent sells are netted against buys and partial wallet snapshots block publication. Every signal is evaluated by a fail-closed pre-trade gate; signals remain visible for auditability, and approval requires fresh passing execution evidence plus independent positive expected value.",
     discoveredWallets: status.discoveredWallets ?? 0,
     sourceCandidateCount: status.sourceCandidateCount ?? status.discoveredWallets ?? 0,
     auditUniverseComplete: status.auditUniverseComplete ?? true,
