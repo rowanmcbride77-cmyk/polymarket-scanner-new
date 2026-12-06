@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { summarizeConsensusBacktest, summarizeExecutionBacktest } from "./backtest.js";
 
 const row = (id, price, result, firstSeenAt = "2026-12-01T00:00:00.000Z", resolvedAt = "2026-12-01T01:00:00.000Z") => ({
-  signalId: id, status: "resolved", firstObservedPrice: price, result, firstSeenAt, resolvedAt,
+  signalId: id, status: "resolved", resolutionEvidence: { verified: true }, firstObservedPrice: price, result, firstSeenAt, resolvedAt, category: "sports",
 });
 
 test("scores only resolved, timestamp-valid signals with a valid first-observed probability", () => {
@@ -38,7 +38,7 @@ test("returns insufficient data when no eligible resolved records exist", () => 
 });
 
 test("models fixed-stake net returns only from complete passing execution snapshots", () => {
-  const base = { status: "resolved", firstObservedExecution: { usableForSimulation: true, vwap: 0.5, feeRateBps: 1000, targetUsd: 100 } };
+  const base = { status: "resolved", resolutionEvidence: { verified: true }, firstObservedExecution: { usableForSimulation: true, vwap: 0.5, feeRateBps: 1000, targetUsd: 100 } };
   const result = summarizeExecutionBacktest([{ ...base, result: "win" }, { ...base, result: "loss" }]);
   assert.equal(result.status, "measured"); assert.equal(result.eligibleSignals, 2);
   assert.equal(result.wins, 1); assert.equal(result.losses, 1);
@@ -52,4 +52,15 @@ test("excludes incomplete, failed, or fee-missing books from execution simulatio
   ];
   const result = summarizeExecutionBacktest(rows);
   assert.equal(result.status, "collecting_forward_sample"); assert.equal(result.eligibleSignals, 0);
+});
+
+test("reports accuracy by category and entry-price range using only verified outcomes", () => {
+  const result = summarizeConsensusBacktest([
+    row("a", 0.99, "win"), row("b", 0.4, "loss"),
+    { ...row("c", 0.7, "win"), category: "crypto" },
+    { ...row("d", 0.6, "loss"), resolutionEvidence: null },
+  ]);
+  assert.equal(result.eligibleSignals, 3);
+  assert.equal(result.categoryBreakdown.length, 2);
+  assert.equal(result.priceRangeBreakdown.length, 3);
 });
