@@ -125,7 +125,14 @@ function renderConsensus(data){
     : "Qualified traders' average entry could not be calculated from retained share-cost data.";
    pricePanel.append(node("span", entryLine));
    pricePanel.append(node("span", "At this snapshot, buying at " + percent(price) + " costs $" + price.toFixed(2) + " per $1 settlement payout before fees; break-even probability is " + percent(price) + "."));
-   pricePanel.append(node("span", "Expected value: NOT ESTIMATED. A market-implied probability is not an independent fair-probability estimate, and trader win rates are not substituted for one."));
+   const calibration = signal.expectedValue || {};
+   if (calibration.status === "calibrated_gross_only") {
+    pricePanel.append(node("span", "Historical consensus calibration: " + percent(calibration.probability) + " estimated outcome rate · conservative 90% lower bound " + percent(calibration.conservativeProbability) + " · sample " + String(calibration.sampleCount) + " resolved signals."));
+    pricePanel.append(node("span", Number.isFinite(calibration.grossEdgePct) ? "Conservative gross edge vs estimated executable buy VWAP: " + (calibration.grossEdgePct >= 0 ? "+" : "") + calibration.grossEdgePct.toFixed(2) + " percentage points, before fees." : "Gross edge unavailable because executable buy VWAP is missing."));
+    pricePanel.append(node("span", "NET EXPECTED VALUE: NOT ESTIMATED. This is a historical, category-and-price-matched research calibration, not a guaranteed fair probability. Market-specific taker fees and full execution costs are not verified, so this signal cannot be trade-approved."));
+   } else {
+    pricePanel.append(node("span", "Independent probability: NOT YET CALIBRATED. " + String(calibration.reason || "Not enough resolved historical consensus outcomes are available for this category and price range.") + " Market-implied probability and trader win rates are not substituted."));
+   }
   } else {
    pricePanel.append(node("strong", "Market price unavailable · expected value not estimated."));
    pricePanel.append(node("span", "No valid outcome-price snapshot was returned for this market. No edge or EV claim is made."));
