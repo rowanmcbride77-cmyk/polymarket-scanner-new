@@ -13,6 +13,8 @@ on:
 
 permissions:
   contents: write
+  pages: write
+  id-token: write
 
 concurrency:
   group: polymarket-provisional-consensus
@@ -21,7 +23,9 @@ concurrency:
 jobs:
   provisional:
     runs-on: ubuntu-latest
-    timeout-minutes: 50
+    timeout-minutes: 60
+    environment:
+      name: github-pages
     steps:
       - uses: actions/checkout@v7
         with:
@@ -43,15 +47,34 @@ jobs:
           import { readFileSync } from "node:fs";
           const data = JSON.parse(readFileSync("site/data/provisional-consensus.json", "utf8"));
           const status = JSON.parse(readFileSync("site/data/provisional-consensus-status.json", "utf8"));
-          if (data.provisional !== true || data.validation?.passed !== true ||
-              data.validation?.complete !== true || data.walletsChecked !== data.qualifiedWalletsConsidered ||
+          const history = JSON.parse(readFileSync("site/data/provisional-consensus-history.json", "utf8"));
+          const qualification = JSON.parse(readFileSync("site/data/qualification.json", "utf8"));
+          const week = JSON.parse(readFileSync("site/data/qualified-week.json", "utf8"));
+          const month = JSON.parse(readFileSync("site/data/qualified-month.json", "utf8"));
+          const rules = q => q?.minimumWinRate === 0.9 && q?.minimumResolvedMarkets === 5 && q?.lookbackDays === 60 && q?.earlyExitsCounted === false && q?.settlementIntegrityRequired === false;
+          const accounting = qualification.validation?.auditedWallets === qualification.validation?.discoveredWallets &&
+            qualification.validation?.fullyAuditedWallets + qualification.validation?.failedWalletAudits === qualification.validation?.auditedWallets;
+          if (data.provisional !== true || data.qualificationBasis?.provisional !== true ||
+              data.walletUniverse !== "provisional-successfully-audited-qualified-wallets" ||
+              data.validation?.passed !== true || data.validation?.complete !== true ||
+              data.walletsChecked !== data.qualifiedWalletsConsidered ||
+              data.walletsChecked !== status.consensusWalletsChecked ||
               !Array.isArray(data.signals) || data.signalCount !== data.signals.length ||
               status.state !== "success" || status.provisional !== true ||
-              status.consensusWalletsChecked !== data.walletsChecked ||
-              status.consensusWalletAuditFailures !== 0) {
-            throw new Error("Provisional snapshot failed validation.");
+              status.consensusWalletAuditFailures !== 0 || status.consensusCount !== data.signalCount ||
+              status.qualificationGeneratedAt !== qualification.generatedAt ||
+              qualification.validation?.passed !== true || !accounting ||
+              qualification.auditUniverse?.complete !== true || !rules(qualification.qualification) ||
+              !Array.isArray(qualification.qualifiedWallets) || qualification.qualifiedWallets.length !== status.qualifiedWallets ||
+              week.generatedAt !== qualification.generatedAt || month.generatedAt !== qualification.generatedAt ||
+              week.validation?.passed !== true || month.validation?.passed !== true ||
+              !Array.isArray(history.signals) || history.schemaVersion !== 1 ||
+              history.summary?.totalSignals !== history.signals.length ||
+              history.generatedAt !== data.generatedAt ||
+              status.history?.totalSignals !== history.summary.totalSignals) {
+            throw new Error("Provisional consensus, qualification, or history snapshot failed cross-file validation.");
           }
-          console.log("Validated provisional snapshot: " + data.walletsChecked + " audited qualified traders, " + data.signalCount + " same-side markets.");
+          console.log("Validated provisional snapshot: " + data.walletsChecked + " qualified traders, " + data.signalCount + " same-side markets, " + history.signals.length + " historical records.");
           NODE
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
@@ -64,3 +87,15 @@ jobs:
             git rebase -X theirs origin/main
             git push origin HEAD:main
           fi
+      - name: Configure GitHub Pages
+        uses: actions/configure-pages@v6
+      - name: Upload validated dashboard and provisional data
+        uses: actions/upload-pages-artifact@v5
+        with:
+          path: site
+          name: provisional-pages-${{ github.run_id }}-${{ github.run_attempt }}
+      - name: Deploy validated provisional dashboard
+        id: deployment
+        uses: actions/deploy-pages@v5
+        with:
+          artifact_name: provisional-pages-${{ github.run_id }}-${{ github.run_attempt }}
