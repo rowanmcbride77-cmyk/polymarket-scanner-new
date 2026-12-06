@@ -126,7 +126,7 @@ export async function auditCandidatesBatch(candidates, {
     const [newTokenFacts, newResolutions] = settlementLookupWallets.length
       ? await Promise.all([
       fetchTokenFacts(client, missingTokenIds, {
-        concurrency: 8,
+        concurrency: 12,
         onProgress: (progress) => onProgress?.({ ...progress, failed: [...failures.values()].reduce((sum, count) => sum + count, 0) }),
       }),
       fetchMarketResolutions(client, missingConditionIds, {
