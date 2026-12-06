@@ -6,7 +6,7 @@ function parseResolvedAt(value) {
     return Number.isFinite(milliseconds) ? milliseconds : NaN;
   }
   if (typeof value === "string" && value.trim()) {
-    if (/^\d+(?:\.\d+)?$/.test(value.trim())) {
+    if (/^\\d+(?:\\.\\d+)?$/.test(value.trim())) {
       const numeric = Number(value);
       return numeric > 1e12 ? numeric : numeric * 1000;
     }
@@ -31,7 +31,7 @@ async function mapLimit(items, concurrency, worker, onProgress) {
 
 export async function fetchMarketResolutions(client, conditionIds, {
   batchSize = 20,
-  concurrency = 8,
+  concurrency = 4,
   onProgress,
 } = {}) {
   if (!Array.isArray(conditionIds)) throw new TypeError("conditionIds must be an array");
@@ -46,31 +46,41 @@ export async function fetchMarketResolutions(client, conditionIds, {
   const batches = [];
   for (let i = 0; i < ids.length; i += batchSize) batches.push(ids.slice(i, i + batchSize));
   const result = new Map();
-  await mapLimit(batches, concurrency, async (batch) => {
-    const body = await client.getJson("/v2/resolutions", { condition: batch.join(",") });
-    if (body.data !== null && !Array.isArray(body.data)) {
-      throw new Error("Resolution lookup returned malformed data envelope");
+  const errors = [];
+  async function fetchBatch(batch) {
+    try {
+      const body = await client.getJson("/v2/resolutions", { condition: batch.join(",") });
+      if (body.data !== null && !Array.isArray(body.data)) throw new Error("Resolution lookup returned malformed data envelope");
+      for (const row of (body.data ?? [])) {
+        if (!row || typeof row !== "object") continue;
+        const status = String(row.status ?? "").toLowerCase();
+        if (status !== "resolved") continue;
+        const conditionId = row.condition_id ?? row.conditionId;
+        if (typeof conditionId !== "string" || !requested.has(conditionId.toLowerCase())) continue;
+        const timestamp = parseResolvedAt(row.resolved_at ?? row.resolvedAt);
+        if (!Number.isFinite(timestamp) || timestamp <= 0) continue;
+        result.set(conditionId.toLowerCase(), {
+          conditionId: conditionId.toLowerCase(), status,
+          resolvedAt: new Date(timestamp).toISOString(),
+          resolvedAtSeconds: Math.floor(timestamp / 1000),
+          payouts: Array.isArray(row.payouts) ? row.payouts : null,
+          wasDisputed: row.was_disputed ?? row.wasDisputed ?? null,
+          wasArbitrated: row.was_arbitrated ?? row.wasArbitrated ?? null,
+          transactionHash: row.transaction_hash ?? row.transactionHash ?? null,
+        });
+      }
+    } catch (error) {
+      if (batch.length > 1) {
+        const middle = Math.ceil(batch.length / 2);
+        await fetchBatch(batch.slice(0, middle));
+        await fetchBatch(batch.slice(middle));
+      } else {
+        errors.push({ conditionId: batch[0], message: error?.message ?? String(error) });
+      }
     }
-    for (const row of (body.data ?? [])) {
-      if (!row || typeof row !== "object") continue;
-      const status = String(row.status ?? "").toLowerCase();
-      if (status !== "resolved") continue;
-      const conditionId = row.condition_id ?? row.conditionId;
-      if (typeof conditionId !== "string" || !requested.has(conditionId.toLowerCase())) continue;
-      const timestamp = parseResolvedAt(row.resolved_at ?? row.resolvedAt);
-      if (!Number.isFinite(timestamp) || timestamp <= 0) continue;
-      result.set(conditionId.toLowerCase(), {
-        conditionId: conditionId.toLowerCase(),
-        status,
-        resolvedAt: new Date(timestamp).toISOString(),
-        resolvedAtSeconds: Math.floor(timestamp / 1000),
-        payouts: Array.isArray(row.payouts) ? row.payouts : null,
-        wasDisputed: row.was_disputed ?? row.wasDisputed ?? null,
-        wasArbitrated: row.was_arbitrated ?? row.wasArbitrated ?? null,
-        transactionHash: row.transaction_hash ?? row.transactionHash ?? null,
-      });
-    }
-  }, onProgress);
+  }
+  await mapLimit(batches, concurrency, fetchBatch, onProgress);
+  result.errors = errors;
   return result;
 }
 
