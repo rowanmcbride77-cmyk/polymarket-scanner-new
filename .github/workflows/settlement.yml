@@ -64,10 +64,10 @@ jobs:
       - name: Qualify candidates using 60-day closed-market results
         run: npm run qualify
         env:
-          SCANNER_CONCURRENCY: 20
+          SCANNER_CONCURRENCY: 32
           # Process the full discovered universe in this run; checkpoints preserve progress.
-          SCANNER_RUN_WALLET_LIMIT: 400
-          SCANNER_API_INTERVAL_MS: 55
+          SCANNER_RUN_WALLET_LIMIT: 2000
+          SCANNER_API_INTERVAL_MS: 10
           # Retry wallets whose earlier history was cut off by the accidental 4-page cap.
           # The Data API permits up to 100 pages of 1,000 closed positions per wallet.
           SCANNER_POSITION_MAX_PAGES: 100
