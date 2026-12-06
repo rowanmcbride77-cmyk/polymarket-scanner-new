@@ -40,8 +40,8 @@ export async function auditCandidatesBatch(candidates, {
   if (!client || typeof client.collectPages !== "function" || typeof client.getJson !== "function") {
     throw new TypeError("A Polymarket Data API client is required");
   }
-  if (!Number.isInteger(concurrency) || concurrency < 1 || concurrency > 32) {
-    throw new RangeError("concurrency must be 1..32");
+  if (!Number.isInteger(concurrency) || concurrency < 1 || concurrency > 64) {
+    throw new RangeError("concurrency must be 1..64");
   }
   if (!Number.isInteger(nowSeconds) || !Number.isInteger(lookbackDays) || lookbackDays < 1) {
     throw new TypeError("Invalid audit time window");
