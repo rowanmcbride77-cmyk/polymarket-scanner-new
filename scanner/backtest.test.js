@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { summarizeConsensusBacktest } from "./backtest.js";
+import { summarizeConsensusBacktest, summarizeExecutionBacktest } from "./backtest.js";
 
 const row = (id, price, result, firstSeenAt = "2026-12-01T00:00:00.000Z", resolvedAt = "2026-12-01T01:00:00.000Z") => ({
   signalId: id, status: "resolved", firstObservedPrice: price, result, firstSeenAt, resolvedAt,
