@@ -46,6 +46,21 @@ test("only validates net edge when the token-specific fee rate and executable VW
   assert.ok(measured.edgePct < measured.grossEdgePct);
 });
 
+test("calculates negative edge when the only executable ask is exactly $1.00", () => {
+  const nearCertainSignal = {
+    category: "sports",
+    marketPrice: 0.9995,
+    executionQuality: { buy: { vwap: 1 } },
+    feeRateBps: 1000,
+  };
+  const result = estimateConsensusCalibration(nearCertainSignal, { signals: rows(100, 0, 0.9995) });
+  assert.equal(result.status, "validated");
+  assert.equal(result.executionPrice, 1);
+  assert.ok(result.grossEdgePct < 0);
+  assert.ok(result.edgePct < 0);
+  assert.equal(result.netExpectedValuePerShare < 0, true);
+});
+
 test("rejects outcome rows without valid pre-resolution timestamps and deduplicates IDs", () => {
   const valid = rows(100, 0);
   const invalid = [
