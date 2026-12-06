@@ -26,7 +26,7 @@ jobs:
   qualify-and-publish:
     if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
     runs-on: ubuntu-latest
-    timeout-minutes: 60
+    timeout-minutes: 45
     steps:
       - uses: actions/checkout@v7
         with:
@@ -66,7 +66,7 @@ jobs:
         env:
           SCANNER_CONCURRENCY: 20
           # Process the full discovered universe in this run; checkpoints preserve progress.
-          SCANNER_RUN_WALLET_LIMIT: 20000
+          SCANNER_RUN_WALLET_LIMIT: 400
           SCANNER_API_INTERVAL_MS: 55
           # Retry wallets whose earlier history was cut off by the accidental 4-page cap.
           # The Data API permits up to 100 pages of 1,000 closed positions per wallet.
