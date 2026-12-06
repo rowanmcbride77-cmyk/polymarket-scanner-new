@@ -194,6 +194,10 @@ export async function runQualification({
   // Bound memory: raw histories from all discovered wallets must not coexist in
   // memory. The previous all-at-once batch exceeded the runner's 6 GB heap.
   const chunkSize = Number(process.env.SCANNER_AUDIT_CHUNK_SIZE ?? 25);
+  const checkpointEveryChunks = Number(process.env.SCANNER_CHECKPOINT_EVERY_CHUNKS ?? 1);
+  if (!Number.isInteger(checkpointEveryChunks) || checkpointEveryChunks < 1 || checkpointEveryChunks > 20) {
+    throw new Error("SCANNER_CHECKPOINT_EVERY_CHUNKS must be 1..20");
+  }
   if (!Number.isInteger(chunkSize) || chunkSize < 1 || chunkSize > 100) {
     throw new Error("SCANNER_AUDIT_CHUNK_SIZE must be 1..100");
   }
@@ -364,8 +368,11 @@ export async function runQualification({
     combined.sharedResolutionFacts = resolutionsCache.size;
     combined.uniqueTokens += part.uniqueTokens;
     combined.uniqueMarkets += part.uniqueMarkets;
-    if (global.gc) global.gc();
-    if (persistCheckpoints) {
+    const chunkNumber = Math.floor(offset / chunkSize) + 1;
+    const isFinalChunk = offset + chunk.length >= runCandidates.length;
+    const shouldCheckpoint = isFinalChunk || chunkNumber % checkpointEveryChunks === 0;
+    if (global.gc && shouldCheckpoint) global.gc();
+    if (persistCheckpoints && shouldCheckpoint) {
       const saved = {
         schemaVersion: 7,
         auditUniverseGeneratedAt: discovery.generatedAt,
