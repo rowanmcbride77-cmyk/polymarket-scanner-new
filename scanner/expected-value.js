@@ -4,9 +4,9 @@ function validPrice(value) {
   return Number.isFinite(value) && value > 0 && value < 1;
 }
 
-function wilsonLowerBound(successes, total, z) {
-  if (!(total > 0)) return null;
-  const p = successes / total;
+function wilsonLowerBound(probability, total, z) {
+  if (!(total > 0) || !Number.isFinite(probability)) return null;
+  const p = Math.max(0, Math.min(1, probability));
   const z2 = z * z;
   const denominator = 1 + z2 / total;
   const center = p + z2 / (2 * total);
@@ -68,7 +68,7 @@ export function estimateConsensusCalibration(signal, history, options = {}) {
     };
   }
   const probability = weightedWins / weightTotal;
-  const conservativeProbability = wilsonLowerBound(weightedWins, effectiveSampleCount, wilsonZ);
+  const conservativeProbability = wilsonLowerBound(probability, effectiveSampleCount, wilsonZ);
   const buyVwap = Number(signal?.executionQuality?.buy?.vwap);
   const feeRateBps = signal?.feeRateBps;
   const hasExecutionPrice = validPrice(buyVwap);
