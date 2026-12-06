@@ -1,4 +1,4 @@
-const DEFAULTS = { targetUsd: 100, maxSpreadPct: 3, maxBuySlippagePct: 1.5, minAskDepthUsd: 100 };
+const DEFAULTS = { targetUsd: 100, maxSpreadPct: 3, maxBuySlippagePct: 1.5, maxSellSlippagePct: 1.5, minAskDepthUsd: 100, minBidDepthUsd: 100 };
 
 function levels(rows) {
   if (!Array.isArray(rows)) return [];
@@ -33,7 +33,7 @@ function sellForShares(bids, targetShares) {
 }
 
 export function analyzeOrderBook(book, { targetUsd = DEFAULTS.targetUsd, maxSpreadPct = DEFAULTS.maxSpreadPct,
-  maxBuySlippagePct = DEFAULTS.maxBuySlippagePct, minAskDepthUsd = DEFAULTS.minAskDepthUsd,
+  maxBuySlippagePct = DEFAULTS.maxBuySlippagePct, maxSellSlippagePct = DEFAULTS.maxSellSlippagePct,\n  minAskDepthUsd = DEFAULTS.minAskDepthUsd, minBidDepthUsd = DEFAULTS.minBidDepthUsd,
   observedAt = new Date().toISOString() } = {}) {
   const bids = levels(book?.bids), asks = levels(book?.asks);
   if (!bids.length || !asks.length || !Number.isFinite(targetUsd) || targetUsd <= 0) {
@@ -55,7 +55,7 @@ export function analyzeOrderBook(book, { targetUsd = DEFAULTS.targetUsd, maxSpre
   const askDepthUsd = asks.reduce((sum,x)=>sum+x.price*x.size,0);
   const bidDepthUsd = bids.reduce((sum,x)=>sum+x.price*x.size,0);
   const buy = buyForUsd(asks, targetUsd);
-  const sell = sellForShares(bids, targetUsd / mid);
+  // Exit the exact number of shares filled by the modeled $100 buy.\n  const sell = buy.complete ? sellForShares(bids, buy.shares) :\n    { complete: false, filledShares: 0, proceeds: 0, vwap: null };
   buy.slippagePct = buy.complete && mid > 0 ? ((buy.vwap-mid)/mid)*100 : null;
   sell.slippagePct = sell.complete && mid > 0 ? ((mid-sell.vwap)/mid)*100 : null;
   const reasons = [];
@@ -66,10 +66,10 @@ export function analyzeOrderBook(book, { targetUsd = DEFAULTS.targetUsd, maxSpre
     reasons.push("Buy slippage exceeds " + maxBuySlippagePct + "% or cannot be estimated");
   const status = reasons.length === 0 ? "pass" :
     (spreadPct <= maxSpreadPct*1.5 && buy.complete && buy.slippagePct !== null &&
-      buy.slippagePct <= maxBuySlippagePct*2 && askDepthUsd >= minAskDepthUsd*0.5 ? "caution" : "fail");
+      buy.slippagePct <= maxBuySlippagePct*2 && askDepthUsd >= minAskDepthUsd*0.5 &&\n      sell.complete && sell.slippagePct !== null && sell.slippagePct <= maxSellSlippagePct*2 &&\n      bidDepthUsd >= minBidDepthUsd*0.5 ? "caution" : "fail");
   return { status, reason: reasons.join("; ") || "Spread, depth, and estimated buy slippage pass configured limits",
     observedAt, targetUsd, bestBid, bestAsk, mid, spreadPct, askDepthUsd, bidDepthUsd, buy, sell,
-    limits: { maxSpreadPct, maxBuySlippagePct, minAskDepthUsd } };
+    limits: { maxSpreadPct, maxBuySlippagePct, maxSellSlippagePct, minAskDepthUsd, minBidDepthUsd } };
 }
 
 export async function fetchOrderBook(tokenId, { fetchImpl = globalThis.fetch, signal } = {}) {
