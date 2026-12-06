@@ -81,6 +81,20 @@ export async function fetchOrderBook(tokenId, { fetchImpl = globalThis.fetch, si
   return response.json();
 }
 
+export async function fetchFeeRateBps(tokenId, { fetchImpl = globalThis.fetch, signal } = {}) {
+  if (!tokenId) throw new TypeError("A CLOB token ID is required");
+  const url = new URL("https://clob.polymarket.com/fee-rate");
+  url.searchParams.set("token_id", String(tokenId));
+  const response = await fetchImpl(url, { headers: { accept: "application/json" }, signal });
+  if (!response.ok) throw new Error("CLOB fee-rate endpoint returned HTTP " + response.status);
+  const body = await response.json();
+  const feeRateBps = Number(body?.base_fee ?? body?.fee_rate_bps);
+  if (!Number.isInteger(feeRateBps) || feeRateBps < 0 || feeRateBps > 10000) {
+    throw new Error("CLOB fee-rate response is missing a valid basis-point rate");
+  }
+  return feeRateBps;
+}
+
 export async function attachExecutionQuality(signals, { fetchImpl = globalThis.fetch,
   concurrency = 4, analyze = analyzeOrderBook } = {}) {
   let next = 0;
@@ -88,11 +102,16 @@ export async function attachExecutionQuality(signals, { fetchImpl = globalThis.f
     while (next < signals.length) {
       const index = next++;
       const signal = signals[index];
-      try {
-        const book = await fetchOrderBook(signal.tokenId, { fetchImpl });
-        signal.executionQuality = analyze(book);
-      } catch (error) {
-        signal.executionQuality = { status: "unavailable", reason: String(error?.message || error),
+      const [bookResult, feeResult] = await Promise.allSettled([
+        fetchOrderBook(signal.tokenId, { fetchImpl }),
+        fetchFeeRateBps(signal.tokenId, { fetchImpl }),
+      ]);
+      if (feeResult.status === "fulfilled") signal.feeRateBps = feeResult.value;
+      else signal.feeRateError = String(feeResult.reason?.message || feeResult.reason);
+      if (bookResult.status === "fulfilled") {
+        signal.executionQuality = analyze(bookResult.value);
+      } else {
+        signal.executionQuality = { status: "unavailable", reason: String(bookResult.reason?.message || bookResult.reason),
           observedAt: new Date().toISOString(), targetUsd: DEFAULTS.targetUsd };
       }
     }
