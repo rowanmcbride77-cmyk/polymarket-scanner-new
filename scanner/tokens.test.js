@@ -20,7 +20,9 @@ test("token facts are requested in batches of at most 50", async () => {
 
 test("missing or malformed token facts fail closed", async () => {
   const client = { async getJson() { return { data: [{ token_id: "1", resolved: true }] }; } };
-  const facts = await fetchTokenFacts(client, ["1"]);\n  assert.equal(facts.errors.length, 1);\n  assert.match(facts.errors[0].message, /malformed resolution facts/);
+  const facts = await fetchTokenFacts(client, ["1"]);
+  assert.equal(facts.errors.length, 1);
+  assert.match(facts.errors[0].message, /malformed resolution facts/);
   assert.throws(() => requireTokenFact(new Map(), "1"), /Missing token resolution fact/);
 });
 
