@@ -65,3 +65,24 @@ test("fails instead of reporting successful zero-metadata consensus", async () =
     fetchImpl: async () => new Response("[]", { status: 200 }),
   }), /zero market metadata/);
 });
+
+test("ID lookups explicitly include inactive and closed markets for outcome resolution", async () => {
+  let captured;
+  const result = await fetchGammaMarkets(["0xresolved"], {
+    fetchImpl: async (url) => {
+      const parsed = new URL(url);
+      captured = {
+        active: parsed.searchParams.get("active"),
+        closed: parsed.searchParams.get("closed"),
+        ids: parsed.searchParams.getAll("condition_ids"),
+      };
+      return new Response(JSON.stringify([{
+        conditionId: "0xresolved", active: false, closed: true,
+        clobTokenIds: ["yes-token", "no-token"],
+        outcomes: ["Yes", "No"], outcomePrices: ["1", "0"],
+      }]), { status: 200 });
+    },
+  });
+  assert.deepEqual(captured, { active: "any", closed: "any", ids: ["0xresolved"] });
+  assert.equal(result.get("0xresolved").closed, true);
+});
