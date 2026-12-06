@@ -64,7 +64,7 @@ test("pauses the endpoint lane after a 429 Retry-After response", async () => {
   const url = "https://data-api.polymarket.com/v2/positions";
   assert.equal((await pacedFetch(url)).status, 200);
   assert.equal((await pacedFetch(url)).status, 200);
-  assert.equal(calls, 2);
+  assert.equal(calls, 3);
   assert.ok(clock >= 600);
   assert.deepEqual(waits, [600]);
 });
