@@ -69,8 +69,17 @@ export function estimateConsensusCalibration(signal, history, options = {}) {
   }
   const probability = weightedWins / weightTotal;
   const conservativeProbability = wilsonLowerBound(weightedWins, effectiveSampleCount, wilsonZ);
+  const buyVwap = Number(signal?.executionQuality?.buy?.vwap);
+  const feeRateBps = signal?.feeRateBps;
+  const hasExecutionPrice = validPrice(buyVwap);
+  const hasFeeRate = Number.isInteger(feeRateBps) && feeRateBps >= 0 && feeRateBps <= 10000;
+  const feePerShare = hasExecutionPrice && hasFeeRate
+    ? (feeRateBps / 10000) * buyVwap * (1 - buyVwap)
+    : null;
+  const grossEdgePct = hasExecutionPrice ? (conservativeProbability - buyVwap) * 100 : null;
+  const edgePct = feePerShare !== null ? (conservativeProbability - buyVwap - feePerShare) * 100 : null;
   return {
-    status: "calibrated_gross_only",
+    status: edgePct !== null ? "validated" : "calibrated_gross_only",
     method: "same-category historical consensus outcomes; triangular price-distance weighting; 90% Wilson lower bound",
     source: "consensus-history.json resolved outcomes recorded before resolution",
     category,
@@ -81,10 +90,14 @@ export function estimateConsensusCalibration(signal, history, options = {}) {
     effectiveSampleCount: Number(effectiveSampleCount.toFixed(2)),
     wins: samples.filter(row => row.result === "win").length,
     losses: samples.filter(row => row.result === "loss").length,
-    grossEdgePct: Number.isFinite(signal?.executionQuality?.buy?.vwap)
-      ? (conservativeProbability - signal.executionQuality.buy.vwap) * 100
-      : null,
-    netExpectedValue: null,
-    note: "Research estimate only. Market-specific taker fees and complete net execution costs are not yet verified; this cannot approve a trade.",
+    executionPrice: hasExecutionPrice ? buyVwap : null,
+    feeRateBps: hasFeeRate ? feeRateBps : null,
+    estimatedFeePerShare: feePerShare,
+    grossEdgePct,
+    edgePct,
+    netExpectedValuePerShare: edgePct !== null ? (conservativeProbability - buyVwap - feePerShare) : null,
+    note: edgePct !== null
+      ? "Conservative historical calibration less executable buy VWAP and the current token-specific CLOB taker fee rate; excludes unmodeled external costs."
+      : "Gross research calibration only. A valid executable buy VWAP and token-specific CLOB fee rate are both required for net edge.",
   };
 }
