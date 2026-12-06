@@ -4,8 +4,8 @@ import { estimateConsensusCalibration } from "./expected-value.js";
 
 const signal = { category: "sports", marketPrice: 0.6, executionQuality: { buy: { vwap: 0.61 } } };
 const rows = (wins, losses, price = 0.6) => [
-  ...Array.from({ length: wins }, (_, i) => ({ category: "sports", status: "resolved", result: "win", firstObservedPrice: price, signalId: "w" + i })),
-  ...Array.from({ length: losses }, (_, i) => ({ category: "sports", status: "resolved", result: "loss", firstObservedPrice: price, signalId: "l" + i })),
+  ...Array.from({ length: wins }, (_, i) => ({ category: "sports", status: "resolved", result: "win", firstObservedPrice: price, firstSeenAt: "2026-12-01T00:00:00.000Z", resolvedAt: "2026-12-01T01:00:00.000Z", signalId: "w" + i })),
+  ...Array.from({ length: losses }, (_, i) => ({ category: "sports", status: "resolved", result: "loss", firstObservedPrice: price, firstSeenAt: "2026-12-01T00:00:00.000Z", resolvedAt: "2026-12-01T01:00:00.000Z", signalId: "l" + i })),
 ];
 
 test("withholds calibration when historical resolved consensus sample is too small", () => {
@@ -44,4 +44,16 @@ test("only validates net edge when the token-specific fee rate and executable VW
   assert.ok(Number.isFinite(measured.edgePct));
   assert.ok(measured.estimatedFeePerShare > 0);
   assert.ok(measured.edgePct < measured.grossEdgePct);
+});
+
+test("rejects outcome rows without valid pre-resolution timestamps and deduplicates IDs", () => {
+  const valid = rows(100, 0);
+  const invalid = [
+    { ...valid[0], signalId: "missing-times", firstSeenAt: null, resolvedAt: null },
+    { ...valid[1], signalId: "resolved-before-signal", firstSeenAt: "2026-12-02T02:00:00Z", resolvedAt: "2026-12-02T01:00:00Z" },
+    { ...valid[2], signalId: valid[3].signalId },
+  ];
+  const result = estimateConsensusCalibration(signal, { signals: [...valid, ...invalid] });
+  assert.equal(result.status, "calibrated_gross_only");
+  assert.equal(result.sampleCount, 100);
 });
