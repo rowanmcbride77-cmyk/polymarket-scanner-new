@@ -68,7 +68,7 @@ jobs:
           SCANNER_CONCURRENCY: 64
           # Process the full discovered universe in this run; checkpoints preserve progress.
           SCANNER_RUN_WALLET_LIMIT: 20000
-          SCANNER_API_INTERVAL_MS: 4
+          SCANNER_API_INTERVAL_MS: 0
           # Keep the 60-day history complete for normal active traders without allowing
           # extreme outlier wallets to consume the whole run. A wallet that hits
           # this ceiling is marked incomplete and cannot qualify.
