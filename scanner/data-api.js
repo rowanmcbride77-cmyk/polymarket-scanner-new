@@ -1,5 +1,5 @@
 const DEFAULT_BASE_URL = "https://data-api.polymarket.com";
-const RETRYABLE_STATUSES = new Set([429, 503]);
+const RETRYABLE_STATUSES = new Set([429, 500, 502, 503, 504]);
 
 function retryDelayMs(response, attempt, baseDelayMs, maxDelayMs) {
   const header = response.headers?.get?.("retry-after");
