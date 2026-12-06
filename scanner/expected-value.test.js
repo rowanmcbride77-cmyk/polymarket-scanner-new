@@ -34,3 +34,14 @@ test("does not use unresolved signals or a different category", () => {
   assert.equal(result.status, "insufficient_history");
   assert.equal(result.sampleCount, 0);
 });
+
+test("only validates net edge when the token-specific fee rate and executable VWAP exist", () => {
+  const history = { signals: rows(90, 10) };
+  const missingFee = estimateConsensusCalibration(signal, history);
+  assert.equal(missingFee.status, "calibrated_gross_only");
+  const measured = estimateConsensusCalibration({ ...signal, feeRateBps: 500 }, history);
+  assert.equal(measured.status, "validated");
+  assert.ok(Number.isFinite(measured.edgePct));
+  assert.ok(measured.estimatedFeePerShare > 0);
+  assert.ok(measured.edgePct < measured.grossEdgePct);
+});
