@@ -2,6 +2,8 @@ name: Provisional Consensus Scan
 
 on:
   workflow_dispatch:
+  schedule:
+    - cron: "*/15 * * * *"
   push:
     branches: [main]
     paths:
@@ -20,7 +22,7 @@ permissions:
 
 concurrency:
   group: polymarket-provisional-consensus
-  cancel-in-progress: true
+  cancel-in-progress: false
 
 jobs:
   provisional:
