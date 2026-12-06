@@ -21,6 +21,7 @@ function render(rows){
 }
 let latestConsensus=null;
 let qualifiedTraderStats=new Map();
+let activeHistoryFile="./data/consensus-history.json";
 function reliabilityScore(wins,losses){
  const n=wins+losses;if(!Number.isInteger(n)||n<=0)return null;
  const z=1.645,p=wins/n,z2=z*z;
@@ -216,26 +217,24 @@ function renderConsensus(data){
  }
 }
 function renderHistory(d){const s=$("#history-summary"),t=$("#history-records"),m=$("#history-method");if(!t)return;const x=d?.summary||{},b=d?.backtest||{};if(s){s.replaceChildren();const metrics=[[Number(x.totalSignals||0).toLocaleString(),"Archived signals"],[Number(x.tracking||0).toLocaleString(),"Still tracking"],[Number(x.resolved||0).toLocaleString(),"Verified resolutions"],[Number(x.resolved||0)?percent(x.winRate):"—","Resolved signal win rate"]];if(b.status==="measured"){metrics.push([Number(b.marketBrierScore).toFixed(3),"Market Brier score (lower is better)"],[percent(b.averageMarketImpliedProbability),"Average market-implied probability"],[(b.observedMinusImpliedPercentagePoints>=0?"+":"")+Number(b.observedMinusImpliedPercentagePoints).toFixed(1)+" pp","Observed minus implied"]);}const e=d?.executionBacktest||{};if(e.status==="measured"){metrics.push([Number(e.eligibleSignals).toLocaleString(),"Execution-adjusted forward sample"],[percent(e.averageModeledRoi),"Average modeled net ROI"],[(e.totalModeledPnlUsd>=0?"+":"")+"$"+Number(e.totalModeledPnlUsd).toFixed(2),"Modeled net P&L · $100 per signal"]);}for(const[v,l]of metrics){const a=node("div","");a.className="summary-item";a.append(node("strong",v),node("span",l));s.append(a)}}if(m){m.textContent=b.status==="measured"?"Historical benchmark: "+Number(b.eligibleSignals).toLocaleString()+" resolved signals with valid pre-resolution first-observed prices. Market Brier "+Number(b.marketBrierScore).toFixed(4)+"; log loss "+Number(b.marketLogLoss).toFixed(4)+"; majority-price accuracy "+percent(b.majorityPriceAccuracy)+". These are probability-calibration scores, not investment returns. Entry prices are indicative Gamma snapshots, not executable fills; no ROI is calculated. Fees, spread, slippage, and stake sizing are not modeled.":"Entry = first observed Gamma outcome-price snapshot (indicative, not executable). The benchmark is waiting for enough eligible resolved records. No ROI is calculated."}if(m&&d?.executionBacktest?.status==="collecting_forward_sample")m.textContent+=" Forward execution-adjusted sample is collecting; it will report modeled net ROI only after resolved signals have a complete passing first-observed VWAP and token-specific fee rate.";const rows=Array.isArray(d?.signals)?d.signals:[];t.replaceChildren();if(!rows.length){t.className="empty";t.textContent="No historical signals archived yet.";return}t.className="table-wrap";const table=node("table",""),head=node("thead",""),hr=node("tr","");for(const v of["Market","Side","First observed","Traders","Entry snapshot","Result"])hr.append(node("th",v));head.append(hr);table.append(head);const body=node("tbody","");for(const r of rows.slice(0,30)){const tr=node("tr","");tr.append(node("td",r.marketTitle||"Untitled market"),node("td",r.outcome||"—"),node("td",r.firstSeenAt?new Date(r.firstSeenAt).toLocaleString():"—"),node("td",r.firstObservedTraderCount??"—"),node("td",r.firstObservedPrice==null?"Unavailable":percent(r.firstObservedPrice)),node("td",r.status==="resolved"?(r.result==="win"?"WIN":"LOSS"):"Tracking"));body.append(tr)}table.append(body);t.append(table)}
-async function loadHistory(){try{const d=await json("./data/consensus-history.json");if(d.schemaVersion!==1||!Array.isArray(d.signals)||!d.summary||d.summary.totalSignals!==d.signals.length)throw Error("Historical archive failed validation.");renderHistory(d)}catch(e){const t=$("#history-records");if(t){t.className="empty";t.textContent=e.message||"Historical archive unavailable."}}}
-
+async function loadHistory(){try{const d=await json(activeHistoryFile);if(d.schemaVersion!==1||!Array.isArray(d.signals)||!d.summary||d.summary.totalSignals!==d.signals.length)throw Error("Historical archive failed validation.");renderHistory(d)}catch(e){const t=$("#history-records");if(t){t.className="empty";t.textContent=e.message||"Historical archive unavailable."}}}
 async function loadConsensus(){
  const statusTarget=$("#consensus-status");
  try{
-  const [status,data,qualification,qualificationStatus]=await Promise.all([
-   json("./data/consensus-status.json"),json("./data/consensus.json"),
-   json("./data/qualification.json"),json("./data/qualification-status.json")
+  const [qualification,week,month]=await Promise.all([
+   json("./data/qualification.json"),json("./data/qualified-week.json"),json("./data/qualified-month.json")
   ]);
-  const qualificationValid=qualification.schemaVersion===1&&qualification.validation?.passed===true&&
-   qualification.generatedAt===qualificationStatus.generatedAt&&qualificationStatus.state==="success"&&
-   qualificationStatus.validation?.passed===true&&qualificationStatus.earlyExitsIncluded===false&&
-   qualification.qualification?.minimumWinRate===0.9&&qualification.qualification?.minimumResolvedMarkets===5&&
-   qualification.qualification?.lookbackDays===60&&qualification.qualification?.earlyExitsCounted===false&&
-   Array.isArray(qualification.qualifiedWallets)&&qualification.qualifiedWallets.length===Number(qualification.validation?.qualifiedWallets);
-  const valid=status.state==="success"&&status.validation?.passed===true&&data.validation?.passed===true&&data.validation?.complete===true&&
-   data.generatedAt===status.generatedAt&&data.thresholds?.valueBasis==="current_marked_position_value"&&Array.isArray(data.signals)&&data.signalCount===data.signals.length&&
-   data.walletsChecked===data.qualifiedWalletsConsidered&&Number.isFinite(Date.parse(status.completedAt||""))&&qualificationValid&&
-   data.signals.every(signal=>{const q=signal.executionQuality,g=signal.tradeGate;return q&&["pass","caution","fail","unavailable"].includes(q.status)&&Number.isFinite(Date.parse(q.observedAt||""))&&g&&["approved","research_only","rejected"].includes(g.decision)&&typeof g.eligible==="boolean";});
-  if(!valid)throw new Error("Waiting for complete, matching consensus and trader-qualification evidence. Previous signals are hidden.");
+  const validRules=q=>q?.minimumWinRate===0.9&&q?.minimumResolvedMarkets===5&&q?.lookbackDays===60&&q?.earlyExitsCounted===false&&q?.settlementIntegrityRequired===false;
+  const qv=qualification.validation||{},audit=qualification.auditUniverse||{};
+  const qualificationValid=qualification.schemaVersion===1&&qv.passed===true&&audit.complete===true&&
+   audit.generatedAt&&audit.discoveredCandidateCount===qv.discoveredWallets&&audit.auditedCandidateCount===qv.auditedWallets&&
+   qv.auditedWallets===qv.discoveredWallets&&qv.fullyAuditedWallets+qv.failedWalletAudits===qv.auditedWallets&&
+   qualification.auditSummary?.earlyExitsIncluded===false&&validRules(qualification.qualification)&&
+   Array.isArray(qualification.qualifiedWallets)&&qualification.qualifiedWallets.length===Number(qv.qualifiedWallets);
+  const validBoard=(board,period)=>board.period===period&&board.generatedAt===qualification.generatedAt&&
+   board.validation?.passed===true&&board.validation?.complete===true&&validRules(board.qualification)&&
+   Array.isArray(board.traders)&&board.count===board.traders.length;
+  if(!qualificationValid||!validBoard(week,"week")||!validBoard(month,"month"))throw new Error("No matching validated qualification and Top 100 snapshot is available.");
   qualifiedTraderStats=new Map();
   qualification.qualifiedWallets.forEach((row,index)=>{
    const wallet=String(row.wallet||"").toLowerCase(),s=row.summary;
@@ -243,17 +242,37 @@ async function loadConsensus(){
       Number.isInteger(s.resolvedMarkets)&&s.resolvedMarkets>=5&&Number.isInteger(s.wins)&&
       Number.isInteger(s.losses)&&s.wins+s.losses===s.resolvedMarkets&&
       Math.abs(s.winRate-s.wins/s.resolvedMarkets)<1e-9){
-     qualifiedTraderStats.set(wallet,{rank:index+1,winRate:s.winRate,resolvedMarkets:s.resolvedMarkets,wins:s.wins,losses:s.losses,reliabilityScore:reliabilityScore(s.wins,s.losses)});
+    qualifiedTraderStats.set(wallet,{rank:index+1,winRate:s.winRate,resolvedMarkets:s.resolvedMarkets,wins:s.wins,losses:s.losses,reliabilityScore:reliabilityScore(s.wins,s.losses)});
    }
   });
   renderReliability(qualification);
-  if(!valid)throw new Error("Waiting for a complete, verified consensus scan. Previous signals are hidden.");
-  renderConsensus(data);
+  let selected=null,lastError=null;
+  for(const prefix of ["provisional-consensus","consensus"]){
+   try{
+    const [status,data]=await Promise.all([json("./data/"+prefix+"-status.json"),json("./data/"+prefix+".json")]);
+    const isProvisional=prefix==="provisional-consensus";
+    const basis=data.qualificationBasis||{};
+    const valid=status.state==="success"&&status.validation?.passed===true&&
+     (isProvisional?status.provisional===true:data.provisional!==true)&&
+     data.generatedAt===status.generatedAt&&data.validation?.passed===true&&data.validation?.complete===true&&
+     Array.isArray(data.signals)&&data.signalCount===data.signals.length&&
+     data.walletsChecked===data.qualifiedWalletsConsidered&&data.walletsChecked===status.consensusWalletsChecked&&
+     (!status.qualificationGeneratedAt||status.qualificationGeneratedAt===qualification.generatedAt)&&
+     basis.auditedCandidateCount===qv.auditedWallets&&basis.discoveredCandidateCount===qv.discoveredWallets&&
+     data.walletsChecked===qualification.qualifiedWallets.length&&
+     data.signals.every(signal=>{const q=signal.executionQuality,g=signal.tradeGate;return q&&["pass","caution","fail","unavailable"].includes(q.status)&&g&&["approved","research_only","rejected"].includes(g.decision)&&typeof g.eligible==="boolean";});
+    if(!valid)throw new Error(prefix+" failed cross-file validation.");
+    selected={status,data,isProvisional};break;
+   }catch(e){lastError=e;}
+  }
+  if(!selected)throw lastError||new Error("No complete consensus snapshot is available.");
+  activeHistoryFile=selected.isProvisional?"./data/provisional-consensus-history.json":"./data/consensus-history.json";
+  renderConsensus(selected.data);
+  await loadHistory();
   if(statusTarget){
-   const failures=Number(status.consensusWalletAuditFailures||0);
-   const ageMinutes=Math.max(0,Math.round((Date.now()-Date.parse(status.completedAt))/60000));
+   const ageMinutes=Math.max(0,Math.round((Date.now()-Date.parse(selected.status.completedAt||selected.status.generatedAt))/60000));
    statusTarget.className="feed-note"+(ageMinutes>30?" feed-stale":"");
-   statusTarget.textContent="Last successful scan: "+new Date(status.completedAt).toLocaleString()+" · "+ageMinutes+" min ago · "+Number(status.qualifiedWallets||0).toLocaleString()+" qualified traders checked."+(failures?" · "+failures+" incomplete activity snapshots excluded.":"");
+   statusTarget.textContent=(selected.isProvisional?"PROVISIONAL SAMPLE — ":"")+"Last successful scan: "+new Date(selected.status.completedAt||selected.status.generatedAt).toLocaleString()+" · "+ageMinutes+" min ago · "+Number(selected.status.qualifiedWallets||0).toLocaleString()+" qualified traders checked."+(selected.isProvisional?" This uses only successfully audited qualified traders, not the complete leaderboard universe.":"");
   }
  }catch(error){
   if(statusTarget){statusTarget.className="feed-note";statusTarget.textContent=error?.message||"Consensus markets could not be loaded.";}
@@ -262,37 +281,34 @@ async function loadConsensus(){
 }
 async function start(){
  try{
-  const status=await json("./data/qualification-status.json");
-  const validQualification=q=>q?.minimumWinRate===0.9&&q?.minimumResolvedMarkets===5&&q?.lookbackDays===60&&q?.earlyExitsCounted===false;
-  if(status.schemaVersion!==1||status.state!=="success"||status.validation?.passed!==true||status.validation?.complete!==true||
-     status.earlyExitsIncluded!==false||!validQualification(status.qualification)||!Number.isFinite(Date.parse(status.completedAt||""))) {
-   throw new Error("The latest scan is still running or has not passed validation. The previous results are hidden until a complete scan is published.");
-  }
+  const qualification=await json("./data/qualification.json");
+  const validQualification=q=>q?.minimumWinRate===0.9&&q?.minimumResolvedMarkets===5&&q?.lookbackDays===60&&q?.earlyExitsCounted===false&&q?.settlementIntegrityRequired===false;
+  const audit=qualification.auditUniverse||{},v=qualification.validation||{};
+  const validArtifact=qualification.schemaVersion===1&&v.passed===true&&audit.complete===true&&
+   audit.generatedAt&&audit.discoveredCandidateCount===v.discoveredWallets&&audit.auditedCandidateCount===v.auditedWallets&&
+   v.auditedWallets===v.discoveredWallets&&v.fullyAuditedWallets+v.failedWalletAudits===v.auditedWallets&&
+   qualification.auditSummary?.earlyExitsIncluded===false&&validQualification(qualification.qualification);
+  if(!validArtifact)throw new Error("The last completed qualification artifact has not passed validation.");
   const [week,month]=await Promise.all([json("./data/qualified-week.json"),json("./data/qualified-month.json")]);
-  const validBoard=board=>board.schemaVersion===1&&board.validation?.passed===true&&board.validation?.complete===true&&
-   validQualification(board.qualification)&&Array.isArray(board.traders)&&
+  const validBoard=(board,period)=>board.schemaVersion===1&&board.period===period&&board.generatedAt===qualification.generatedAt&&
+   board.validation?.passed===true&&board.validation?.complete===true&&validQualification(board.qualification)&&
+   Array.isArray(board.traders)&&board.count===board.traders.length&&
    board.traders.every((t,i)=>t.rank===i+1&&Number.isFinite(t.winRate)&&t.winRate>=0.9&&Number.isInteger(t.resolvedMarkets)&&t.resolvedMarkets>=5&&
     Number.isInteger(t.wins)&&Number.isInteger(t.losses)&&t.wins+t.losses===t.resolvedMarkets&&
     Math.abs(t.winRate-t.wins/t.resolvedMarkets)<1e-9&&Number.isFinite(t.leaderboardPnl));
-  if(week.period!=="week"||month.period!=="month"||!validBoard(week)||!validBoard(month)||
-     status.weeklyCount!==week.traders.length||status.monthlyCount!==month.traders.length) {
-   throw new Error("The published Top 100 data did not pass validation. No unverified results are being shown.");
-  }
+  if(!validBoard(week,"week")||!validBoard(month,"month"))throw new Error("The published Top 100 data did not pass matching-snapshot validation.");
   const period=$("#leader-period");
   const show=()=>render(period?.value==="month"?month.traders:week.traders);
   show();if(period)period.addEventListener("change",show);
   const panel=$(".status");if(panel)panel.classList.add("status-success");
-  set("#status-title","Top 100 scan complete");
-  const total=Number(status.sourceCandidateCount||status.discoveredWallets||0);
-  const checked=Number(status.auditedWallets||0);
-  const coverage=status.auditUniverseComplete===false?checked.toLocaleString()+" of "+total.toLocaleString()+" discovered wallets checked so far.":"The full discovered wallet list was checked.";
-  const failed=Number(status.failedWalletAudits||0);
-  set("#status-detail","Showing traders with at least 90% wins across 5 or more resolved markets in the last 60 days. Early exits are included in realized performance calculations. "+coverage+(failed?" "+failed+" wallet histories could not be fully checked and were excluded.":""));
-  set("#last-scan",new Date(status.completedAt||status.generatedAt).toLocaleString());
+  set("#status-title","Top 100 — last validated snapshot");
+  const failed=Number(v.failedWalletAudits||0),fully=Number(v.fullyAuditedWallets||0),total=Number(v.discoveredWallets||0);
+  set("#status-detail","Showing traders with at least 90% wins across 5 or more resolved markets in the last 60 days. Early exits are excluded from settled-market win-rate calculations. "+fully.toLocaleString()+" complete wallet histories; "+failed.toLocaleString()+" incomplete histories excluded from "+total.toLocaleString()+" discovered candidates. A newer qualification run may still be in progress; this is the last matching validated snapshot.");
+  set("#last-scan",new Date(qualification.generatedAt).toLocaleString());
  }catch(error){
   const panel=$(".status");if(panel)panel.classList.remove("status-success");
   set("#status-title","Top 100 not yet verified");
-  set("#status-detail",error?.message||"The latest scan could not be loaded.");
+  set("#status-detail",error?.message||"The latest qualification snapshot could not be loaded.");
   set("#last-scan","Not yet available");
   const target=$("#leaderboard");if(target){target.className="empty";target.textContent="Waiting for a complete, verified Top 100 scan.";}
  }
