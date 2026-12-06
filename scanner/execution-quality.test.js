@@ -8,6 +8,7 @@ test("passes a tight, deep two-sided order book", () => {
     asks: [{price:"0.505",size:"1000"}],
   });
   assert.equal(result.status, "pass");
+  assert.equal(result.modelVersion, 2);
   assert.equal(result.bestBid, 0.495);
   assert.equal(result.bestAsk, 0.505);
   assert.ok(result.buy.complete);
