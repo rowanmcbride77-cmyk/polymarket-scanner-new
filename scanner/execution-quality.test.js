@@ -24,6 +24,17 @@ test("fails a wide spread and thin book", () => {
   assert.equal(result.buy.complete, false);
 });
 
+test("keeps valid 1.00 ask levels instead of treating them as a missing book", () => {
+  const result = analyzeOrderBook({
+    bids: [{price:"0.99",size:"1000"}],
+    asks: [{price:"1.00",size:"1000"}],
+  });
+  assert.notEqual(result.status, "unavailable");
+  assert.equal(result.bestAsk, 1);
+  assert.equal(result.buy.complete, true);
+  assert.equal(result.buy.vwap, 1);
+});
+
 test("marks missing sides unavailable rather than inventing liquidity", () => {
   const result = analyzeOrderBook({ bids: [], asks: [{price:"0.5",size:"500"}] });
   assert.equal(result.status, "unavailable");
