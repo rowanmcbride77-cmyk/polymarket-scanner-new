@@ -137,7 +137,7 @@ jobs:
               consensus.signals.some(signal => {
                 const q = signal.executionQuality;
                 const gate = signal.tradeGate;
-                return !q || !["pass", "caution", "fail", "unavailable"].includes(q.status) ||
+                return !q || q.modelVersion !== 2 || !["pass", "caution", "fail", "unavailable"].includes(q.status) ||
                   !Number.isFinite(Date.parse(q.observedAt ?? "")) ||
                   !gate || !["approved", "research_only", "rejected"].includes(gate.decision) ||
                   gate.eligible !== (gate.decision === "approved");
