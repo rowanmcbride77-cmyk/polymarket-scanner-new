@@ -1,6 +1,6 @@
 import { createDataApiClient } from "./data-api.js";
 
-const TOKEN_ID_RE = /^\d+$/;
+const TOKEN_ID_RE = /^\\d+$/;
 
 async function mapLimit(items, concurrency, worker, onProgress) {
   let next = 0;
@@ -16,9 +16,11 @@ async function mapLimit(items, concurrency, worker, onProgress) {
   }));
 }
 
+// A failed multi-token request is split into smaller requests. One bad token
+// or transient server failure can therefore never discard successful batches.
 export async function fetchTokenFacts(client, tokenIds, {
   batchSize = 50,
-  concurrency = 8,
+  concurrency = 4,
   onProgress,
 } = {}) {
   if (!Array.isArray(tokenIds)) throw new TypeError("tokenIds must be an array");
@@ -33,27 +35,36 @@ export async function fetchTokenFacts(client, tokenIds, {
   const batches = [];
   for (let i = 0; i < unique.length; i += batchSize) batches.push(unique.slice(i, i + batchSize));
   const facts = new Map();
-  await mapLimit(batches, concurrency, async (batch) => {
-    const body = await client.getJson("/v2/tokens", { token_id: batch.join(",") });
-    if (body.data !== null && !Array.isArray(body.data)) throw new Error("Token lookup returned a malformed data envelope");
-    for (const token of (body.data ?? [])) {
-      if (!token || typeof token.token_id !== "string" ||
-          typeof token.resolved !== "boolean" ||
-          (token.final_price !== null && !Number.isFinite(token.final_price))) {
-        throw new Error("Token lookup returned malformed resolution facts");
+  const errors = [];
+  async function fetchBatch(batch) {
+    try {
+      const body = await client.getJson("/v2/tokens", { token_id: batch.join(",") });
+      if (body.data !== null && !Array.isArray(body.data)) throw new Error("Token lookup returned a malformed data envelope");
+      for (const token of (body.data ?? [])) {
+        if (!token || typeof token.token_id !== "string" ||
+            typeof token.resolved !== "boolean" ||
+            (token.final_price !== null && !Number.isFinite(token.final_price))) {
+          throw new Error("Token lookup returned malformed resolution facts");
+        }
+        facts.set(token.token_id, {
+          tokenId: token.token_id, conditionId: token.condition_id,
+          outcomeIndex: token.outcome_index, outcome: token.outcome ?? null,
+          resolved: token.resolved, final_price: token.final_price,
+          title: token.title ?? null, category: token.category ?? null,
+        });
       }
-      facts.set(token.token_id, {
-        tokenId: token.token_id,
-        conditionId: token.condition_id,
-        outcomeIndex: token.outcome_index,
-        outcome: token.outcome ?? null,
-        resolved: token.resolved,
-        final_price: token.final_price,
-        title: token.title ?? null,
-        category: token.category ?? null,
-      });
+    } catch (error) {
+      if (batch.length > 1) {
+        const middle = Math.ceil(batch.length / 2);
+        await fetchBatch(batch.slice(0, middle));
+        await fetchBatch(batch.slice(middle));
+      } else {
+        errors.push({ tokenId: batch[0], message: error?.message ?? String(error) });
+      }
     }
-  }, onProgress);
+  }
+  await mapLimit(batches, concurrency, fetchBatch, onProgress);
+  facts.errors = errors;
   return facts;
 }
 
