@@ -219,7 +219,72 @@ function renderConsensus(data){
   target.append(card);
  }
 }
-function renderHistory(d){const s=$("#history-summary"),t=$("#history-records"),m=$("#history-method");if(!t)return;const x=d?.summary||{},b=d?.backtest||{};if(s){s.replaceChildren();const metrics=[[Number(x.totalSignals||0).toLocaleString(),"Archived signals"],[Number(x.tracking||0).toLocaleString(),"Still tracking"],[Number(x.resolved||0).toLocaleString(),"Verified resolutions"],[Number(x.resolved||0)?percent(x.winRate):"—","Resolved signal win rate"]];if(b.status==="measured"){metrics.push([Number(b.marketBrierScore).toFixed(3),"Market Brier score (lower is better)"],[percent(b.averageMarketImpliedProbability),"Average market-implied probability"],[(b.observedMinusImpliedPercentagePoints>=0?"+":"")+Number(b.observedMinusImpliedPercentagePoints).toFixed(1)+" pp","Observed minus implied"]);}const e=d?.executionBacktest||{};if(e.status==="measured"){metrics.push([Number(e.eligibleSignals).toLocaleString(),"Execution-adjusted forward sample"],[percent(e.averageModeledRoi),"Average modeled net ROI"],[(e.totalModeledPnlUsd>=0?"+":"")+"$"+Number(e.totalModeledPnlUsd).toFixed(2),"Modeled net P&L · $100 per signal"]);}for(const[v,l]of metrics){const a=node("div","");a.className="summary-item";a.append(node("strong",v),node("span",l));s.append(a)}}if(m){m.textContent=b.status==="measured"?"Historical benchmark: "+Number(b.eligibleSignals).toLocaleString()+" resolved signals with valid pre-resolution first-observed prices. Market Brier "+Number(b.marketBrierScore).toFixed(4)+"; log loss "+Number(b.marketLogLoss).toFixed(4)+"; majority-price accuracy "+percent(b.majorityPriceAccuracy)+". These are probability-calibration scores, not investment returns. Entry prices are indicative Gamma snapshots, not executable fills; no ROI is calculated. Fees, spread, slippage, and stake sizing are not modeled.":"Entry = first observed Gamma outcome-price snapshot (indicative, not executable). The benchmark is waiting for enough eligible resolved records. No ROI is calculated."}if(m&&d?.executionBacktest?.status==="collecting_forward_sample")m.textContent+=" Forward execution-adjusted sample is collecting; it will report modeled net ROI only after resolved signals have a complete passing first-observed VWAP and token-specific fee rate.";const rows=Array.isArray(d?.signals)?d.signals:[];t.replaceChildren();if(!rows.length){t.className="empty";t.textContent="No historical signals archived yet.";return}t.className="table-wrap";const table=node("table",""),head=node("thead",""),hr=node("tr","");for(const v of["Market","Side","First observed","Traders","Entry snapshot","Result"])hr.append(node("th",v));head.append(hr);table.append(head);const body=node("tbody","");for(const r of rows.slice(0,30)){const tr=node("tr","");tr.append(node("td",r.marketTitle||"Untitled market"),node("td",r.outcome||"—"),node("td",r.firstSeenAt?new Date(r.firstSeenAt).toLocaleString():"—"),node("td",r.firstObservedTraderCount??"—"),node("td",r.firstObservedPrice==null?"Unavailable":percent(r.firstObservedPrice)),node("td",r.status==="resolved"?(r.result==="win"?"WIN":"LOSS"):"Tracking"));body.append(tr)}table.append(body);t.append(table)}
+function renderHistory(d){
+ const summary=$("#history-summary"),target=$("#history-records"),method=$("#history-method");
+ if(!target)return;
+ const x=d?.summary||{},benchmark=d?.backtest||{},execution=d?.executionBacktest||{};
+ if(summary){
+  summary.replaceChildren();
+  const metrics=[
+   [Number(x.totalSignals||0).toLocaleString(),"Archived signals"],
+   [Number(x.tracking||0).toLocaleString(),"Still tracking"],
+   [Number(x.resolved||0).toLocaleString(),"Verified resolutions"],
+   [Number(x.resolved||0)?percent(x.winRate):"—","Resolved signal win rate"]
+  ];
+  if(benchmark.status==="measured"){
+   metrics.push(
+    [Number(benchmark.marketBrierScore).toFixed(3),"Market Brier score (lower is better)"],
+    [percent(benchmark.averageMarketImpliedProbability),"Average market-implied probability"],
+    [(benchmark.observedMinusImpliedPercentagePoints>=0?"+":"")+Number(benchmark.observedMinusImpliedPercentagePoints).toFixed(1)+" pp","Observed minus implied"]
+   );
+  }
+  if(execution.status==="measured"){
+   metrics.push(
+    [Number(execution.eligibleSignals).toLocaleString(),"Resolved execution-test signals"],
+    [percent(execution.averageModeledRoi),"Average modeled net ROI"],
+    [(execution.totalModeledPnlUsd>=0?"+":"")+"$"+Number(execution.totalModeledPnlUsd).toFixed(2),"Modeled net P&L · $100 per signal"]
+   );
+  }else{
+   metrics.push([Number(execution.eligibleSignals||0).toLocaleString(),"Resolved execution-test signals"],["Collecting","Fee-adjusted forward test"]);
+  }
+  for(const[value,label]of metrics){
+   const item=node("div","");
+   item.className="summary-item";
+   item.append(node("strong",value),node("span",label));
+   summary.append(item);
+  }
+ }
+ if(method){
+  const benchmarkText=benchmark.status==="measured"
+   ?"Historical market benchmark: "+Number(benchmark.eligibleSignals).toLocaleString()+" resolved signals with valid pre-resolution first-observed prices. Market Brier "+Number(benchmark.marketBrierScore).toFixed(4)+"; log loss "+Number(benchmark.marketLogLoss).toFixed(4)+"; majority-price accuracy "+percent(benchmark.majorityPriceAccuracy)+". This measures calibration of indicative market prices, not a tradable strategy return."
+   :"Historical market benchmark is collecting resolved signals with valid pre-resolution first-observed prices. No strategy ROI is inferred from indicative prices.";
+  const executionText=execution.status==="measured"
+   ?" Separate forward simulation: "+Number(execution.eligibleSignals).toLocaleString()+" resolved signals with complete passing first-observed buy VWAP and token-specific fees; average modeled net ROI "+percent(execution.averageModeledRoi)+", modeled P&L $"+Number(execution.totalModeledPnlUsd).toFixed(2)+" at $100 per signal. These are modeled results, not actual submitted or filled trades."
+   :" Forward execution test is collecting. Only signals with a complete passing first-observed buy VWAP and token-specific fee rate count, and results appear after those signals resolve.";
+  method.textContent=benchmarkText+executionText+" Modeled results exclude unobserved latency, gas, external costs, and market impact beyond the captured order book.";
+ }
+ const rows=Array.isArray(d?.signals)?d.signals:[];
+ target.replaceChildren();
+ if(!rows.length){target.className="empty";target.textContent="No historical signals archived yet.";return;}
+ target.className="table-wrap";
+ const table=node("table",""),head=node("thead",""),header=node("tr","");
+ for(const label of["Market","Side","First observed","Traders","Entry snapshot","Result"])header.append(node("th",label));
+ head.append(header);table.append(head);
+ const body=node("tbody","");
+ for(const row of rows.slice(0,30)){
+  const tr=node("tr","");
+  tr.append(
+   node("td",row.marketTitle||"Untitled market"),
+   node("td",row.outcome||"—"),
+   node("td",row.firstSeenAt?new Date(row.firstSeenAt).toLocaleString():"—"),
+   node("td",row.firstObservedTraderCount??"—"),
+   node("td",row.firstObservedPrice==null?"Unavailable":percent(row.firstObservedPrice)),
+   node("td",row.status==="resolved"?(row.result==="win"?"WIN":"LOSS"):"Tracking")
+  );
+  body.append(tr);
+ }
+ table.append(body);target.append(table);
+}
 async function loadHistory(){try{const d=await json(activeHistoryFile);if(d.schemaVersion!==1||!Array.isArray(d.signals)||!d.summary||d.summary.totalSignals!==d.signals.length)throw Error("Historical archive failed validation.");renderHistory(d)}catch(e){const t=$("#history-records");if(t){t.className="empty";t.textContent=e.message||"Historical archive unavailable."}}}
 async function loadConsensus(){
  const statusTarget=$("#consensus-status");
