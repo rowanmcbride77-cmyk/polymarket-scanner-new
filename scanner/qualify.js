@@ -93,6 +93,7 @@ export function createPacedFetch({
   return async (input, init) => {
     const url = input instanceof URL ? input : new URL(input.url ?? input);
     const route = `${url.origin}${url.pathname}`;
+    let retryCount = 0;
 
     while (true) {
       const current = now();
@@ -115,6 +116,8 @@ export function createPacedFetch({
         const until = now() + retryAfterMs(response) + retryAfterSafetyMs;
         blockedUntilByRoute.set(route, Math.max(blockedUntilByRoute.get(route) ?? 0, until));
         nextStartAtByRoute.set(route, Math.max(nextStartAtByRoute.get(route) ?? 0, until));
+        retryCount += 1;
+        if (retryCount <= 5) continue;
       }
       return response;
     }
