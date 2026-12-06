@@ -62,7 +62,7 @@ test("pauses the endpoint lane after a 429 Retry-After response", async () => {
   });
 
   const url = "https://data-api.polymarket.com/v2/positions";
-  assert.equal((await pacedFetch(url)).status, 429);
+  assert.equal((await pacedFetch(url)).status, 200);
   assert.equal((await pacedFetch(url)).status, 200);
   assert.equal(calls, 2);
   assert.ok(clock >= 600);
@@ -85,9 +85,11 @@ test("a 429 on one endpoint does not block a different endpoint", async () => {
   });
 
   await pacedFetch("https://data-api.polymarket.com/v2/positions");
+  assert.equal(clock, 5000);
+  const clockAfterRateLimit = clock;
   await pacedFetch("https://data-api.polymarket.com/v2/tokens");
-  assert.equal(clock, 0);
-  assert.equal(calls, 2);
+  assert.equal(clock, clockAfterRateLimit);
+  assert.equal(calls, 3);
 });
 
 test("legacy 20K checkpoints cannot be reused for the Top 1,000 audit", () => {
