@@ -42,3 +42,11 @@ The combo opportunity feed uses the public Data API v2 routes:
 - Cursor pagination is followed for both queries; failed wallet requests are surfaced as incomplete coverage.
 
 For an active combo, the scanner uses `entry_cost_usdc` (or documented gross entry cost when net entry is unavailable) and `current_size` shares. A winning binary combo share pays $1, so potential gross payout equals current shares. Potential profit is gross payout minus entry. No undocumented max-payout field is trusted. The trader's 30-day resolved combo W/L is descriptive only and is not a qualification threshold.
+
+## Consensus probability calibration (Feature 4)
+
+The consensus pipeline now evaluates each live signal against prior, resolved records in `site/data/consensus-history.json`. The calibration uses only previously recorded consensus signals from the same category, with first-observed outcome prices within 15 percentage points of the current signal. It weights closer prices more heavily, requires at least 100 matched resolved signals and an effective sample size of at least 50, and reports both the weighted outcome rate and a conservative 90% Wilson lower bound.
+
+This is a conditional historical calibration of this scanner's own consensus-signal population. It is not a universal fair-value model and does not use qualified-trader win rates as a probability. Unresolved records, other categories, and distant price observations are excluded. If the sample threshold is not met, the probability remains unavailable.
+
+The scanner currently reports a **gross research edge only** when an executable buy VWAP is available. It deliberately leaves net expected value unavailable because market-specific taker fee status/rate and all execution costs are not yet verified in the consensus feed. The pre-trade gate therefore continues to keep these signals research-only; a historical calibration alone cannot approve a trade. Calibration is prospective: the current history snapshot has not yet accumulated resolved outcomes, so it will initially report insufficient history.
