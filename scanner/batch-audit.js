@@ -60,7 +60,7 @@ export async function auditCandidatesBatch(candidates, {
         fetchClosedPositionSnapshot(client, candidate.wallet, {
           startSeconds: windowStartSeconds,
           endSeconds: nowSeconds,
-          maxPages: Number(process.env.SCANNER_POSITION_MAX_PAGES ?? 10),
+          maxPages: Number(process.env.SCANNER_POSITION_MAX_PAGES ?? 50),
           onPage: (progress) => onProgress?.({ ...progress, stage: "closed_positions", wallet: candidate.wallet }),
         }),
       ]);
@@ -122,30 +122,31 @@ export async function auditCandidatesBatch(candidates, {
 
   const missingTokenIds = [...tokenIds].filter((id) => !sharedTokenFacts.has(id));
   const missingConditionIds = [...conditionIds].filter((id) => !sharedResolutions.has(id));
-  try {
-    const [newTokenFacts, newResolutions] = settlementLookupWallets.length
-      ? await Promise.all([
+  // Resolve the two shared datasets independently. Each helper isolates a
+  // failed batch by splitting it, retaining every successful partial result.
+  const [newTokenFacts, newResolutions] = settlementLookupWallets.length
+    ? await Promise.all([
       fetchTokenFacts(client, missingTokenIds, {
-        concurrency: 16,
+        concurrency: 4,
         onProgress: (progress) => onProgress?.({ ...progress, failed: [...failures.values()].reduce((sum, count) => sum + count, 0) }),
       }),
       fetchMarketResolutions(client, missingConditionIds, {
-        concurrency: 16,
+        concurrency: 4,
         onProgress: (progress) => onProgress?.({ ...progress, failed: [...failures.values()].reduce((sum, count) => sum + count, 0) }),
       }),
     ])
-      : [new Map(), new Map()];
-    for (const [id, fact] of newTokenFacts) sharedTokenFacts.set(id, fact);
-    for (const [id, fact] of newResolutions) sharedResolutions.set(id, fact);
-  } catch (error) {
-    const stage = error?.auditStage ?? "shared_settlement_facts";
-    const message = error?.message ?? String(error);
-    const key = `${stage}: ${message}`;
-    failures.set(key, (failures.get(key) ?? 0) + usable.length);
-    if (samples.length < 12) samples.push({ wallet: "BATCH", stage, message });
-    sharedTokenFacts.clear();
-    sharedResolutions.clear();
-    for (const item of settlementLookupWallets) item.error = { stage, message };
+    : [new Map(), new Map()];
+  for (const [id, fact] of newTokenFacts) sharedTokenFacts.set(id, fact);
+  for (const [id, fact] of newResolutions) sharedResolutions.set(id, fact);
+  const tokenLookupErrors = newTokenFacts.errors ?? [];
+  const resolutionLookupErrors = newResolutions.errors ?? [];
+  for (const error of tokenLookupErrors) {
+    const key = `shared_token_facts: ${error.message}`;
+    failures.set(key, (failures.get(key) ?? 0) + 1);
+  }
+  for (const error of resolutionLookupErrors) {
+    const key = `shared_market_resolutions: ${error.message}`;
+    failures.set(key, (failures.get(key) ?? 0) + 1);
   }
 
   const results = snapshots.map((item) => {
@@ -183,6 +184,25 @@ export async function auditCandidatesBatch(candidates, {
         recentBuys: [],
         currentPositions: [],
         comboRows: [],
+      };
+    }
+    const missingToken = [...new Set([
+      ...item.redeemable.records.map((record) => String(record.position.token_id)),
+      ...item.closed.records.map((record) => String(record.position.token_id)),
+    ])].find((id) => !sharedTokenFacts.has(id));
+    const missingCondition = [...new Set([
+      ...item.redeemable.records.map((record) => String(record.position.condition_id).toLowerCase()),
+      ...item.closed.records.map((record) => String(record.position.condition_id).toLowerCase()),
+    ])].find((id) => !sharedResolutions.has(id));
+    if (missingToken || missingCondition) {
+      const stage = missingToken ? "shared_token_facts" : "shared_market_resolutions";
+      const message = missingToken
+        ? (tokenLookupErrors.find((entry) => entry.tokenId === missingToken)?.message ?? "Token resolution fact missing from API response")
+        : (resolutionLookupErrors.find((entry) => entry.conditionId === missingCondition)?.message ?? "Market resolution fact missing from API response");
+      return {
+        wallet: item.candidate.wallet, username: item.candidate.username,
+        complete: false, qualification: { qualified: false, reason: "audit_error" },
+        auditStage: stage, error: message,
       };
     }
     const summary = summarizeSettledEvidence({
