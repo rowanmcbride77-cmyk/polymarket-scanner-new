@@ -173,9 +173,9 @@ export function updateConsensusHistory(previous, signals, marketFacts, generated
     if (!official) continue;
     const firstSeen = Date.parse(row.firstSeenAt ?? "");
     const marketClosedAt = Date.parse(official.resolutionEvidence.marketClosedAt ?? "");
-    const resolvedAt = Number.isFinite(marketClosedAt) && marketClosedAt > firstSeen
-      ? new Date(marketClosedAt).toISOString()
-      : generatedAt;
+    // resolvedAt is when this tracker first confirmed official status. Keep
+    // the market-reported closure timestamp separately in resolutionEvidence.
+    const resolvedAt = generatedAt;
     official.resolutionEvidence.confirmedAt = generatedAt;
     row.status = "resolved";
     row.result = official.result;
