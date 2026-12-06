@@ -6,7 +6,7 @@
   "auditLimit": 20000,
   "nowSeconds": 1796588071,
   "positionMaxPages": 4,
-  "nextOffset": 10200,
+  "nextOffset": 10300,
   "results": [
     {
       "wallet": "0x56687bf447db6ffa42ffe2204a05edaa20f55839",
@@ -238400,13 +238400,11 @@
           "same_second_as_resolution_ambiguous": 13,
           "early_exit_before_resolution": 354,
           "missing_resolution_timestamp": 638,
-          "missing_current_position_token_resolution": 2,
-          "redeemable_status_payout_mismatch": 112
+          "redeemable_status_payout_mismatch": 113
         },
         "integrityPassed": true,
         "integrityFailures": [
           "missing_resolution_timestamp",
-          "missing_current_position_token_resolution",
           "redeemable_status_payout_mismatch"
         ],
         "complete": true,
@@ -239783,13 +239781,11 @@
         "exclusions": {
           "same_second_as_resolution_ambiguous": 2,
           "early_exit_before_resolution": 25,
-          "missing_current_position_token_resolution": 2,
-          "redeemable_status_payout_mismatch": 21,
+          "redeemable_status_payout_mismatch": 22,
           "missing_resolution_timestamp": 4
         },
         "integrityPassed": true,
         "integrityFailures": [
-          "missing_current_position_token_resolution",
           "redeemable_status_payout_mismatch",
           "missing_resolution_timestamp"
         ],
@@ -239839,7 +239835,7 @@
           "early_exit_before_resolution": 917,
           "same_second_as_resolution_ambiguous": 8,
           "missing_current_position_token_resolution": 2,
-          "redeemable_status_payout_mismatch": 645,
+          "redeemable_status_payout_mismatch": 646,
           "multiple_outcomes_held_in_same_market": 1
         },
         "integrityPassed": true,
@@ -240360,12 +240356,14 @@
           "missing_resolution_timestamp": 276,
           "early_exit_before_resolution": 46,
           "same_second_as_resolution_ambiguous": 1,
+          "missing_current_position_token_resolution": 1,
           "redeemable_status_payout_mismatch": 61,
           "multiple_outcomes_held_in_same_market": 4
         },
         "integrityPassed": true,
         "integrityFailures": [
           "missing_resolution_timestamp",
+          "missing_current_position_token_resolution",
           "redeemable_status_payout_mismatch"
         ],
         "complete": true,
@@ -240811,13 +240809,11 @@
         "exclusions": {
           "same_second_as_resolution_ambiguous": 10,
           "early_exit_before_resolution": 395,
-          "missing_current_position_token_resolution": 2,
-          "redeemable_status_payout_mismatch": 130,
+          "redeemable_status_payout_mismatch": 131,
           "multiple_outcomes_held_in_same_market": 3
         },
         "integrityPassed": true,
         "integrityFailures": [
-          "missing_current_position_token_resolution",
           "redeemable_status_payout_mismatch"
         ],
         "complete": true,
@@ -241186,14 +241182,12 @@
           "early_exit_before_resolution": 1394,
           "missing_resolution_timestamp": 3743,
           "same_second_as_resolution_ambiguous": 16,
-          "missing_current_position_token_resolution": 2,
-          "redeemable_status_payout_mismatch": 879,
+          "redeemable_status_payout_mismatch": 880,
           "multiple_outcomes_held_in_same_market": 11
         },
         "integrityPassed": true,
         "integrityFailures": [
           "missing_resolution_timestamp",
-          "missing_current_position_token_resolution",
           "redeemable_status_payout_mismatch"
         ],
         "complete": true,
@@ -242546,14 +242540,12 @@
         "winRate": 0,
         "earlyExitsCounted": 0,
         "exclusions": {
-          "early_exit_before_resolution": 30,
-          "missing_resolution_timestamp": 10,
-          "token_resolution_state_mismatch": 1
+          "early_exit_before_resolution": 31,
+          "missing_resolution_timestamp": 10
         },
         "integrityPassed": true,
         "integrityFailures": [
-          "missing_resolution_timestamp",
-          "token_resolution_state_mismatch"
+          "missing_resolution_timestamp"
         ],
         "complete": true,
         "windowStartSeconds": 1791404071
@@ -242675,14 +242667,12 @@
         "winRate": 0.35714285714285715,
         "earlyExitsCounted": 0,
         "exclusions": {
-          "early_exit_before_resolution": 290,
-          "token_resolution_state_mismatch": 1,
+          "early_exit_before_resolution": 291,
           "same_second_as_resolution_ambiguous": 4,
           "redeemable_status_payout_mismatch": 97
         },
         "integrityPassed": true,
         "integrityFailures": [
-          "token_resolution_state_mismatch",
           "redeemable_status_payout_mismatch"
         ],
         "complete": true,
@@ -242733,7 +242723,7 @@
         "winRate": 1,
         "earlyExitsCounted": 0,
         "exclusions": {
-          "missing_resolution_timestamp": 845,
+          "missing_resolution_timestamp": 847,
           "early_exit_before_resolution": 995,
           "same_second_as_resolution_ambiguous": 6,
           "redeemable_status_payout_mismatch": 495,
@@ -255745,11 +255735,2555 @@
         "complete": true,
         "windowStartSeconds": 1791404071
       }
+    },
+    {
+      "wallet": "0xc085908ce7f86f9440bd4298be21e3f7d8f5b665",
+      "username": "0xc085908ce7f86f9440bd4298be21e3f7d8f5b665",
+      "complete": true,
+      "qualification": {
+        "qualified": false,
+        "reason": "insufficient_resolved_markets"
+      },
+      "summary": {
+        "wins": 0,
+        "losses": 0,
+        "resolvedMarkets": 0,
+        "winRate": null,
+        "earlyExitsCounted": 0,
+        "exclusions": {
+          "prefilter_insufficient_possible_markets": 1
+        },
+        "integrityPassed": true,
+        "integrityFailures": [],
+        "complete": true,
+        "windowStartSeconds": 1791404071
+      }
+    },
+    {
+      "wallet": "0xa3543673b381e00303b5c15d6cd0d9455d1a22eb",
+      "username": "Mysouil",
+      "complete": true,
+      "qualification": {
+        "qualified": true,
+        "reason": "all_thresholds_met"
+      },
+      "summary": {
+        "wins": 24,
+        "losses": 0,
+        "resolvedMarkets": 24,
+        "winRate": 1,
+        "earlyExitsCounted": 0,
+        "exclusions": {
+          "early_exit_before_resolution": 250,
+          "same_second_as_resolution_ambiguous": 3,
+          "missing_resolution_timestamp": 17,
+          "redeemable_status_payout_mismatch": 78
+        },
+        "integrityPassed": true,
+        "integrityFailures": [
+          "missing_resolution_timestamp",
+          "redeemable_status_payout_mismatch"
+        ],
+        "complete": true,
+        "windowStartSeconds": 1791404071
+      }
+    },
+    {
+      "wallet": "0x1de4c6059ed35cf3813e7e5aefdfffee6ba13429",
+      "username": "0x1de4c6059ed35cf3813e7e5aefdfffee6ba13429",
+      "complete": true,
+      "qualification": {
+        "qualified": false,
+        "reason": "win_rate_below_threshold"
+      },
+      "summary": {
+        "wins": 38,
+        "losses": 41,
+        "resolvedMarkets": 79,
+        "winRate": 0.4810126582278481,
+        "earlyExitsCounted": 0,
+        "exclusions": {
+          "early_exit_before_resolution": 18,
+          "missing_resolution_timestamp": 45,
+          "multiple_outcomes_held_in_same_market": 6
+        },
+        "integrityPassed": true,
+        "integrityFailures": [
+          "missing_resolution_timestamp"
+        ],
+        "complete": true,
+        "windowStartSeconds": 1791404071
+      }
+    },
+    {
+      "wallet": "0x7b00281aa3aef5c744a9eaf878ee18cf7a3fa94a",
+      "username": "0x7B00281aa3AeF5c744a9eAF878EE18CF7A3fa94a-1765378036291",
+      "complete": true,
+      "qualification": {
+        "qualified": false,
+        "reason": "insufficient_resolved_markets"
+      },
+      "summary": {
+        "wins": 0,
+        "losses": 0,
+        "resolvedMarkets": 0,
+        "winRate": null,
+        "earlyExitsCounted": 0,
+        "exclusions": {
+          "prefilter_insufficient_possible_markets": 1
+        },
+        "integrityPassed": true,
+        "integrityFailures": [],
+        "complete": true,
+        "windowStartSeconds": 1791404071
+      }
+    },
+    {
+      "wallet": "0x4676402c899cf5bd1eee5230380a446e7f3de808",
+      "username": "Mich43l",
+      "complete": true,
+      "qualification": {
+        "qualified": false,
+        "reason": "insufficient_resolved_markets"
+      },
+      "summary": {
+        "wins": 0,
+        "losses": 0,
+        "resolvedMarkets": 0,
+        "winRate": null,
+        "earlyExitsCounted": 0,
+        "exclusions": {
+          "missing_resolution_timestamp": 40
+        },
+        "integrityPassed": true,
+        "integrityFailures": [
+          "missing_resolution_timestamp"
+        ],
+        "complete": true,
+        "windowStartSeconds": 1791404071
+      }
+    },
+    {
+      "wallet": "0xe7ef9297c95588408c956f12a8210b02d82a0723",
+      "username": "hjw9999",
+      "complete": true,
+      "qualification": {
+        "qualified": false,
+        "reason": "insufficient_resolved_markets"
+      },
+      "summary": {
+        "wins": 0,
+        "losses": 1,
+        "resolvedMarkets": 1,
+        "winRate": 0,
+        "earlyExitsCounted": 0,
+        "exclusions": {
+          "early_exit_before_resolution": 40,
+          "same_second_as_resolution_ambiguous": 1,
+          "redeemable_status_payout_mismatch": 30
+        },
+        "integrityPassed": true,
+        "integrityFailures": [
+          "redeemable_status_payout_mismatch"
+        ],
+        "complete": true,
+        "windowStartSeconds": 1791404071
+      }
+    },
+    {
+      "wallet": "0x4d8a0a77aaaefd2d2a4e328a8730811e1b8b4e2a",
+      "username": "blacknest",
+      "complete": true,
+      "qualification": {
+        "qualified": true,
+        "reason": "all_thresholds_met"
+      },
+      "summary": {
+        "wins": 105,
+        "losses": 7,
+        "resolvedMarkets": 112,
+        "winRate": 0.9375,
+        "earlyExitsCounted": 0,
+        "exclusions": {
+          "missing_resolution_timestamp": 374,
+          "same_second_as_resolution_ambiguous": 7,
+          "redeemable_status_payout_mismatch": 398,
+          "multiple_outcomes_held_in_same_market": 169
+        },
+        "integrityPassed": true,
+        "integrityFailures": [
+          "missing_resolution_timestamp",
+          "redeemable_status_payout_mismatch"
+        ],
+        "complete": true,
+        "windowStartSeconds": 1791404071
+      }
+    },
+    {
+      "wallet": "0xc7f9247a693fde343ece04ec84647cd94c385b92",
+      "username": "andrealax",
+      "complete": true,
+      "qualification": {
+        "qualified": false,
+        "reason": "insufficient_resolved_markets"
+      },
+      "summary": {
+        "wins": 0,
+        "losses": 0,
+        "resolvedMarkets": 0,
+        "winRate": null,
+        "earlyExitsCounted": 0,
+        "exclusions": {
+          "prefilter_insufficient_possible_markets": 1
+        },
+        "integrityPassed": true,
+        "integrityFailures": [],
+        "complete": true,
+        "windowStartSeconds": 1791404071
+      }
+    },
+    {
+      "wallet": "0xc95093e5dd1543a61462c180721e3dee65840e82",
+      "username": "Phoenix9527",
+      "complete": true,
+      "qualification": {
+        "qualified": true,
+        "reason": "all_thresholds_met"
+      },
+      "summary": {
+        "wins": 194,
+        "losses": 1,
+        "resolvedMarkets": 195,
+        "winRate": 0.9948717948717949,
+        "earlyExitsCounted": 0,
+        "exclusions": {
+          "same_second_as_resolution_ambiguous": 85,
+          "early_exit_before_resolution": 12,
+          "redeemable_status_payout_mismatch": 49,
+          "missing_resolution_timestamp": 2,
+          "multiple_outcomes_held_in_same_market": 16
+        },
+        "integrityPassed": true,
+        "integrityFailures": [
+          "redeemable_status_payout_mismatch",
+          "missing_resolution_timestamp"
+        ],
+        "complete": true,
+        "windowStartSeconds": 1791404071
+      }
+    },
+    {
+      "wallet": "0x164231b32e46c6d3f6aa2b8111ac432acc3c96d7",
+      "username": "0x164231b32e46c6d3f6aa2b8111ac432acc3c96d7",
+      "complete": true,
+      "qualification": {
+        "qualified": false,
+        "reason": "insufficient_resolved_markets"
+      },
+      "summary": {
+        "wins": 0,
+        "losses": 0,
+        "resolvedMarkets": 0,
+        "winRate": null,
+        "earlyExitsCounted": 0,
+        "exclusions": {
+          "prefilter_insufficient_possible_markets": 1
+        },
+        "integrityPassed": true,
+        "integrityFailures": [],
+        "complete": true,
+        "windowStartSeconds": 1791404071
+      }
+    },
+    {
+      "wallet": "0xf7568112aaabdafec474fe7c62e9d47fcd3a3a81",
+      "username": "salakk",
+      "complete": true,
+      "qualification": {
+        "qualified": false,
+        "reason": "insufficient_resolved_markets"
+      },
+      "summary": {
+        "wins": 2,
+        "losses": 0,
+        "resolvedMarkets": 2,
+        "winRate": 1,
+        "earlyExitsCounted": 0,
+        "exclusions": {
+          "same_second_as_resolution_ambiguous": 2,
+          "early_exit_before_resolution": 86,
+          "missing_resolution_timestamp": 144,
+          "redeemable_status_payout_mismatch": 60
+        },
+        "integrityPassed": true,
+        "integrityFailures": [
+          "missing_resolution_timestamp",
+          "redeemable_status_payout_mismatch"
+        ],
+        "complete": true,
+        "windowStartSeconds": 1791404071
+      }
+    },
+    {
+      "wallet": "0xa47febc87f7f8619e78bbe53d50ae0d2e42ec7eb",
+      "username": "ttwp",
+      "complete": true,
+      "qualification": {
+        "qualified": false,
+        "reason": "insufficient_resolved_markets"
+      },
+      "summary": {
+        "wins": 0,
+        "losses": 0,
+        "resolvedMarkets": 0,
+        "winRate": null,
+        "earlyExitsCounted": 0,
+        "exclusions": {
+          "prefilter_insufficient_possible_markets": 1
+        },
+        "integrityPassed": true,
+        "integrityFailures": [],
+        "complete": true,
+        "windowStartSeconds": 1791404071
+      }
+    },
+    {
+      "wallet": "0x4f2ba33b080882c0f6b296f48cfd07b6c326f448",
+      "username": "Cajetan",
+      "complete": true,
+      "qualification": {
+        "qualified": false,
+        "reason": "insufficient_resolved_markets"
+      },
+      "summary": {
+        "wins": 0,
+        "losses": 0,
+        "resolvedMarkets": 0,
+        "winRate": null,
+        "earlyExitsCounted": 0,
+        "exclusions": {
+          "missing_resolution_timestamp": 225
+        },
+        "integrityPassed": true,
+        "integrityFailures": [
+          "missing_resolution_timestamp"
+        ],
+        "complete": true,
+        "windowStartSeconds": 1791404071
+      }
+    },
+    {
+      "wallet": "0x987b9a66a00d1f724412dd07f7c44ea4ce56c14e",
+      "username": "Czuqi",
+      "complete": true,
+      "qualification": {
+        "qualified": true,
+        "reason": "all_thresholds_met"
+      },
+      "summary": {
+        "wins": 10,
+        "losses": 0,
+        "resolvedMarkets": 10,
+        "winRate": 1,
+        "earlyExitsCounted": 0,
+        "exclusions": {
+          "early_exit_before_resolution": 8,
+          "redeemable_status_payout_mismatch": 22,
+          "missing_resolution_timestamp": 12,
+          "multiple_outcomes_held_in_same_market": 2
+        },
+        "integrityPassed": true,
+        "integrityFailures": [
+          "redeemable_status_payout_mismatch",
+          "missing_resolution_timestamp"
+        ],
+        "complete": true,
+        "windowStartSeconds": 1791404071
+      }
+    },
+    {
+      "wallet": "0x876407a068471a1edebdf6227b87ba5010fc6d8f",
+      "username": "palisade",
+      "complete": true,
+      "qualification": {
+        "qualified": false,
+        "reason": "insufficient_resolved_markets"
+      },
+      "summary": {
+        "wins": 0,
+        "losses": 0,
+        "resolvedMarkets": 0,
+        "winRate": null,
+        "earlyExitsCounted": 0,
+        "exclusions": {
+          "missing_resolution_timestamp": 24
+        },
+        "integrityPassed": true,
+        "integrityFailures": [
+          "missing_resolution_timestamp"
+        ],
+        "complete": true,
+        "windowStartSeconds": 1791404071
+      }
+    },
+    {
+      "wallet": "0xe72794d439a4d824c36f0ad97f9ab0ab7d655e8d",
+      "username": "0xe72794d439a4d824c36f0AD97F9aB0ab7d655E8d-1758532548686",
+      "complete": true,
+      "qualification": {
+        "qualified": true,
+        "reason": "all_thresholds_met"
+      },
+      "summary": {
+        "wins": 5,
+        "losses": 0,
+        "resolvedMarkets": 5,
+        "winRate": 1,
+        "earlyExitsCounted": 0,
+        "exclusions": {
+          "early_exit_before_resolution": 155,
+          "missing_resolution_timestamp": 111,
+          "redeemable_status_payout_mismatch": 147,
+          "multiple_outcomes_held_in_same_market": 2
+        },
+        "integrityPassed": true,
+        "integrityFailures": [
+          "missing_resolution_timestamp",
+          "redeemable_status_payout_mismatch"
+        ],
+        "complete": true,
+        "windowStartSeconds": 1791404071
+      }
+    },
+    {
+      "wallet": "0x5a0fa848ffdef4396baac2d81d4df01ad52576f3",
+      "username": "Elonmuscles",
+      "complete": true,
+      "qualification": {
+        "qualified": false,
+        "reason": "insufficient_resolved_markets"
+      },
+      "summary": {
+        "wins": 0,
+        "losses": 0,
+        "resolvedMarkets": 0,
+        "winRate": null,
+        "earlyExitsCounted": 0,
+        "exclusions": {
+          "early_exit_before_resolution": 96,
+          "same_second_as_resolution_ambiguous": 1,
+          "redeemable_status_payout_mismatch": 80
+        },
+        "integrityPassed": true,
+        "integrityFailures": [
+          "redeemable_status_payout_mismatch"
+        ],
+        "complete": true,
+        "windowStartSeconds": 1791404071
+      }
+    },
+    {
+      "wallet": "0x75ca58f74f718d583270bdbd665098551fbcd680",
+      "username": "quinca",
+      "complete": true,
+      "qualification": {
+        "qualified": false,
+        "reason": "insufficient_resolved_markets"
+      },
+      "summary": {
+        "wins": 0,
+        "losses": 0,
+        "resolvedMarkets": 0,
+        "winRate": null,
+        "earlyExitsCounted": 0,
+        "exclusions": {
+          "missing_resolution_timestamp": 192
+        },
+        "integrityPassed": true,
+        "integrityFailures": [
+          "missing_resolution_timestamp"
+        ],
+        "complete": true,
+        "windowStartSeconds": 1791404071
+      }
+    },
+    {
+      "wallet": "0xdffc29df1ca354a216b026924752de4954f87e8c",
+      "username": "ferrinico555",
+      "complete": true,
+      "qualification": {
+        "qualified": false,
+        "reason": "insufficient_resolved_markets"
+      },
+      "summary": {
+        "wins": 0,
+        "losses": 0,
+        "resolvedMarkets": 0,
+        "winRate": null,
+        "earlyExitsCounted": 0,
+        "exclusions": {
+          "prefilter_insufficient_possible_markets": 1
+        },
+        "integrityPassed": true,
+        "integrityFailures": [],
+        "complete": true,
+        "windowStartSeconds": 1791404071
+      }
+    },
+    {
+      "wallet": "0x658c356da5ea6344064e285bb6e87331b9e5029c",
+      "username": "0x658c356da5ea6344064e285bb6e87331b9e5029C-1747492414238",
+      "complete": true,
+      "qualification": {
+        "qualified": false,
+        "reason": "insufficient_resolved_markets"
+      },
+      "summary": {
+        "wins": 1,
+        "losses": 0,
+        "resolvedMarkets": 1,
+        "winRate": 1,
+        "earlyExitsCounted": 0,
+        "exclusions": {
+          "early_exit_before_resolution": 6,
+          "redeemable_status_payout_mismatch": 6,
+          "missing_resolution_timestamp": 42
+        },
+        "integrityPassed": true,
+        "integrityFailures": [
+          "redeemable_status_payout_mismatch",
+          "missing_resolution_timestamp"
+        ],
+        "complete": true,
+        "windowStartSeconds": 1791404071
+      }
+    },
+    {
+      "wallet": "0x019c0ddecb3f91ca13fdd7203b24b26ccd37b424",
+      "username": "Nyam",
+      "complete": true,
+      "qualification": {
+        "qualified": false,
+        "reason": "insufficient_resolved_markets"
+      },
+      "summary": {
+        "wins": 0,
+        "losses": 0,
+        "resolvedMarkets": 0,
+        "winRate": null,
+        "earlyExitsCounted": 0,
+        "exclusions": {
+          "missing_resolution_timestamp": 55
+        },
+        "integrityPassed": true,
+        "integrityFailures": [
+          "missing_resolution_timestamp"
+        ],
+        "complete": true,
+        "windowStartSeconds": 1791404071
+      }
+    },
+    {
+      "wallet": "0xde76851773cac610873d87a8a801ce67a35b215d",
+      "username": "mp5271",
+      "complete": true,
+      "qualification": {
+        "qualified": false,
+        "reason": "insufficient_resolved_markets"
+      },
+      "summary": {
+        "wins": 0,
+        "losses": 0,
+        "resolvedMarkets": 0,
+        "winRate": null,
+        "earlyExitsCounted": 0,
+        "exclusions": {
+          "missing_resolution_timestamp": 3471,
+          "redeemable_status_payout_mismatch": 1
+        },
+        "integrityPassed": true,
+        "integrityFailures": [
+          "missing_resolution_timestamp",
+          "redeemable_status_payout_mismatch"
+        ],
+        "complete": true,
+        "windowStartSeconds": 1791404071
+      }
+    },
+    {
+      "wallet": "0x31a1b62d624943495222ee2a48dfb1ab17d3ec9a",
+      "username": "emeryasperna",
+      "complete": true,
+      "qualification": {
+        "qualified": false,
+        "reason": "insufficient_resolved_markets"
+      },
+      "summary": {
+        "wins": 0,
+        "losses": 0,
+        "resolvedMarkets": 0,
+        "winRate": null,
+        "earlyExitsCounted": 0,
+        "exclusions": {
+          "prefilter_insufficient_possible_markets": 1
+        },
+        "integrityPassed": true,
+        "integrityFailures": [],
+        "complete": true,
+        "windowStartSeconds": 1791404071
+      }
+    },
+    {
+      "wallet": "0xff4a5387a744edb31a03900a2373102a25bbffae",
+      "username": "Blastorg",
+      "complete": false,
+      "qualification": {
+        "qualified": false,
+        "reason": "audit_error"
+      },
+      "auditStage": "position_snapshots",
+      "error": "Pagination page limit reached; history is incomplete"
+    },
+    {
+      "wallet": "0x8956902e9a85a1b6be77006f1ff2358ba4089666",
+      "username": "osoriomarcos",
+      "complete": true,
+      "qualification": {
+        "qualified": true,
+        "reason": "all_thresholds_met"
+      },
+      "summary": {
+        "wins": 10,
+        "losses": 0,
+        "resolvedMarkets": 10,
+        "winRate": 1,
+        "earlyExitsCounted": 0,
+        "exclusions": {
+          "missing_resolution_timestamp": 7,
+          "early_exit_before_resolution": 1,
+          "redeemable_status_payout_mismatch": 2,
+          "multiple_outcomes_held_in_same_market": 1
+        },
+        "integrityPassed": true,
+        "integrityFailures": [
+          "missing_resolution_timestamp",
+          "redeemable_status_payout_mismatch"
+        ],
+        "complete": true,
+        "windowStartSeconds": 1791404071
+      }
+    },
+    {
+      "wallet": "0x18d317d3e44e7563db166454941d87fa614bb84f",
+      "username": "one-eyed-man",
+      "complete": true,
+      "qualification": {
+        "qualified": false,
+        "reason": "insufficient_resolved_markets"
+      },
+      "summary": {
+        "wins": 0,
+        "losses": 0,
+        "resolvedMarkets": 0,
+        "winRate": null,
+        "earlyExitsCounted": 0,
+        "exclusions": {
+          "missing_resolution_timestamp": 3
+        },
+        "integrityPassed": true,
+        "integrityFailures": [
+          "missing_resolution_timestamp"
+        ],
+        "complete": true,
+        "windowStartSeconds": 1791404071
+      }
+    },
+    {
+      "wallet": "0xe3763d38ba82a745900800ec11af21128f0e5149",
+      "username": "therealdragonwarrior",
+      "complete": true,
+      "qualification": {
+        "qualified": false,
+        "reason": "insufficient_resolved_markets"
+      },
+      "summary": {
+        "wins": 0,
+        "losses": 0,
+        "resolvedMarkets": 0,
+        "winRate": null,
+        "earlyExitsCounted": 0,
+        "exclusions": {
+          "prefilter_insufficient_possible_markets": 1
+        },
+        "integrityPassed": true,
+        "integrityFailures": [],
+        "complete": true,
+        "windowStartSeconds": 1791404071
+      }
+    },
+    {
+      "wallet": "0xa1ee1befa8245215a8ee466a262a44b05a2f9f37",
+      "username": "Ramos5",
+      "complete": true,
+      "qualification": {
+        "qualified": false,
+        "reason": "insufficient_resolved_markets"
+      },
+      "summary": {
+        "wins": 0,
+        "losses": 0,
+        "resolvedMarkets": 0,
+        "winRate": null,
+        "earlyExitsCounted": 0,
+        "exclusions": {
+          "prefilter_insufficient_possible_markets": 1
+        },
+        "integrityPassed": true,
+        "integrityFailures": [],
+        "complete": true,
+        "windowStartSeconds": 1791404071
+      }
+    },
+    {
+      "wallet": "0x9d11d93b9afe7ddc4cc4754f0ccca0d2d913a3b8",
+      "username": "0x9d11d93b9AfE7DDc4cC4754f0cccA0D2D913a3b8-1760340797862",
+      "complete": true,
+      "qualification": {
+        "qualified": false,
+        "reason": "win_rate_below_threshold"
+      },
+      "summary": {
+        "wins": 41,
+        "losses": 8,
+        "resolvedMarkets": 49,
+        "winRate": 0.8367346938775511,
+        "earlyExitsCounted": 0,
+        "exclusions": {
+          "early_exit_before_resolution": 4,
+          "same_second_as_resolution_ambiguous": 11
+        },
+        "integrityPassed": true,
+        "integrityFailures": [],
+        "complete": true,
+        "windowStartSeconds": 1791404071
+      }
+    },
+    {
+      "wallet": "0x8be156b477c5f10cd6972d8d90e33e7e1b1a5e11",
+      "username": "0x8be156b477c5f10cd6972d8d90e33e7e1b1a5e11",
+      "complete": true,
+      "qualification": {
+        "qualified": false,
+        "reason": "insufficient_resolved_markets"
+      },
+      "summary": {
+        "wins": 0,
+        "losses": 0,
+        "resolvedMarkets": 0,
+        "winRate": null,
+        "earlyExitsCounted": 0,
+        "exclusions": {
+          "missing_resolution_timestamp": 7,
+          "early_exit_before_resolution": 6,
+          "redeemable_status_payout_mismatch": 3
+        },
+        "integrityPassed": true,
+        "integrityFailures": [
+          "missing_resolution_timestamp",
+          "redeemable_status_payout_mismatch"
+        ],
+        "complete": true,
+        "windowStartSeconds": 1791404071
+      }
+    },
+    {
+      "wallet": "0x45f1bfc72269bfa16a28cc4925854695a3ee7110",
+      "username": "TomoChan4231",
+      "complete": true,
+      "qualification": {
+        "qualified": false,
+        "reason": "insufficient_resolved_markets"
+      },
+      "summary": {
+        "wins": 0,
+        "losses": 0,
+        "resolvedMarkets": 0,
+        "winRate": null,
+        "earlyExitsCounted": 0,
+        "exclusions": {
+          "prefilter_insufficient_possible_markets": 1
+        },
+        "integrityPassed": true,
+        "integrityFailures": [],
+        "complete": true,
+        "windowStartSeconds": 1791404071
+      }
+    },
+    {
+      "wallet": "0x9f52dcbbf28877d89f909b0b7b4393eb9b4b6f28",
+      "username": "Maidez",
+      "complete": true,
+      "qualification": {
+        "qualified": false,
+        "reason": "insufficient_resolved_markets"
+      },
+      "summary": {
+        "wins": 0,
+        "losses": 0,
+        "resolvedMarkets": 0,
+        "winRate": null,
+        "earlyExitsCounted": 0,
+        "exclusions": {
+          "missing_resolution_timestamp": 36
+        },
+        "integrityPassed": true,
+        "integrityFailures": [
+          "missing_resolution_timestamp"
+        ],
+        "complete": true,
+        "windowStartSeconds": 1791404071
+      }
+    },
+    {
+      "wallet": "0xbca17b0d255c88c972d859a76676e43432de7181",
+      "username": "smartttt",
+      "complete": true,
+      "qualification": {
+        "qualified": false,
+        "reason": "insufficient_resolved_markets"
+      },
+      "summary": {
+        "wins": 0,
+        "losses": 0,
+        "resolvedMarkets": 0,
+        "winRate": null,
+        "earlyExitsCounted": 0,
+        "exclusions": {
+          "missing_resolution_timestamp": 70
+        },
+        "integrityPassed": true,
+        "integrityFailures": [
+          "missing_resolution_timestamp"
+        ],
+        "complete": true,
+        "windowStartSeconds": 1791404071
+      }
+    },
+    {
+      "wallet": "0x1bb6ff2799b2425ebe14d74d321643cfa68c2454",
+      "username": "r1ch4rd",
+      "complete": true,
+      "qualification": {
+        "qualified": false,
+        "reason": "insufficient_resolved_markets"
+      },
+      "summary": {
+        "wins": 0,
+        "losses": 0,
+        "resolvedMarkets": 0,
+        "winRate": null,
+        "earlyExitsCounted": 0,
+        "exclusions": {
+          "missing_resolution_timestamp": 6
+        },
+        "integrityPassed": true,
+        "integrityFailures": [
+          "missing_resolution_timestamp"
+        ],
+        "complete": true,
+        "windowStartSeconds": 1791404071
+      }
+    },
+    {
+      "wallet": "0xa3b4e24cc5e1db476f8817a2650888b9127a1f11",
+      "username": "Svajda",
+      "complete": true,
+      "qualification": {
+        "qualified": false,
+        "reason": "insufficient_resolved_markets"
+      },
+      "summary": {
+        "wins": 1,
+        "losses": 0,
+        "resolvedMarkets": 1,
+        "winRate": 1,
+        "earlyExitsCounted": 0,
+        "exclusions": {
+          "early_exit_before_resolution": 1,
+          "same_second_as_resolution_ambiguous": 1,
+          "redeemable_status_payout_mismatch": 2
+        },
+        "integrityPassed": true,
+        "integrityFailures": [
+          "redeemable_status_payout_mismatch"
+        ],
+        "complete": true,
+        "windowStartSeconds": 1791404071
+      }
+    },
+    {
+      "wallet": "0xd8cf7ffdf93f1bbb41315a399dad1be5b96f811a",
+      "username": "0-eak",
+      "complete": true,
+      "qualification": {
+        "qualified": false,
+        "reason": "win_rate_below_threshold"
+      },
+      "summary": {
+        "wins": 0,
+        "losses": 16,
+        "resolvedMarkets": 16,
+        "winRate": 0,
+        "earlyExitsCounted": 0,
+        "exclusions": {
+          "missing_resolution_timestamp": 9,
+          "early_exit_before_resolution": 8,
+          "same_second_as_resolution_ambiguous": 6,
+          "redeemable_status_payout_mismatch": 1
+        },
+        "integrityPassed": true,
+        "integrityFailures": [
+          "missing_resolution_timestamp",
+          "redeemable_status_payout_mismatch"
+        ],
+        "complete": true,
+        "windowStartSeconds": 1791404071
+      }
+    },
+    {
+      "wallet": "0xdc6376fbd799e9f328bb1843ad55b7917fc5f8bf",
+      "username": "Vobshe-pohuy",
+      "complete": true,
+      "qualification": {
+        "qualified": false,
+        "reason": "insufficient_resolved_markets"
+      },
+      "summary": {
+        "wins": 0,
+        "losses": 0,
+        "resolvedMarkets": 0,
+        "winRate": null,
+        "earlyExitsCounted": 0,
+        "exclusions": {
+          "prefilter_insufficient_possible_markets": 1
+        },
+        "integrityPassed": true,
+        "integrityFailures": [],
+        "complete": true,
+        "windowStartSeconds": 1791404071
+      }
+    },
+    {
+      "wallet": "0xa9c95895ea54d11f922375b197a35352396b224c",
+      "username": "PussInBoosts",
+      "complete": true,
+      "qualification": {
+        "qualified": false,
+        "reason": "insufficient_resolved_markets"
+      },
+      "summary": {
+        "wins": 0,
+        "losses": 0,
+        "resolvedMarkets": 0,
+        "winRate": null,
+        "earlyExitsCounted": 0,
+        "exclusions": {
+          "missing_resolution_timestamp": 32
+        },
+        "integrityPassed": true,
+        "integrityFailures": [
+          "missing_resolution_timestamp"
+        ],
+        "complete": true,
+        "windowStartSeconds": 1791404071
+      }
+    },
+    {
+      "wallet": "0x17f4b0fe0b10bcb3b04cfe102a6bc2c8ae659d7f",
+      "username": "justmeandme",
+      "complete": true,
+      "qualification": {
+        "qualified": false,
+        "reason": "insufficient_resolved_markets"
+      },
+      "summary": {
+        "wins": 0,
+        "losses": 0,
+        "resolvedMarkets": 0,
+        "winRate": null,
+        "earlyExitsCounted": 0,
+        "exclusions": {
+          "missing_resolution_timestamp": 2323
+        },
+        "integrityPassed": true,
+        "integrityFailures": [
+          "missing_resolution_timestamp"
+        ],
+        "complete": true,
+        "windowStartSeconds": 1791404071
+      }
+    },
+    {
+      "wallet": "0x1a22ac08bac44f9bfa905f723e023ddbd195df11",
+      "username": "Smooth-Seaplane-Bronco",
+      "complete": true,
+      "qualification": {
+        "qualified": false,
+        "reason": "insufficient_resolved_markets"
+      },
+      "summary": {
+        "wins": 0,
+        "losses": 0,
+        "resolvedMarkets": 0,
+        "winRate": null,
+        "earlyExitsCounted": 0,
+        "exclusions": {
+          "missing_resolution_timestamp": 4
+        },
+        "integrityPassed": true,
+        "integrityFailures": [
+          "missing_resolution_timestamp"
+        ],
+        "complete": true,
+        "windowStartSeconds": 1791404071
+      }
+    },
+    {
+      "wallet": "0x4c237d314db9eb27f973a357e9710ca78efbe1d5",
+      "username": "0x4c237D314DB9Eb27f973a357e9710Ca78efBe1D5-1788690200355",
+      "complete": true,
+      "qualification": {
+        "qualified": false,
+        "reason": "insufficient_resolved_markets"
+      },
+      "summary": {
+        "wins": 3,
+        "losses": 0,
+        "resolvedMarkets": 3,
+        "winRate": 1,
+        "earlyExitsCounted": 0,
+        "exclusions": {
+          "same_second_as_resolution_ambiguous": 4,
+          "early_exit_before_resolution": 97,
+          "redeemable_status_payout_mismatch": 211,
+          "missing_resolution_timestamp": 8
+        },
+        "integrityPassed": true,
+        "integrityFailures": [
+          "redeemable_status_payout_mismatch",
+          "missing_resolution_timestamp"
+        ],
+        "complete": true,
+        "windowStartSeconds": 1791404071
+      }
+    },
+    {
+      "wallet": "0x7fb048b798f29c738f5887ebe5643212f68b1ba2",
+      "username": "dfhgdrh4u",
+      "complete": true,
+      "qualification": {
+        "qualified": false,
+        "reason": "insufficient_resolved_markets"
+      },
+      "summary": {
+        "wins": 0,
+        "losses": 0,
+        "resolvedMarkets": 0,
+        "winRate": null,
+        "earlyExitsCounted": 0,
+        "exclusions": {
+          "prefilter_insufficient_possible_markets": 1
+        },
+        "integrityPassed": true,
+        "integrityFailures": [],
+        "complete": true,
+        "windowStartSeconds": 1791404071
+      }
+    },
+    {
+      "wallet": "0xd7a26e976479d89a70643988e6db8389d68b2b21",
+      "username": "gimbobo",
+      "complete": true,
+      "qualification": {
+        "qualified": false,
+        "reason": "insufficient_resolved_markets"
+      },
+      "summary": {
+        "wins": 0,
+        "losses": 0,
+        "resolvedMarkets": 0,
+        "winRate": null,
+        "earlyExitsCounted": 0,
+        "exclusions": {
+          "same_second_as_resolution_ambiguous": 1,
+          "early_exit_before_resolution": 5,
+          "missing_resolution_timestamp": 51,
+          "redeemable_status_payout_mismatch": 1
+        },
+        "integrityPassed": true,
+        "integrityFailures": [
+          "missing_resolution_timestamp",
+          "redeemable_status_payout_mismatch"
+        ],
+        "complete": true,
+        "windowStartSeconds": 1791404071
+      }
+    },
+    {
+      "wallet": "0xdb171ff494f72691b3dbd51202bcf6f07ed27108",
+      "username": "0xe5aED3bB6ff03BE76Fb24E35a357983FB799007A-1769343525083",
+      "complete": true,
+      "qualification": {
+        "qualified": false,
+        "reason": "win_rate_below_threshold"
+      },
+      "summary": {
+        "wins": 4,
+        "losses": 30,
+        "resolvedMarkets": 34,
+        "winRate": 0.11764705882352941,
+        "earlyExitsCounted": 0,
+        "exclusions": {
+          "early_exit_before_resolution": 71,
+          "same_second_as_resolution_ambiguous": 1,
+          "redeemable_status_payout_mismatch": 7
+        },
+        "integrityPassed": true,
+        "integrityFailures": [
+          "redeemable_status_payout_mismatch"
+        ],
+        "complete": true,
+        "windowStartSeconds": 1791404071
+      }
+    },
+    {
+      "wallet": "0x7811ad43f4b157201b85632d0d9aa437c2826e14",
+      "username": "serebass",
+      "complete": true,
+      "qualification": {
+        "qualified": false,
+        "reason": "win_rate_below_threshold"
+      },
+      "summary": {
+        "wins": 2,
+        "losses": 24,
+        "resolvedMarkets": 26,
+        "winRate": 0.07692307692307693,
+        "earlyExitsCounted": 0,
+        "exclusions": {
+          "early_exit_before_resolution": 37,
+          "same_second_as_resolution_ambiguous": 5,
+          "redeemable_status_payout_mismatch": 1
+        },
+        "integrityPassed": true,
+        "integrityFailures": [
+          "redeemable_status_payout_mismatch"
+        ],
+        "complete": true,
+        "windowStartSeconds": 1791404071
+      }
+    },
+    {
+      "wallet": "0xc42052e14d0c546fa7098ff525498d5ed3ee2bad",
+      "username": "warrenbudy",
+      "complete": true,
+      "qualification": {
+        "qualified": false,
+        "reason": "insufficient_resolved_markets"
+      },
+      "summary": {
+        "wins": 0,
+        "losses": 0,
+        "resolvedMarkets": 0,
+        "winRate": null,
+        "earlyExitsCounted": 0,
+        "exclusions": {
+          "early_exit_before_resolution": 9,
+          "redeemable_status_payout_mismatch": 7,
+          "missing_resolution_timestamp": 88
+        },
+        "integrityPassed": true,
+        "integrityFailures": [
+          "redeemable_status_payout_mismatch",
+          "missing_resolution_timestamp"
+        ],
+        "complete": true,
+        "windowStartSeconds": 1791404071
+      }
+    },
+    {
+      "wallet": "0x2f2b6e3176e4914ccc79111dd9c704904d390f9a",
+      "username": "Whalerfan",
+      "complete": true,
+      "qualification": {
+        "qualified": false,
+        "reason": "insufficient_resolved_markets"
+      },
+      "summary": {
+        "wins": 0,
+        "losses": 0,
+        "resolvedMarkets": 0,
+        "winRate": null,
+        "earlyExitsCounted": 0,
+        "exclusions": {
+          "missing_resolution_timestamp": 7,
+          "early_exit_before_resolution": 15,
+          "redeemable_status_payout_mismatch": 12
+        },
+        "integrityPassed": true,
+        "integrityFailures": [
+          "missing_resolution_timestamp",
+          "redeemable_status_payout_mismatch"
+        ],
+        "complete": true,
+        "windowStartSeconds": 1791404071
+      }
+    },
+    {
+      "wallet": "0x8d2d7bae900cc62bbac531f900dbf58a6f8c5517",
+      "username": "0x8d2D7BAe900cC62bBAC531f900dBf58a6F8c5517-1779036172957",
+      "complete": true,
+      "qualification": {
+        "qualified": false,
+        "reason": "insufficient_resolved_markets"
+      },
+      "summary": {
+        "wins": 0,
+        "losses": 0,
+        "resolvedMarkets": 0,
+        "winRate": null,
+        "earlyExitsCounted": 0,
+        "exclusions": {
+          "missing_resolution_timestamp": 14
+        },
+        "integrityPassed": true,
+        "integrityFailures": [
+          "missing_resolution_timestamp"
+        ],
+        "complete": true,
+        "windowStartSeconds": 1791404071
+      }
+    },
+    {
+      "wallet": "0xe60bdb7bd63f66e4a57307bfe3f99407fb1b37ea",
+      "username": "wafer10",
+      "complete": true,
+      "qualification": {
+        "qualified": true,
+        "reason": "all_thresholds_met"
+      },
+      "summary": {
+        "wins": 7,
+        "losses": 0,
+        "resolvedMarkets": 7,
+        "winRate": 1,
+        "earlyExitsCounted": 0,
+        "exclusions": {
+          "missing_resolution_timestamp": 8,
+          "early_exit_before_resolution": 13,
+          "redeemable_status_payout_mismatch": 2
+        },
+        "integrityPassed": true,
+        "integrityFailures": [
+          "missing_resolution_timestamp",
+          "redeemable_status_payout_mismatch"
+        ],
+        "complete": true,
+        "windowStartSeconds": 1791404071
+      }
+    },
+    {
+      "wallet": "0x5999ebfa145490e0280dd246856a5b3605f7ae94",
+      "username": "kl1v",
+      "complete": true,
+      "qualification": {
+        "qualified": false,
+        "reason": "insufficient_resolved_markets"
+      },
+      "summary": {
+        "wins": 0,
+        "losses": 0,
+        "resolvedMarkets": 0,
+        "winRate": null,
+        "earlyExitsCounted": 0,
+        "exclusions": {
+          "missing_resolution_timestamp": 84
+        },
+        "integrityPassed": true,
+        "integrityFailures": [
+          "missing_resolution_timestamp"
+        ],
+        "complete": true,
+        "windowStartSeconds": 1791404071
+      }
+    },
+    {
+      "wallet": "0x846a72d9969ac68ccd1a5aa3c3b2ff5b42d88166",
+      "username": "0x846a72d9969ac68CCD1A5Aa3C3B2fF5b42D88166-1774449436459",
+      "complete": true,
+      "qualification": {
+        "qualified": false,
+        "reason": "insufficient_resolved_markets"
+      },
+      "summary": {
+        "wins": 0,
+        "losses": 0,
+        "resolvedMarkets": 0,
+        "winRate": null,
+        "earlyExitsCounted": 0,
+        "exclusions": {
+          "missing_resolution_timestamp": 9
+        },
+        "integrityPassed": true,
+        "integrityFailures": [
+          "missing_resolution_timestamp"
+        ],
+        "complete": true,
+        "windowStartSeconds": 1791404071
+      }
+    },
+    {
+      "wallet": "0xff409b101d4356a5bf26134380512a9887b11a00",
+      "username": "0xFf409b101d4356a5Bf26134380512a9887b11A00-1764577691724",
+      "complete": true,
+      "qualification": {
+        "qualified": false,
+        "reason": "insufficient_resolved_markets"
+      },
+      "summary": {
+        "wins": 3,
+        "losses": 0,
+        "resolvedMarkets": 3,
+        "winRate": 1,
+        "earlyExitsCounted": 0,
+        "exclusions": {
+          "same_second_as_resolution_ambiguous": 1,
+          "redeemable_status_payout_mismatch": 30,
+          "missing_resolution_timestamp": 12,
+          "multiple_outcomes_held_in_same_market": 2
+        },
+        "integrityPassed": true,
+        "integrityFailures": [
+          "redeemable_status_payout_mismatch",
+          "missing_resolution_timestamp"
+        ],
+        "complete": true,
+        "windowStartSeconds": 1791404071
+      }
+    },
+    {
+      "wallet": "0x6a40a33b12cb6e727b42421aa0759678329fc93f",
+      "username": "0x6A40A33b12CB6E727b42421aa0759678329fc93f-1768381150989",
+      "complete": true,
+      "qualification": {
+        "qualified": false,
+        "reason": "insufficient_resolved_markets"
+      },
+      "summary": {
+        "wins": 0,
+        "losses": 0,
+        "resolvedMarkets": 0,
+        "winRate": null,
+        "earlyExitsCounted": 0,
+        "exclusions": {
+          "missing_resolution_timestamp": 735
+        },
+        "integrityPassed": true,
+        "integrityFailures": [
+          "missing_resolution_timestamp"
+        ],
+        "complete": true,
+        "windowStartSeconds": 1791404071
+      }
+    },
+    {
+      "wallet": "0x05374492e37f036fb751d708fe487aeca60b5b0f",
+      "username": "Frigg",
+      "complete": true,
+      "qualification": {
+        "qualified": false,
+        "reason": "insufficient_resolved_markets"
+      },
+      "summary": {
+        "wins": 0,
+        "losses": 1,
+        "resolvedMarkets": 1,
+        "winRate": 0,
+        "earlyExitsCounted": 0,
+        "exclusions": {
+          "missing_resolution_timestamp": 43,
+          "early_exit_before_resolution": 3
+        },
+        "integrityPassed": true,
+        "integrityFailures": [
+          "missing_resolution_timestamp"
+        ],
+        "complete": true,
+        "windowStartSeconds": 1791404071
+      }
+    },
+    {
+      "wallet": "0xd4f6726639a67f8adf01b84c6c358ea0fb263e4e",
+      "username": "0xd4f6726639a67f8adf01b84c6c358ea0fb263e4e",
+      "complete": true,
+      "qualification": {
+        "qualified": true,
+        "reason": "all_thresholds_met"
+      },
+      "summary": {
+        "wins": 54,
+        "losses": 0,
+        "resolvedMarkets": 54,
+        "winRate": 1,
+        "earlyExitsCounted": 0,
+        "exclusions": {
+          "same_second_as_resolution_ambiguous": 9,
+          "early_exit_before_resolution": 17,
+          "missing_resolution_timestamp": 17,
+          "redeemable_status_payout_mismatch": 50,
+          "multiple_outcomes_held_in_same_market": 1,
+          "missing_or_nonbinary_token_resolution": 1
+        },
+        "integrityPassed": true,
+        "integrityFailures": [
+          "missing_resolution_timestamp",
+          "redeemable_status_payout_mismatch",
+          "missing_or_nonbinary_token_resolution"
+        ],
+        "complete": true,
+        "windowStartSeconds": 1791404071
+      }
+    },
+    {
+      "wallet": "0x39d53251d61b5a70534330e502bf096105ca1a54",
+      "username": "magic1v",
+      "complete": true,
+      "qualification": {
+        "qualified": false,
+        "reason": "insufficient_resolved_markets"
+      },
+      "summary": {
+        "wins": 3,
+        "losses": 0,
+        "resolvedMarkets": 3,
+        "winRate": 1,
+        "earlyExitsCounted": 0,
+        "exclusions": {
+          "early_exit_before_resolution": 200,
+          "same_second_as_resolution_ambiguous": 5,
+          "redeemable_status_payout_mismatch": 131,
+          "missing_resolution_timestamp": 4,
+          "multiple_outcomes_held_in_same_market": 3
+        },
+        "integrityPassed": true,
+        "integrityFailures": [
+          "redeemable_status_payout_mismatch",
+          "missing_resolution_timestamp"
+        ],
+        "complete": true,
+        "windowStartSeconds": 1791404071
+      }
+    },
+    {
+      "wallet": "0x0a26a849e338b671a2c266f51343b67e4951769e",
+      "username": "0x0a26a849e338b671a2c266f51343b67e4951769e",
+      "complete": true,
+      "qualification": {
+        "qualified": true,
+        "reason": "all_thresholds_met"
+      },
+      "summary": {
+        "wins": 41,
+        "losses": 0,
+        "resolvedMarkets": 41,
+        "winRate": 1,
+        "earlyExitsCounted": 0,
+        "exclusions": {
+          "same_second_as_resolution_ambiguous": 183,
+          "redeemable_status_payout_mismatch": 14,
+          "multiple_outcomes_held_in_same_market": 4
+        },
+        "integrityPassed": true,
+        "integrityFailures": [
+          "redeemable_status_payout_mismatch"
+        ],
+        "complete": true,
+        "windowStartSeconds": 1791404071
+      }
+    },
+    {
+      "wallet": "0xedf1f35c9a2cc2f732705f3df10634a0bc078e9b",
+      "username": "0x36ec726874464289D2aCcaC310297BB25Ed210ee-1760064022300",
+      "complete": true,
+      "qualification": {
+        "qualified": false,
+        "reason": "insufficient_resolved_markets"
+      },
+      "summary": {
+        "wins": 0,
+        "losses": 0,
+        "resolvedMarkets": 0,
+        "winRate": null,
+        "earlyExitsCounted": 0,
+        "exclusions": {
+          "prefilter_insufficient_possible_markets": 1
+        },
+        "integrityPassed": true,
+        "integrityFailures": [],
+        "complete": true,
+        "windowStartSeconds": 1791404071
+      }
+    },
+    {
+      "wallet": "0x2f1df1dcd215daf14101df01debd8eae203cd849",
+      "username": "tu.buffalo.kid",
+      "complete": false,
+      "qualification": {
+        "qualified": false,
+        "reason": "audit_error"
+      },
+      "auditStage": "position_snapshots",
+      "error": "Pagination page limit reached; history is incomplete"
+    },
+    {
+      "wallet": "0xbfb186d4bd1980da3d4058d5ede03a22e60642b9",
+      "username": "PackersPete",
+      "complete": true,
+      "qualification": {
+        "qualified": false,
+        "reason": "win_rate_below_threshold"
+      },
+      "summary": {
+        "wins": 0,
+        "losses": 14,
+        "resolvedMarkets": 14,
+        "winRate": 0,
+        "earlyExitsCounted": 0,
+        "exclusions": {
+          "early_exit_before_resolution": 25
+        },
+        "integrityPassed": true,
+        "integrityFailures": [],
+        "complete": true,
+        "windowStartSeconds": 1791404071
+      }
+    },
+    {
+      "wallet": "0xbe6fb6d561d163d8c46a6e107b1e21a830f1b760",
+      "username": "StefanYoptO",
+      "complete": true,
+      "qualification": {
+        "qualified": false,
+        "reason": "win_rate_below_threshold"
+      },
+      "summary": {
+        "wins": 5,
+        "losses": 8,
+        "resolvedMarkets": 13,
+        "winRate": 0.38461538461538464,
+        "earlyExitsCounted": 0,
+        "exclusions": {
+          "early_exit_before_resolution": 8,
+          "same_second_as_resolution_ambiguous": 9,
+          "missing_resolution_timestamp": 1
+        },
+        "integrityPassed": true,
+        "integrityFailures": [
+          "missing_resolution_timestamp"
+        ],
+        "complete": true,
+        "windowStartSeconds": 1791404071
+      }
+    },
+    {
+      "wallet": "0xcfb8b7e312686df0b566bfe86a0f4836573ab04c",
+      "username": "Tongling",
+      "complete": true,
+      "qualification": {
+        "qualified": false,
+        "reason": "insufficient_resolved_markets"
+      },
+      "summary": {
+        "wins": 0,
+        "losses": 0,
+        "resolvedMarkets": 0,
+        "winRate": null,
+        "earlyExitsCounted": 0,
+        "exclusions": {
+          "early_exit_before_resolution": 1,
+          "missing_resolution_timestamp": 29
+        },
+        "integrityPassed": true,
+        "integrityFailures": [
+          "missing_resolution_timestamp"
+        ],
+        "complete": true,
+        "windowStartSeconds": 1791404071
+      }
+    },
+    {
+      "wallet": "0x91784d82fbe4543459ee85fc9809be185d70a2b2",
+      "username": "0x91784d82fbe4543459ee85fc9809be185d70a2b",
+      "complete": true,
+      "qualification": {
+        "qualified": false,
+        "reason": "insufficient_resolved_markets"
+      },
+      "summary": {
+        "wins": 0,
+        "losses": 1,
+        "resolvedMarkets": 1,
+        "winRate": 0,
+        "earlyExitsCounted": 0,
+        "exclusions": {
+          "missing_resolution_timestamp": 150,
+          "early_exit_before_resolution": 1
+        },
+        "integrityPassed": true,
+        "integrityFailures": [
+          "missing_resolution_timestamp"
+        ],
+        "complete": true,
+        "windowStartSeconds": 1791404071
+      }
+    },
+    {
+      "wallet": "0x3613cfe3da4735c6ac88427011de3349f68b59c6",
+      "username": "Grinder777",
+      "complete": true,
+      "qualification": {
+        "qualified": false,
+        "reason": "win_rate_below_threshold"
+      },
+      "summary": {
+        "wins": 1,
+        "losses": 22,
+        "resolvedMarkets": 23,
+        "winRate": 0.043478260869565216,
+        "earlyExitsCounted": 0,
+        "exclusions": {
+          "missing_resolution_timestamp": 273,
+          "early_exit_before_resolution": 17,
+          "same_second_as_resolution_ambiguous": 3,
+          "redeemable_status_payout_mismatch": 16
+        },
+        "integrityPassed": true,
+        "integrityFailures": [
+          "missing_resolution_timestamp",
+          "redeemable_status_payout_mismatch"
+        ],
+        "complete": true,
+        "windowStartSeconds": 1791404071
+      }
+    },
+    {
+      "wallet": "0x1abc2b469b5ded495d6c8b21fc79dcb8d8f345e7",
+      "username": "0x1aBc2b469b5dED495d6C8B21Fc79dcb8d8f345E7-1778811281023",
+      "complete": false,
+      "qualification": {
+        "qualified": false,
+        "reason": "audit_error"
+      },
+      "auditStage": "position_snapshots",
+      "error": "Pagination page limit reached; history is incomplete"
+    },
+    {
+      "wallet": "0xaa3706d174cb88605e1a07eaf09f3030fd4dcf30",
+      "username": "1pis",
+      "complete": true,
+      "qualification": {
+        "qualified": false,
+        "reason": "insufficient_resolved_markets"
+      },
+      "summary": {
+        "wins": 0,
+        "losses": 0,
+        "resolvedMarkets": 0,
+        "winRate": null,
+        "earlyExitsCounted": 0,
+        "exclusions": {
+          "missing_resolution_timestamp": 11,
+          "multiple_outcomes_held_in_same_market": 1
+        },
+        "integrityPassed": true,
+        "integrityFailures": [
+          "missing_resolution_timestamp"
+        ],
+        "complete": true,
+        "windowStartSeconds": 1791404071
+      }
+    },
+    {
+      "wallet": "0x79e7eb9d379b06939bc6f308472dea6d27b8a190",
+      "username": "Porsche718",
+      "complete": true,
+      "qualification": {
+        "qualified": false,
+        "reason": "insufficient_resolved_markets"
+      },
+      "summary": {
+        "wins": 1,
+        "losses": 0,
+        "resolvedMarkets": 1,
+        "winRate": 1,
+        "earlyExitsCounted": 0,
+        "exclusions": {
+          "missing_resolution_timestamp": 17
+        },
+        "integrityPassed": true,
+        "integrityFailures": [
+          "missing_resolution_timestamp"
+        ],
+        "complete": true,
+        "windowStartSeconds": 1791404071
+      }
+    },
+    {
+      "wallet": "0x042fc006c34d473aa0329445fb8b544fb2c9dab2",
+      "username": "GustavoCH",
+      "complete": true,
+      "qualification": {
+        "qualified": false,
+        "reason": "insufficient_resolved_markets"
+      },
+      "summary": {
+        "wins": 0,
+        "losses": 0,
+        "resolvedMarkets": 0,
+        "winRate": null,
+        "earlyExitsCounted": 0,
+        "exclusions": {
+          "early_exit_before_resolution": 43,
+          "redeemable_status_payout_mismatch": 8
+        },
+        "integrityPassed": true,
+        "integrityFailures": [
+          "redeemable_status_payout_mismatch"
+        ],
+        "complete": true,
+        "windowStartSeconds": 1791404071
+      }
+    },
+    {
+      "wallet": "0x851946b13d7da4c1ddcaefd6bef605fd642f37c7",
+      "username": "suko-tikovka",
+      "complete": true,
+      "qualification": {
+        "qualified": false,
+        "reason": "insufficient_resolved_markets"
+      },
+      "summary": {
+        "wins": 0,
+        "losses": 0,
+        "resolvedMarkets": 0,
+        "winRate": null,
+        "earlyExitsCounted": 0,
+        "exclusions": {
+          "missing_resolution_timestamp": 1
+        },
+        "integrityPassed": true,
+        "integrityFailures": [
+          "missing_resolution_timestamp"
+        ],
+        "complete": true,
+        "windowStartSeconds": 1791404071
+      }
+    },
+    {
+      "wallet": "0x1ab674bbf3d8299b22527606ec46c817a3d9078e",
+      "username": "Karetha",
+      "complete": true,
+      "qualification": {
+        "qualified": false,
+        "reason": "insufficient_resolved_markets"
+      },
+      "summary": {
+        "wins": 0,
+        "losses": 0,
+        "resolvedMarkets": 0,
+        "winRate": null,
+        "earlyExitsCounted": 0,
+        "exclusions": {
+          "early_exit_before_resolution": 82,
+          "redeemable_status_payout_mismatch": 82,
+          "missing_resolution_timestamp": 1196
+        },
+        "integrityPassed": true,
+        "integrityFailures": [
+          "redeemable_status_payout_mismatch",
+          "missing_resolution_timestamp"
+        ],
+        "complete": true,
+        "windowStartSeconds": 1791404071
+      }
+    },
+    {
+      "wallet": "0xe5582e3076b506e1996d3bb999c39dac2f9f8de9",
+      "username": "yogetmefam",
+      "complete": true,
+      "qualification": {
+        "qualified": false,
+        "reason": "insufficient_resolved_markets"
+      },
+      "summary": {
+        "wins": 0,
+        "losses": 0,
+        "resolvedMarkets": 0,
+        "winRate": null,
+        "earlyExitsCounted": 0,
+        "exclusions": {
+          "prefilter_insufficient_possible_markets": 1
+        },
+        "integrityPassed": true,
+        "integrityFailures": [],
+        "complete": true,
+        "windowStartSeconds": 1791404071
+      }
+    },
+    {
+      "wallet": "0xd7259441f5893d259a0f4593afd3a886aaa3227a",
+      "username": "bouncyoctopus",
+      "complete": true,
+      "qualification": {
+        "qualified": false,
+        "reason": "win_rate_below_threshold"
+      },
+      "summary": {
+        "wins": 23,
+        "losses": 32,
+        "resolvedMarkets": 55,
+        "winRate": 0.41818181818181815,
+        "earlyExitsCounted": 0,
+        "exclusions": {
+          "early_exit_before_resolution": 76,
+          "multiple_outcomes_held_in_same_market": 2
+        },
+        "integrityPassed": true,
+        "integrityFailures": [],
+        "complete": true,
+        "windowStartSeconds": 1791404071
+      }
+    },
+    {
+      "wallet": "0x39a6e7fa1e61931dd60179b52ca61482d8f3f382",
+      "username": "Nargar",
+      "complete": true,
+      "qualification": {
+        "qualified": false,
+        "reason": "insufficient_resolved_markets"
+      },
+      "summary": {
+        "wins": 0,
+        "losses": 0,
+        "resolvedMarkets": 0,
+        "winRate": null,
+        "earlyExitsCounted": 0,
+        "exclusions": {
+          "prefilter_insufficient_possible_markets": 1
+        },
+        "integrityPassed": true,
+        "integrityFailures": [],
+        "complete": true,
+        "windowStartSeconds": 1791404071
+      }
+    },
+    {
+      "wallet": "0x93f8e122b8ea9539e49ee68125c6f7f4e22f7dc0",
+      "username": "Soulful-Crystallography",
+      "complete": true,
+      "qualification": {
+        "qualified": false,
+        "reason": "insufficient_resolved_markets"
+      },
+      "summary": {
+        "wins": 0,
+        "losses": 0,
+        "resolvedMarkets": 0,
+        "winRate": null,
+        "earlyExitsCounted": 0,
+        "exclusions": {
+          "prefilter_insufficient_possible_markets": 1
+        },
+        "integrityPassed": true,
+        "integrityFailures": [],
+        "complete": true,
+        "windowStartSeconds": 1791404071
+      }
+    },
+    {
+      "wallet": "0x81c935efa4b16376d93c9d0a7970644643de94cd",
+      "username": "oreitre",
+      "complete": false,
+      "qualification": {
+        "qualified": false,
+        "reason": "audit_error"
+      },
+      "auditStage": "position_snapshots",
+      "error": "Pagination page limit reached; history is incomplete"
+    },
+    {
+      "wallet": "0x3360fd1bcb811d83e8fafd0fe4008851b439955b",
+      "username": "theoghodler",
+      "complete": true,
+      "qualification": {
+        "qualified": false,
+        "reason": "insufficient_resolved_markets"
+      },
+      "summary": {
+        "wins": 1,
+        "losses": 0,
+        "resolvedMarkets": 1,
+        "winRate": 1,
+        "earlyExitsCounted": 0,
+        "exclusions": {
+          "missing_resolution_timestamp": 1405
+        },
+        "integrityPassed": true,
+        "integrityFailures": [
+          "missing_resolution_timestamp"
+        ],
+        "complete": true,
+        "windowStartSeconds": 1791404071
+      }
+    },
+    {
+      "wallet": "0x1156491e8f97d7dc0e22db232cbf625d02cc5eb4",
+      "username": "0x1156491e8F97D7Dc0e22db232cBF625d02CC5eB4-1757019546750",
+      "complete": true,
+      "qualification": {
+        "qualified": false,
+        "reason": "insufficient_resolved_markets"
+      },
+      "summary": {
+        "wins": 0,
+        "losses": 0,
+        "resolvedMarkets": 0,
+        "winRate": null,
+        "earlyExitsCounted": 0,
+        "exclusions": {
+          "missing_resolution_timestamp": 4
+        },
+        "integrityPassed": true,
+        "integrityFailures": [
+          "missing_resolution_timestamp"
+        ],
+        "complete": true,
+        "windowStartSeconds": 1791404071
+      }
+    },
+    {
+      "wallet": "0x42750318632bb15bdbc2c58ec6be0919a43b655b",
+      "username": "wrqlj",
+      "complete": true,
+      "qualification": {
+        "qualified": false,
+        "reason": "insufficient_resolved_markets"
+      },
+      "summary": {
+        "wins": 0,
+        "losses": 0,
+        "resolvedMarkets": 0,
+        "winRate": null,
+        "earlyExitsCounted": 0,
+        "exclusions": {
+          "prefilter_insufficient_possible_markets": 1
+        },
+        "integrityPassed": true,
+        "integrityFailures": [],
+        "complete": true,
+        "windowStartSeconds": 1791404071
+      }
+    },
+    {
+      "wallet": "0x807c89e9ad523e4612415ce931697639fc170563",
+      "username": "mrfijce",
+      "complete": true,
+      "qualification": {
+        "qualified": false,
+        "reason": "insufficient_resolved_markets"
+      },
+      "summary": {
+        "wins": 0,
+        "losses": 0,
+        "resolvedMarkets": 0,
+        "winRate": null,
+        "earlyExitsCounted": 0,
+        "exclusions": {
+          "early_exit_before_resolution": 2085,
+          "same_second_as_resolution_ambiguous": 81,
+          "missing_first_entry_timestamp": 615,
+          "redeemable_status_payout_mismatch": 274,
+          "multiple_outcomes_held_in_same_market": 72
+        },
+        "integrityPassed": true,
+        "integrityFailures": [
+          "missing_first_entry_timestamp",
+          "redeemable_status_payout_mismatch"
+        ],
+        "complete": true,
+        "windowStartSeconds": 1791404071
+      }
+    },
+    {
+      "wallet": "0x5dbea3ea1caed68d36703077c76bdd23d0fb41e9",
+      "username": "goneee",
+      "complete": true,
+      "qualification": {
+        "qualified": false,
+        "reason": "insufficient_resolved_markets"
+      },
+      "summary": {
+        "wins": 0,
+        "losses": 0,
+        "resolvedMarkets": 0,
+        "winRate": null,
+        "earlyExitsCounted": 0,
+        "exclusions": {
+          "missing_resolution_timestamp": 8
+        },
+        "integrityPassed": true,
+        "integrityFailures": [
+          "missing_resolution_timestamp"
+        ],
+        "complete": true,
+        "windowStartSeconds": 1791404071
+      }
+    },
+    {
+      "wallet": "0x01c276c578a865738cf9c2d0a2cbe28e1d721ebe",
+      "username": "0x01C276C578A865738CF9C2D0a2Cbe28E1D721Ebe-1768628857883",
+      "complete": true,
+      "qualification": {
+        "qualified": false,
+        "reason": "insufficient_resolved_markets"
+      },
+      "summary": {
+        "wins": 0,
+        "losses": 0,
+        "resolvedMarkets": 0,
+        "winRate": null,
+        "earlyExitsCounted": 0,
+        "exclusions": {
+          "prefilter_insufficient_possible_markets": 1
+        },
+        "integrityPassed": true,
+        "integrityFailures": [],
+        "complete": true,
+        "windowStartSeconds": 1791404071
+      }
+    },
+    {
+      "wallet": "0x33c3295c30c42d9902afbf92b55038457d232c31",
+      "username": "stillthunder73",
+      "complete": true,
+      "qualification": {
+        "qualified": false,
+        "reason": "insufficient_resolved_markets"
+      },
+      "summary": {
+        "wins": 3,
+        "losses": 0,
+        "resolvedMarkets": 3,
+        "winRate": 1,
+        "earlyExitsCounted": 0,
+        "exclusions": {
+          "early_exit_before_resolution": 70,
+          "same_second_as_resolution_ambiguous": 1,
+          "redeemable_status_payout_mismatch": 56,
+          "multiple_outcomes_held_in_same_market": 1
+        },
+        "integrityPassed": true,
+        "integrityFailures": [
+          "redeemable_status_payout_mismatch"
+        ],
+        "complete": true,
+        "windowStartSeconds": 1791404071
+      }
+    },
+    {
+      "wallet": "0x1e5bdea42542a03dca0fff3f43a38a619f21d4ec",
+      "username": "xtrqs",
+      "complete": true,
+      "qualification": {
+        "qualified": false,
+        "reason": "insufficient_resolved_markets"
+      },
+      "summary": {
+        "wins": 0,
+        "losses": 0,
+        "resolvedMarkets": 0,
+        "winRate": null,
+        "earlyExitsCounted": 0,
+        "exclusions": {
+          "missing_resolution_timestamp": 26
+        },
+        "integrityPassed": true,
+        "integrityFailures": [
+          "missing_resolution_timestamp"
+        ],
+        "complete": true,
+        "windowStartSeconds": 1791404071
+      }
+    },
+    {
+      "wallet": "0xbae1ac0bdccf963c37bc0dacbd84159a424089bd",
+      "username": "takeabreath",
+      "complete": true,
+      "qualification": {
+        "qualified": false,
+        "reason": "insufficient_resolved_markets"
+      },
+      "summary": {
+        "wins": 0,
+        "losses": 0,
+        "resolvedMarkets": 0,
+        "winRate": null,
+        "earlyExitsCounted": 0,
+        "exclusions": {
+          "missing_resolution_timestamp": 43,
+          "redeemable_status_payout_mismatch": 2
+        },
+        "integrityPassed": true,
+        "integrityFailures": [
+          "missing_resolution_timestamp",
+          "redeemable_status_payout_mismatch"
+        ],
+        "complete": true,
+        "windowStartSeconds": 1791404071
+      }
+    },
+    {
+      "wallet": "0x02b5676b469b6d50f7ce42d184293d12f0092ff8",
+      "username": "sweetpanta",
+      "complete": true,
+      "qualification": {
+        "qualified": true,
+        "reason": "all_thresholds_met"
+      },
+      "summary": {
+        "wins": 7,
+        "losses": 0,
+        "resolvedMarkets": 7,
+        "winRate": 1,
+        "earlyExitsCounted": 0,
+        "exclusions": {
+          "early_exit_before_resolution": 135,
+          "missing_resolution_timestamp": 55,
+          "same_second_as_resolution_ambiguous": 1,
+          "redeemable_status_payout_mismatch": 100
+        },
+        "integrityPassed": true,
+        "integrityFailures": [
+          "missing_resolution_timestamp",
+          "redeemable_status_payout_mismatch"
+        ],
+        "complete": true,
+        "windowStartSeconds": 1791404071
+      }
+    },
+    {
+      "wallet": "0x18d491b2498ce8a8ee51162c5c6a0d7c56de69a9",
+      "username": "0x40fF11feAf68885ad735C4f4ae3d4750711831cD-1767649507049",
+      "complete": true,
+      "qualification": {
+        "qualified": false,
+        "reason": "insufficient_resolved_markets"
+      },
+      "summary": {
+        "wins": 2,
+        "losses": 1,
+        "resolvedMarkets": 3,
+        "winRate": 0.6666666666666666,
+        "earlyExitsCounted": 0,
+        "exclusions": {
+          "early_exit_before_resolution": 33,
+          "redeemable_status_payout_mismatch": 182,
+          "missing_resolution_timestamp": 2
+        },
+        "integrityPassed": true,
+        "integrityFailures": [
+          "redeemable_status_payout_mismatch",
+          "missing_resolution_timestamp"
+        ],
+        "complete": true,
+        "windowStartSeconds": 1791404071
+      }
+    },
+    {
+      "wallet": "0x997d116630ec7575f81798bf6267096801de5d15",
+      "username": "strider-",
+      "complete": true,
+      "qualification": {
+        "qualified": false,
+        "reason": "insufficient_resolved_markets"
+      },
+      "summary": {
+        "wins": 0,
+        "losses": 0,
+        "resolvedMarkets": 0,
+        "winRate": null,
+        "earlyExitsCounted": 0,
+        "exclusions": {
+          "missing_resolution_timestamp": 59,
+          "early_exit_before_resolution": 1
+        },
+        "integrityPassed": true,
+        "integrityFailures": [
+          "missing_resolution_timestamp"
+        ],
+        "complete": true,
+        "windowStartSeconds": 1791404071
+      }
+    },
+    {
+      "wallet": "0xfff33b1a9e2fabd10a7f8dfa5bdb1dfead5de2c5",
+      "username": "malavika9933",
+      "complete": true,
+      "qualification": {
+        "qualified": false,
+        "reason": "insufficient_resolved_markets"
+      },
+      "summary": {
+        "wins": 2,
+        "losses": 0,
+        "resolvedMarkets": 2,
+        "winRate": 1,
+        "earlyExitsCounted": 0,
+        "exclusions": {
+          "early_exit_before_resolution": 53,
+          "same_second_as_resolution_ambiguous": 2,
+          "redeemable_status_payout_mismatch": 32,
+          "missing_resolution_timestamp": 202
+        },
+        "integrityPassed": true,
+        "integrityFailures": [
+          "redeemable_status_payout_mismatch",
+          "missing_resolution_timestamp"
+        ],
+        "complete": true,
+        "windowStartSeconds": 1791404071
+      }
+    },
+    {
+      "wallet": "0x581dbb72e16a20eaa47422cfaffbde8494da3458",
+      "username": "pisynchik1",
+      "complete": true,
+      "qualification": {
+        "qualified": false,
+        "reason": "win_rate_below_threshold"
+      },
+      "summary": {
+        "wins": 3,
+        "losses": 9,
+        "resolvedMarkets": 12,
+        "winRate": 0.25,
+        "earlyExitsCounted": 0,
+        "exclusions": {
+          "early_exit_before_resolution": 16,
+          "redeemable_status_payout_mismatch": 7
+        },
+        "integrityPassed": true,
+        "integrityFailures": [
+          "redeemable_status_payout_mismatch"
+        ],
+        "complete": true,
+        "windowStartSeconds": 1791404071
+      }
+    },
+    {
+      "wallet": "0x99558e8d51b707069ddd64e8583c699bda94e3e6",
+      "username": "Desaru",
+      "complete": true,
+      "qualification": {
+        "qualified": false,
+        "reason": "insufficient_resolved_markets"
+      },
+      "summary": {
+        "wins": 0,
+        "losses": 0,
+        "resolvedMarkets": 0,
+        "winRate": null,
+        "earlyExitsCounted": 0,
+        "exclusions": {
+          "missing_resolution_timestamp": 7
+        },
+        "integrityPassed": true,
+        "integrityFailures": [
+          "missing_resolution_timestamp"
+        ],
+        "complete": true,
+        "windowStartSeconds": 1791404071
+      }
+    },
+    {
+      "wallet": "0xd32e92fdcaf41c886400bdc747525ca22f03b577",
+      "username": "hellonewday",
+      "complete": true,
+      "qualification": {
+        "qualified": false,
+        "reason": "insufficient_resolved_markets"
+      },
+      "summary": {
+        "wins": 0,
+        "losses": 0,
+        "resolvedMarkets": 0,
+        "winRate": null,
+        "earlyExitsCounted": 0,
+        "exclusions": {
+          "early_exit_before_resolution": 56,
+          "missing_resolution_timestamp": 15,
+          "redeemable_status_payout_mismatch": 21
+        },
+        "integrityPassed": true,
+        "integrityFailures": [
+          "missing_resolution_timestamp",
+          "redeemable_status_payout_mismatch"
+        ],
+        "complete": true,
+        "windowStartSeconds": 1791404071
+      }
+    },
+    {
+      "wallet": "0x844ef6cdd0a4d691b7a81429ee550f025aa64f41",
+      "username": "flyfat88",
+      "complete": true,
+      "qualification": {
+        "qualified": false,
+        "reason": "insufficient_resolved_markets"
+      },
+      "summary": {
+        "wins": 0,
+        "losses": 0,
+        "resolvedMarkets": 0,
+        "winRate": null,
+        "earlyExitsCounted": 0,
+        "exclusions": {
+          "missing_resolution_timestamp": 11
+        },
+        "integrityPassed": true,
+        "integrityFailures": [
+          "missing_resolution_timestamp"
+        ],
+        "complete": true,
+        "windowStartSeconds": 1791404071
+      }
+    },
+    {
+      "wallet": "0xf742ed4afed7d55144c907152abbcd8da36d400e",
+      "username": "987654321poiuytrewqq",
+      "complete": true,
+      "qualification": {
+        "qualified": false,
+        "reason": "insufficient_resolved_markets"
+      },
+      "summary": {
+        "wins": 0,
+        "losses": 0,
+        "resolvedMarkets": 0,
+        "winRate": null,
+        "earlyExitsCounted": 0,
+        "exclusions": {
+          "missing_resolution_timestamp": 378
+        },
+        "integrityPassed": true,
+        "integrityFailures": [
+          "missing_resolution_timestamp"
+        ],
+        "complete": true,
+        "windowStartSeconds": 1791404071
+      }
+    },
+    {
+      "wallet": "0x0c5ab8fcae7b1c64060f8f908d53ac7bd96dd925",
+      "username": "SportsOnly8",
+      "complete": true,
+      "qualification": {
+        "qualified": false,
+        "reason": "win_rate_below_threshold"
+      },
+      "summary": {
+        "wins": 4,
+        "losses": 3,
+        "resolvedMarkets": 7,
+        "winRate": 0.5714285714285714,
+        "earlyExitsCounted": 0,
+        "exclusions": {
+          "early_exit_before_resolution": 35,
+          "missing_resolution_timestamp": 9,
+          "redeemable_status_payout_mismatch": 15
+        },
+        "integrityPassed": true,
+        "integrityFailures": [
+          "missing_resolution_timestamp",
+          "redeemable_status_payout_mismatch"
+        ],
+        "complete": true,
+        "windowStartSeconds": 1791404071
+      }
+    },
+    {
+      "wallet": "0x75fbe1af07e638dfdea762c64ef086f3c1fad54e",
+      "username": "JJplayer",
+      "complete": true,
+      "qualification": {
+        "qualified": true,
+        "reason": "all_thresholds_met"
+      },
+      "summary": {
+        "wins": 221,
+        "losses": 1,
+        "resolvedMarkets": 222,
+        "winRate": 0.9954954954954955,
+        "earlyExitsCounted": 0,
+        "exclusions": {
+          "early_exit_before_resolution": 68,
+          "same_second_as_resolution_ambiguous": 208,
+          "missing_resolution_timestamp": 214,
+          "redeemable_status_payout_mismatch": 402,
+          "multiple_outcomes_held_in_same_market": 2
+        },
+        "integrityPassed": true,
+        "integrityFailures": [
+          "missing_resolution_timestamp",
+          "redeemable_status_payout_mismatch"
+        ],
+        "complete": true,
+        "windowStartSeconds": 1791404071
+      }
+    },
+    {
+      "wallet": "0xba7586133ec7d540651f46d9d873abd7022c5eed",
+      "username": "Xalveth",
+      "complete": true,
+      "qualification": {
+        "qualified": false,
+        "reason": "insufficient_resolved_markets"
+      },
+      "summary": {
+        "wins": 0,
+        "losses": 0,
+        "resolvedMarkets": 0,
+        "winRate": null,
+        "earlyExitsCounted": 0,
+        "exclusions": {
+          "prefilter_insufficient_possible_markets": 1
+        },
+        "integrityPassed": true,
+        "integrityFailures": [],
+        "complete": true,
+        "windowStartSeconds": 1791404071
+      }
+    },
+    {
+      "wallet": "0x214bd3d5f423bc8d60cf4cf76e323e199367cd8b",
+      "username": "0x214Bd3D5F423bc8D60cf4Cf76e323e199367cd8b-1762690204442",
+      "complete": true,
+      "qualification": {
+        "qualified": false,
+        "reason": "insufficient_resolved_markets"
+      },
+      "summary": {
+        "wins": 0,
+        "losses": 1,
+        "resolvedMarkets": 1,
+        "winRate": 0,
+        "earlyExitsCounted": 0,
+        "exclusions": {
+          "missing_resolution_timestamp": 18
+        },
+        "integrityPassed": true,
+        "integrityFailures": [
+          "missing_resolution_timestamp"
+        ],
+        "complete": true,
+        "windowStartSeconds": 1791404071
+      }
+    },
+    {
+      "wallet": "0xf596b60b1656ee6277c5e584c7c8203fc01a8c31",
+      "username": "captainrabbit",
+      "complete": true,
+      "qualification": {
+        "qualified": false,
+        "reason": "insufficient_resolved_markets"
+      },
+      "summary": {
+        "wins": 0,
+        "losses": 0,
+        "resolvedMarkets": 0,
+        "winRate": null,
+        "earlyExitsCounted": 0,
+        "exclusions": {
+          "missing_resolution_timestamp": 26
+        },
+        "integrityPassed": true,
+        "integrityFailures": [
+          "missing_resolution_timestamp"
+        ],
+        "complete": true,
+        "windowStartSeconds": 1791404071
+      }
+    },
+    {
+      "wallet": "0xdd300ebd06bbd703d83f508c257fcec855393098",
+      "username": "gsc93",
+      "complete": true,
+      "qualification": {
+        "qualified": true,
+        "reason": "all_thresholds_met"
+      },
+      "summary": {
+        "wins": 851,
+        "losses": 0,
+        "resolvedMarkets": 851,
+        "winRate": 1,
+        "earlyExitsCounted": 0,
+        "exclusions": {
+          "redeemable_status_payout_mismatch": 143,
+          "missing_resolution_timestamp": 2
+        },
+        "integrityPassed": true,
+        "integrityFailures": [
+          "redeemable_status_payout_mismatch",
+          "missing_resolution_timestamp"
+        ],
+        "complete": true,
+        "windowStartSeconds": 1791404071
+      }
+    },
+    {
+      "wallet": "0xc4400b72151291a6d737d5a7485453d63e526149",
+      "username": "Lemonn",
+      "complete": true,
+      "qualification": {
+        "qualified": false,
+        "reason": "insufficient_resolved_markets"
+      },
+      "summary": {
+        "wins": 0,
+        "losses": 0,
+        "resolvedMarkets": 0,
+        "winRate": null,
+        "earlyExitsCounted": 0,
+        "exclusions": {
+          "missing_resolution_timestamp": 39,
+          "same_second_as_resolution_ambiguous": 3,
+          "early_exit_before_resolution": 2,
+          "redeemable_status_payout_mismatch": 5
+        },
+        "integrityPassed": true,
+        "integrityFailures": [
+          "missing_resolution_timestamp",
+          "redeemable_status_payout_mismatch"
+        ],
+        "complete": true,
+        "windowStartSeconds": 1791404071
+      }
     }
   ],
-  "failed": 662,
+  "failed": 666,
   "errorCounts": {
-    "position_snapshots: Pagination page limit reached; history is incomplete": 656,
+    "position_snapshots: Pagination page limit reached; history is incomplete": 660,
     "position_snapshots: Polymarket Data API returned invalid JSON": 6
   },
   "errorSamples": [
