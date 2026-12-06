@@ -37,3 +37,9 @@ The weekly/monthly Top 100 boards are display rankings only. Consensus scanning 
 6. Validate output schemas and publish only after the full candidate set has terminal audit results and all displayed traders pass qualification.
 
 A zero-signal result is valid if no market meets the filters. It must not be replaced with fabricated signals. Consensus counts include **only** traders who independently passed the same 90% / 5 resolved-market settlement qualification. A signal's YES/NO counts represent verified current holdings and recent buys by those qualified traders only. The audit pipeline automatically processes the full discovered candidate pool in resumable batches; 5,000 is the current discovery target, not a permanent ceiling.
+
+## Feature 4: historical probability calibration
+
+Live consensus signals are compared with prior resolved consensus signals in the same category and a nearby entry-price range. The model requires at least 100 matched resolved outcomes and an effective sample size of 50 before reporting a calibrated historical outcome rate and conservative 90% lower bound. This is a conditional research estimate, not a guaranteed fair probability. It never substitutes trader win rates or current market-implied probability for an independent estimate.
+
+Until market-specific fees and complete net execution costs are verified, the dashboard reports gross edge only and keeps the trade gate in research-only status. The initial history file has no resolved signals yet, so the calibration will remain unavailable until the scanner accumulates resolved observations.
