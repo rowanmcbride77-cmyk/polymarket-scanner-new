@@ -179,7 +179,18 @@ export async function runConsensus({ nowSeconds = Math.floor(Date.now() / 1000),
     history: "site/data/consensus-history.json",
   };
   let previousHistory = { schemaVersion: 1, signals: [] };
-  try { previousHistory = JSON.parse(await readFile(resolve(outputPaths.history), "utf8")); } catch (error) { if (error?.code !== "ENOENT") throw error; }
+  try {
+    previousHistory = JSON.parse(await readFile(resolve(outputPaths.history), "utf8"));
+  } catch (error) {
+    if (error?.code !== "ENOENT") throw error;
+    // Seed the isolated provisional archive with the official historical calibration
+    // sample once, preserving all 659 resolved benchmarks while forward execution
+    // snapshots begin collecting only from the first provisional observation.
+    if (provisional) {
+      try { previousHistory = JSON.parse(await readFile(resolve("site/data/consensus-history.json"), "utf8")); }
+      catch (officialError) { if (officialError?.code !== "ENOENT") throw officialError; }
+    }
+  }
   const windowMinutes = 60;
   const startSeconds = nowSeconds - windowMinutes * 60;
   process.stdout.write(`Live copy-signal scan: ${wallets.length} 90%+ qualified traders; checking current holdings and the last ${windowMinutes} minutes of buys and sells.\n`);
