@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { analyzeOrderBook, attachExecutionQuality } from "./execution-quality.js";
+import { analyzeOrderBook, attachExecutionQuality, fetchFeeRateBps } from "./execution-quality.js";
 
 test("passes a tight, deep two-sided order book", () => {
   const result = analyzeOrderBook({
@@ -33,9 +33,21 @@ test("marks missing sides unavailable rather than inventing liquidity", () => {
 test("attaches independent book quality to every signal", async () => {
   const signals = [{tokenId:"a"}, {tokenId:"b"}];
   await attachExecutionQuality(signals, {fetchImpl: async url => ({
-    ok:true, json:async()=>({bids:[{price:"0.495",size:"1000"}],asks:[{price:"0.505",size:"1000"}]})
+    ok:true, json:async()=>url.pathname === "/fee-rate"
+      ? { base_fee: 500 }
+      : {bids:[{price:"0.495",size:"1000"}],asks:[{price:"0.505",size:"1000"}]}
   })});
   assert.equal(signals.length, 2);
   assert.equal(signals[0].executionQuality.status, "pass");
   assert.equal(signals[1].executionQuality.status, "pass");
+  assert.equal(signals[0].feeRateBps, 500);
+});
+
+test("reads token-specific CLOB fee rate in basis points and accepts fee-free markets", async () => {
+  const fee = await fetchFeeRateBps("token", { fetchImpl: async () => ({ ok: true, json: async () => ({ base_fee: 0 }) }) });
+  assert.equal(fee, 0);
+  await assert.rejects(
+    fetchFeeRateBps("token", { fetchImpl: async () => ({ ok: true, json: async () => ({}) }) }),
+    /valid basis-point rate/,
+  );
 });
