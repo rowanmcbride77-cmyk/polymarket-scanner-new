@@ -34,6 +34,12 @@ export async function fetchGammaMarkets(conditionIds, {
       for (const value of batch) url.searchParams.append(parameter, value);
     url.searchParams.set("limit", String(batch.length));
     url.searchParams.set("include_tag", "true");
+    // ID lookups must include inactive and closed markets. Gamma's default
+    // public listing omits resolved rows, which silently breaks history updates.
+    if (parameter === "condition_ids" || parameter === "clob_token_ids") {
+      url.searchParams.set("active", "any");
+      url.searchParams.set("closed", "any");
+    }
     let response;
     for (let attempt = 0; ; attempt += 1) {
       try {
