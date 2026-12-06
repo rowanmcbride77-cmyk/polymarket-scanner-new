@@ -78,6 +78,14 @@ jobs:
           import { readFileSync } from "node:fs";
           const consensus = JSON.parse(readFileSync("site/data/consensus.json", "utf8"));
           const status = JSON.parse(readFileSync("site/data/consensus-status.json", "utf8"));
+          const history = JSON.parse(readFileSync("site/data/consensus-history.json", "utf8"));
+          if (history.schemaVersion !== 1 ||
+              history.generatedAt !== consensus.generatedAt ||
+              !Array.isArray(history.signals) ||
+              history.summary?.totalSignals !== history.signals.length ||
+              !history.backtest || !history.executionBacktest) {
+            throw new Error("Consensus history / forward-test archive failed validation.");
+          }
           if (consensus.schemaVersion !== 1 ||
               consensus.validation?.passed !== true ||
               consensus.validation?.complete !== true ||
@@ -118,15 +126,17 @@ jobs:
           mkdir -p "$snapshot_dir"
           cp site/data/consensus.json "$snapshot_dir/consensus.json"
           cp site/data/consensus-status.json "$snapshot_dir/consensus-status.json"
+          cp site/data/consensus-history.json "$snapshot_dir/consensus-history.json"
 
-          # Rebase-free publish: reset to the newest main, restore the two validated
+          # Rebase-free publish: reset to the newest main, restore all validated
           # outputs, then push. Retry if another workflow updates main concurrently.
           for attempt in 1 2 3; do
             git fetch origin main
             git reset --hard origin/main
             cp "$snapshot_dir/consensus.json" site/data/consensus.json
             cp "$snapshot_dir/consensus-status.json" site/data/consensus-status.json
-            git add site/data/consensus.json site/data/consensus-status.json
+            cp "$snapshot_dir/consensus-history.json" site/data/consensus-history.json
+            git add site/data/consensus.json site/data/consensus-status.json site/data/consensus-history.json
 
             if git diff --cached --quiet; then
               echo "Live signals unchanged; published snapshot already matches main."
