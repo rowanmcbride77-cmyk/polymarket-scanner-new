@@ -40,6 +40,7 @@ export function estimateConsensusCalibration(signal, history, options = {}) {
     return validEvidence &&
       String(row?.category ?? "").toLowerCase() === category &&
       row?.status === "resolved" &&
+      row?.resolutionEvidence?.verified === true &&
       (row?.result === "win" || row?.result === "loss") &&
       validPrice(Number(row?.firstObservedPrice)) &&
       Math.abs(Number(row.firstObservedPrice) - price) <= bandwidth;

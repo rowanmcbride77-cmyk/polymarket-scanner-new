@@ -436,6 +436,7 @@ export async function runConsensus({ nowSeconds = Math.floor(Date.now() / 1000),
     winRate: history.summary.winRate,
     unresolvedMarketsPolled: historyConditionIds(previousHistory).length,
     metadataReturnedForHistory: historyConditionIds(previousHistory).filter(id => marketFacts.has(id)).length,
+    pendingVerification: history.summary.pendingVerification,
   };
   await writeJson(outputPaths.history, history);
   await writeJson(outputPaths.consensus, consensus);
