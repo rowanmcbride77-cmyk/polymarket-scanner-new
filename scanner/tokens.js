@@ -1,6 +1,6 @@
 import { createDataApiClient } from "./data-api.js";
 
-const TOKEN_ID_RE = /^\\d+$/;
+const TOKEN_ID_RE = /^\d+$/;
 
 async function mapLimit(items, concurrency, worker, onProgress) {
   let next = 0;
