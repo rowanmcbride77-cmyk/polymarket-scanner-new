@@ -1,0 +1,36 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { estimateConsensusCalibration } from "./expected-value.js";
+
+const signal = { category: "sports", marketPrice: 0.6, executionQuality: { buy: { vwap: 0.61 } } };
+const rows = (wins, losses, price = 0.6) => [
+  ...Array.from({ length: wins }, (_, i) => ({ category: "sports", status: "resolved", result: "win", firstObservedPrice: price, signalId: "w" + i })),
+  ...Array.from({ length: losses }, (_, i) => ({ category: "sports", status: "resolved", result: "loss", firstObservedPrice: price, signalId: "l" + i })),
+];
+
+test("withholds calibration when historical resolved consensus sample is too small", () => {
+  const result = estimateConsensusCalibration(signal, { signals: rows(40, 40) });
+  assert.equal(result.status, "insufficient_history");
+  assert.equal(result.probability, null);
+});
+
+test("calibrates only from resolved same-category signals and reports conservative gross edge", () => {
+  const history = { signals: [...rows(80, 20), ...rows(100, 0, 0.2), ...rows(100, 0).map(row => ({ ...row, category: "crypto" }))] };
+  const result = estimateConsensusCalibration(signal, history);
+  assert.equal(result.status, "calibrated_gross_only");
+  assert.equal(result.sampleCount, 100);
+  assert.ok(result.probability > 0.7);
+  assert.ok(result.conservativeProbability < result.probability);
+  assert.ok(result.grossEdgePct < 0);
+  assert.equal(result.netExpectedValue, null);
+});
+
+test("does not use unresolved signals or a different category", () => {
+  const history = { signals: [
+    ...rows(80, 20).map(row => ({ ...row, status: "tracking" })),
+    ...rows(100, 0).map(row => ({ ...row, category: "crypto" })),
+  ] };
+  const result = estimateConsensusCalibration(signal, history);
+  assert.equal(result.status, "insufficient_history");
+  assert.equal(result.sampleCount, 0);
+});
