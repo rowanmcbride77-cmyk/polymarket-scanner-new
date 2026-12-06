@@ -86,3 +86,21 @@ test("ID lookups explicitly include inactive and closed markets for outcome reso
   assert.deepEqual(captured, { active: "any", closed: "any", ids: ["0xresolved"] });
   assert.equal(result.get("0xresolved").closed, true);
 });
+
+test("retains official Gamma resolution fields for historical verification", async () => {
+  const result = await fetchGammaMarkets(["0xresolved"], {
+    fetchImpl: async () => new Response(JSON.stringify([{
+      conditionId: "0xresolved", active: false, closed: true,
+      resolutionStatus: "resolved", umaResolutionStatus: "settled",
+      resolutionMechanism: "oracle", resolutionSource: "official-source",
+      resolvedBy: "0xresolver", closedTime: "2026-12-01T00:45:00Z",
+      clobTokenIds: ["yes", "no"], outcomes: ["Yes", "No"], outcomePrices: ["1", "0"],
+    }]), { status: 200 }),
+  });
+  const market = result.get("0xresolved");
+  assert.equal(market.resolutionStatus, "resolved");
+  assert.equal(market.umaResolutionStatus, "settled");
+  assert.equal(market.resolutionMechanism, "oracle");
+  assert.equal(market.resolvedBy, "0xresolver");
+  assert.equal(market.closedTime, "2026-12-01T00:45:00Z");
+});
