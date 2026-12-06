@@ -1,6 +1,10 @@
 name: Continue Settlement Batches
 
 on:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/continue-settlement.yml"
   workflow_run:
     workflows: ["Settlement Qualification"]
     types: [completed]
@@ -18,7 +22,6 @@ concurrency:
 
 jobs:
   continue:
-    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
     runs-on: ubuntu-latest
     steps:
       - name: Check latest committed qualification progress
