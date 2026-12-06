@@ -222,7 +222,13 @@ function renderConsensus(data){
 function renderHistory(d){
  const summary=$("#history-summary"),target=$("#history-records"),method=$("#history-method");
  if(!target)return;
- const x=d?.summary||{},benchmark=d?.backtest||{},execution=d?.executionBacktest||{};
+ const x=d?.summary||{};
+ const rows=Array.isArray(d?.signals)?d.signals:[];
+ const verifiedRows=rows.filter(row=>row.status==="resolved"&&row.resolutionEvidence?.verified===true&&(row.result==="win"||row.result==="loss"));
+ const verifiedWins=verifiedRows.filter(row=>row.result==="win").length;
+ const pendingVerification=rows.filter(row=>row.resolutionEvidence?.verified!==true).length;
+ const benchmark=d?.schemaVersion>=2?(d?.backtest||{}):{};
+ const execution=d?.schemaVersion>=2?(d?.executionBacktest||{}):{};
  if(summary){
   summary.replaceChildren();
   const metrics=[
