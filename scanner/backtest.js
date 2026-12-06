@@ -4,7 +4,8 @@ function validProbability(value) {
 function verifiedResolved(row) {
   return row?.status === "resolved" && row?.resolutionEvidence?.verified === true &&
     (row?.result === "win" || row?.result === "loss") &&
-    validProbability(Number(row?.firstObservedPrice)) &&
+    row?.firstObservedPrice !== null && row?.firstObservedPrice !== undefined &&
+    validProbability(Number(row.firstObservedPrice)) &&
     Number.isFinite(Date.parse(row?.firstSeenAt ?? "")) &&
     Number.isFinite(Date.parse(row?.resolvedAt ?? "")) &&
     Date.parse(row.firstSeenAt) < Date.parse(row.resolvedAt);
@@ -139,7 +140,7 @@ export function summarizeExecutionBacktest(signals, stakeUsd = 100) {
     return ((row.result === "win" ? shares : 0) - stakeUsd) / stakeUsd;
   });
   return {
-    status: "measured", ...overall,
+    status: "measured", eligibleSignals: eligible.length, ...overall,
     compoundedModeledRoi: returns.reduce((capital, roi) => capital * (1 + roi), 1) - 1,
     categoryBreakdown: groupBy(row => String(row.category || "uncategorized").toLowerCase()),
     priceRangeBreakdown: groupBy(row => priceBand(Number(row.firstObservedPrice))),
