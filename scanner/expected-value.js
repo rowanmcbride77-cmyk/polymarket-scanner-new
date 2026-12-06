@@ -79,7 +79,7 @@ export function estimateConsensusCalibration(signal, history, options = {}) {
   const conservativeProbability = wilsonLowerBound(probability, effectiveSampleCount, wilsonZ);
   const buyVwap = Number(signal?.executionQuality?.buy?.vwap);
   const feeRateBps = signal?.feeRateBps;
-  const hasExecutionPrice = validPrice(buyVwap);
+  const hasExecutionPrice = Number.isFinite(buyVwap) && buyVwap > 0 && buyVwap <= 1;
   const hasFeeRate = Number.isInteger(feeRateBps) && feeRateBps >= 0 && feeRateBps <= 10000;
   const feePerShare = hasExecutionPrice && hasFeeRate
     ? (feeRateBps / 10000) * buyVwap * (1 - buyVwap)
