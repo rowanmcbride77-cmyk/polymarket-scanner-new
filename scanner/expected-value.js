@@ -29,13 +29,21 @@ export function estimateConsensusCalibration(signal, history, options = {}) {
     return { status: "unavailable", reason: "A valid signal price and category are required.", sampleCount: 0 };
   }
   const rows = Array.isArray(history?.signals) ? history.signals : [];
-  const samples = rows.filter(row =>
-    String(row?.category ?? "").toLowerCase() === category &&
-    (row?.status === "resolved") &&
-    (row?.result === "win" || row?.result === "loss") &&
-    validPrice(Number(row?.firstObservedPrice)) &&
-    Math.abs(Number(row.firstObservedPrice) - price) <= bandwidth
-  );
+  const seenIds = new Set();
+  const samples = rows.filter(row => {
+    const signalId = String(row?.signalId ?? "");
+    const firstSeen = Date.parse(row?.firstSeenAt ?? "");
+    const resolvedAt = Date.parse(row?.resolvedAt ?? "");
+    const validEvidence = signalId.length > 0 && !seenIds.has(signalId) &&
+      Number.isFinite(firstSeen) && Number.isFinite(resolvedAt) && firstSeen < resolvedAt;
+    if (validEvidence) seenIds.add(signalId);
+    return validEvidence &&
+      String(row?.category ?? "").toLowerCase() === category &&
+      row?.status === "resolved" &&
+      (row?.result === "win" || row?.result === "loss") &&
+      validPrice(Number(row?.firstObservedPrice)) &&
+      Math.abs(Number(row.firstObservedPrice) - price) <= bandwidth;
+  });
   if (samples.length < minimumSamples) {
     return {
       status: "insufficient_history",
