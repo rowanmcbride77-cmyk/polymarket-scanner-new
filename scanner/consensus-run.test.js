@@ -91,7 +91,7 @@ test("accepts the full 20K audit universe while excluding incomplete wallet rows
       summary: { wins: 19, losses: 1, resolvedMarkets: 20, winRate: 0.95 },
     }],
   };
-  assert.throws(
+  assert.deepEqual(
     qualifiedWalletsFromQualification(qualification, generatedAt, 1, generatedAt),
     [{ wallet, username: "Trader", summary: { wins: 19, losses: 1, resolvedMarkets: 20, winRate: 0.95 } }],
   );
