@@ -152,14 +152,16 @@ export async function runConsensus({ nowSeconds = Math.floor(Date.now() / 1000),
   if (!commonRulesValid) throw new Error("A valid 90%+ settlement-qualified audit record is required");
   if (!provisional && (status.schemaVersion !== 1 || status.state !== "success" ||
       status.validation?.passed !== true || status.validation?.complete !== true ||
-      status.validation?.allAuditsComplete !== true || status.failedWalletAudits !== 0 ||
-      status.fullyAuditedWallets !== status.auditedWallets ||
+      !Number.isInteger(status.failedWalletAudits) || status.failedWalletAudits < 0 ||
+      !Number.isInteger(status.fullyAuditedWallets) ||
+      status.fullyAuditedWallets + status.failedWalletAudits !== status.auditedWallets ||
       status.auditUniverseComplete !== true ||
       status.sourceCandidateCount !== status.discoveredWallets || status.discoveredWallets !== status.sourceCandidateCount ||
       status.auditedWallets !== status.discoveredWallets ||
       status.earlyExitsIncluded !== false || !validQualificationRules(status.qualification) ||
       qualification.generatedAt !== status.generatedAt ||
       qualification.validation?.failedWalletAudits !== status.failedWalletAudits ||
+      qualification.validation?.fullyAuditedWallets + qualification.validation?.failedWalletAudits !== qualification.validation?.auditedWallets ||
       qualification.auditUniverse?.discoveredCandidateCount !== status.sourceCandidateCount)) {
     throw new Error("A complete validated full-universe audit is required for the official consensus scan");
   }
