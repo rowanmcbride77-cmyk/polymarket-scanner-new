@@ -1,4 +1,4 @@
-const DEFAULTS = { bandwidth: 0.15, minimumSamples: 100, minimumEffectiveSamples: 50, wilsonZ: 1.645 };
+const DEFAULTS = { bandwidth: 0.15, minimumSamples: 100, minimumEffectiveSamples: 50, wilsonZ: 1.2815515655446004 };
 
 function validPrice(value) {
   return Number.isFinite(value) && value > 0 && value < 1;
