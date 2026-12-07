@@ -156,7 +156,8 @@ function renderConsensus(data){
    executionPanel.append(node("span", "Best bid " + percent(execution.bestBid) + " · best ask " + percent(execution.bestAsk) + " · spread " + spread));
    const bidDepth = money(execution.bidDepthUsd);
    const sellSlip = Number.isFinite(execution.sell?.slippagePct) ? execution.sell.slippagePct.toFixed(2) + "%" : "not fillable";
-   executionPanel.append(node("span", "$" + Number(execution.targetUsd || 100).toFixed(0) + " entry · buy VWAP " + percent(execution.buy?.vwap) + " · buy slippage " + slip + " · ask depth " + askDepth));
+   executionPanel.append(node("span", "$" + Number(execution.targetUsd || 100).toFixed(0) + " entry · buy VWAP " + percent(execution.buy?.vwap) + " · gross slippage " + (Number.isFinite(execution.buy?.grossSlippagePct)?execution.buy.grossSlippagePct.toFixed(2)+"%":"—") + " · fee-adjusted slippage " + slip + " · ask depth " + askDepth));
+   executionPanel.append(node("span", execution.feeRateBps==null ? "Token fee unavailable; execution status cannot be PASS." : "Token fee " + execution.feeRateBps + " bps · estimated entry fee $" + Number(execution.buy?.feeUsd||0).toFixed(2) + " · modeled entry cost $" + Number(execution.buy?.totalCostUsd||execution.targetUsd||100).toFixed(2)));
    executionPanel.append(node("span", "Exit same modeled shares · sell VWAP " + percent(execution.sell?.vwap) + " · sell slippage " + sellSlip + " · bid depth " + bidDepth));
   }
   executionPanel.append(node("small", execution.reason || "Live order-book snapshot; estimates are indicative and can change before execution."));
@@ -210,7 +211,7 @@ function renderConsensus(data){
    traders.append(node("span",name+" · "+history+" · "+money(trader.currentValueUsd??trader.usdSize)+" current value"));
   });
   addReportSection("Trader-by-trader evidence",traders);
-  const evidenceNote=node("small","Research signal only · strength is a comparative 0–100 heuristic (50% reliability, 20% trader count, 15% position distribution, 15% entry freshness), not a win probability. Position sizes are sqrt-weighted to limit whale dominance. The price panel uses a Gamma outcome-price snapshot (indicative, not executable); independent fair probability and realized ROI are not verified. Order-book spread, depth, and estimated slippage are shown separately; fees are not included in the execution estimate.");
+  const evidenceNote=node("small","Research signal only · strength is a comparative 0–100 heuristic (50% reliability, 20% trader count, 15% position distribution, 15% entry freshness), not a win probability. Position sizes are sqrt-weighted to limit whale dominance. The price panel uses a Gamma outcome-price snapshot (indicative, not executable); independent fair probability and realized ROI are not verified. Order-book spread, depth, and estimated slippage are shown separately; estimated entry fees are included; exit fees and external costs are not included.");
   evidenceNote.className="signal-evidence-note";
   addReportSection("Methodology & limitations",evidenceNote);
   report.append(reportBody);card.append(report);
