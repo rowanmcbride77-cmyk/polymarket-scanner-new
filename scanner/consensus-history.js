@@ -173,6 +173,10 @@ export function updateConsensusHistory(previous, signals, marketFacts, generated
     if (!official) continue;
     const firstSeen = Date.parse(row.firstSeenAt ?? "");
     const marketClosedAt = Date.parse(official.resolutionEvidence.marketClosedAt ?? "");
+    // A signal can only count if it was first observed before the market closed.
+    // If Gamma omits a closure timestamp, retain the record as pending rather
+    // than allowing a post-resolution discovery to inflate the historical rate.
+    if (!Number.isFinite(firstSeen) || !Number.isFinite(marketClosedAt) || firstSeen >= marketClosedAt) continue;
     // resolvedAt is when this tracker first confirmed official status. Keep
     // the market-reported closure timestamp separately in resolutionEvidence.
     const resolvedAt = generatedAt;
