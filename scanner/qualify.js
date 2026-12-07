@@ -221,7 +221,14 @@ export async function runQualification({
   const candidateByWallet = new Map(candidates.map((candidate) => [candidate.wallet.toLowerCase(), candidate]));
   let checkpoint = null;
   let retryIncompleteIndexes = [];
-  if (persistCheckpoints) {
+  let forceFreshAudit = false;
+  try {
+    await readFile(resolve("data/RESET-QUALIFICATION-CHECKPOINT"), "utf8");
+    forceFreshAudit = true;
+    await unlink(resolve("data/RESET-QUALIFICATION-CHECKPOINT"));
+    process.stdout.write("Fresh audit requested: ignoring all saved wallet audits and starting at wallet 1.\n");
+  } catch {}
+  if (persistCheckpoints && !forceFreshAudit) {
     try {
       const saved = JSON.parse(await readFile(resolve(checkpointPath), "utf8"));
       if (isReusableCheckpoint(saved, candidates.length, discovery.generatedAt)) {
