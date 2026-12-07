@@ -8,19 +8,18 @@ const position = (token_id) => ({
   status: "REDEEMABLE", current_size: 3, redeemable: true, first_entry_at: 100,
 });
 
-test("fetches settled winners and losers in one OPEN superset request", async () => {
+test("fetches settled winners and losers from narrow v2 cohorts without walking the OPEN book", async () => {
   const calls = [];
   const client = {
     async collectPages(path, params) {
       calls.push(params);
-      return {
-        rows: [
-          { ...position("11"), redeemable: true },
-          { ...position("22"), redeemable: true },
-          { ...position("33"), redeemable: false, status: "OPEN" },
-        ],
-        pages: 1, complete: true,
-      };
+      if (params.status === "REDEEMABLE") {
+        return { rows: [position("11")], pages: 1, complete: true };
+      }
+      if (params.status === "REDEEMABLE_LOST") {
+        return { rows: [{ ...position("22"), redeemable: false }], pages: 1, complete: true };
+      }
+      throw new Error("Unexpected status filter");
     },
     async getJson(path, params) {
       return { data: params.token_id.split(",").map(token_id => ({
@@ -30,11 +29,12 @@ test("fetches settled winners and losers in one OPEN superset request", async ()
     },
   };
   const snapshot = await fetchRedeemablePositionSnapshot(client, wallet);
-  assert.equal(calls.length, 1);
-  assert.equal(calls[0].status, "OPEN");
+  assert.equal(calls.length, 2);
+  assert.deepEqual(calls.map(call => call.status).sort(), ["REDEEMABLE", "REDEEMABLE_LOST"]);
+  assert.ok(calls.every(call => call.limit === 1000));
   assert.equal(snapshot.records.length, 2);
-  assert.equal(snapshot.records[0].sourceStatusFilter, "OPEN");
-  assert.equal(snapshot.records[1].tokenFact.final_price, 0);
+  assert.deepEqual(snapshot.records.map(row => row.sourceStatusFilter).sort(), ["REDEEMABLE", "REDEEMABLE_LOST"]);
+  assert.equal(snapshot.records.find(row => row.position.token_id === "22").tokenFact.final_price, 0);
   assert.equal(snapshot.coverage, "CURRENT_REDEEMABLE_WIN_AND_LOSS_POSITIONS");
 });
 
