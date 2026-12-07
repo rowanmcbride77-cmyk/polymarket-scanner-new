@@ -11,22 +11,24 @@ export async function fetchRedeemablePositionSnapshot(client, wallet, {
   onPage,
 } = {}) {
   if (!WALLET_RE.test(wallet ?? "")) throw new TypeError("A valid proxy wallet address is required");
-  const statuses = ["REDEEMABLE", "REDEEMABLE_LOST"];
-  const partitions = await Promise.all(statuses.map(async (sourceStatusFilter) => ({
-    sourceStatusFilter,
-    result: await client.collectPages("/v2/positions", {
-      user: wallet,
-      status: sourceStatusFilter,
-      limit,
-      filter_type: "TOKENS",
-      filter_amount: 0.000001,
-      include_archived: true,
-      sort_by: "TIMESTAMP",
-      sort_direction: "DESC",
-    }, { maxPages, onPage: (progress) => onPage?.({ ...progress, sourceStatusFilter }) }),
-  })));
-  const rows = partitions.flatMap(({sourceStatusFilter, result}) =>
-    result.rows.map((position) => ({position, sourceStatusFilter})));
+  // OPEN is the API's superset of held positions, including settled-but-
+  // unredeemed winners and losers. Filter on the row-level redeemable flag so
+  // both result classes are captured with one paginated request instead of
+  // separate REDEEMABLE and REDEEMABLE_LOST walks.
+  const result = await client.collectPages("/v2/positions", {
+    user: wallet,
+    status: "OPEN",
+    limit,
+    filter_type: "TOKENS",
+    filter_amount: 0.000001,
+    include_archived: true,
+    sort_by: "TIMESTAMP",
+    sort_direction: "DESC",
+  }, { maxPages, onPage: (progress) => onPage?.({ ...progress, sourceStatusFilter: "OPEN" }) });
+  const rows = result.rows
+    .filter((position) => position?.redeemable === true)
+    .map((position) => ({ position, sourceStatusFilter: "OPEN" }));
+  const partitions = [{ sourceStatusFilter: "OPEN", result }];
   const malformed = rows.filter(({position: row}) =>
     !row || typeof row !== "object" ||
     String(row.proxy_wallet ?? "").toLowerCase() !== wallet.toLowerCase() ||
@@ -57,7 +59,7 @@ export async function fetchRedeemablePositionSnapshot(client, wallet, {
       count: result.rows.length,
       complete: result.complete,
     })),
-    complete: partitions.every(({result}) => result.complete),
+    complete: result.complete,
     coverage: "CURRENT_REDEEMABLE_WIN_AND_LOSS_POSITIONS",
   };
 }
