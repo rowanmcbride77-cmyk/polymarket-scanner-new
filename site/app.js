@@ -296,6 +296,20 @@ function renderHistory(d){
  }
  table.append(body);target.append(table);
 }
+function renderLivePerformance(status, consensus, history, qualificationStatus) {
+ const target=$("#live-performance-summary"), detail=$("#live-performance-detail"); if(!target||!detail)return; target.replaceChildren();
+ const generated=Date.parse(status?.completedAt||consensus?.generatedAt||""); const age=Number.isFinite(generated)?Math.max(0,Math.floor((Date.now()-generated)/60000)):null;
+ const valid=status?.state==="success"&&status?.validation?.passed===true&&consensus?.validation?.passed===true&&consensus?.validation?.complete===true&&consensus?.generatedAt===status.generatedAt&&Array.isArray(consensus?.signals)&&consensus.signalCount===consensus.signals.length&&consensus.walletsChecked===status.consensusWalletsChecked;
+ const stale=age===null||age>90, gate=consensus?.tradeGate?.counts||{}, summary=history?.summary||{}, backtest=history?.backtest||{}, execution=history?.executionBacktest||{};
+ const metrics=[[valid?(stale?"STALE":"HEALTHY"):"CHECK DATA","Published scan status"],[age===null?"—":age+" min","Age of last published scan"],[Number(status?.discoveredWallets||0).toLocaleString(),"Leaderboard candidates audited"],[Number(consensus?.walletsChecked||0).toLocaleString(),"Qualified traders checked"],[Number(consensus?.signalCount||0).toLocaleString(),"Current same-side signals"],[Number(gate.approved||0)+" / "+Number(gate.research_only||0)+" / "+Number(gate.rejected||0),"Approved / research / rejected"],[Number(summary.resolved||0).toLocaleString(),"Verified resolved signals"],[backtest.status==="measured"?Number(backtest.marketBrierScore).toFixed(3):"Collecting","Market Brier score · lower is better"],[execution.status==="measured"?(Number(execution.averageModeledRoi)*100).toFixed(1)+"%":"Collecting","Modeled average net ROI"],[execution.status==="measured"?(Number(execution.totalModeledPnlUsd)<0?"−":"+")+"$"+Math.abs(Number(execution.totalModeledPnlUsd)).toFixed(2):"Collecting","Modeled net P&L · $100 stake"]];
+ for(const [value,label] of metrics){const item=node("div","");item.className="summary-item";item.append(node("strong",value),node("span",label));target.append(item);}
+ const parts=[valid?"Last published consensus snapshot passed cross-file validation.":"Published consensus data is missing or failed validation."]; if(age!==null)parts.push("Snapshot completed "+new Date(generated).toLocaleString()+"."); if(stale)parts.push("WARNING: published consensus data is older than 90 minutes or its timestamp is unavailable.");
+ if(consensus?.validation)parts.push(Number(consensus.validation.failedWallets||0)+" failed wallet snapshots in the consensus scan.");
+ if(qualificationStatus?.state==="in_progress")parts.push("A separate qualification run is marked in progress at "+Number(qualificationStatus.auditedWallets||0).toLocaleString()+"/"+Number(qualificationStatus.discoveredWallets||0).toLocaleString()+" candidate audits; this does not replace the last published consensus snapshot.");
+ if(execution.status==="measured")parts.push("Forward simulation uses "+Number(execution.eligibleSignals||0)+" resolved signals with passing first-observed order-book VWAP and token fees; it is modeled, not actual trading."); else parts.push("Fee-adjusted forward simulation is still collecting eligible resolved signals.");
+ detail.className="feed-note"+(valid&&!stale?"":" feed-stale");detail.textContent=parts.join(" ");
+}
+async function loadLivePerformance(){try{const [s,c,h,q]=await Promise.all([json("./data/consensus-status.json"),json("./data/consensus.json"),json("./data/consensus-history.json"),json("./data/qualification-status.json")]);if(!h?.summary||!Array.isArray(h.signals))throw Error("Historical performance archive failed validation.");renderLivePerformance(s,c,h,q);}catch(e){const d=$("#live-performance-detail");if(d){d.className="feed-note feed-stale";d.textContent=e.message||"Live performance data is unavailable.";}}}
 async function loadHistory(){
  try{
   const d=await json(activeHistoryFile);
@@ -431,5 +445,7 @@ $("#consensus-refresh")?.addEventListener("click",async()=>{
 start();
 loadConsensus();
 loadHistory();
+loadLivePerformance();
 setInterval(loadConsensus,5*60*1000);
 setInterval(loadHistory,5*60*1000);
+setInterval(loadLivePerformance,60*1000);
