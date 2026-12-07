@@ -8,6 +8,12 @@ const rows = (wins, losses, price = 0.6) => [
   ...Array.from({ length: losses }, (_, i) => ({ category: "sports", status: "resolved", resolutionEvidence: { verified: true }, result: "loss", firstObservedPrice: price, firstSeenAt: "2026-12-01T00:00:00.000Z", resolvedAt: "2026-12-01T01:00:00.000Z", signalId: "l" + i })),
 ];
 
+test("uses the 90% one-sided Wilson lower-bound constant", () => {
+  const history = { signals: rows(90, 10) };
+  const result = estimateConsensusCalibration(signal, history);
+  assert.ok(Math.abs(result.conservativeProbability - 0.8548581395450464) < 1e-12);
+});
+
 test("withholds calibration when historical resolved consensus sample is too small", () => {
   const result = estimateConsensusCalibration(signal, { signals: rows(40, 40) });
   assert.equal(result.status, "insufficient_history");
