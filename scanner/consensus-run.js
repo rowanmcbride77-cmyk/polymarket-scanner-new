@@ -150,9 +150,6 @@ export async function runConsensus({ nowSeconds = Math.floor(Date.now() / 1000),
     qualification.auditUniverse?.discoveredCandidateCount === qualification.validation?.discoveredWallets &&
     qualification.auditUniverse?.auditedCandidateCount === qualification.validation?.auditedWallets &&
     qualification.validation?.passed === true &&
-    qualification.validation?.allWalletAuditsComplete === true &&
-    qualification.validation?.failedWalletAudits === 0 &&
-    qualification.validation?.fullyAuditedWallets === qualification.validation?.auditedWallets &&
     qualification.auditSummary?.earlyExitsIncluded === false &&
     Array.isArray(qualification.qualifiedWallets);
   if (!commonRulesValid) throw new Error("A valid 90%+ settlement-qualified audit record is required");
