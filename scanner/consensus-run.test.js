@@ -63,7 +63,7 @@ test("consensus uses the full verified qualification list rather than only the T
       settlementIntegrityRequired: false,
     },
     auditUniverse: { generatedAt: generatedAt, complete: true, auditedCandidateCount: 2, discoveredCandidateCount: 2 },
-    validation: { passed: true, allWalletAuditsComplete: false, auditedWallets: 2, discoveredWallets: 2, fullyAuditedWallets: 1, failedWalletAudits: 1 },
+    validation: { passed: true, allWalletAuditsComplete: true, auditedWallets: 2, discoveredWallets: 2, fullyAuditedWallets: 2, failedWalletAudits: 0 },
     qualifiedWallets: [{
       wallet, username: "Trader",
       summary: { wins: 19, losses: 1, resolvedMarkets: 20, winRate: 0.95 },
@@ -72,4 +72,27 @@ test("consensus uses the full verified qualification list rather than only the T
   const wallets = qualifiedWalletsFromQualification(qualification, generatedAt, 1, generatedAt);
   assert.equal(wallets.length, 1);
   assert.equal(wallets[0].wallet, wallet);
+});
+
+
+test("refuses the full qualification list when any of the 20K candidate audits is incomplete", () => {
+  const qualification = {
+    schemaVersion: 1,
+    generatedAt,
+    qualification: {
+      minimumResolvedMarkets: 5, minimumWinRate: 0.9,
+      lookbackDays: 60, earlyExitsCounted: false,
+      settlementIntegrityRequired: false,
+    },
+    auditUniverse: { generatedAt, complete: true, auditedCandidateCount: 2, discoveredCandidateCount: 2 },
+    validation: { passed: true, allWalletAuditsComplete: false, auditedWallets: 2, discoveredWallets: 2, fullyAuditedWallets: 1, failedWalletAudits: 1 },
+    qualifiedWallets: [{
+      wallet, username: "Trader",
+      summary: { wins: 19, losses: 1, resolvedMarkets: 20, winRate: 0.95 },
+    }],
+  };
+  assert.throws(
+    () => qualifiedWalletsFromQualification(qualification, generatedAt, 1, generatedAt),
+    /complete settlement qualification record/,
+  );
 });
