@@ -58,6 +58,20 @@ test("measures exit liquidity using the exact shares filled by the modeled buy",
   assert.ok(result.sell.slippagePct >= 0);
 });
 
+test("includes token-specific exit fees in net sell proceeds and exit slippage", () => {
+  const book = {
+    bids: [{price:"0.495",size:"1000"}],
+    asks: [{price:"0.505",size:"1000"}],
+  };
+  const noFee = analyzeOrderBook(book, { feeRateBps: 0 });
+  const withFee = analyzeOrderBook(book, { feeRateBps: 1000 });
+  assert.equal(withFee.sell.feeRateBps, 1000);
+  assert.ok(withFee.sell.feeUsd > 0);
+  assert.ok(withFee.sell.netProceedsUsd < withFee.sell.proceeds);
+  assert.ok(withFee.sell.effectiveVwap < withFee.sell.vwap);
+  assert.ok(withFee.sell.slippagePct > noFee.sell.slippagePct);
+});
+
 test("marks missing sides unavailable rather than inventing liquidity", () => {
   const result = analyzeOrderBook({ bids: [], asks: [{price:"0.5",size:"500"}] });
   assert.equal(result.status, "unavailable");

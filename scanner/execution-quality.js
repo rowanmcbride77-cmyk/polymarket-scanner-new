@@ -68,7 +68,17 @@ export function analyzeOrderBook(book, { targetUsd = DEFAULTS.targetUsd, maxSpre
   buy.effectiveVwap = buy.feePerShare !== null ? buy.vwap + buy.feePerShare : null;
   buy.slippagePct = buy.complete && mid > 0
     ? ((buy.effectiveVwap ?? buy.vwap)-mid)/mid*100 : null;
-  sell.slippagePct = sell.complete && mid > 0 ? ((mid-sell.vwap)/mid)*100 : null;
+  // Model the exit fee too: a trade is only liquid if the position can be
+  // exited at a realistic net price, not merely a gross bid VWAP.
+  sell.feeRateBps = validFee ? feeRateBps : null;
+  sell.feePerShare = validFee && sell.complete
+    ? (feeRateBps / 10000) * sell.vwap * (1 - sell.vwap) : null;
+  sell.feeUsd = sell.feePerShare !== null ? sell.feePerShare * sell.filledShares : null;
+  sell.netProceedsUsd = sell.feeUsd !== null ? sell.proceeds - sell.feeUsd : null;
+  sell.effectiveVwap = sell.netProceedsUsd !== null && sell.filledShares > 0
+    ? sell.netProceedsUsd / sell.filledShares : null;
+  sell.slippagePct = sell.complete && mid > 0
+    ? ((mid - (sell.effectiveVwap ?? sell.vwap)) / mid) * 100 : null;
   const reasons = [];
   if (spreadPct > maxSpreadPct) reasons.push("Spread exceeds " + maxSpreadPct + "%");
   if (!validFee) reasons.push("Token-specific fee rate unavailable; net entry cost cannot be verified");
