@@ -35,7 +35,7 @@ test("one failed wallet is recorded while the candidate batch completes", async 
   assert.equal(result.results[1].error, "upstream unavailable");
 });
 
-test("a leaderboard cannot publish while any candidate audit is incomplete", () => {
+test("a leaderboard excludes incomplete candidate audits without blocking verified traders", () => {
   const discovery = { validation:{passed:true}, candidates:[
     {wallet:"good",username:"good",appearances:[{timePeriod:"month",category:"sports",pnl:100,rank:1}]},
     {wallet:"incomplete",username:"incomplete",appearances:[{timePeriod:"month",category:"sports",pnl:999,rank:1}]},
@@ -44,7 +44,10 @@ test("a leaderboard cannot publish while any candidate audit is incomplete", () 
     {wallet:"good",complete:true,qualification:{qualified:true},summary:{wins:19,losses:1,winRate:.95,resolvedMarkets:20,integrityPassed:true}},
     {wallet:"incomplete",complete:false,qualification:{qualified:false,reason:"audit_error"},error:"pagination limit"},
   ]};
-  assert.throws(() => buildQualifiedLeaderboards(discovery,batch), /Every discovered wallet/);
+  const boards = buildQualifiedLeaderboards(discovery,batch);
+  assert.equal(boards.qualifiedWalletCount, 1);
+  assert.equal(boards.monthly.length, 1);
+  assert.equal(boards.monthly[0].wallet, "good");
 });
 
 test("weekly and monthly leaderboards contain only fully audited qualified wallets", () => {
