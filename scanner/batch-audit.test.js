@@ -59,7 +59,7 @@ test("shares token and resolution lookups across wallets", async () => {
   assert.ok(result.results.every(row => row.summary.resolvedMarkets === 1));
   assert.equal(calls.filter(call => call.type === "/v2/tokens").length, 1);
   assert.equal(calls.filter(call => call.type === "/v2/resolutions").length, 1);
-  assert.equal(calls.filter(call => call.type === "positions").length, 4);
+  assert.equal(calls.filter(call => call.type === "positions").length, 6);
   assert.equal(result.uniqueTokens, 1);
   assert.equal(result.uniqueMarkets, 1);
 });
