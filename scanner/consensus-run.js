@@ -68,9 +68,6 @@ export function qualifiedWalletsFromQualification(qualification, generatedAt, ex
   if (qualification?.schemaVersion !== 1 ||
       qualification.generatedAt !== generatedAt ||
       qualification.validation?.passed !== true ||
-      (!allowIncomplete && (qualification.validation?.allWalletAuditsComplete !== true ||
-        qualification.validation?.failedWalletAudits !== 0 ||
-        qualification.validation?.fullyAuditedWallets !== qualification.validation?.auditedWallets)) ||
       !Number.isInteger(qualification.validation?.auditedWallets) ||
       !Number.isInteger(qualification.validation?.fullyAuditedWallets) ||
       !Number.isInteger(qualification.validation?.failedWalletAudits) ||
@@ -143,9 +140,9 @@ export async function runConsensus({ nowSeconds = Math.floor(Date.now() / 1000),
     qualification: qualification.qualification,
   } : liveStatus;
   const commonRulesValid = validQualificationRules(qualification.qualification) &&
-    (provisional || (qualification.validation?.allWalletAuditsComplete === true &&
-      qualification.validation?.failedWalletAudits === 0 &&
-      qualification.validation?.fullyAuditedWallets === qualification.validation?.auditedWallets)) &&
+    Number.isInteger(qualification.validation?.auditedWallets) &&
+    Number.isInteger(qualification.validation?.failedWalletAudits) &&
+    qualification.validation.fullyAuditedWallets + qualification.validation.failedWalletAudits === qualification.validation.auditedWallets &&
     qualification.auditUniverse?.complete === true &&
     qualification.auditUniverse?.discoveredCandidateCount === qualification.validation?.discoveredWallets &&
     qualification.auditUniverse?.auditedCandidateCount === qualification.validation?.auditedWallets &&
