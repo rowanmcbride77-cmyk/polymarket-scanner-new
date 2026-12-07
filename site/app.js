@@ -359,6 +359,7 @@ async function loadConsensus(){
      data.generatedAt===status.generatedAt&&data.validation?.passed===true&&data.validation?.complete===true&&
      Array.isArray(data.signals)&&data.signalCount===data.signals.length&&
      data.walletsChecked===data.qualifiedWalletsConsidered&&data.walletsChecked===status.consensusWalletsChecked&&
+     (isProvisional||(qv.validation?.allAuditsComplete===true&&qv.failedWalletAudits===0&&qv.fullyAuditedWallets===qv.auditedWallets))&&
      (!status.qualificationGeneratedAt||status.qualificationGeneratedAt===qualification.generatedAt)&&
      basis.auditedCandidateCount===qv.auditedWallets&&basis.discoveredCandidateCount===qv.discoveredWallets&&
      data.walletsChecked===qualification.qualifiedWallets.length&&
