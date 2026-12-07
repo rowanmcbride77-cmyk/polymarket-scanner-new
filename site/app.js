@@ -1,5 +1,6 @@
 import { reliabilityScore } from "./reliability.js";
 import { calculateConsensusStrength } from "./consensus-strength.js";
+import { buildTraderEvidenceReport } from "./trader-evidence.js";
 
 const $ = (s) => document.querySelector(s);
 const set = (s,v) => { const e=$(s); if(e) e.textContent=String(v); };
@@ -181,17 +182,23 @@ function renderConsensus(data){
   if(!warnings.length)warnings.push("No automated warning triggered by the available checks. This is not a guarantee of safety or profitability.");
   warnings.forEach(w=>riskEvidence.append(node("span","• "+w)));
   addReportSection("Risk warnings & data gaps",riskEvidence);
+  const traderEvidence=buildTraderEvidenceReport(signal.wallets||[],qualifiedTraderStats);
   const traders=node("div","");traders.className="signal-wallets";
-  (signal.wallets||[]).forEach((trader,index)=>{
-   const stats=qualifiedTraderStats.get(String(trader.wallet||"").toLowerCase());
-   const name=stats?"Trader #"+stats.rank:"Trader #"+(index+1);
-   const history=stats
-    ? percent(stats.winRate)+" win rate · reliability "+stats.reliabilityScore.toFixed(1)+"/100 · "+stats.resolvedMarkets+" resolved ("+stats.wins+"–"+stats.losses+")"
+  traderEvidence.rows.forEach(row=>{
+   const history=row.reliability
+    ? row.reliability.winRate+" win rate · reliability "+row.reliability.score.toFixed(1)+"/100 · "+row.reliability.resolvedMarkets+" resolved ("+row.reliability.wins+"–"+row.reliability.losses+")"
     : "qualification history unavailable";
-   traders.append(node("span",name+" · "+history+" · "+money(trader.currentValueUsd??trader.usdSize)+" current value"));
+   const entry=row.averageEntry===null?"entry cost unavailable":"retained average entry "+(row.averageEntry*100).toFixed(2)+"¢";
+   const timing=row.lastBuyAt? "latest buy "+new Date(row.lastBuyAt*1000).toLocaleString():"latest buy time unavailable";
+   const position=row.currentValueUsd===null?"current value unavailable":money(row.currentValueUsd)+" current value";
+   const activity=row.buyCount===null||row.sellCount===null?"buy/sell counts unavailable":row.buyCount+" buys / "+row.sellCount+" sells";
+   traders.append(node("span",row.label+" · "+history+" · "+position+" · "+entry+" · "+row.netSharesLabel+" · "+activity+" · "+timing));
   });
   addReportSection("Trader-by-trader evidence",traders);
-  const evidenceNote=node("small","Research signal only · strength is a comparative 0–100 heuristic (50% trader reliability, 20% same-side qualified trader participation, 15% position-size balance, 15% buy recency), not a win probability. Reliability is sqrt-position-weighted to limit whale dominance; position balance uses the effective participant count from the Herfindahl concentration index. Missing timestamps receive a neutral freshness subscore and are explicitly counted; missing position sizes are excluded from the distribution subscore. The price panel uses a Gamma outcome-price snapshot (indicative, not executable); independent fair probability and realized ROI are not verified. Order-book spread, depth, and estimated slippage are shown separately; estimated entry fees are included; exit fees and external costs are not included.");
+  const coverage=node("small",traderEvidence.coverage.qualifiedReliability+"/"+traderEvidence.coverage.traders+" traders matched to reliability records · "+traderEvidence.coverage.positionValues+"/"+traderEvidence.coverage.traders+" have position values · "+traderEvidence.coverage.entryCosts+"/"+traderEvidence.coverage.traders+" have retained entry-cost data · "+traderEvidence.coverage.buyTimes+"/"+traderEvidence.coverage.traders+" have buy timestamps.");
+  coverage.className="signal-evidence-note";
+  addReportSection("Evidence coverage",coverage);
+  const evidenceNote=node("small","Research signal only · strength is a comparative 0–100 heuristic (50% trader reliability, 20% same-side qualified trader participation, 15% position-size balance, 15% buy recency), not a win probability. Reliability is sqrt-position-weighted to limit whale dominance; position balance uses the effective participant count from the Herfindahl concentration index. Missing timestamps receive a neutral freshness subscore and are explicitly counted; missing position sizes are excluded from the distribution subscore. The price panel uses a Gamma outcome-price snapshot (indicative, not executable); independent fair probability and realized ROI are not verified. Order-book spread, depth, and estimated slippage are shown separately; estimated entry and exit fees are included when fee and order-book evidence are available; external costs and actual fill outcomes are not included.");
   evidenceNote.className="signal-evidence-note";
   addReportSection("Methodology & limitations",evidenceNote);
   report.append(reportBody);card.append(report);
