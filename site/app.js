@@ -361,7 +361,9 @@ async function loadConsensus(){
      data.generatedAt===status.generatedAt&&data.validation?.passed===true&&data.validation?.complete===true&&
      Array.isArray(data.signals)&&data.signalCount===data.signals.length&&
      data.walletsChecked===data.qualifiedWalletsConsidered&&data.walletsChecked===status.consensusWalletsChecked&&
-     (isProvisional||(qv.validation?.allAuditsComplete===true&&qv.failedWalletAudits===0&&qv.fullyAuditedWallets===qv.auditedWallets))&&
+     (isProvisional||(Number.isInteger(qv.failedWalletAudits)&&qv.failedWalletAudits>=0&&
+       Number.isInteger(qv.fullyAuditedWallets)&&qv.fullyAuditedWallets+qv.failedWalletAudits===qv.auditedWallets&&
+       qv.auditedWallets===qv.discoveredWallets))&&
      (!status.qualificationGeneratedAt||status.qualificationGeneratedAt===qualification.generatedAt)&&
      basis.auditedCandidateCount===qv.auditedWallets&&basis.discoveredCandidateCount===qv.discoveredWallets&&
      data.walletsChecked===qualification.qualifiedWallets.length&&
@@ -371,8 +373,10 @@ async function loadConsensus(){
    }catch(e){lastError=e;}
   }
   if(!selected){
-   if(qv.validation?.allAuditsComplete!==true||qv.failedWalletAudits>0){
-    throw new Error("Official consensus is paused until all 20,000 candidate wallet audits are complete. The previous official snapshot is withheld; a clearly labeled provisional sample will appear only after its own validation.");
+   if(!Number.isInteger(qv.auditedWallets)||qv.auditedWallets!==qv.discoveredWallets||
+      !Number.isInteger(qv.failedWalletAudits)||!Number.isInteger(qv.fullyAuditedWallets)||
+      qv.fullyAuditedWallets+qv.failedWalletAudits!==qv.auditedWallets){
+    throw new Error("The 20,000-candidate qualification audit is incomplete or inconsistent. Incomplete wallet histories are excluded; a matching validated consensus snapshot is required.");
    }
    throw lastError||new Error("No complete consensus snapshot is available.");
   }
