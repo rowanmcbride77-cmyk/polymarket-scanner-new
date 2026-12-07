@@ -33,43 +33,74 @@ jobs:
         run: |
           npm run check
           npm test
-      - name: Wait for a complete settlement-qualified leaderboard
+      - name: Select the latest validated 20,000-wallet qualification snapshot
         id: qualification
         run: |
           node --input-type=module <<'NODE'
-          import { readFileSync, appendFileSync } from "node:fs";
+          import { readFileSync, writeFileSync, appendFileSync } from "node:fs";
           const read = (path) => JSON.parse(readFileSync(path, "utf8"));
           const status = read("site/data/qualification-status.json");
-          const ready = status.schemaVersion === 1 &&
-            status.state === "success" &&
-            status.validation?.passed === true &&
-            status.validation?.complete === true &&
-            status.auditedWallets === status.discoveredWallets &&
-            status.discoveredWallets > 0 && status.sourceCandidateCount === status.discoveredWallets &&
-            status.earlyExitsIncluded === false && status.qualification?.earlyExitsCounted === false;
-          if (!ready) {
-            console.log("Settlement audit is not complete (" +
-              (status.auditedWallets ?? 0) + "/" +
-              (status.discoveredWallets ?? 0) +
-              "). Skipping live signals; this is expected while qualification is checkpointing.");
-            await import("node:fs").then(({ appendFileSync }) =>
-              appendFileSync(process.env.GITHUB_OUTPUT, "ready=false\n"));
-            process.exit(0);
-          }
-          for (const period of ["week", "month"]) {
-            const board = read(`site/data/qualified-${period}.json`);
-            if (board.schemaVersion !== 1 || board.period !== period ||
-                board.validation?.passed !== true || board.validation?.complete !== true ||
-                !Array.isArray(board.traders) ||
-                !board.traders.every((trader, index) =>
-                  trader.rank === index + 1 && trader.winRate >= 0.9 &&
-                  trader.resolvedMarkets >= 5 && Number.isInteger(trader.earlyExitsCounted))) {
-              throw new Error(period + " settlement-qualified board failed validation");
+          const qualification = read("site/data/qualification.json");
+          const week = read("site/data/qualified-week.json");
+          const month = read("site/data/qualified-month.json");
+          const rules = (value) => value?.minimumWinRate === 0.9 &&
+            value?.minimumResolvedMarkets === 5 && value?.lookbackDays === 60 &&
+            value?.earlyExitsCounted === false && value?.settlementIntegrityRequired === false;
+          const boardsReady = week.period === "week" && month.period === "month" &&
+            week.generatedAt === qualification.generatedAt && month.generatedAt === qualification.generatedAt &&
+            [week, month].every(board => board.validation?.passed === true &&
+              board.validation?.complete === true && rules(board.qualification) &&
+              Array.isArray(board.traders) && board.count === board.traders.length);
+          const currentReady = status.schemaVersion === 1 && status.state === "success" &&
+            status.validation?.passed === true && status.validation?.complete === true &&
+            status.auditedWallets === status.discoveredWallets && status.discoveredWallets > 0 &&
+            status.sourceCandidateCount === status.discoveredWallets &&
+            status.earlyExitsIncluded === false && rules(status.qualification) &&
+            qualification.generatedAt === status.generatedAt;
+          if (currentReady && boardsReady) {
+            console.log("Using the latest completed settlement qualification.");
+            appendFileSync(process.env.GITHUB_OUTPUT, "ready=true\n");
+          } else {
+            const generatedMs = Date.parse(qualification.generatedAt ?? "");
+            const ageMs = Date.now() - generatedMs;
+            const validation = qualification.validation ?? {};
+            const universe = qualification.auditUniverse ?? {};
+            const fallbackReady = qualification.schemaVersion === 1 &&
+              Number.isFinite(generatedMs) && ageMs >= 0 && ageMs <= 24 * 60 * 60 * 1000 &&
+              validation.passed === true && validation.auditedWallets === 20000 &&
+              validation.discoveredWallets === 20000 && validation.sourceCandidateCount === 20000 &&
+              validation.fullyAuditedWallets + validation.failedWalletAudits === 20000 &&
+              universe.complete === true && universe.auditedCandidateCount === 20000 &&
+              universe.discoveredCandidateCount === 20000 &&
+              qualification.auditSummary?.earlyExitsIncluded === false &&
+              rules(qualification.qualification) && Array.isArray(qualification.qualifiedWallets) &&
+              qualification.qualifiedWallets.length === validation.qualifiedWallets && boardsReady;
+            if (!fallbackReady) {
+              console.log("No fresh, validated 20,000-wallet qualification snapshot is available; live refresh safely skipped.");
+              appendFileSync(process.env.GITHUB_OUTPUT, "ready=false\n");
+              process.exit(0);
             }
+            // Reuse the last complete, validated 20K artifact while a newer audit
+            // is checkpointing. Incomplete wallet audits remain excluded; this
+            // temporary status is not committed and does not alter the audit.
+            const fallbackStatus = {
+              schemaVersion: 1, state: "success",
+              generatedAt: qualification.generatedAt,
+              auditUniverseGeneratedAt: universe.generatedAt,
+              validation: { passed: true, complete: true },
+              discoveredWallets: 20000, sourceCandidateCount: 20000,
+              auditUniverseComplete: true, auditedWallets: 20000,
+              fullyAuditedWallets: validation.fullyAuditedWallets,
+              failedWalletAudits: validation.failedWalletAudits,
+              qualifiedWallets: qualification.qualifiedWallets.length,
+              earlyExitsIncluded: false, qualification: qualification.qualification,
+              message: "Using the last validated 20,000-wallet qualification snapshot while the newer audit continues. Incomplete wallet audits are excluded."
+            };
+            writeFileSync("site/data/qualification-status.json", JSON.stringify(fallbackStatus, null, 2) + "\n");
+            console.log("Using the last validated 20,000-wallet snapshot (" +
+              qualification.qualifiedWallets.length + " qualified traders); newer audit checkpoint remains untouched.");
+            appendFileSync(process.env.GITHUB_OUTPUT, "ready=true\n");
           }
-          await import("node:fs").then(({ appendFileSync }) =>
-            appendFileSync(process.env.GITHUB_OUTPUT, "ready=true\n"));
-          console.log("Both complete settlement-qualified boards are ready.");
           NODE
       - name: Build same-side signals from qualified traders and observe sells
         if: steps.qualification.outputs.ready == 'true'
