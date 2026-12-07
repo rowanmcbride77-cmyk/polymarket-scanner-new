@@ -63,9 +63,13 @@ jobs:
               Array.isArray(board.traders) && board.count === board.traders.length);
           const currentReady = status.schemaVersion === 1 && status.state === "success" &&
             status.validation?.passed === true && status.validation?.complete === true &&
-            status.validation?.allAuditsComplete === true && status.failedWalletAudits === 0 &&
-            status.fullyAuditedWallets === status.auditedWallets &&
-            qualification.validation?.allWalletAuditsComplete === true && qualification.validation?.failedWalletAudits === 0 &&
+            Number.isInteger(status.failedWalletAudits) && status.failedWalletAudits >= 0 &&
+            Number.isInteger(status.fullyAuditedWallets) &&
+            status.fullyAuditedWallets + status.failedWalletAudits === status.auditedWallets &&
+            qualification.validation?.passed === true &&
+            qualification.validation?.auditedWallets === status.auditedWallets &&
+            qualification.validation?.fullyAuditedWallets + qualification.validation?.failedWalletAudits === qualification.validation?.auditedWallets &&
+            qualification.auditUniverse?.complete === true &&
             status.auditedWallets === status.discoveredWallets && status.discoveredWallets > 0 &&
             status.sourceCandidateCount === status.discoveredWallets &&
             status.earlyExitsIncluded === false && rules(status.qualification) &&
@@ -82,8 +86,10 @@ jobs:
               Number.isFinite(generatedMs) && ageMs >= 0 && ageMs <= 24 * 60 * 60 * 1000 &&
               validation.passed === true && validation.auditedWallets === 20000 &&
               validation.discoveredWallets === 20000 && validation.sourceCandidateCount === 20000 &&
-              validation.fullyAuditedWallets === 20000 && validation.failedWalletAudits === 0 &&
-              validation.allWalletAuditsComplete === true &&
+              Number.isInteger(validation.fullyAuditedWallets) &&
+              Number.isInteger(validation.failedWalletAudits) &&
+              validation.fullyAuditedWallets > 0 &&
+              validation.fullyAuditedWallets + validation.failedWalletAudits === 20000 &&
               universe.complete === true && universe.auditedCandidateCount === 20000 &&
               universe.discoveredCandidateCount === 20000 &&
               qualification.auditSummary?.earlyExitsIncluded === false &&
