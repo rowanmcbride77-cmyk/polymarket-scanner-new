@@ -31,15 +31,15 @@ async function mapLimit(items, concurrency, worker, onProgress) {
 
 export async function fetchMarketResolutions(client, conditionIds, {
   batchSize = 20,
-  concurrency = 4,
+  concurrency = 32,
   onProgress,
 } = {}) {
   if (!Array.isArray(conditionIds)) throw new TypeError("conditionIds must be an array");
   if (!Number.isInteger(batchSize) || batchSize < 1 || batchSize > 20) {
     throw new RangeError("resolution batchSize must be 1..20");
   }
-  if (!Number.isInteger(concurrency) || concurrency < 1 || concurrency > 16) {
-    throw new RangeError("resolution lookup concurrency must be 1..16");
+  if (!Number.isInteger(concurrency) || concurrency < 1 || concurrency > 64) {
+    throw new RangeError("resolution lookup concurrency must be 1..64");
   }
   const ids = [...new Set(conditionIds.map((id) => String(id).toLowerCase()))];
   const requested = new Set(ids);
