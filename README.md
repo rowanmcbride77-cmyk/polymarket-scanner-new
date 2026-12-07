@@ -3,7 +3,7 @@
 A static dashboard for trader performance, same-side consensus and low-cost high-multiplier combo opportunities.
 
 ## Trader qualification
-- The current proof-of-concept discovers and audits **up to 5,000 unique wallets** from Polymarket's weekly/monthly overall P&L leaderboards. It uses the official weekly/monthly overall P&L leaderboard pages, paginating to 5,000 unique wallets when available. This is a candidate pool, not a hard cap on future source expansion.
+- The current proof-of-concept discovers and audits **up to 20,000 unique wallets** from Polymarket's official daily, weekly, monthly, and all-time overall P&L leaderboards. It paginates each period (up to 400 pages per period), deduplicates the combined results, and ranks candidates by best leaderboard rank then average rank.
 - Audit the trailing **60 days** of resolved-market settlement evidence.
 - Require **90%+ settlement win rate** and at least **5 resolved markets**.
 - **Exclude every position exited before the market actually resolves** from wins, losses, resolved-market denominator and win rate. Early exits are recorded only as an exclusion diagnostic; the market's eventual result is not credited to the trader.
@@ -29,14 +29,14 @@ The weekly/monthly Top 100 boards are display rankings only. Consensus scanning 
 - Label potential payout/profit as estimates, never realized returns.
 
 ## Pipeline
-1. Discover up to 5,000 unique wallets from the official weekly/monthly overall leaderboard pages.
+1. Discover up to 20,000 unique wallets from the official daily, weekly, monthly, and all-time overall leaderboard pages.
 2. Audit the full discovered candidate set with 60-day settlement evidence. Every displayed trader must pass 90%+ and 5+ resolved markets; early exits do not count.
 3. Retry previously incomplete wallet histories when a larger pagination cap is configured; never turn an incomplete audit into a qualified result.
 4. Check only settlement-qualified wallets for last-hour BUY activity and current holdings.
 5. Verify Gamma market state, exact outcome token, allowed category and 24-hour resolution window.
 6. Validate output schemas and publish only after the full candidate set has terminal audit results and all displayed traders pass qualification.
 
-A zero-signal result is valid if no market meets the filters. It must not be replaced with fabricated signals. Consensus counts include **only** traders who independently passed the same 90% / 5 resolved-market settlement qualification. A signal's YES/NO counts represent verified current holdings and recent buys by those qualified traders only. The audit pipeline automatically processes the full discovered candidate pool in resumable batches; 5,000 is the current discovery target, not a permanent ceiling.
+A zero-signal result is valid if no market meets the filters. It must not be replaced with fabricated signals. Consensus counts include **only** traders who independently passed the same 90% / 5 resolved-market settlement qualification. A signal's YES/NO counts represent verified current holdings and recent buys by those qualified traders only. The audit pipeline automatically processes the full discovered candidate pool in resumable batches; 20,000 is the current discovery target; the audit universe is capped at 20,000 unique official leaderboard wallets.
 
 ## Feature 4: historical probability calibration
 
