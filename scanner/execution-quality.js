@@ -33,7 +33,7 @@ function sellForShares(bids, targetShares) {
 }
 
 export function analyzeOrderBook(book, { targetUsd = DEFAULTS.targetUsd, maxSpreadPct = DEFAULTS.maxSpreadPct,
-  maxBuySlippagePct = DEFAULTS.maxBuySlippagePct, maxSellSlippagePct = DEFAULTS.maxSellSlippagePct,
+  maxBuySlippagePct = DEFAULTS.maxBuySlippagePct, maxSellSlippagePct = DEFAULTS.maxSellSlippagePct, feeRateBps = null,
   minAskDepthUsd = DEFAULTS.minAskDepthUsd, minBidDepthUsd = DEFAULTS.minBidDepthUsd,
   observedAt = new Date().toISOString() } = {}) {
   const bids = levels(book?.bids), asks = levels(book?.asks);
@@ -59,10 +59,19 @@ export function analyzeOrderBook(book, { targetUsd = DEFAULTS.targetUsd, maxSpre
   // Exit the exact number of shares filled by the modeled $100 buy.
   const sell = buy.complete ? sellForShares(bids, buy.shares) :
     { complete: false, filledShares: 0, proceeds: 0, vwap: null };
-  buy.slippagePct = buy.complete && mid > 0 ? ((buy.vwap-mid)/mid)*100 : null;
+  buy.grossSlippagePct = buy.complete && mid > 0 ? ((buy.vwap-mid)/mid)*100 : null;
+  const validFee = Number.isInteger(feeRateBps) && feeRateBps >= 0 && feeRateBps <= 10000;
+  buy.feeRateBps = validFee ? feeRateBps : null;
+  buy.feePerShare = validFee && buy.complete ? (feeRateBps / 10000) * buy.vwap * (1 - buy.vwap) : null;
+  buy.feeUsd = buy.feePerShare !== null ? buy.feePerShare * buy.shares : null;
+  buy.totalCostUsd = buy.feeUsd !== null ? buy.filledUsd + buy.feeUsd : null;
+  buy.effectiveVwap = buy.feePerShare !== null ? buy.vwap + buy.feePerShare : null;
+  buy.slippagePct = buy.complete && mid > 0
+    ? ((buy.effectiveVwap ?? buy.vwap)-mid)/mid*100 : null;
   sell.slippagePct = sell.complete && mid > 0 ? ((mid-sell.vwap)/mid)*100 : null;
   const reasons = [];
   if (spreadPct > maxSpreadPct) reasons.push("Spread exceeds " + maxSpreadPct + "%");
+  if (!validFee) reasons.push("Token-specific fee rate unavailable; net entry cost cannot be verified");
   if (!buy.complete) reasons.push("Insufficient ask depth for $" + targetUsd);
   if (askDepthUsd < minAskDepthUsd) reasons.push("Ask depth below $" + minAskDepthUsd);
   if (!buy.complete || buy.slippagePct === null || buy.slippagePct > maxBuySlippagePct)
@@ -71,12 +80,15 @@ export function analyzeOrderBook(book, { targetUsd = DEFAULTS.targetUsd, maxSpre
   if (bidDepthUsd < minBidDepthUsd) reasons.push("Bid depth below $" + minBidDepthUsd);
   if (!sell.complete || sell.slippagePct === null || sell.slippagePct > maxSellSlippagePct)
     reasons.push("Sell slippage exceeds " + maxSellSlippagePct + "% or cannot be estimated");
+  const hardExecutionFailure = spreadPct > maxSpreadPct*1.5 || !buy.complete || buy.slippagePct === null ||
+    buy.slippagePct > maxBuySlippagePct*2 || askDepthUsd < minAskDepthUsd*0.5 || !sell.complete ||
+    sell.slippagePct === null || sell.slippagePct > maxSellSlippagePct*2 || bidDepthUsd < minBidDepthUsd*0.5;
   const status = reasons.length === 0 ? "pass" :
-    (spreadPct <= maxSpreadPct*1.5 && buy.complete && buy.slippagePct !== null &&
+    (!hardExecutionFailure && spreadPct <= maxSpreadPct*1.5 && buy.complete && buy.slippagePct !== null &&
       buy.slippagePct <= maxBuySlippagePct*2 && askDepthUsd >= minAskDepthUsd*0.5 &&
       sell.complete && sell.slippagePct !== null && sell.slippagePct <= maxSellSlippagePct*2 &&
       bidDepthUsd >= minBidDepthUsd*0.5 ? "caution" : "fail");
-  return { modelVersion: 2, status, reason: reasons.join("; ") || "Spread, entry and exit depth, and buy/sell slippage pass configured limits",
+  return { modelVersion: 3, status, feeRateBps: validFee ? feeRateBps : null, reason: reasons.join("; ") || "Spread, entry and exit depth, and buy/sell slippage pass configured limits",
     observedAt, targetUsd, bestBid, bestAsk, mid, spreadPct, askDepthUsd, bidDepthUsd, buy, sell,
     limits: { maxSpreadPct, maxBuySlippagePct, maxSellSlippagePct, minAskDepthUsd, minBidDepthUsd } };
 }
@@ -118,7 +130,7 @@ export async function attachExecutionQuality(signals, { fetchImpl = globalThis.f
       if (feeResult.status === "fulfilled") signal.feeRateBps = feeResult.value;
       else signal.feeRateError = String(feeResult.reason?.message || feeResult.reason);
       if (bookResult.status === "fulfilled") {
-        signal.executionQuality = analyze(bookResult.value);
+        signal.executionQuality = analyze(bookResult.value, { feeRateBps: feeResult.status === "fulfilled" ? feeResult.value : null });
       } else {
         signal.executionQuality = { modelVersion: 2, status: "unavailable", reason: String(bookResult.reason?.message || bookResult.reason),
           observedAt: new Date().toISOString(), targetUsd: DEFAULTS.targetUsd };
