@@ -22,6 +22,7 @@ export async function fetchRedeemablePositionSnapshot(client, wallet, {
       user: wallet,
       status,
       limit,
+      include_archived: true,
       sort_by: "TIMESTAMP",
       sort_direction: "DESC",
     }, { maxPages, onPage: (progress) => onPage?.({ ...progress, sourceStatusFilter: status }) }),
