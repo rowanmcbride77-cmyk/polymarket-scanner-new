@@ -1,5 +1,5 @@
 const DEFAULTS = {
-  maxEvidenceAgeMs: 5 *  60 * 1000,
+  maxEvidenceAgeMs: 5 * 60 * 1000,
   maxTraderConcentration: 0.75,
   minimumTraders: 2,
 };
@@ -16,9 +16,9 @@ function evidenceAgeMs(value, nowMs) {
 }
 
 /**
- * Fail-closed pre-trade gate. Signals remain visible for auditability, but only
- * a fully measured signal with positive independently sourced EV can be approved.
- * A market-implied price is never treated as an independent fair probability.
+ * Separates confirmed disqualifiers from missing/cautionary evidence.
+ * Missing data never becomes an automatic approval, but it is not mislabeled
+ * as proof that a consensus signal is bad.
  */
 export function evaluateTradeGate(signal, {
   nowMs = Date.now(),
@@ -35,39 +35,45 @@ export function evaluateTradeGate(signal, {
   if (!Number.isInteger(signal?.qualifiedWalletCount) || signal.qualifiedWalletCount < minimumTraders ||
       wallets.length < minimumTraders) rejectReasons.push("Too few qualified traders for the minimum consensus threshold.");
 
-  if (execution.status !== "pass") {
-    rejectReasons.push("Execution quality is not a PASS; caution, fail, and unavailable books are not approved.");
+  if (execution.status === "fail") {
+    rejectReasons.push("Measured order-book conditions fail the execution limits: " + String(execution.reason || "execution quality failed"));
+  } else if (execution.status !== "pass") {
+    reviewReasons.push(execution.status === "caution"
+      ? "Order-book conditions are cautionary; review spread, depth, and slippage before trading."
+      : "Order-book evidence is unavailable; execution quality has not been established.");
   }
   const executionAge = evidenceAgeMs(execution.observedAt, nowMs);
   if (executionAge === null || executionAge > maxEvidenceAgeMs) {
-    rejectReasons.push("Order-book evidence is missing, future-dated, or older than five minutes.");
+    reviewReasons.push("Order-book evidence is missing, future-dated, or older than five minutes.");
   }
 
   if (!validPrice(Number(signal?.marketPrice)) ||
       signal?.marketPriceSource !== "gamma_outcome_price_snapshot") {
-    rejectReasons.push("A valid market-price snapshot is unavailable.");
+    reviewReasons.push("A valid market-price snapshot is unavailable.");
   }
   const priceAge = evidenceAgeMs(signal?.marketPriceObservedAt, nowMs);
   if (priceAge === null || priceAge > maxEvidenceAgeMs) {
-    rejectReasons.push("Market-price evidence is missing, future-dated, or older than five minutes.");
+    reviewReasons.push("Market-price evidence is missing, future-dated, or older than five minutes.");
   }
 
   const minutesToResolution = Number(signal?.minutesToResolution);
-  if (!Number.isFinite(minutesToResolution) || minutesToResolution <= 0 || minutesToResolution > 24 * 60) {
+  if (!Number.isFinite(minutesToResolution)) {
+    reviewReasons.push("Verified time to resolution is unavailable.");
+  } else if (minutesToResolution <= 0 || minutesToResolution > 24 * 60) {
     rejectReasons.push("Market is outside the verified 24-hour resolution window.");
   }
 
   const values = wallets.map(row => Number(row?.currentValueUsd ?? row?.usdSize))
     .filter(value => Number.isFinite(value) && value > 0);
   const totalValue = values.reduce((sum, value) => sum + value, 0);
-  const largestShare = totalValue > 0 ? Math.max(...values) / totalValue : 1;
+  const largestShare = totalValue > 0 ? Math.max(...values) / totalValue : null;
   if (values.length !== wallets.length || totalValue <= 0) {
-    rejectReasons.push("Trader position values are incomplete or invalid.");
+    reviewReasons.push("Trader position values are incomplete or invalid; concentration cannot be assessed.");
   } else if (largestShare > maxTraderConcentration) {
-    rejectReasons.push("One trader represents more than 75% of the consensus position value.");
+    reviewReasons.push("One trader represents more than " + (maxTraderConcentration * 100) +
+      "% of the consensus position value; review concentration risk.");
   }
 
-  // Only a separately calibrated, explicitly sourced estimate can establish EV.
   const ev = signal?.expectedValue;
   const evValidated = ev?.status === "validated" &&
     typeof ev.source === "string" && ev.source.trim().length > 0 &&
@@ -92,6 +98,7 @@ export function evaluateTradeGate(signal, {
       minimumTraders,
       requiresExecutionPass: true,
       requiresIndependentPositiveExpectedValue: true,
+      missingOrCautionaryEvidenceIsResearchOnly: true,
     },
   };
 }
