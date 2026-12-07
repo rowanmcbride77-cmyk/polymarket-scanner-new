@@ -79,7 +79,7 @@ jobs:
           const consensus = JSON.parse(readFileSync("site/data/consensus.json", "utf8"));
           const status = JSON.parse(readFileSync("site/data/consensus-status.json", "utf8"));
           const history = JSON.parse(readFileSync("site/data/consensus-history.json", "utf8"));
-          if (history.schemaVersion !== 1 ||
+          if (history.schemaVersion !== 2 ||
               history.generatedAt !== consensus.generatedAt ||
               !Array.isArray(history.signals) ||
               history.summary?.totalSignals !== history.signals.length ||
