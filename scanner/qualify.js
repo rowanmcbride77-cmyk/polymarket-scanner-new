@@ -79,6 +79,9 @@ export function createPacedFetch({
   // retried; otherwise the other in-flight workers continue to overload it.
   const nextStartAtByRoute = new Map();
   const blockedUntilByRoute = new Map();
+  // Start slightly above the conservative baseline, but automatically back
+  // off this route if Polymarket signals capacity pressure.
+  const intervalByRoute = new Map();
   const retryAfterMs = (response) => {
     const header = response.headers?.get?.("retry-after");
     if (header !== null && header !== undefined) {
@@ -97,12 +100,13 @@ export function createPacedFetch({
 
     while (true) {
       const current = now();
+      const routeIntervalMs = intervalByRoute.get(route) ?? intervalMs;
       const startAt = Math.max(
         current,
         nextStartAtByRoute.get(route) ?? 0,
         blockedUntilByRoute.get(route) ?? 0,
       );
-      nextStartAtByRoute.set(route, startAt + intervalMs);
+      nextStartAtByRoute.set(route, startAt + routeIntervalMs);
       if (startAt > current) await sleep(startAt - current);
 
       // A 429 may have arrived while this request was sleeping. Re-check the
@@ -113,6 +117,7 @@ export function createPacedFetch({
 
       const response = await fetchImpl(input, init);
       if (response.status === 429 || response.status === 503) {
+        intervalByRoute.set(route, Math.min(250, Math.max(intervalMs, routeIntervalMs * 2)));
         const until = now() + retryAfterMs(response) + retryAfterSafetyMs;
         blockedUntilByRoute.set(route, Math.max(blockedUntilByRoute.get(route) ?? 0, until));
         nextStartAtByRoute.set(route, Math.max(nextStartAtByRoute.get(route) ?? 0, until));
