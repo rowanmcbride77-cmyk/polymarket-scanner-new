@@ -72,7 +72,7 @@ jobs:
           # Keep the 60-day history complete for normal active traders without allowing
           # extreme outlier wallets to consume the whole run. A wallet that hits
           # this ceiling is marked incomplete and cannot qualify.
-          SCANNER_POSITION_MAX_PAGES: 20
+          SCANNER_POSITION_MAX_PAGES: 500
           # Retry previously incomplete wallets after the full-universe pass, with expanded pagination.
           # This retries only failures already checkpointed; it does not restart successful wallets.
           SCANNER_RETRY_INCOMPLETE: 1
@@ -87,7 +87,7 @@ jobs:
           node --input-type=module <<'NODE'
           import { readFileSync } from "node:fs";
           const status = JSON.parse(readFileSync("site/data/qualification-status.json", "utf8"));
-          if (status.state === "partial" || status.state === "in_progress") {
+          if (status.state === "partial" || status.state === "in_progress" || status.state === "incomplete") {
             console.log("Checkpointed progress: " + status.auditedWallets + "/" + status.discoveredWallets + ". Waiting for the next scheduled batch.");
             process.exit(0);
           }
@@ -96,7 +96,8 @@ jobs:
             Number.isInteger(status.fullyAuditedWallets) &&
             Number.isInteger(status.failedWalletAudits) &&
             status.fullyAuditedWallets + status.failedWalletAudits === status.auditedWallets &&
-            status.auditedWallets === status.discoveredWallets;
+            status.fullyAuditedWallets === status.auditedWallets && status.failedWalletAudits === 0 &&
+            status.validation?.allAuditsComplete === true && status.auditedWallets === status.discoveredWallets;
           console.log("Qualification status:", JSON.stringify({
             state: status.state,
             validation: status.validation,
