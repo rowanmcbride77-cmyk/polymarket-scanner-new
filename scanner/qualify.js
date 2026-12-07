@@ -48,6 +48,7 @@ export function isReusableCheckpoint(checkpoint, candidateCount, universeGenerat
 export function hasTerminalAuditResults(batch, candidateCount) {
   return Number.isInteger(candidateCount) && candidateCount >= 0 &&
     batch?.complete === true &&
+    batch?.allAuditsComplete === true &&
     Array.isArray(batch.results) &&
     batch.results.length === candidateCount;
 }
@@ -55,7 +56,7 @@ export function hasTerminalAuditResults(batch, candidateCount) {
 export function incompleteCheckpointIndexesForExpandedHistory(checkpoint, currentMaxPages = 10) {
   const previousMaxPages = Number(checkpoint?.positionMaxPages ?? 10);
   if (!Number.isInteger(currentMaxPages) || currentMaxPages < 1 ||
-      currentMaxPages <= previousMaxPages || !Array.isArray(checkpoint?.results)) return [];
+      currentMaxPages < previousMaxPages || !Array.isArray(checkpoint?.results)) return [];
   return checkpoint.results
     .map((row, index) => row?.complete === true ? -1 : index)
     .filter((index) => index >= 0);
