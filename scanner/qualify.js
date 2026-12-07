@@ -1,6 +1,7 @@
-import { mkdir, readFile, rename, writeFile, unlink } from "node:fs/promises";
+import { mkdir, mkdtemp, readFile, rename, writeFile, unlink, copyFile, rm } from "node:fs/promises";
 import { execFileSync } from "node:child_process";
-import { dirname, resolve } from "node:path";
+import { dirname, resolve, join } from "node:path";
+import { tmpdir } from "node:os";
 import { pathToFileURL } from "node:url";
 import { createDataApiClient } from "./data-api.js";
 import { auditCandidatesBatch } from "./batch-audit.js";
@@ -127,6 +128,63 @@ export function createPacedFetch({
       return response;
     }
   };
+}
+
+/**
+ * Publish generated checkpoint files without rebasing a dirty working tree.
+ * Snapshot this run's outputs, reset to the newest main, restore only those
+ * outputs, then commit and push. A concurrent publisher can never leave
+ * unrelated modified files in the rebase/publish path.
+ */
+async function publishCheckpoint(paths, message) {
+  const snapshotDir = await mkdtemp(join(tmpdir(), "polymarket-checkpoint-"));
+  const snapshots = [];
+  try {
+    for (let index = 0; index < paths.length; index += 1) {
+      const path = paths[index];
+      const snapshot = join(snapshotDir, String(index));
+      try {
+        await copyFile(resolve(path), snapshot);
+        snapshots.push({ path, snapshot, exists: true });
+      } catch (error) {
+        if (error?.code !== "ENOENT") throw error;
+        snapshots.push({ path, snapshot, exists: false });
+      }
+    }
+
+    for (let attempt = 1; attempt <= 6; attempt += 1) {
+      execFileSync("git", ["fetch", "origin", "main"], { stdio: "inherit" });
+      execFileSync("git", ["reset", "--hard", "origin/main"], { stdio: "inherit" });
+      for (const item of snapshots) {
+        const target = resolve(item.path);
+        if (item.exists) {
+          await mkdir(dirname(target), { recursive: true });
+          await copyFile(item.snapshot, target);
+        } else {
+          try { await unlink(target); } catch (error) {
+            if (error?.code !== "ENOENT") throw error;
+          }
+        }
+      }
+      execFileSync("git", ["add", "-A", "--", ...paths], { stdio: "inherit" });
+      try {
+        execFileSync("git", ["diff", "--cached", "--quiet"], { stdio: "inherit" });
+        process.stdout.write("Checkpoint already matches main; no commit needed.\n");
+        return;
+      } catch {}
+      execFileSync("git", ["commit", "-m", message], { stdio: "inherit" });
+      try {
+        execFileSync("git", ["push", "origin", "HEAD:main"], { stdio: "inherit" });
+        process.stdout.write("Checkpoint published successfully.\n");
+        return;
+      } catch (error) {
+        if (attempt === 6) throw error;
+        process.stdout.write(`Checkpoint push raced with another publisher (attempt ${attempt}/6); refreshing main and retrying.\n`);
+      }
+    }
+  } finally {
+    await rm(snapshotDir, { recursive: true, force: true });
+  }
 }
 
 async function writeJsonAtomic(path, value) {
@@ -344,11 +402,10 @@ export async function runQualification({
           failedWalletAudits: combined.failed, qualifiedWallets: 0,
           message: `Rechecked incomplete audits with expanded history: ${combined.completed}/${candidates.length}; ${combined.failed} remain incomplete.`,
         });
-        execFileSync("git", ["add", checkpointPath, "site/data/qualification-status.json"], { stdio: "inherit" });
-        execFileSync("git", ["commit", "-m", `Retry incomplete settlement audits at ${retryPositionMaxPages} pages`], { stdio: "inherit" });
-        execFileSync("git", ["fetch", "origin", "main"], { stdio: "inherit" });
-        execFileSync("git", ["rebase", "-X", "theirs", "origin/main"], { stdio: "inherit" });
-        execFileSync("git", ["push", "origin", "HEAD:main"], { stdio: "inherit" });
+        await publishCheckpoint(
+          [checkpointPath, "site/data/qualification-status.json"],
+          `Retry incomplete settlement audits at ${retryPositionMaxPages} pages`,
+        );
       }
     }
   }
@@ -421,14 +478,10 @@ export async function runQualification({
         failedWalletAudits: combined.failed, qualifiedWallets: 0,
         message: "Checkpoint saved: " + combined.completed + "/" + candidates.length + " wallet audits attempted.",
       });
-      execFileSync("git", ["add", checkpointPath, "site/data/qualification-status.json"], { stdio: "inherit" });
-      execFileSync("git", ["commit", "-m", `Checkpoint settlement qualification ${saved.nextOffset}/${saved.candidateCount}`], { stdio: "inherit" });
-      // Discovery, deployment, and settlement workflows can all advance main.
-      // Rebase this checkpoint on the latest main and prefer this run's newly
-      // generated checkpoint when both workflows touched the progress file.
-      execFileSync("git", ["fetch", "origin", "main"], { stdio: "inherit" });
-      execFileSync("git", ["rebase", "-X", "theirs", "origin/main"], { stdio: "inherit" });
-      execFileSync("git", ["push", "origin", "HEAD:main"], { stdio: "inherit" });
+      await publishCheckpoint(
+        [checkpointPath, "site/data/qualification-status.json"],
+        `Checkpoint settlement qualification ${saved.nextOffset}/${saved.candidateCount}`,
+      );
     }
   }
   const batch = combined;
@@ -448,11 +501,10 @@ export async function runQualification({
     };
     await writeJsonAtomic("site/data/qualification-status.json", status);
     if (persistCheckpoints) {
-      execFileSync("git", ["add", "site/data/qualification-status.json"], { stdio: "inherit" });
-      execFileSync("git", ["commit", "-m", "Update settlement audit progress " + batch.completed + "/" + candidates.length], { stdio: "inherit" });
-      execFileSync("git", ["fetch", "origin", "main"], { stdio: "inherit" });
-      execFileSync("git", ["rebase", "-X", "theirs", "origin/main"], { stdio: "inherit" });
-      execFileSync("git", ["push", "origin", "HEAD:main"], { stdio: "inherit" });
+      await publishCheckpoint(
+        ["site/data/qualification-status.json"],
+        "Update settlement audit progress " + batch.completed + "/" + candidates.length,
+      );
     }
     process.stdout.write(status.message + "\n");
     return status;
