@@ -65,17 +65,17 @@ jobs:
       - name: Qualify candidates using 60-day closed-market results
         run: npm run qualify
         env:
-          SCANNER_CONCURRENCY: 64
+          SCANNER_CONCURRENCY: 32
           # Process the full discovered universe in this run; checkpoints preserve progress.
           SCANNER_RUN_WALLET_LIMIT: 20000
-          SCANNER_API_INTERVAL_MS: 0
+          SCANNER_API_INTERVAL_MS: 4
           # Keep the 60-day history complete for normal active traders without allowing
           # extreme outlier wallets to consume the whole run. A wallet that hits
           # this ceiling is marked incomplete and cannot qualify.
-          SCANNER_POSITION_MAX_PAGES: 4
-          # Do not replay incomplete wallets ahead of the remaining leaderboard.
-          # They remain excluded; the 20K pass takes priority.
-          SCANNER_RETRY_INCOMPLETE: 0
+          SCANNER_POSITION_MAX_PAGES: 20
+          # Retry previously incomplete wallets after the full-universe pass, with expanded pagination.
+          # This retries only failures already checkpointed; it does not restart successful wallets.
+          SCANNER_RETRY_INCOMPLETE: 1
           SCANNER_DIAGNOSTIC_LIMIT: 0
           SCANNER_AUDIT_CHUNK_SIZE: 100
           # Keep memory bounded per 100-wallet chunk and publish each checkpoint promptly.
