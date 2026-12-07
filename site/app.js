@@ -370,7 +370,12 @@ async function loadConsensus(){
     selected={status,data,isProvisional};break;
    }catch(e){lastError=e;}
   }
-  if(!selected)throw lastError||new Error("No complete consensus snapshot is available.");
+  if(!selected){
+   if(qv.validation?.allAuditsComplete!==true||qv.failedWalletAudits>0){
+    throw new Error("Official consensus is paused until all 20,000 candidate wallet audits are complete. The previous official snapshot is withheld; a clearly labeled provisional sample will appear only after its own validation.");
+   }
+   throw lastError||new Error("No complete consensus snapshot is available.");
+  }
   // Older published snapshots predate the required same-share exit-liquidity check.
   // Keep their consensus visible for research, but fail closed until a v2 book snapshot arrives.
   for(const signal of selected.data.signals){
