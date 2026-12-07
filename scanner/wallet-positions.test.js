@@ -8,13 +8,17 @@ const position = (token_id) => ({
   status: "REDEEMABLE", current_size: 3, redeemable: true, first_entry_at: 100,
 });
 
-test("fetches settled winners and losers with explicit status filters", async () => {
+test("fetches settled winners and losers in one OPEN superset request", async () => {
   const calls = [];
   const client = {
     async collectPages(path, params) {
       calls.push(params);
       return {
-        rows: [position(params.status === "REDEEMABLE" ? "11" : "22")],
+        rows: [
+          { ...position("11"), redeemable: true },
+          { ...position("22"), redeemable: true },
+          { ...position("33"), redeemable: false, status: "OPEN" },
+        ],
         pages: 1, complete: true,
       };
     },
@@ -26,10 +30,10 @@ test("fetches settled winners and losers with explicit status filters", async ()
     },
   };
   const snapshot = await fetchRedeemablePositionSnapshot(client, wallet);
-  assert.deepEqual(calls.map(x => x.status), ["REDEEMABLE", "REDEEMABLE_LOST"]);
+  assert.equal(calls.length, 1);
+  assert.equal(calls[0].status, "OPEN");
   assert.equal(snapshot.records.length, 2);
-  assert.equal(snapshot.records[0].sourceStatusFilter, "REDEEMABLE");
-  assert.equal(snapshot.records[1].sourceStatusFilter, "REDEEMABLE_LOST");
+  assert.equal(snapshot.records[0].sourceStatusFilter, "OPEN");
   assert.equal(snapshot.records[1].tokenFact.final_price, 0);
   assert.equal(snapshot.coverage, "CURRENT_REDEEMABLE_WIN_AND_LOSS_POSITIONS");
 });
