@@ -5,7 +5,7 @@ name: Settlement Qualification
 on:
   workflow_dispatch:
   schedule:
-    - cron: "11 * * * *"
+    - cron: "11 */6 * * *"
   push:
     branches: [main]
     paths:
@@ -25,14 +25,14 @@ permissions:
 
 concurrency:
   group: polymarket-settlement-throughput
-  # A newly optimized qualification run replaces the slow version after its latest checkpoint.
-  cancel-in-progress: true
+  # Never cancel a long full-universe audit; later scheduled runs wait for this one.
+  cancel-in-progress: false
 
 jobs:
   qualify-and-publish:
     if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
     runs-on: ubuntu-latest
-    timeout-minutes: 60
+    timeout-minutes: 350
     steps:
       - uses: actions/checkout@v7
         with:
@@ -72,9 +72,9 @@ jobs:
         env:
           # Keep enough wallet workers in flight to saturate the paced Data API lane.
           SCANNER_CONCURRENCY: 64
-          # Keep each hosted-run slice safely below the 60-minute job limit.
-          # The hourly schedule resumes from the committed checkpoint until all 20K are audited.
-          SCANNER_RUN_WALLET_LIMIT: 800
+          # Audit the full official 20K universe in one run; GitHub-hosted jobs allow up to 6 hours.
+          # Durable 100-wallet checkpoints still protect progress if the run is interrupted.
+          SCANNER_RUN_WALLET_LIMIT: 20000
           SCANNER_API_INTERVAL_MS: 50
           # Keep the 60-day history complete for normal active traders without allowing
           # extreme outlier wallets to consume the whole run. A wallet that hits
