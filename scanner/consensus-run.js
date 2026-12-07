@@ -340,7 +340,7 @@ export async function runConsensus({ nowSeconds = Math.floor(Date.now() / 1000),
   const marketFacts = await fetchGammaMarkets([...new Set([...conditionIds, ...historyIds])], { tokenIds, fetchImpl: createPacedFetch({ intervalMs: 90 }), batchSize: 100 });
   const result = buildConsensusSignals({ complete: true, results: batch.results }, marketFacts, {
     nowSeconds, windowMinutes, maxResolutionHours: 24,
-    minWallets: 2, minUsdPerWallet: 10, requireRecentBuy: false,
+    minWallets: 2, minUsdPerWallet: 10, requireRecentBuy: true,
   });
 
   process.stdout.write(`Checking live CLOB order books for ${result.signals.length} consensus markets.\\n`);
