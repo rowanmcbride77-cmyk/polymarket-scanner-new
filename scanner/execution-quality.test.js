@@ -68,16 +68,16 @@ test("attaches independent book quality to every signal", async () => {
   const signals = [{tokenId:"a"}, {tokenId:"b"}];
   await attachExecutionQuality(signals, {fetchImpl: async url => ({
     ok:true, json:async()=>url.pathname === "/fee-rate"
-      ? { base_fee: 500 }
+      ? { base_fee: 100 }
       : {bids:[{price:"0.495",size:"1000"}],asks:[{price:"0.505",size:"1000"}]}
   })});
   assert.equal(signals.length, 2);
   assert.equal(signals[0].executionQuality.status, "pass");
   assert.equal(signals[1].executionQuality.status, "pass");
-  assert.equal(signals[0].executionQuality.feeRateBps, 500);
+  assert.equal(signals[0].executionQuality.feeRateBps, 100);
   assert.ok(signals[0].executionQuality.buy.feeUsd > 0);
   assert.ok(signals[0].executionQuality.buy.totalCostUsd > 100);
-  assert.equal(signals[0].feeRateBps, 500);
+  assert.equal(signals[0].feeRateBps, 100);
 });
 
 test("reads token-specific CLOB fee rate in basis points and accepts fee-free markets", async () => {
