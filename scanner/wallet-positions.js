@@ -33,7 +33,7 @@ export async function fetchRedeemablePositionSnapshot(client, wallet, {
     !row || typeof row !== "object" ||
     String(row.proxy_wallet ?? "").toLowerCase() !== wallet.toLowerCase() ||
     typeof row.condition_id !== "string" || !row.condition_id ||
-    typeof row.token_id !== "string" || !/^\\d+$/.test(row.token_id) ||
+    typeof row.token_id !== "string" || !/^\d+$/.test(row.token_id) ||
     !Number.isFinite(row.current_size) || row.current_size <= 0 ||
     !Number.isInteger(row.first_entry_at) || row.first_entry_at < 0);
   if (malformed.length) {
