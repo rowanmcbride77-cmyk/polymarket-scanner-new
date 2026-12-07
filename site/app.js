@@ -1,4 +1,5 @@
 import { reliabilityScore } from "./reliability.js";
+import { calculateConsensusStrength } from "./consensus-strength.js";
 
 const $ = (s) => document.querySelector(s);
 const set = (s,v) => { const e=$(s); if(e) e.textContent=String(v); };
@@ -43,26 +44,6 @@ function renderReliability(qualification){
  head.append(hr);table.append(head);const body=node("tbody","");
  rows.slice(0,25).forEach((t,index)=>{const tr=node("tr","");tr.append(node("td",index+1),node("td","Trader #"+t.rank),node("td",t.reliabilityScore.toFixed(1)+"/100"),node("td",percent(t.winRate)),node("td",t.resolvedMarkets),node("td",t.wins+"–"+t.losses),node("td",reliabilityTier(t.reliabilityScore)));body.append(tr)});
  table.append(body);target.append(table);
-}
-function consensusStrength(signal){
- const traders=(signal.wallets||[]).map(t=>{
-  const stats=qualifiedTraderStats.get(String(t.wallet||"").toLowerCase());
-  const size=Number(t.currentValueUsd??t.usdSize);
-  const lastBuy=Number(t.lastBuyAt||0);
-  return {stats,size:Number.isFinite(size)&&size>0?size:0,lastBuy};
- }).filter(t=>t.stats&&Number.isFinite(t.stats.reliabilityScore));
- if(!traders.length)return null;
- const totalSize=traders.reduce((sum,t)=>sum+t.size,0);
- const weighted=traders.reduce((sum,t)=>sum+t.stats.reliabilityScore*Math.sqrt(Math.max(10,t.size)),0);
- const weightTotal=traders.reduce((sum,t)=>sum+Math.sqrt(Math.max(10,t.size)),0);
- const reliability=weightTotal?weighted/weightTotal:traders.reduce((sum,t)=>sum+t.stats.reliabilityScore,0)/traders.length;
- const participation=(1-Math.exp(-traders.length/5))*100;
- const largestShare=totalSize?Math.max(...traders.map(t=>t.size))/totalSize:0;
- const distribution=100*(1-.5*largestShare);
- const now=Date.now(),freshnessValues=traders.filter(t=>t.lastBuy>0).map(t=>Math.max(0,Math.exp(-Math.max(0,now-t.lastBuy*1000)/(6*60*60*1000))*100));
- const freshness=freshnessValues.length?freshnessValues.reduce((a,b)=>a+b,0)/freshnessValues.length:50;
- const score=Math.max(0,Math.min(100,.5*reliability+.2*participation+.15*distribution+.15*freshness));
- return {score,reliability,participation,distribution,freshness,knownFreshness:freshnessValues.length,eligible:traders.length};
 }
 function consensusStrengthTier(score){return score>=80?"Strong signal structure":score>=65?"Moderate signal structure":"Weak signal structure";}
 function renderConsensus(data){
@@ -161,12 +142,13 @@ function renderConsensus(data){
   executionPanel.append(node("small", execution.reason || "Live order-book snapshot; estimates are indicative and can change before execution."));
   if (execution.observedAt) executionPanel.append(node("small", "Book checked " + new Date(execution.observedAt).toLocaleTimeString()));
   addReportSection("Liquidity & execution quality",executionPanel);
-  const strength=consensusStrength(signal);
+  const strength=calculateConsensusStrength(signal,{qualifiedTraderStats,nowMs:Date.now()});
   if(strength){
    const scoreLine=node("div","");
    scoreLine.className="signal-strength";
    scoreLine.append(node("strong","Consensus strength: "+strength.score.toFixed(0)+"/100 · "+consensusStrengthTier(strength.score)));
-   scoreLine.append(node("span","Reliability "+strength.reliability.toFixed(0)+" · trader count "+strength.participation.toFixed(0)+" · position spread "+strength.distribution.toFixed(0)+" · entry freshness "+(strength.knownFreshness?strength.freshness.toFixed(0):"unavailable")));
+   scoreLine.append(node("span","Reliability "+strength.reliability.toFixed(0)+" × 50% · trader agreement "+strength.participation.toFixed(0)+" × 20% · position distribution "+strength.distribution.toFixed(0)+" × 15% · entry freshness "+(strength.knownFreshness?strength.freshness.toFixed(0):"unavailable")+" × 15%"));
+    scoreLine.append(node("small","Weighted contributions: "+strength.contributions.reliability.toFixed(1)+" + "+strength.contributions.participation.toFixed(1)+" + "+strength.contributions.distribution.toFixed(1)+" + "+strength.contributions.freshness.toFixed(1)+" points · matched reliability records "+strength.eligible+"/"+strength.signalTraderCount+" · position sizes known "+strength.knownPositionSizes+"/"+strength.eligible+" · buy timestamps known "+strength.knownFreshness+"/"+strength.eligible));
    addReportSection("Consensus strength",scoreLine);
   }else{
    const scoreLine=node("div","");scoreLine.className="signal-strength";scoreLine.textContent="Consensus strength unavailable · trader reliability records could not be matched.";addReportSection("Consensus strength",scoreLine);
@@ -209,7 +191,7 @@ function renderConsensus(data){
    traders.append(node("span",name+" · "+history+" · "+money(trader.currentValueUsd??trader.usdSize)+" current value"));
   });
   addReportSection("Trader-by-trader evidence",traders);
-  const evidenceNote=node("small","Research signal only · strength is a comparative 0–100 heuristic (50% reliability, 20% trader count, 15% position distribution, 15% entry freshness), not a win probability. Position sizes are sqrt-weighted to limit whale dominance. The price panel uses a Gamma outcome-price snapshot (indicative, not executable); independent fair probability and realized ROI are not verified. Order-book spread, depth, and estimated slippage are shown separately; estimated entry fees are included; exit fees and external costs are not included.");
+  const evidenceNote=node("small","Research signal only · strength is a comparative 0–100 heuristic (50% trader reliability, 20% same-side qualified trader participation, 15% position-size balance, 15% buy recency), not a win probability. Reliability is sqrt-position-weighted to limit whale dominance; position balance uses the effective participant count from the Herfindahl concentration index. Missing timestamps receive a neutral freshness subscore and are explicitly counted; missing position sizes are excluded from the distribution subscore. The price panel uses a Gamma outcome-price snapshot (indicative, not executable); independent fair probability and realized ROI are not verified. Order-book spread, depth, and estimated slippage are shown separately; estimated entry fees are included; exit fees and external costs are not included.");
   evidenceNote.className="signal-evidence-note";
   addReportSection("Methodology & limitations",evidenceNote);
   report.append(reportBody);card.append(report);
