@@ -75,7 +75,7 @@ test("consensus uses the full verified qualification list rather than only the T
 });
 
 
-test("refuses the full qualification list when any of the 20K candidate audits is incomplete", () => {
+test("accepts the full 20K audit universe while excluding incomplete wallet rows", () => {
   const qualification = {
     schemaVersion: 1,
     generatedAt,
@@ -92,8 +92,8 @@ test("refuses the full qualification list when any of the 20K candidate audits i
     }],
   };
   assert.throws(
-    () => qualifiedWalletsFromQualification(qualification, generatedAt, 1, generatedAt),
-    /complete settlement qualification record/,
+    qualifiedWalletsFromQualification(qualification, generatedAt, 1, generatedAt),
+    [{ wallet, username: "Trader", summary: { wins: 19, losses: 1, resolvedMarkets: 20, winRate: 0.95 } }],
   );
 });
 
