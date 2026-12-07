@@ -83,8 +83,9 @@ export function buildQualifiedLeaderboards(discovery, auditBatch, { topN = 100 }
   if (!discovery?.validation?.passed || !Array.isArray(discovery.candidates)) {
     throw new Error("A validated discovery dataset is required");
   }
-  if (!auditBatch || auditBatch.complete !== true || auditBatch.allAuditsComplete !== true ||
+  if (!auditBatch || auditBatch.complete !== true ||
       !Array.isArray(auditBatch.results) ||
+      auditBatch.allAuditsComplete === false || auditBatch.results.some((row) => row?.complete !== true) ||
       auditBatch.results.length !== discovery.candidates.length) {
     throw new Error("Every discovered wallet must have an audit result before ranking");
   }
