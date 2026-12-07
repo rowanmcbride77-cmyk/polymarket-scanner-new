@@ -22,35 +22,43 @@ function signal(overrides = {}) {
   };
 }
 
-test("fails closed as research-only when independent EV is unavailable", () => {
+test("keeps signals research-only when independent EV is unavailable", () => {
   const result = evaluateTradeGate(signal(), { nowMs });
   assert.equal(result.decision, "research_only");
   assert.equal(result.eligible, false);
-  assert.match(result.reviewReasons[0], /Independent fair probability/);
+  assert.match(result.reviewReasons.join(" "), /Independent fair probability/);
 });
 
-test("rejects execution caution, failure, and unavailable books", () => {
-  for (const status of ["caution", "fail", "unavailable"]) {
+test("classifies caution and unavailable books as research-only, not rejected", () => {
+  for (const status of ["caution", "unavailable"]) {
     const result = evaluateTradeGate(signal({ executionQuality: { status, observedAt: new Date(nowMs).toISOString() } }), { nowMs });
-    assert.equal(result.decision, "rejected");
-    assert.match(result.rejectReasons.join(" "), /Execution quality is not a PASS/);
+    assert.equal(result.decision, "research_only");
+    assert.equal(result.rejectReasons.length, 0);
   }
 });
 
-test("rejects stale order-book evidence", () => {
+test("rejects measured execution failures", () => {
+  const result = evaluateTradeGate(signal({
+    executionQuality: { status: "fail", reason: "Spread exceeds 3%", observedAt: new Date(nowMs).toISOString() },
+  }), { nowMs });
+  assert.equal(result.decision, "rejected");
+  assert.match(result.rejectReasons.join(" "), /Spread exceeds 3%/);
+});
+
+test("classifies stale order-book evidence as research-only", () => {
   const result = evaluateTradeGate(signal({
     executionQuality: { status: "pass", observedAt: new Date(nowMs - 6 * 60_000).toISOString() },
   }), { nowMs });
-  assert.equal(result.decision, "rejected");
-  assert.match(result.rejectReasons.join(" "), /older than five minutes/);
+  assert.equal(result.decision, "research_only");
+  assert.match(result.reviewReasons.join(" "), /older than five minutes/);
 });
 
-test("rejects excessive single-trader concentration", () => {
+test("classifies excessive single-trader concentration as research-only", () => {
   const result = evaluateTradeGate(signal({
     wallets: [{ currentValueUsd: 900 }, { currentValueUsd: 100 }, { currentValueUsd: 50 }],
   }), { nowMs });
-  assert.equal(result.decision, "rejected");
-  assert.match(result.rejectReasons.join(" "), /more than 75%/);
+  assert.equal(result.decision, "research_only");
+  assert.match(result.reviewReasons.join(" "), /concentration risk/);
 });
 
 test("only approves positive EV when separately sourced and all checks pass", () => {
@@ -69,6 +77,11 @@ test("rejects zero or negative independently estimated EV", () => {
     assert.equal(result.decision, "rejected");
     assert.match(result.rejectReasons.join(" "), /not positive/);
   }
+});
+
+test("still rejects structurally invalid consensus and too few traders", () => {
+  assert.equal(evaluateTradeGate(signal({ sameSideConsensus: false }), { nowMs }).decision, "rejected");
+  assert.equal(evaluateTradeGate(signal({ qualifiedWalletCount: 1 }), { nowMs }).decision, "rejected");
 });
 
 test("applyTradeGate annotates each signal without hiding the audit trail", () => {
