@@ -135,27 +135,64 @@ jobs:
           }
           console.log("Validated weekly and monthly boards: every displayed trader meets 90% / 5 resolved markets, and early exits are excluded from settled-market win-rate calculations.");
           NODE
-      - name: Commit qualified data for the fast Pages deploy
+      - name: Publish validated qualification outputs without rebasing a dirty tree
+        shell: bash
         run: |
+          set -euo pipefail
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -A data/qualification-progress-60d.json data/RESET-QUALIFICATION-CHECKPOINT site/data/qualification.json site/data/qualified-week.json site/data/qualified-month.json site/data/qualification-status.json
-          if git diff --cached --quiet; then
-            echo "Qualified data is unchanged; no commit needed."
-          else
-            git commit -m "Publish verified settlement-qualified trader boards"
-            # Other scanner workflows also publish checkpoints to main. Retry
-            # cleanly if one lands a commit between our fetch and push.
-            for attempt in 1 2 3 4 5 6; do
-              git fetch origin main
-              git rebase -X theirs origin/main
-              if git push origin HEAD:main; then
-                echo "Checkpoint published."
-                exit 0
+
+          snapshot_dir="$RUNNER_TEMP/qualification-publish-snapshot"
+          mkdir -p "$snapshot_dir"
+          paths=(
+            data/qualification-progress-60d.json
+            data/RESET-QUALIFICATION-CHECKPOINT
+            site/data/qualification.json
+            site/data/qualified-week.json
+            site/data/qualified-month.json
+            site/data/qualification-status.json
+          )
+
+          # Preserve both present files and intentional deletions from this run.
+          for index in "${!paths[@]}"; do
+            path="${paths[$index]}"
+            if [[ -f "$path" ]]; then
+              cp --parents "$path" "$snapshot_dir"
+              printf 'present\n' > "$snapshot_dir/$index.state"
+            else
+              printf 'deleted\n' > "$snapshot_dir/$index.state"
+            fi
+          done
+
+          # Reset to the latest main before restoring only this run's validated
+          # outputs. This avoids all dirty-tree rebase failures and keeps
+          # unrelated files committed by concurrent workflows intact.
+          for attempt in 1 2 3 4 5 6; do
+            git fetch origin main
+            git reset --hard origin/main
+
+            for index in "${!paths[@]}"; do
+              path="${paths[$index]}"
+              if [[ "$(cat "$snapshot_dir/$index.state")" == "present" ]]; then
+                cp "$snapshot_dir/$path" "$path"
+              else
+                rm -f "$path"
               fi
-              echo "Checkpoint push raced with another publisher (attempt $attempt/6); retrying."
-              sleep 2
             done
-            echo "Could not publish checkpoint after 6 attempts."
-            exit 1
-          fi
+
+            git add -A -- "${paths[@]}"
+            if git diff --cached --quiet; then
+              echo "Qualification outputs already match main."
+              exit 0
+            fi
+
+            git commit -m "Publish verified settlement-qualified trader boards"
+            if git push origin HEAD:main; then
+              echo "Validated qualification outputs published successfully."
+              exit 0
+            fi
+            echo "Push raced with another publisher (attempt $attempt/6); retrying from latest main."
+          done
+
+          echo "Could not publish qualification outputs after six attempts." >&2
+          exit 1
