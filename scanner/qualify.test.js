@@ -14,7 +14,7 @@ test("checkpoint resumes after all saved results, including earlier incomplete a
   assert.equal(checkpointResumeOffset(checkpoint), 3);
 });
 
-test("all terminal wallet results can publish while incomplete wallets remain excluded", () => {
+test("a candidate batch with any incomplete wallet audit cannot publish", () => {
   const batch = {
     complete: true,
     allAuditsComplete: false,
@@ -23,7 +23,7 @@ test("all terminal wallet results can publish while incomplete wallets remain ex
       { wallet: "w2", complete: false, error: "pagination page limit" },
     ],
   };
-  assert.equal(hasTerminalAuditResults(batch, 2), true);
+  assert.equal(hasTerminalAuditResults(batch, 2), false);
 });
 
 test("a batch without a terminal result for every candidate cannot publish", () => {
@@ -42,7 +42,7 @@ test("expanded position history retries only previously incomplete checkpoint ro
     ],
   };
   assert.deepEqual(incompleteCheckpointIndexesForExpandedHistory(checkpoint, 30), [1, 3]);
-  assert.deepEqual(incompleteCheckpointIndexesForExpandedHistory(checkpoint, 10), []);
+  assert.deepEqual(incompleteCheckpointIndexesForExpandedHistory(checkpoint, 10), [1, 3]);
   assert.deepEqual(incompleteCheckpointIndexesForExpandedHistory(checkpoint, 5), []);
 });
 
