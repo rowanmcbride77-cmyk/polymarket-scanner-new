@@ -9,6 +9,7 @@ on:
       - ".github/workflows/settlement.yml"
       - "scanner/batch-audit.js"
       - "scanner/qualify.js"
+      - "scanner/resolutions.js"
   workflow_run:
     workflows: ["Fetch Polymarket Top 20,000"]
     types: [completed]
@@ -20,8 +21,8 @@ permissions:
 
 concurrency:
   group: polymarket-settlement-throughput
-  # Serialize qualification; only successful leaderboard refreshes and explicit dispatches start a run.
-  cancel-in-progress: false
+  # A newly optimized qualification run replaces the slow version after its latest checkpoint.
+  cancel-in-progress: true
 
 jobs:
   qualify-and-publish:
