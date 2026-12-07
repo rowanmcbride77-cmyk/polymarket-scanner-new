@@ -88,3 +88,21 @@ test("captures first usable execution evidence without changing the original sig
   assert.equal(second.signals[0].firstObservedExecution.usableForSimulation, true);
   assert.equal(second.signals[0].firstObservedExecution.vwap, 0.56);
 });
+
+test("does not count a signal first observed after the market already closed", () => {
+  const late = updateConsensusHistory({ signals: [] }, [signal],
+    new Map([["0xabc", resolvedMarket]]), "2026-12-01T01:00:00.000Z");
+  assert.equal(late.summary.resolved, 0);
+  assert.equal(late.summary.tracking, 1);
+  assert.equal(late.signals[0].result, null);
+  assert.equal(late.signals[0].resolutionVerificationStatus, "pending_official_confirmation");
+});
+
+test("keeps official result pending when Gamma omits the market closure timestamp", () => {
+  const first = updateConsensusHistory({ signals: [] }, [signal],
+    new Map([["0xabc", { ...resolvedMarket, closedTime: null }]]), "2026-12-01T00:00:00.000Z");
+  const second = updateConsensusHistory(first, [],
+    new Map([["0xabc", { ...resolvedMarket, closedTime: null }]]), "2026-12-01T01:00:00.000Z");
+  assert.equal(second.summary.resolved, 0);
+  assert.equal(second.signals[0].status, "tracking");
+});
