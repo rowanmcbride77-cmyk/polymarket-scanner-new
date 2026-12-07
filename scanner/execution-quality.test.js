@@ -6,9 +6,9 @@ test("passes a tight, deep two-sided order book", () => {
   const result = analyzeOrderBook({
     bids: [{price:"0.495",size:"1000"}],
     asks: [{price:"0.505",size:"1000"}],
-  });
+  }, { feeRateBps: 0 });
   assert.equal(result.status, "pass");
-  assert.equal(result.modelVersion, 2);
+  assert.equal(result.modelVersion, 3);
   assert.equal(result.bestBid, 0.495);
   assert.equal(result.bestAsk, 0.505);
   assert.ok(result.buy.complete);
@@ -29,7 +29,7 @@ test("keeps valid 1.00 ask levels instead of treating them as a missing book", (
   const result = analyzeOrderBook({
     bids: [{price:"0.99",size:"1000"}],
     asks: [{price:"1.00",size:"1000"}],
-  });
+  }, { feeRateBps: 0 });
   assert.notEqual(result.status, "unavailable");
   assert.equal(result.bestAsk, 1);
   assert.equal(result.buy.complete, true);
@@ -40,7 +40,7 @@ test("fails when entry liquidity exists but the modeled position cannot be exite
   const result = analyzeOrderBook({
     bids: [{price:"0.495",size:"10"}],
     asks: [{price:"0.505",size:"1000"}],
-  });
+  }, { feeRateBps: 0 });
   assert.equal(result.buy.complete, true);
   assert.equal(result.sell.complete, false);
   assert.equal(result.status, "fail");
@@ -74,6 +74,9 @@ test("attaches independent book quality to every signal", async () => {
   assert.equal(signals.length, 2);
   assert.equal(signals[0].executionQuality.status, "pass");
   assert.equal(signals[1].executionQuality.status, "pass");
+  assert.equal(signals[0].executionQuality.feeRateBps, 500);
+  assert.ok(signals[0].executionQuality.buy.feeUsd > 0);
+  assert.ok(signals[0].executionQuality.buy.totalCostUsd > 100);
   assert.equal(signals[0].feeRateBps, 500);
 });
 
@@ -84,4 +87,25 @@ test("reads token-specific CLOB fee rate in basis points and accepts fee-free ma
     fetchFeeRateBps("token", { fetchImpl: async () => ({ ok: true, json: async () => ({}) }) }),
     /valid basis-point rate/,
   );
+});
+
+test("downgrades an otherwise liquid book when token-specific fee evidence is missing", () => {
+  const result = analyzeOrderBook({
+    bids: [{price:"0.495",size:"1000"}],
+    asks: [{price:"0.505",size:"1000"}],
+  });
+  assert.equal(result.status, "caution");
+  assert.equal(result.feeRateBps, null);
+  assert.match(result.reason, /fee rate unavailable/i);
+});
+
+test("includes the token fee in effective entry slippage and can fail an expensive fill", () => {
+  const result = analyzeOrderBook({
+    bids: [{price:"0.495",size:"1000"}],
+    asks: [{price:"0.505",size:"1000"}],
+  }, { feeRateBps: 10000, maxBuySlippagePct: 1.5 });
+  assert.ok(result.buy.feeUsd > 0);
+  assert.ok(result.buy.effectiveVwap > result.buy.vwap);
+  assert.ok(result.buy.slippagePct > result.buy.grossSlippagePct);
+  assert.equal(result.status, "fail");
 });
