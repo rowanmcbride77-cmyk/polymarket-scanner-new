@@ -209,8 +209,10 @@ export async function runQualification({
   const checkpointPath = "data/qualification-progress-60d.json";
   const persistCheckpoints = process.env.SCANNER_PERSIST_CHECKPOINTS === "1" && diagnosticLimit === 0;
   const currentPositionMaxPages = Number(process.env.SCANNER_POSITION_MAX_PAGES ?? 10);
-  if (!Number.isInteger(currentPositionMaxPages) || currentPositionMaxPages < 1) {
-    throw new Error("SCANNER_POSITION_MAX_PAGES must be a positive integer");
+  const retryPositionMaxPages = Number(process.env.SCANNER_RETRY_POSITION_MAX_PAGES ?? currentPositionMaxPages);
+  if (!Number.isInteger(currentPositionMaxPages) || currentPositionMaxPages < 1 ||
+      !Number.isInteger(retryPositionMaxPages) || retryPositionMaxPages < currentPositionMaxPages) {
+    throw new Error("SCANNER_POSITION_MAX_PAGES must be positive and SCANNER_RETRY_POSITION_MAX_PAGES must be at least as large");
   }
   const candidateByWallet = new Map(candidates.map((candidate) => [candidate.wallet.toLowerCase(), candidate]));
   let checkpoint = null;
@@ -220,7 +222,7 @@ export async function runQualification({
       const saved = JSON.parse(await readFile(resolve(checkpointPath), "utf8"));
       if (isReusableCheckpoint(saved, candidates.length, discovery.generatedAt)) {
         checkpoint = saved;
-        // Do not block the 20K scan by replaying failed wallets before new work.\n        // Incomplete audits remain safely excluded from ranking; retries are opt-in\n        // after the full discovery set has received a terminal audit result.\n        retryIncompleteIndexes = process.env.SCANNER_RETRY_INCOMPLETE === "1"\n          ? incompleteCheckpointIndexesForExpandedHistory(saved, currentPositionMaxPages)\n          : [];
+        // Do not block the 20K scan by replaying failed wallets before new work.\n        // Incomplete audits remain safely excluded from ranking; retries are opt-in\n        // after the full discovery set has received a terminal audit result.\n        retryIncompleteIndexes = process.env.SCANNER_RETRY_INCOMPLETE === "1"\n          ? incompleteCheckpointIndexesForExpandedHistory(saved, retryPositionMaxPages)\n          : [];
         effectiveNowSeconds = saved.nowSeconds;
         process.stdout.write(`Resuming settlement qualification with ${saved.results.length} saved wallet audits; current discovery has ${candidates.length} candidates.\\n`);
       }
@@ -274,11 +276,15 @@ export async function runQualification({
     .filter((wallet) => candidateByWallet.has(wallet) &&
       resultsByWallet.get(wallet)?.complete !== true);
   if (retryIncompleteWallets.length) {
-    process.stdout.write(`Retrying ${retryIncompleteWallets.length} previously incomplete wallet audits with expanded ${currentPositionMaxPages}-page history coverage.\\n`);
+    process.stdout.write(`Retrying ${retryIncompleteWallets.length} previously incomplete wallet audits with expanded ${retryPositionMaxPages}-page history coverage.\\n`);
     for (let retryOffset = 0; retryOffset < retryIncompleteWallets.length; retryOffset += chunkSize) {
       const wallets = retryIncompleteWallets.slice(retryOffset, retryOffset + chunkSize);
       const retryCandidates = wallets.map((wallet) => candidateByWallet.get(wallet));
-      const part = await auditCandidatesBatch(retryCandidates, {
+      const previousPositionMaxPages = process.env.SCANNER_POSITION_MAX_PAGES;
+      process.env.SCANNER_POSITION_MAX_PAGES = String(retryPositionMaxPages);
+      let part;
+      try {
+        part = await auditCandidatesBatch(retryCandidates, {
         client, concurrency, nowSeconds: effectiveNowSeconds, lookbackDays: 60,
         minimumResolvedMarkets: 5, minimumWinRate: 0.9,
         sharedTokenFacts: tokenFactsCache,
@@ -290,7 +296,11 @@ export async function runQualification({
             process.stdout.write(`Retry history: ${progress.stage} ${progress.completed}/${progress.total}; failures: ${progress.failed ?? 0}\\n`);
           }
         },
-      });
+        });
+      } finally {
+        if (previousPositionMaxPages === undefined) delete process.env.SCANNER_POSITION_MAX_PAGES;
+        else process.env.SCANNER_POSITION_MAX_PAGES = previousPositionMaxPages;
+      }
       for (const row of part.results) resultsByWallet.set(row.wallet.toLowerCase(), row);
       refreshCombined();
       if (global.gc) global.gc();
@@ -303,7 +313,7 @@ export async function runQualification({
           auditLimit,
           nowSeconds: effectiveNowSeconds,
           positionMaxPages: retryOffset + chunkSize >= retryIncompleteWallets.length
-            ? currentPositionMaxPages
+            ? retryPositionMaxPages
             : Number(checkpoint?.positionMaxPages ?? 10),
           nextOffset: combined.results.length,
           results: combined.results.map(compactCheckpointResult),
@@ -324,7 +334,7 @@ export async function runQualification({
           message: `Rechecked incomplete audits with expanded history: ${combined.completed}/${candidates.length}; ${combined.failed} remain incomplete.`,
         });
         execFileSync("git", ["add", checkpointPath, "site/data/qualification-status.json"], { stdio: "inherit" });
-        execFileSync("git", ["commit", "-m", `Retry incomplete settlement audits at ${currentPositionMaxPages} pages`], { stdio: "inherit" });
+        execFileSync("git", ["commit", "-m", `Retry incomplete settlement audits at ${retryPositionMaxPages} pages`], { stdio: "inherit" });
         execFileSync("git", ["fetch", "origin", "main"], { stdio: "inherit" });
         execFileSync("git", ["rebase", "-X", "theirs", "origin/main"], { stdio: "inherit" });
         execFileSync("git", ["push", "origin", "HEAD:main"], { stdio: "inherit" });
