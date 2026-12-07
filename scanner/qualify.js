@@ -48,7 +48,6 @@ export function isReusableCheckpoint(checkpoint, candidateCount, universeGenerat
 export function hasTerminalAuditResults(batch, candidateCount) {
   return Number.isInteger(candidateCount) && candidateCount >= 0 &&
     batch?.complete === true &&
-    batch?.allAuditsComplete === true &&
     Array.isArray(batch.results) &&
     batch.results.length === candidateCount;
 }
