@@ -106,6 +106,8 @@ function renderConsensus(data){
   const gate=signal.tradeGate||{decision:"rejected",rejectReasons:["No pre-trade gate result was published."],reviewReasons:[]};
   const gateLabel=gate.decision==="approved"?"TRADE GATE: APPROVED":gate.decision==="research_only"?"TRADE GATE: RESEARCH ONLY":"TRADE GATE: REJECTED";
   const gateStatus=node("span",gateLabel);gateStatus.className="signal-gate-status gate-"+gate.decision;card.append(gateStatus);
+  const primaryGateReason=[...(gate.rejectReasons||[]),...(gate.reviewReasons||[])][0];
+  if(primaryGateReason){const explanation=node("small","Why: "+primaryGateReason);explanation.className="signal-gate-reason";card.append(explanation);}
   const detail=node("p",String(signal.outcome||"Same-side")+" · "+String(signal.category||"").toUpperCase()+" · "+money(signal.totalUsd)+" current marked value");
   card.append(detail);
   const report=node("details","");report.className="signal-evidence-report";
