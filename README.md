@@ -7,7 +7,7 @@ A static dashboard for trader performance, same-side consensus and low-cost high
 - Audit the trailing **60 days** of resolved-market settlement evidence.
 - Require **90%+ settlement win rate** and at least **5 resolved markets**.
 - **Exclude every position exited before the market actually resolves** from wins, losses, resolved-market denominator and win rate. Early exits are recorded only as an exclusion diagnostic; the market's eventual result is not credited to the trader.
-- Require complete position snapshots and resolution evidence for each counted result. Missing or conflicting evidence is excluded, never guessed. Incomplete wallet audits and histories truncated by the configured pagination cap are excluded from qualification and reported separately.
+- Require complete position snapshots and resolution evidence for each counted result. Missing or conflicting evidence is excluded, never guessed. Official full-universe qualification is published only when all 20,000 candidate wallet audits are complete. Incomplete histories remain in the resumable checkpoint and are retried; they are never silently dropped to make a partial audit look complete. A separate provisional mode may use only successfully audited wallets while the full audit is running; it is labeled provisional and never substitutes for the official result.
 - Position history is currently capped at **100 pages per status**. If a checkpoint was created with a lower cap, the next run retries previously incomplete wallets using the expanded cap before final qualification.
 
 The weekly/monthly Top 100 boards are display rankings only. Consensus scanning uses the complete qualified-wallet list from the full audit, not just traders who fit on those Top 100 display boards. A board can contain fewer than 100 traders if fewer pass.
@@ -30,7 +30,7 @@ The weekly/monthly Top 100 boards are display rankings only. Consensus scanning 
 
 ## Pipeline
 1. Discover up to 20,000 unique wallets from the official daily, weekly, monthly, and all-time overall leaderboard pages.
-2. Audit the full discovered candidate set with 60-day settlement evidence. Every displayed trader must pass 90%+ and 5+ resolved markets; early exits do not count.
+2. Audit the full discovered candidate set with 60-day settlement evidence. The official result is withheld until every candidate audit is complete; every displayed trader must pass 90%+ and 5+ resolved markets; early exits do not count.
 3. Retry previously incomplete wallet histories when a larger pagination cap is configured; never turn an incomplete audit into a qualified result.
 4. Check only settlement-qualified wallets for last-hour BUY activity and current holdings.
 5. Verify Gamma market state, exact outcome token, allowed category and 24-hour resolution window.
