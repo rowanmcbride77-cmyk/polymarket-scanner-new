@@ -96,3 +96,25 @@ test("refuses the full qualification list when any of the 20K candidate audits i
     /complete settlement qualification record/,
   );
 });
+
+
+test("allows only explicitly provisional scans to use the successfully audited subset", () => {
+  const qualification = {
+    schemaVersion: 1,
+    generatedAt,
+    qualification: {
+      minimumResolvedMarkets: 5, minimumWinRate: 0.9,
+      lookbackDays: 60, earlyExitsCounted: false,
+      settlementIntegrityRequired: false,
+    },
+    auditUniverse: { generatedAt, complete: true, auditedCandidateCount: 2, discoveredCandidateCount: 2 },
+    validation: { passed: true, allWalletAuditsComplete: false, auditedWallets: 2, discoveredWallets: 2, fullyAuditedWallets: 1, failedWalletAudits: 1 },
+    qualifiedWallets: [{
+      wallet, username: "Trader",
+      summary: { wins: 19, losses: 1, resolvedMarkets: 20, winRate: 0.95 },
+    }],
+  };
+  const wallets = qualifiedWalletsFromQualification(qualification, generatedAt, 1, generatedAt, { allowIncomplete: true });
+  assert.equal(wallets.length, 1);
+  assert.equal(wallets[0].wallet, wallet);
+});
