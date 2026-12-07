@@ -10,6 +10,7 @@ on:
       - ".github/workflows/settlement.yml"
       - "scanner/batch-audit.js"
       - "scanner/qualify.js"
+      - "scanner/wallet-positions.js"
       - "scanner/resolutions.js"
   workflow_run:
     workflows: ["Fetch Polymarket Top 20,000"]
