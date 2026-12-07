@@ -68,6 +68,9 @@ export function qualifiedWalletsFromQualification(qualification, generatedAt, ex
   if (qualification?.schemaVersion !== 1 ||
       qualification.generatedAt !== generatedAt ||
       qualification.validation?.passed !== true ||
+      qualification.validation?.allWalletAuditsComplete !== true ||
+      qualification.validation?.failedWalletAudits !== 0 ||
+      qualification.validation?.fullyAuditedWallets !== qualification.validation?.auditedWallets ||
       !Number.isInteger(qualification.validation?.auditedWallets) ||
       !Number.isInteger(qualification.validation?.fullyAuditedWallets) ||
       !Number.isInteger(qualification.validation?.failedWalletAudits) ||
@@ -144,11 +147,16 @@ export async function runConsensus({ nowSeconds = Math.floor(Date.now() / 1000),
     qualification.auditUniverse?.discoveredCandidateCount === qualification.validation?.discoveredWallets &&
     qualification.auditUniverse?.auditedCandidateCount === qualification.validation?.auditedWallets &&
     qualification.validation?.passed === true &&
+    qualification.validation?.allWalletAuditsComplete === true &&
+    qualification.validation?.failedWalletAudits === 0 &&
+    qualification.validation?.fullyAuditedWallets === qualification.validation?.auditedWallets &&
     qualification.auditSummary?.earlyExitsIncluded === false &&
     Array.isArray(qualification.qualifiedWallets);
   if (!commonRulesValid) throw new Error("A valid 90%+ settlement-qualified audit record is required");
   if (!provisional && (status.schemaVersion !== 1 || status.state !== "success" ||
       status.validation?.passed !== true || status.validation?.complete !== true ||
+      status.validation?.allAuditsComplete !== true || status.failedWalletAudits !== 0 ||
+      status.fullyAuditedWallets !== status.auditedWallets ||
       status.auditUniverseComplete !== true ||
       status.sourceCandidateCount !== status.discoveredWallets || status.discoveredWallets !== status.sourceCandidateCount ||
       status.auditedWallets !== status.discoveredWallets ||
