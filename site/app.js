@@ -1,4 +1,4 @@
-import { reliabilityScore } from "../scanner/reliability.js";
+import { reliabilityScore } from "./reliability.js";
 
 const $ = (s) => document.querySelector(s);
 const set = (s,v) => { const e=$(s); if(e) e.textContent=String(v); };

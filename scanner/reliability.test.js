@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { RELIABILITY_CONFIDENCE_LEVEL, reliabilityScore } from "./reliability.js";
+import { RELIABILITY_CONFIDENCE_LEVEL, reliabilityScore } from "../site/reliability.js";
 
 test("uses a 90% one-sided Wilson lower confidence bound", () => {
   assert.equal(RELIABILITY_CONFIDENCE_LEVEL, 0.9);
