@@ -11,29 +11,28 @@ export async function fetchRedeemablePositionSnapshot(client, wallet, {
   onPage,
 } = {}) {
   if (!WALLET_RE.test(wallet ?? "")) throw new TypeError("A valid proxy wallet address is required");
-  // OPEN is the API's superset of held positions, including settled-but-
-  // unredeemed winners and losers. Filter on the row-level redeemable flag so
-  // both result classes are captured with one paginated request instead of
-  // separate REDEEMABLE and REDEEMABLE_LOST walks.
-  const result = await client.collectPages("/v2/positions", {
-    user: wallet,
-    status: "OPEN",
-    limit,
-    filter_type: "TOKENS",
-    filter_amount: 0.000001,
-    include_archived: true,
-    sort_by: "TIMESTAMP",
-    sort_direction: "DESC",
-  }, { maxPages, onPage: (progress) => onPage?.({ ...progress, sourceStatusFilter: "OPEN" }) });
-  const rows = result.rows
-    .filter((position) => position?.redeemable === true)
-    .map((position) => ({ position, sourceStatusFilter: "OPEN" }));
-  const partitions = [{ sourceStatusFilter: "OPEN", result }];
-  const malformed = rows.filter(({position: row}) =>
+  // Do not walk the wallet's entire OPEN book: that includes every live
+  // position, most of which cannot affect settled win-rate qualification.
+  // The v2 API exposes the settled winner and settled-loser cohorts directly.
+  // Query both cohorts so losses are not silently omitted.
+  const statusFilters = ["REDEEMABLE", "REDEEMABLE_LOST"];
+  const results = await Promise.all(statusFilters.map(async (status) => ({
+    sourceStatusFilter: status,
+    result: await client.collectPages("/v2/positions", {
+      user: wallet,
+      status,
+      limit,
+      sort_by: "TIMESTAMP",
+      sort_direction: "DESC",
+    }, { maxPages, onPage: (progress) => onPage?.({ ...progress, sourceStatusFilter: status }) }),
+  })));
+  const rows = results.flatMap(({ sourceStatusFilter, result }) =>
+    result.rows.map((position) => ({ position, sourceStatusFilter })));
+  const malformed = rows.filter(({ position: row }) =>
     !row || typeof row !== "object" ||
     String(row.proxy_wallet ?? "").toLowerCase() !== wallet.toLowerCase() ||
     typeof row.condition_id !== "string" || !row.condition_id ||
-    typeof row.token_id !== "string" || !/^\d+$/.test(row.token_id) ||
+    typeof row.token_id !== "string" || !/^\\d+$/.test(row.token_id) ||
     !Number.isFinite(row.current_size) || row.current_size <= 0 ||
     !Number.isInteger(row.first_entry_at) || row.first_entry_at < 0);
   if (malformed.length) {
@@ -42,10 +41,13 @@ export async function fetchRedeemablePositionSnapshot(client, wallet, {
     error.complete = false;
     throw error;
   }
+  const uniqueRows = [...new Map(rows.map((entry) => [
+    `${String(entry.position.condition_id).toLowerCase()}:${entry.position.token_id}`, entry,
+  ])).values()];
   const tokenFacts = includeTokenFacts
-    ? await fetchTokenFacts(client, rows.map(({position}) => position.token_id))
+    ? await fetchTokenFacts(client, uniqueRows.map(({ position }) => position.token_id))
     : new Map();
-  const records = rows.map(({position, sourceStatusFilter}) => ({
+  const records = uniqueRows.map(({ position, sourceStatusFilter }) => ({
     position,
     sourceStatusFilter,
     tokenFact: tokenFacts.get(String(position.token_id)) ?? null,
@@ -53,13 +55,13 @@ export async function fetchRedeemablePositionSnapshot(client, wallet, {
   return {
     wallet: wallet.toLowerCase(),
     records,
-    partitions: partitions.map(({sourceStatusFilter, result}) => ({
+    partitions: results.map(({ sourceStatusFilter, result }) => ({
       sourceStatusFilter,
       pages: result.pages,
       count: result.rows.length,
       complete: result.complete,
     })),
-    complete: result.complete,
+    complete: results.every(({ result }) => result.complete),
     coverage: "CURRENT_REDEEMABLE_WIN_AND_LOSS_POSITIONS",
   };
 }
