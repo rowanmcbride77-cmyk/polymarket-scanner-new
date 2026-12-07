@@ -45,20 +45,39 @@ test("rejects measured execution failures", () => {
   assert.match(result.rejectReasons.join(" "), /Spread exceeds 3%/);
 });
 
-test("classifies stale order-book evidence as research-only", () => {
+test("automatically rejects stale order-book evidence", () => {
   const result = evaluateTradeGate(signal({
     executionQuality: { status: "pass", observedAt: new Date(nowMs - 6 * 60_000).toISOString() },
   }), { nowMs });
-  assert.equal(result.decision, "research_only");
-  assert.match(result.reviewReasons.join(" "), /older than five minutes/);
+  assert.equal(result.decision, "rejected");
+  assert.match(result.rejectReasons.join(" "), /Order-book evidence is stale/);
 });
 
-test("classifies excessive single-trader concentration as research-only", () => {
+test("automatically rejects stale market-price evidence", () => {
+  const result = evaluateTradeGate(signal({
+    marketPriceObservedAt: new Date(nowMs - 6 * 60_000).toISOString(),
+  }), { nowMs });
+  assert.equal(result.decision, "rejected");
+  assert.match(result.rejectReasons.join(" "), /Market-price evidence is stale/);
+});
+
+test("automatically rejects excessive single-trader concentration", () => {
   const result = evaluateTradeGate(signal({
     wallets: [{ currentValueUsd: 900 }, { currentValueUsd: 100 }, { currentValueUsd: 50 }],
   }), { nowMs });
+  assert.equal(result.decision, "rejected");
+  assert.match(result.rejectReasons.join(" "), /excessive concentration is rejected/);
+});
+
+test("keeps genuinely missing evidence research-only, not falsely rejected", () => {
+  const result = evaluateTradeGate(signal({
+    marketPrice: null,
+    marketPriceSource: null,
+    marketPriceObservedAt: null,
+    executionQuality: { status: "unavailable" },
+  }), { nowMs });
   assert.equal(result.decision, "research_only");
-  assert.match(result.reviewReasons.join(" "), /concentration risk/);
+  assert.equal(result.rejectReasons.length, 0);
 });
 
 test("only approves positive EV when separately sourced and all checks pass", () => {

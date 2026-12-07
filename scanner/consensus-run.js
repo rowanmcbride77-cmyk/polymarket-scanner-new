@@ -397,7 +397,7 @@ export async function runConsensus({ nowSeconds = Math.floor(Date.now() / 1000),
     qualificationBasis,
     marketsWithRecentQualifiedBuys: result.marketsWithRecentQualifiedBuys,
     signalCount: result.signals.length,
-    tradeGate: { policyVersion: 1, counts: tradeGateCounts, approvedSignalsOnly: false, note: "All signals remain visible for auditability; only tradeGate.decision=approved is eligible. Independent EV is required for approval." },
+    tradeGate: { policyVersion: 2, counts: tradeGateCounts, approvedSignalsOnly: false, note: "All signals remain visible for auditability; only tradeGate.decision=approved is eligible. Independent EV is required for approval." },
     thresholds: { ...result.thresholds, basis: provisional ? "Provisional sample of successfully audited 90%+ qualified traders; positions must be currently held, same-side, worth at least $10 at current value per trader, and every scanned wallet snapshot must be complete." : "Only fully audited 90%+ qualified traders; positions must be currently held, same-side, worth at least $10 at current value per trader, and every wallet snapshot must be complete." },
     exclusions: result.exclusions,
     scanDiagnostics: {

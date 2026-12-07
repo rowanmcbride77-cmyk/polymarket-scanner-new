@@ -43,17 +43,29 @@ export function evaluateTradeGate(signal, {
       : "Order-book evidence is unavailable; execution quality has not been established.");
   }
   const executionAge = evidenceAgeMs(execution.observedAt, nowMs);
-  if (executionAge === null || executionAge > maxEvidenceAgeMs) {
-    reviewReasons.push("Order-book evidence is missing, future-dated, or older than five minutes.");
+  if (execution.observedAt && executionAge === null) {
+    rejectReasons.push("Order-book evidence is future-dated or invalid.");
+  } else if (executionAge !== null && executionAge > maxEvidenceAgeMs) {
+    rejectReasons.push("Order-book evidence is stale (older than five minutes); the measured quote is not safe to rely on.");
+  } else if (executionAge === null) {
+    reviewReasons.push("Order-book evidence is unavailable; execution quality has not been established.");
   }
 
-  if (!validPrice(Number(signal?.marketPrice)) ||
-      signal?.marketPriceSource !== "gamma_outcome_price_snapshot") {
+  const hasMarketPrice = signal?.marketPrice !== null && signal?.marketPrice !== undefined;
+  const marketPriceValid = validPrice(Number(signal?.marketPrice)) &&
+    signal?.marketPriceSource === "gamma_outcome_price_snapshot";
+  if (hasMarketPrice && !marketPriceValid) {
+    rejectReasons.push("The available market-price snapshot is invalid or outside the supported price range.");
+  } else if (!hasMarketPrice || signal?.marketPriceSource !== "gamma_outcome_price_snapshot") {
     reviewReasons.push("A valid market-price snapshot is unavailable.");
   }
   const priceAge = evidenceAgeMs(signal?.marketPriceObservedAt, nowMs);
-  if (priceAge === null || priceAge > maxEvidenceAgeMs) {
-    reviewReasons.push("Market-price evidence is missing, future-dated, or older than five minutes.");
+  if (signal?.marketPriceObservedAt && priceAge === null) {
+    rejectReasons.push("Market-price evidence is future-dated or invalid.");
+  } else if (priceAge !== null && priceAge > maxEvidenceAgeMs) {
+    rejectReasons.push("Market-price evidence is stale (older than five minutes).");
+  } else if (priceAge === null) {
+    reviewReasons.push("Market-price evidence is missing.");
   }
 
   const minutesToResolution = Number(signal?.minutesToResolution);
@@ -70,8 +82,8 @@ export function evaluateTradeGate(signal, {
   if (values.length !== wallets.length || totalValue <= 0) {
     reviewReasons.push("Trader position values are incomplete or invalid; concentration cannot be assessed.");
   } else if (largestShare > maxTraderConcentration) {
-    reviewReasons.push("One trader represents more than " + (maxTraderConcentration * 100) +
-      "% of the consensus position value; review concentration risk.");
+    rejectReasons.push("One trader represents more than " + (maxTraderConcentration * 100) +
+      "% of the consensus position value; excessive concentration is rejected.");
   }
 
   const ev = signal?.expectedValue;
@@ -98,6 +110,8 @@ export function evaluateTradeGate(signal, {
       minimumTraders,
       requiresExecutionPass: true,
       requiresIndependentPositiveExpectedValue: true,
+      staleOrInvalidEvidenceIsRejected: true,
+      excessiveConcentrationIsRejected: true,
       missingOrCautionaryEvidenceIsResearchOnly: true,
     },
   };
