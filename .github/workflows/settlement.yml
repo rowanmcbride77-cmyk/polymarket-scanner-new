@@ -4,6 +4,8 @@ name: Settlement Qualification
 
 on:
   workflow_dispatch:
+  schedule:
+    - cron: "11 * * * *"
   push:
     branches: [main]
     paths:
@@ -70,8 +72,9 @@ jobs:
         env:
           # Keep enough wallet workers in flight to saturate the paced Data API lane.
           SCANNER_CONCURRENCY: 64
-          # Process the full discovered universe in this run; checkpoints preserve progress.
-          SCANNER_RUN_WALLET_LIMIT: 20000
+          # Keep each hosted-run slice safely below the 60-minute job limit.
+          # The hourly schedule resumes from the committed checkpoint until all 20K are audited.
+          SCANNER_RUN_WALLET_LIMIT: 800
           SCANNER_API_INTERVAL_MS: 50
           # Keep the 60-day history complete for normal active traders without allowing
           # extreme outlier wallets to consume the whole run. A wallet that hits
@@ -83,8 +86,8 @@ jobs:
           SCANNER_RETRY_INCOMPLETE: 0
           SCANNER_DIAGNOSTIC_LIMIT: 0
           SCANNER_AUDIT_CHUNK_SIZE: 100
-          # Keep memory bounded per 100-wallet chunk while batching checkpoint commits every 500 wallets.
-          SCANNER_CHECKPOINT_EVERY_CHUNKS: 5
+          # Persist every 100-wallet chunk so a timeout/cancel never throws away a large block of work.
+          SCANNER_CHECKPOINT_EVERY_CHUNKS: 1
           SCANNER_PERSIST_CHECKPOINTS: 1
           NODE_OPTIONS: --max-old-space-size=6144 --expose-gc
       - name: Validate settlement-qualified dashboard data
