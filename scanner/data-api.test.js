@@ -89,6 +89,31 @@ test("honors Retry-After for rate limits", async () => {
   assert.deepEqual(delays, [20000]);
 });
 
+
+test("retries a successful HTTP response with invalid JSON before failing", async () => {
+  let calls = 0;
+  const delays = [];
+  const client = createDataApiClient({
+    fetchImpl: async () => {
+      calls += 1;
+      if (calls === 1) {
+        return {
+          ok: true, status: 200,
+          headers: { get: () => null },
+          json: async () => { throw new SyntaxError("unexpected end of JSON input"); },
+        };
+      }
+      return jsonResponse({ data: { recovered: true } });
+    },
+    sleep: async (ms) => delays.push(ms),
+    baseDelayMs: 25,
+  });
+  const body = await client.getJson("/v2/positions", { user: "0xabc" });
+  assert.equal(body.data.recovered, true);
+  assert.equal(calls, 2);
+  assert.deepEqual(delays, [25]);
+});
+
 test("does not interpret missing data as an empty success", async () => {
   const client = createDataApiClient({ fetchImpl: async () => jsonResponse({ rows: [] }) });
   await assert.rejects(client.getJson("/v2/trades"), /expected a data field/);
