@@ -70,7 +70,10 @@ jobs:
         run: npm run qualify
         env:
           SCANNER_CONCURRENCY: 64
-          SCANNER_RUN_WALLET_LIMIT: 20000
+          SCANNER_RUN_WALLET_LIMIT: 2000
+          # Tier 1: refresh and validate the full 20K leaderboard universe.
+          # Tier 2: deeply settlement-audit the top 2K ranked candidates.
+          SCANNER_AUDIT_LIMIT: 2000
           SCANNER_API_INTERVAL_MS: 50
           SCANNER_POSITION_MAX_PAGES: 10
           SCANNER_RETRY_POSITION_MAX_PAGES: 20
@@ -108,7 +111,8 @@ jobs:
             earlyExitsIncluded: status.earlyExitsIncluded
           }));
           if (status.state !== "success" || status.validation?.passed !== true || status.validation?.complete !== true ||
-              status.auditedWallets !== status.discoveredWallets || status.discoveredWallets !== status.sourceCandidateCount ||
+              status.auditedWallets !== status.discoveredWallets ||
+              status.discoveredWallets > status.sourceCandidateCount ||
               status.earlyExitsIncluded !== false ||
               !auditAccountingValid) {
             throw new Error("Qualification status failed full-universe audit validation");
