@@ -84,8 +84,12 @@ export function createDataApiClient({
       try { body = await response.json(); }
       catch (error) {
         clearTimeout(timeout);
+        if (attempt < maxRetries) {
+          await sleep(Math.min(maxDelayMs, baseDelayMs * (2 ** attempt)));
+          continue;
+        }
         throw new DataApiError("Polymarket Data API returned invalid JSON", {
-          cause: error, url: url.toString(), status: response.status,
+          cause: error, url: url.toString(), status: response.status, retryable: true,
         });
       }
       clearTimeout(timeout);
