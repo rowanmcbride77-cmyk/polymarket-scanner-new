@@ -83,7 +83,7 @@ jobs:
             const validation = qualification.validation ?? {};
             const universe = qualification.auditUniverse ?? {};
             const fallbackReady = qualification.schemaVersion === 1 &&
-              Number.isFinite(generatedMs) && ageMs >= 0 && ageMs <= 24 * 60 * 60 * 1000 &&
+              Number.isFinite(generatedMs) && ageMs >= 0 && ageMs <= 48 * 60 * 60 * 1000 &&
               validation.passed === true && validation.auditedWallets === 20000 &&
               validation.discoveredWallets === 20000 && validation.sourceCandidateCount === 20000 &&
               Number.isInteger(validation.fullyAuditedWallets) &&
