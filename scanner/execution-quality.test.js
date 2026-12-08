@@ -76,6 +76,13 @@ test("marks missing sides unavailable rather than inventing liquidity", () => {
   const result = analyzeOrderBook({ bids: [], asks: [{price:"0.5",size:"500"}] });
   assert.equal(result.status, "unavailable");
   assert.equal(result.buy.vwap, null);
+  assert.match(result.reason, /no valid bids/i);
+  assert.deepEqual(result.bookDiagnostics, {
+    rawBidLevelCount: 0,
+    rawAskLevelCount: 1,
+    validBidLevelCount: 0,
+    validAskLevelCount: 1,
+  });
 });
 
 test("attaches independent book quality to every signal", async () => {
