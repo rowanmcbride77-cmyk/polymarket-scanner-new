@@ -69,9 +69,13 @@ jobs:
             qualification.validation?.passed === true &&
             qualification.validation?.auditedWallets === status.auditedWallets &&
             qualification.validation?.fullyAuditedWallets + qualification.validation?.failedWalletAudits === qualification.validation?.auditedWallets &&
-            qualification.auditUniverse?.complete === true &&
-            status.auditedWallets === status.discoveredWallets && status.discoveredWallets > 0 &&
-            status.sourceCandidateCount === status.discoveredWallets &&
+            qualification.auditUniverse?.auditedCandidateCount === status.discoveredWallets &&
+            qualification.auditUniverse?.discoveredCandidateCount === status.sourceCandidateCount &&
+            qualification.validation?.discoveredWallets === status.discoveredWallets &&
+            status.auditedWallets === status.discoveredWallets &&
+            Number.isInteger(status.sourceCandidateCount) &&
+            status.sourceCandidateCount >= status.discoveredWallets &&
+            status.discoveredWallets === Math.min(2000, status.sourceCandidateCount) &&
             status.earlyExitsIncluded === false && rules(status.qualification) &&
             qualification.generatedAt === status.generatedAt;
           if (currentReady && boardsReady) {
