@@ -77,8 +77,9 @@ jobs:
           SCANNER_API_INTERVAL_MS: 50
           SCANNER_POSITION_MAX_PAGES: 10
           SCANNER_RETRY_POSITION_MAX_PAGES: 20
-          # Retry incomplete wallets on the next checkpointed batch, with doubled history coverage.
-          SCANNER_RETRY_INCOMPLETE: 1
+          # Finish the full selected 2K candidate pass first; incomplete wallets remain excluded.
+          # A later targeted retry can revisit failures without blocking first-time audits.
+          SCANNER_RETRY_INCOMPLETE: 0
           SCANNER_DIAGNOSTIC_LIMIT: 0
           SCANNER_AUDIT_CHUNK_SIZE: 100
           # 5 x 100-wallet chunks per durable Git checkpoint: 5x fewer fetch/reset/commit/push cycles.
