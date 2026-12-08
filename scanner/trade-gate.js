@@ -91,9 +91,9 @@ export function evaluateTradeGate(signal, {
     typeof ev.source === "string" && ev.source.trim().length > 0 &&
     Number.isFinite(ev.edgePct);
   if (!evValidated) {
-    reviewReasons.push("Independent fair probability / expected value is unavailable; implied market price is not an edge estimate.");
+    reviewReasons.push("A validated net expected-value estimate from historical consensus outcomes is unavailable; market price alone is not an edge estimate.");
   } else if (ev.edgePct <= 0) {
-    rejectReasons.push("Independently estimated expected value is not positive.");
+    rejectReasons.push("Historical consensus calibration estimates non-positive net expected value.");
   }
 
   const decision = rejectReasons.length ? "rejected" : reviewReasons.length ? "research_only" : "approved";
