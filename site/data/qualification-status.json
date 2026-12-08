@@ -1,28 +1,19 @@
 {
   "schemaVersion": 1,
-  "state": "success",
-  "generatedAt": "2026-12-07T00:32:37.000Z",
-  "completedAt": "2026-12-07T00:32:37.000Z",
+  "generatedAt": "2026-12-08T06:12:51.000Z",
   "auditUniverseGeneratedAt": "2026-12-07T00:32:15.229Z",
-  "auditUniverseComplete": true,
-  "sourceCandidateCount": 20000,
-  "discoveredWallets": 20000,
-  "auditedWallets": 20000,
-  "fullyAuditedWallets": 18521,
-  "failedWalletAudits": 1479,
-  "qualifiedWallets": 2496,
-  "earlyExitsIncluded": false,
-  "qualification": {
-    "minimumResolvedMarkets": 5,
-    "minimumWinRate": 0.9,
-    "maximumEarlyExitRate": null,
-    "lookbackDays": 60,
-    "earlyExitsCounted": false,
-    "settlementIntegrityRequired": false
-  },
+  "completedAt": null,
   "validation": {
-    "passed": true,
-    "complete": true
+    "passed": false,
+    "complete": false
   },
-  "message": "All 20,000 leaderboard candidates have an audit attempt recorded. 18,521 were fully audited; 1,479 individual wallet audits failed and were excluded. Qualified traders are drawn only from fully audited records."
+  "state": "in_progress",
+  "discoveredWallets": 2000,
+  "sourceCandidateCount": 20000,
+  "auditUniverseComplete": false,
+  "auditedWallets": 400,
+  "fullyAuditedWallets": 367,
+  "failedWalletAudits": 33,
+  "qualifiedWallets": 0,
+  "message": "Checkpoint saved: 400/2000 wallet audits attempted."
 }
