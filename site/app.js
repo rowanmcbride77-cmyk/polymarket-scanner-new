@@ -47,6 +47,20 @@ function renderReliability(qualification){
  table.append(body);target.append(table);
 }
 function consensusStrengthTier(score){return score>=80?"Strong signal structure":score>=65?"Moderate signal structure":"Weak signal structure";}
+function consensusQualityTier(signal){
+ const gate=signal.tradeGate||{};
+ const traders=Number(signal.qualifiedWalletCount)||0;
+ const execution=signal.executionQuality||{};
+ const ev=signal.expectedValue||{};
+ const values=(signal.wallets||[]).map(row=>Number(row.currentValueUsd??row.usdSize)).filter(value=>Number.isFinite(value)&&value>0);
+ const total=values.reduce((sum,value)=>sum+value,0);
+ const concentration=total>0&&values.length===(signal.wallets||[]).length?Math.max(...values)/total:null;
+ const verifiedPositiveEdge=ev.status==="validated"&&Number.isFinite(ev.edgePct)&&ev.edgePct>0;
+ const tradeApproved=gate.decision==="approved"&&execution.status==="pass"&&verifiedPositiveEdge;
+ if(tradeApproved&&traders>=5&&concentration!==null&&concentration<=0.5)return "strong";
+ if(tradeApproved&&traders>=3&&concentration!==null&&concentration<=0.75)return "good";
+ return "watchlist";
+}
 function renderConsensus(data){
  latestConsensus=data;
  const target=$("#consensus-markets");if(!target)return;
@@ -55,8 +69,10 @@ function renderConsensus(data){
  const minTraders=Number($("#consensus-min-traders")?.value||2);
  const sort=$("#consensus-sort")?.value||"traders";
  const executionFilter=$("#execution-filter")?.value||"all";
+ const tierFilter=$("#consensus-tier")?.value||"all";
  const search=String($("#consensus-search")?.value||"").trim().toLowerCase();
  const filtered=signals.filter(s=>(category==="all"||s.category===category)&&Number(s.qualifiedWalletCount)>=minTraders&&
+  (tierFilter==="all"||consensusQualityTier(s)===tierFilter)&&
   (!search||[s.marketTitle,s.outcome,s.category,s.eventSlug,s.marketSlug].some(v=>String(v||"").toLowerCase().includes(search)))&&
   (executionFilter==="all"||(executionFilter==="pass"&&s.executionQuality?.status==="pass")||(executionFilter==="pass-caution"&&["pass","caution"].includes(s.executionQuality?.status))||(executionFilter==="measured"&&["pass","caution","fail"].includes(s.executionQuality?.status))));
  filtered.sort((a,b)=>sort==="strength"?(consensusStrength(b)?.score??-1)-(consensusStrength(a)?.score??-1):sort==="volume"?Number(b.totalUsd)-Number(a.totalUsd):sort==="soonest"?Number(a.minutesToResolution)-Number(b.minutesToResolution):Number(b.qualifiedWalletCount)-Number(a.qualifiedWalletCount)||Number(b.totalUsd)-Number(a.totalUsd));
@@ -65,7 +81,8 @@ function renderConsensus(data){
   summary.replaceChildren();
   const qualityCounts=signals.reduce((counts,s)=>{const key=s.executionQuality?.status||"unavailable";counts[key]=(counts[key]||0)+1;return counts;},{pass:0,caution:0,fail:0,unavailable:0});
   const gateCounts=signals.reduce((counts,s)=>{const key=s.tradeGate?.decision||"rejected";counts[key]=(counts[key]||0)+1;return counts;},{approved:0,research_only:0,rejected:0});
-  for(const [value,label] of [[signals.length,"Verified signals"],[Number(data.walletsChecked||0).toLocaleString(),"Qualified traders checked"],[Number(data.marketsWithRecentQualifiedBuys||0).toLocaleString(),"Markets with qualified holdings"],[qualityCounts.pass,"Execution pass"],[qualityCounts.caution,"Execution caution"],[qualityCounts.fail+qualityCounts.unavailable,"Fail / unavailable"],[gateCounts.approved,"Gate approved"],[gateCounts.research_only,"Research only"],[gateCounts.rejected,"Gate rejected"]]){
+  const tierCounts=signals.reduce((counts,s)=>{const key=consensusQualityTier(s);counts[key]=(counts[key]||0)+1;return counts;},{strong:0,good:0,watchlist:0});
+  for(const [value,label] of [[signals.length,"Verified consensus signals"],[tierCounts.strong,"Strong consensus"],[tierCounts.good,"Good consensus"],[tierCounts.watchlist,"Watchlist"],[Number(data.walletsChecked||0).toLocaleString(),"Qualified traders checked"],[Number(data.marketsWithRecentQualifiedBuys||0).toLocaleString(),"Markets with qualified holdings"],[qualityCounts.pass,"Execution pass"],[qualityCounts.caution,"Execution caution"],[qualityCounts.fail+qualityCounts.unavailable,"Fail / unavailable"],[gateCounts.approved,"Trade gate approved"],[gateCounts.research_only,"Research only"],[gateCounts.rejected,"Trade gate rejected"]]){
    const item=node("div","");item.className="summary-item";item.append(node("strong",value),node("span",label));summary.append(item);
   }
  }
@@ -78,6 +95,9 @@ function renderConsensus(data){
   const title=node("strong",signal.marketTitle||"Untitled market");
   const count=node("span",String(signal.qualifiedWalletCount||0)+" qualified traders");count.className="signal-count";
   heading.append(title,count);card.append(heading);
+  const tier=consensusQualityTier(signal);
+  const tierLabel=tier==="strong"?"STRONG CONSENSUS":tier==="good"?"GOOD CONSENSUS":"WATCHLIST";
+  const tierBadge=node("span",tierLabel);tierBadge.className="consensus-tier-badge tier-"+tier;card.append(tierBadge);
   const quickStatus=node("span", "Execution: "+String(signal.executionQuality?.status||"unavailable").toUpperCase());
   quickStatus.className="signal-quick-status execution-"+String(signal.executionQuality?.status||"unavailable");
   card.append(quickStatus);
@@ -434,7 +454,7 @@ async function start(){
   const target=$("#leaderboard");if(target){target.className="empty";target.textContent="Waiting for a complete, verified Top 100 scan.";}
  }
 }
-for(const selector of ["#consensus-category","#consensus-min-traders","#consensus-sort","#execution-filter","#consensus-search"]){
+for(const selector of ["#consensus-category","#consensus-min-traders","#consensus-sort","#execution-filter","#consensus-tier","#consensus-search"]){
  $(selector)?.addEventListener("change",()=>{if(latestConsensus)renderConsensus(latestConsensus);});
 }
 $("#consensus-refresh")?.addEventListener("click",async()=>{
