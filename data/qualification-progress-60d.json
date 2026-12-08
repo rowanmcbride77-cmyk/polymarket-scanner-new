@@ -2,9 +2,9 @@
   "schemaVersion": 7,
   "auditUniverseGeneratedAt": "2026-12-07T00:32:15.229Z",
   "discoveryGeneratedAt": "2026-12-07T00:32:15.229Z",
-  "candidateCount": 20000,
-  "auditLimit": 20000,
-  "nowSeconds": 1796690505,
+  "candidateCount": 2000,
+  "auditLimit": 2000,
+  "nowSeconds": 1796694746,
   "positionMaxPages": 10,
   "nextOffset": 500,
   "results": [
@@ -28,7 +28,7 @@
         "integrityPassed": true,
         "integrityFailures": [],
         "complete": true,
-        "windowStartSeconds": 1791506505
+        "windowStartSeconds": 1791510746
       }
     },
     {
@@ -55,36 +55,19 @@
           "missing_resolution_timestamp"
         ],
         "complete": true,
-        "windowStartSeconds": 1791506505
+        "windowStartSeconds": 1791510746
       }
     },
     {
       "wallet": "0x2c335066fe58fe9237c3d3dc7b275c2a034a0563",
       "username": "0x2c335066FE58fe9237c3d3Dc7b275C2a034a0563-1759935795465",
-      "complete": true,
+      "complete": false,
       "qualification": {
         "qualified": false,
-        "reason": "win_rate_below_threshold"
+        "reason": "audit_error"
       },
-      "summary": {
-        "wins": 112,
-        "losses": 1842,
-        "resolvedMarkets": 1954,
-        "winRate": 0.057318321392016376,
-        "earlyExitsCounted": 0,
-        "exclusions": {
-          "same_second_as_resolution_ambiguous": 83,
-          "early_exit_before_resolution": 4618,
-          "missing_resolution_timestamp": 551,
-          "multiple_outcomes_held_in_same_market": 132
-        },
-        "integrityPassed": true,
-        "integrityFailures": [
-          "missing_resolution_timestamp"
-        ],
-        "complete": true,
-        "windowStartSeconds": 1791506505
-      }
+      "auditStage": "position_snapshots",
+      "error": "Polymarket Data API returned invalid JSON"
     },
     {
       "wallet": "0xad5353afe30c2da57709e2704ef3ccdcf67eef24",
@@ -121,7 +104,7 @@
           "missing_resolution_timestamp"
         ],
         "complete": true,
-        "windowStartSeconds": 1791506505
+        "windowStartSeconds": 1791510746
       }
     },
     {
@@ -147,7 +130,7 @@
           "missing_resolution_timestamp"
         ],
         "complete": true,
-        "windowStartSeconds": 1791506505
+        "windowStartSeconds": 1791510746
       }
     },
     {
@@ -170,7 +153,7 @@
         "integrityPassed": true,
         "integrityFailures": [],
         "complete": true,
-        "windowStartSeconds": 1791506505
+        "windowStartSeconds": 1791510746
       }
     },
     {
@@ -197,7 +180,7 @@
           "missing_resolution_timestamp"
         ],
         "complete": true,
-        "windowStartSeconds": 1791506505
+        "windowStartSeconds": 1791510746
       }
     },
     {
@@ -209,7 +192,7 @@
         "reason": "audit_error"
       },
       "auditStage": "position_snapshots",
-      "error": "Pagination page limit reached; history is incomplete"
+      "error": "Polymarket Data API returned invalid JSON"
     },
     {
       "wallet": "0xeaab5847277e54bac3b3c63d4306f08208fdb786",
@@ -231,7 +214,7 @@
         "reason": "audit_error"
       },
       "auditStage": "position_snapshots",
-      "error": "Pagination page limit reached; history is incomplete"
+      "error": "Polymarket Data API returned invalid JSON"
     },
     {
       "wallet": "0x0f6f76ced62a911bccef92f50faaff143854d977",
@@ -253,7 +236,7 @@
         "integrityPassed": true,
         "integrityFailures": [],
         "complete": true,
-        "windowStartSeconds": 1791506505
+        "windowStartSeconds": 1791510746
       }
     },
     {
@@ -282,7 +265,7 @@
           "missing_resolution_timestamp"
         ],
         "complete": true,
-        "windowStartSeconds": 1791506505
+        "windowStartSeconds": 1791510746
       }
     },
     {
@@ -318,36 +301,19 @@
           "missing_resolution_timestamp"
         ],
         "complete": true,
-        "windowStartSeconds": 1791506505
+        "windowStartSeconds": 1791510746
       }
     },
     {
       "wallet": "0xe16d3f2a5807999b358affd9445c3a09e45e5e30",
       "username": "0xE16D3F2A5807999b358aFfD9445C3a09E45E5e30-1776429210592",
-      "complete": true,
+      "complete": false,
       "qualification": {
         "qualified": false,
-        "reason": "win_rate_below_threshold"
+        "reason": "audit_error"
       },
-      "summary": {
-        "wins": 76,
-        "losses": 342,
-        "resolvedMarkets": 418,
-        "winRate": 0.18181818181818182,
-        "earlyExitsCounted": 0,
-        "exclusions": {
-          "same_second_as_resolution_ambiguous": 27,
-          "early_exit_before_resolution": 524,
-          "missing_resolution_timestamp": 342,
-          "multiple_outcomes_held_in_same_market": 13
-        },
-        "integrityPassed": true,
-        "integrityFailures": [
-          "missing_resolution_timestamp"
-        ],
-        "complete": true,
-        "windowStartSeconds": 1791506505
-      }
+      "auditStage": "position_snapshots",
+      "error": "Polymarket Data API request failed"
     },
     {
       "wallet": "0x629c2844d5c0e36774a67fe10dcd43ca31a76c01",
@@ -372,7 +338,7 @@
           "missing_resolution_timestamp"
         ],
         "complete": true,
-        "windowStartSeconds": 1791506505
+        "windowStartSeconds": 1791510746
       }
     },
     {
@@ -395,7 +361,7 @@
         "integrityPassed": true,
         "integrityFailures": [],
         "complete": true,
-        "windowStartSeconds": 1791506505
+        "windowStartSeconds": 1791510746
       }
     },
     {
@@ -421,7 +387,7 @@
           "missing_resolution_timestamp"
         ],
         "complete": true,
-        "windowStartSeconds": 1791506505
+        "windowStartSeconds": 1791510746
       }
     },
     {
@@ -448,130 +414,63 @@
           "missing_resolution_timestamp"
         ],
         "complete": true,
-        "windowStartSeconds": 1791506505
+        "windowStartSeconds": 1791510746
       }
     },
     {
       "wallet": "0xed64a7bf029040aa331abc87902434d815ef217d",
       "username": "fishalive",
-      "complete": true,
+      "complete": false,
       "qualification": {
         "qualified": false,
-        "reason": "insufficient_resolved_markets"
+        "reason": "audit_error"
       },
-      "summary": {
-        "wins": 0,
-        "losses": 0,
-        "resolvedMarkets": 0,
-        "winRate": null,
-        "earlyExitsCounted": 0,
-        "exclusions": {
-          "prefilter_insufficient_possible_markets": 1
-        },
-        "integrityPassed": true,
-        "integrityFailures": [],
-        "complete": true,
-        "windowStartSeconds": 1791506505
-      }
+      "auditStage": "position_snapshots",
+      "error": "Polymarket Data API request failed"
     },
     {
       "wallet": "0xee00ba338c59557141789b127927a55f5cc5cea1",
       "username": "S-Works",
-      "complete": true,
+      "complete": false,
       "qualification": {
         "qualified": false,
-        "reason": "win_rate_below_threshold"
+        "reason": "audit_error"
       },
-      "summary": {
-        "wins": 9,
-        "losses": 30,
-        "resolvedMarkets": 39,
-        "winRate": 0.23076923076923078,
-        "earlyExitsCounted": 0,
-        "exclusions": {
-          "early_exit_before_resolution": 69,
-          "missing_resolution_timestamp": 7,
-          "multiple_outcomes_held_in_same_market": 1
-        },
-        "integrityPassed": true,
-        "integrityFailures": [
-          "missing_resolution_timestamp"
-        ],
-        "complete": true,
-        "windowStartSeconds": 1791506505
-      }
+      "auditStage": "position_snapshots",
+      "error": "Polymarket Data API request failed"
     },
     {
       "wallet": "0x983eedfbd75803602e4a6e6ea9aab6dc6b9c6748",
       "username": "3edmond.dantes",
-      "complete": true,
+      "complete": false,
       "qualification": {
         "qualified": false,
-        "reason": "win_rate_below_threshold"
+        "reason": "audit_error"
       },
-      "summary": {
-        "wins": 1,
-        "losses": 13,
-        "resolvedMarkets": 14,
-        "winRate": 0.07142857142857142,
-        "earlyExitsCounted": 0,
-        "exclusions": {
-          "early_exit_before_resolution": 22
-        },
-        "integrityPassed": true,
-        "integrityFailures": [],
-        "complete": true,
-        "windowStartSeconds": 1791506505
-      }
+      "auditStage": "position_snapshots",
+      "error": "Polymarket Data API request failed"
     },
     {
       "wallet": "0x8b4bca1d794779e66e023d44391b2a86c5ab541b",
       "username": "0x8B4bcA1D794779E66e023D44391B2A86C5ab541B-1769764313952",
-      "complete": true,
+      "complete": false,
       "qualification": {
         "qualified": false,
-        "reason": "insufficient_resolved_markets"
+        "reason": "audit_error"
       },
-      "summary": {
-        "wins": 2,
-        "losses": 2,
-        "resolvedMarkets": 4,
-        "winRate": 0.5,
-        "earlyExitsCounted": 0,
-        "exclusions": {
-          "missing_resolution_timestamp": 73,
-          "early_exit_before_resolution": 11
-        },
-        "integrityPassed": true,
-        "integrityFailures": [
-          "missing_resolution_timestamp"
-        ],
-        "complete": true,
-        "windowStartSeconds": 1791506505
-      }
+      "auditStage": "position_snapshots",
+      "error": "Polymarket Data API request failed"
     },
     {
       "wallet": "0xbc11a64ab34a03a043fbe80598fa065ee87eeec6",
       "username": "frostrizz",
-      "complete": true,
+      "complete": false,
       "qualification": {
         "qualified": false,
-        "reason": "insufficient_resolved_markets"
+        "reason": "audit_error"
       },
-      "summary": {
-        "wins": 0,
-        "losses": 0,
-        "resolvedMarkets": 0,
-        "winRate": null,
-        "earlyExitsCounted": 0,
-        "exclusions": {
-          "prefilter_insufficient_possible_markets": 1
-        },
-        "integrityPassed": true,
-        "integrityFailures": [],
-        "complete": true,
-        "windowStartSeconds": 1791506505
-      }
+      "auditStage": "position_snapshots",
+      "error": "Polymarket Data API request failed"
     },
     {
       "wallet": "0x56280cd4cf8f902b3971338ddb04038e9dbfabbc",
@@ -582,7 +481,7 @@
         "reason": "audit_error"
       },
       "auditStage": "position_snapshots",
-      "error": "Pagination page limit reached; history is incomplete"
+      "error": "Polymarket Data API request failed"
     },
     {
       "wallet": "0xd218e474776403a330142299f7796e8ba32eb5c9",
@@ -593,289 +492,128 @@
         "reason": "audit_error"
       },
       "auditStage": "position_snapshots",
-      "error": "Pagination page limit reached; history is incomplete"
+      "error": "Polymarket Data API request failed"
     },
     {
       "wallet": "0x78b9ac44a6d7d7a076c14e0ad518b301b63c6b76",
       "username": "Len9311238",
-      "complete": true,
+      "complete": false,
       "qualification": {
         "qualified": false,
-        "reason": "insufficient_resolved_markets"
+        "reason": "audit_error"
       },
-      "summary": {
-        "wins": 0,
-        "losses": 0,
-        "resolvedMarkets": 0,
-        "winRate": null,
-        "earlyExitsCounted": 0,
-        "exclusions": {
-          "prefilter_insufficient_possible_markets": 1
-        },
-        "integrityPassed": true,
-        "integrityFailures": [],
-        "complete": true,
-        "windowStartSeconds": 1791506505
-      }
+      "auditStage": "position_snapshots",
+      "error": "Polymarket Data API request failed"
     },
     {
       "wallet": "0xf0318c32136c2db7fec88b84869aee6a1106c80c",
       "username": "BreakTheBank",
-      "complete": true,
+      "complete": false,
       "qualification": {
         "qualified": false,
-        "reason": "win_rate_below_threshold"
+        "reason": "audit_error"
       },
-      "summary": {
-        "wins": 19,
-        "losses": 435,
-        "resolvedMarkets": 454,
-        "winRate": 0.04185022026431718,
-        "earlyExitsCounted": 0,
-        "exclusions": {
-          "missing_resolution_timestamp": 324,
-          "early_exit_before_resolution": 432,
-          "same_second_as_resolution_ambiguous": 3,
-          "multiple_outcomes_held_in_same_market": 1
-        },
-        "integrityPassed": true,
-        "integrityFailures": [
-          "missing_resolution_timestamp"
-        ],
-        "complete": true,
-        "windowStartSeconds": 1791506505
-      }
+      "auditStage": "position_snapshots",
+      "error": "Polymarket Data API request failed"
     },
     {
       "wallet": "0x88a6c8e00c4752a8c70d24025fa781fa046a7e77",
       "username": "999585",
-      "complete": true,
+      "complete": false,
       "qualification": {
         "qualified": false,
-        "reason": "win_rate_below_threshold"
+        "reason": "audit_error"
       },
-      "summary": {
-        "wins": 16,
-        "losses": 19,
-        "resolvedMarkets": 35,
-        "winRate": 0.45714285714285713,
-        "earlyExitsCounted": 0,
-        "exclusions": {
-          "early_exit_before_resolution": 211,
-          "same_second_as_resolution_ambiguous": 7,
-          "missing_resolution_timestamp": 5,
-          "multiple_outcomes_held_in_same_market": 2
-        },
-        "integrityPassed": true,
-        "integrityFailures": [
-          "missing_resolution_timestamp"
-        ],
-        "complete": true,
-        "windowStartSeconds": 1791506505
-      }
+      "auditStage": "position_snapshots",
+      "error": "Polymarket Data API request failed"
     },
     {
       "wallet": "0x9ee49c02ae1ade698bf9e06d4ca271f236b8697b",
       "username": "cosmicxbt",
-      "complete": true,
+      "complete": false,
       "qualification": {
         "qualified": false,
-        "reason": "win_rate_below_threshold"
+        "reason": "audit_error"
       },
-      "summary": {
-        "wins": 6,
-        "losses": 5,
-        "resolvedMarkets": 11,
-        "winRate": 0.5454545454545454,
-        "earlyExitsCounted": 0,
-        "exclusions": {
-          "missing_resolution_timestamp": 9,
-          "early_exit_before_resolution": 36,
-          "same_second_as_resolution_ambiguous": 1,
-          "multiple_outcomes_held_in_same_market": 2
-        },
-        "integrityPassed": true,
-        "integrityFailures": [
-          "missing_resolution_timestamp"
-        ],
-        "complete": true,
-        "windowStartSeconds": 1791506505
-      }
+      "auditStage": "position_snapshots",
+      "error": "Polymarket Data API request failed"
     },
     {
       "wallet": "0x664ce9fb97ae1bbd538d7381b2f4e92dab16f49c",
       "username": "sparklingwater123",
-      "complete": true,
+      "complete": false,
       "qualification": {
         "qualified": false,
-        "reason": "insufficient_resolved_markets"
+        "reason": "audit_error"
       },
-      "summary": {
-        "wins": 0,
-        "losses": 0,
-        "resolvedMarkets": 0,
-        "winRate": null,
-        "earlyExitsCounted": 0,
-        "exclusions": {
-          "prefilter_insufficient_possible_markets": 1
-        },
-        "integrityPassed": true,
-        "integrityFailures": [],
-        "complete": true,
-        "windowStartSeconds": 1791506505
-      }
+      "auditStage": "position_snapshots",
+      "error": "Polymarket Data API request failed"
     },
     {
       "wallet": "0x492442eab586f242b53bda933fd5de859c8a3782",
       "username": "0x492442EaB586F242B53bDa933fD5dE859c8A3782-1766317541188",
-      "complete": true,
+      "complete": false,
       "qualification": {
         "qualified": false,
-        "reason": "win_rate_below_threshold"
+        "reason": "audit_error"
       },
-      "summary": {
-        "wins": 1,
-        "losses": 73,
-        "resolvedMarkets": 74,
-        "winRate": 0.013513513513513514,
-        "earlyExitsCounted": 0,
-        "exclusions": {
-          "early_exit_before_resolution": 75,
-          "same_second_as_resolution_ambiguous": 1
-        },
-        "integrityPassed": true,
-        "integrityFailures": [],
-        "complete": true,
-        "windowStartSeconds": 1791506505
-      }
+      "auditStage": "position_snapshots",
+      "error": "Polymarket Data API request failed"
     },
     {
       "wallet": "0x7786bacce0e1878924bbb943a2c73388e8739c63",
       "username": "Shuaigegegege",
-      "complete": true,
+      "complete": false,
       "qualification": {
         "qualified": false,
-        "reason": "insufficient_resolved_markets"
+        "reason": "audit_error"
       },
-      "summary": {
-        "wins": 0,
-        "losses": 0,
-        "resolvedMarkets": 0,
-        "winRate": null,
-        "earlyExitsCounted": 0,
-        "exclusions": {
-          "prefilter_insufficient_possible_markets": 1
-        },
-        "integrityPassed": true,
-        "integrityFailures": [],
-        "complete": true,
-        "windowStartSeconds": 1791506505
-      }
+      "auditStage": "position_snapshots",
+      "error": "Polymarket Data API request failed"
     },
     {
       "wallet": "0x58b3380f71bd6c706dd398a5e60bde55fa3a653c",
       "username": "timetowander",
-      "complete": true,
+      "complete": false,
       "qualification": {
         "qualified": false,
-        "reason": "win_rate_below_threshold"
+        "reason": "audit_error"
       },
-      "summary": {
-        "wins": 1,
-        "losses": 40,
-        "resolvedMarkets": 41,
-        "winRate": 0.024390243902439025,
-        "earlyExitsCounted": 0,
-        "exclusions": {
-          "missing_resolution_timestamp": 1147,
-          "early_exit_before_resolution": 50,
-          "same_second_as_resolution_ambiguous": 1
-        },
-        "integrityPassed": true,
-        "integrityFailures": [
-          "missing_resolution_timestamp"
-        ],
-        "complete": true,
-        "windowStartSeconds": 1791506505
-      }
+      "auditStage": "position_snapshots",
+      "error": "Polymarket Data API request failed"
     },
     {
       "wallet": "0xd235973291b2b75ff4070e9c0b01728c520b0f29",
       "username": "zxgngl",
-      "complete": true,
+      "complete": false,
       "qualification": {
         "qualified": false,
-        "reason": "insufficient_resolved_markets"
+        "reason": "audit_error"
       },
-      "summary": {
-        "wins": 0,
-        "losses": 0,
-        "resolvedMarkets": 0,
-        "winRate": null,
-        "earlyExitsCounted": 0,
-        "exclusions": {
-          "prefilter_insufficient_possible_markets": 1
-        },
-        "integrityPassed": true,
-        "integrityFailures": [],
-        "complete": true,
-        "windowStartSeconds": 1791506505
-      }
+      "auditStage": "position_snapshots",
+      "error": "Polymarket Data API request failed"
     },
     {
       "wallet": "0xa19cbababc312f9df185e49d7004c249ed1ade6b",
       "username": "Tokor",
-      "complete": true,
+      "complete": false,
       "qualification": {
-        "qualified": true,
-        "reason": "all_thresholds_met"
+        "qualified": false,
+        "reason": "audit_error"
       },
-      "summary": {
-        "wins": 51,
-        "losses": 5,
-        "resolvedMarkets": 56,
-        "winRate": 0.9107142857142857,
-        "earlyExitsCounted": 0,
-        "exclusions": {
-          "missing_resolution_timestamp": 2386,
-          "same_second_as_resolution_ambiguous": 32,
-          "early_exit_before_resolution": 11,
-          "multiple_outcomes_held_in_same_market": 3
-        },
-        "integrityPassed": true,
-        "integrityFailures": [
-          "missing_resolution_timestamp"
-        ],
-        "complete": true,
-        "windowStartSeconds": 1791506505
-      }
+      "auditStage": "position_snapshots",
+      "error": "Polymarket Data API request failed"
     },
     {
       "wallet": "0xfea31bc088000ff909be1dfd8d0e3f2c7ef2d227",
       "username": "ndb1",
-      "complete": true,
+      "complete": false,
       "qualification": {
         "qualified": false,
-        "reason": "win_rate_below_threshold"
+        "reason": "audit_error"
       },
-      "summary": {
-        "wins": 7,
-        "losses": 64,
-        "resolvedMarkets": 71,
-        "winRate": 0.09859154929577464,
-        "earlyExitsCounted": 0,
-        "exclusions": {
-          "missing_resolution_timestamp": 370,
-          "early_exit_before_resolution": 71,
-          "same_second_as_resolution_ambiguous": 1
-        },
-        "integrityPassed": true,
-        "integrityFailures": [
-          "missing_resolution_timestamp"
-        ],
-        "complete": true,
-        "windowStartSeconds": 1791506505
-      }
+      "auditStage": "position_snapshots",
+      "error": "Polymarket Data API request failed"
     },
     {
       "wallet": "0x018d6c652ca2f1d428a1186faafcf03b537eac8a",
@@ -897,7 +635,7 @@
         "integrityPassed": true,
         "integrityFailures": [],
         "complete": true,
-        "windowStartSeconds": 1791506505
+        "windowStartSeconds": 1791510746
       }
     },
     {
@@ -920,7 +658,7 @@
         "integrityPassed": true,
         "integrityFailures": [],
         "complete": true,
-        "windowStartSeconds": 1791506505
+        "windowStartSeconds": 1791510746
       }
     },
     {
@@ -933,13 +671,13 @@
       },
       "summary": {
         "wins": 58,
-        "losses": 1297,
-        "resolvedMarkets": 1355,
-        "winRate": 0.042804428044280446,
+        "losses": 1298,
+        "resolvedMarkets": 1356,
+        "winRate": 0.04277286135693215,
         "earlyExitsCounted": 0,
         "exclusions": {
           "early_exit_before_resolution": 2066,
-          "missing_resolution_timestamp": 194,
+          "missing_resolution_timestamp": 193,
           "same_second_as_resolution_ambiguous": 21,
           "multiple_outcomes_held_in_same_market": 17
         },
@@ -948,7 +686,7 @@
           "missing_resolution_timestamp"
         ],
         "complete": true,
-        "windowStartSeconds": 1791506505
+        "windowStartSeconds": 1791510746
       }
     },
     {
@@ -971,7 +709,7 @@
         "reason": "audit_error"
       },
       "auditStage": "position_snapshots",
-      "error": "Pagination page limit reached; history is incomplete"
+      "error": "Polymarket Data API returned invalid JSON"
     },
     {
       "wallet": "0x3f87d51f27ba6e19ec52aaeebb68559a839c742c",
@@ -993,7 +731,7 @@
         "integrityPassed": true,
         "integrityFailures": [],
         "complete": true,
-        "windowStartSeconds": 1791506505
+        "windowStartSeconds": 1791510746
       }
     },
     {
@@ -1021,7 +759,7 @@
           "missing_resolution_timestamp"
         ],
         "complete": true,
-        "windowStartSeconds": 1791506505
+        "windowStartSeconds": 1791510746
       }
     },
     {
@@ -1034,22 +772,21 @@
       },
       "summary": {
         "wins": 0,
-        "losses": 0,
-        "resolvedMarkets": 0,
-        "winRate": null,
+        "losses": 1,
+        "resolvedMarkets": 1,
+        "winRate": 0,
         "earlyExitsCounted": 0,
         "exclusions": {
-          "same_second_as_resolution_ambiguous": 1548,
+          "same_second_as_resolution_ambiguous": 1563,
           "early_exit_before_resolution": 14,
-          "missing_first_entry_timestamp": 140,
-          "multiple_outcomes_held_in_same_market": 1
+          "missing_first_entry_timestamp": 140
         },
         "integrityPassed": true,
         "integrityFailures": [
           "missing_first_entry_timestamp"
         ],
         "complete": true,
-        "windowStartSeconds": 1791506505
+        "windowStartSeconds": 1791510746
       }
     },
     {
@@ -1072,7 +809,7 @@
         "integrityPassed": true,
         "integrityFailures": [],
         "complete": true,
-        "windowStartSeconds": 1791506505
+        "windowStartSeconds": 1791510746
       }
     },
     {
@@ -1102,7 +839,7 @@
           "missing_or_nonbinary_token_resolution"
         ],
         "complete": true,
-        "windowStartSeconds": 1791506505
+        "windowStartSeconds": 1791510746
       }
     },
     {
@@ -1125,7 +862,7 @@
         "integrityPassed": true,
         "integrityFailures": [],
         "complete": true,
-        "windowStartSeconds": 1791506505
+        "windowStartSeconds": 1791510746
       }
     },
     {
@@ -1148,7 +885,7 @@
         "integrityPassed": true,
         "integrityFailures": [],
         "complete": true,
-        "windowStartSeconds": 1791506505
+        "windowStartSeconds": 1791510746
       }
     },
     {
@@ -1161,22 +898,21 @@
       },
       "summary": {
         "wins": 0,
-        "losses": 0,
-        "resolvedMarkets": 0,
-        "winRate": null,
+        "losses": 1,
+        "resolvedMarkets": 1,
+        "winRate": 0,
         "earlyExitsCounted": 0,
         "exclusions": {
-          "same_second_as_resolution_ambiguous": 1556,
+          "same_second_as_resolution_ambiguous": 1571,
           "early_exit_before_resolution": 24,
-          "missing_first_entry_timestamp": 210,
-          "multiple_outcomes_held_in_same_market": 1
+          "missing_first_entry_timestamp": 210
         },
         "integrityPassed": true,
         "integrityFailures": [
           "missing_first_entry_timestamp"
         ],
         "complete": true,
-        "windowStartSeconds": 1791506505
+        "windowStartSeconds": 1791510746
       }
     },
     {
@@ -1199,7 +935,7 @@
         "integrityPassed": true,
         "integrityFailures": [],
         "complete": true,
-        "windowStartSeconds": 1791506505
+        "windowStartSeconds": 1791510746
       }
     },
     {
@@ -1227,7 +963,7 @@
           "missing_resolution_timestamp"
         ],
         "complete": true,
-        "windowStartSeconds": 1791506505
+        "windowStartSeconds": 1791510746
       }
     },
     {
@@ -1250,36 +986,19 @@
         "integrityPassed": true,
         "integrityFailures": [],
         "complete": true,
-        "windowStartSeconds": 1791506505
+        "windowStartSeconds": 1791510746
       }
     },
     {
       "wallet": "0x3798bde457978af9aaf95a52de99853fafef9fb1",
       "username": "0x72d15794cef9DD3171442A1CDa3084EB58e85a60-1779887246239",
-      "complete": true,
+      "complete": false,
       "qualification": {
         "qualified": false,
-        "reason": "insufficient_resolved_markets"
+        "reason": "audit_error"
       },
-      "summary": {
-        "wins": 0,
-        "losses": 0,
-        "resolvedMarkets": 0,
-        "winRate": null,
-        "earlyExitsCounted": 0,
-        "exclusions": {
-          "same_second_as_resolution_ambiguous": 1555,
-          "early_exit_before_resolution": 10,
-          "missing_first_entry_timestamp": 96,
-          "multiple_outcomes_held_in_same_market": 1
-        },
-        "integrityPassed": true,
-        "integrityFailures": [
-          "missing_first_entry_timestamp"
-        ],
-        "complete": true,
-        "windowStartSeconds": 1791506505
-      }
+      "auditStage": "position_snapshots",
+      "error": "Polymarket Data API returned invalid JSON"
     },
     {
       "wallet": "0x62d56a93516db0181f7cdea919191ec07fa43d4f",
@@ -1290,7 +1009,7 @@
         "reason": "audit_error"
       },
       "auditStage": "position_snapshots",
-      "error": "Pagination page limit reached; history is incomplete"
+      "error": "Polymarket Data API returned invalid JSON"
     },
     {
       "wallet": "0xe9ad918c7678cd38b12603a762e638a5d1ee7091",
@@ -1312,7 +1031,7 @@
         "integrityPassed": true,
         "integrityFailures": [],
         "complete": true,
-        "windowStartSeconds": 1791506505
+        "windowStartSeconds": 1791510746
       }
     },
     {
@@ -1340,36 +1059,19 @@
           "missing_resolution_timestamp"
         ],
         "complete": true,
-        "windowStartSeconds": 1791506505
+        "windowStartSeconds": 1791510746
       }
     },
     {
       "wallet": "0x61d77b3ccfae96843d8463501267a6d038955e00",
       "username": "0x7328630eCf36cD83fFdC48Da3ffEdB89168cc581-1779887395743",
-      "complete": true,
+      "complete": false,
       "qualification": {
         "qualified": false,
-        "reason": "insufficient_resolved_markets"
+        "reason": "audit_error"
       },
-      "summary": {
-        "wins": 0,
-        "losses": 0,
-        "resolvedMarkets": 0,
-        "winRate": null,
-        "earlyExitsCounted": 0,
-        "exclusions": {
-          "same_second_as_resolution_ambiguous": 1555,
-          "early_exit_before_resolution": 9,
-          "missing_first_entry_timestamp": 105,
-          "multiple_outcomes_held_in_same_market": 1
-        },
-        "integrityPassed": true,
-        "integrityFailures": [
-          "missing_first_entry_timestamp"
-        ],
-        "complete": true,
-        "windowStartSeconds": 1791506505
-      }
+      "auditStage": "position_snapshots",
+      "error": "Polymarket Data API returned invalid JSON"
     },
     {
       "wallet": "0x48713ebe39923939aeb7de85b225092808b1950b",
@@ -1391,7 +1093,7 @@
         "integrityPassed": true,
         "integrityFailures": [],
         "complete": true,
-        "windowStartSeconds": 1791506505
+        "windowStartSeconds": 1791510746
       }
     },
     {
@@ -1414,7 +1116,7 @@
         "integrityPassed": true,
         "integrityFailures": [],
         "complete": true,
-        "windowStartSeconds": 1791506505
+        "windowStartSeconds": 1791510746
       }
     },
     {
@@ -1437,7 +1139,7 @@
         "reason": "audit_error"
       },
       "auditStage": "position_snapshots",
-      "error": "Pagination page limit reached; history is incomplete"
+      "error": "Polymarket Data API returned invalid JSON"
     },
     {
       "wallet": "0x5bf678580f15f3bc9c8cbbf6b1bfd271965526a5",
@@ -1449,22 +1151,21 @@
       },
       "summary": {
         "wins": 0,
-        "losses": 0,
-        "resolvedMarkets": 0,
-        "winRate": null,
+        "losses": 1,
+        "resolvedMarkets": 1,
+        "winRate": 0,
         "earlyExitsCounted": 0,
         "exclusions": {
-          "same_second_as_resolution_ambiguous": 1554,
+          "same_second_as_resolution_ambiguous": 1569,
           "early_exit_before_resolution": 17,
-          "missing_first_entry_timestamp": 123,
-          "multiple_outcomes_held_in_same_market": 1
+          "missing_first_entry_timestamp": 123
         },
         "integrityPassed": true,
         "integrityFailures": [
           "missing_first_entry_timestamp"
         ],
         "complete": true,
-        "windowStartSeconds": 1791506505
+        "windowStartSeconds": 1791510746
       }
     },
     {
@@ -1487,7 +1188,7 @@
         "integrityPassed": true,
         "integrityFailures": [],
         "complete": true,
-        "windowStartSeconds": 1791506505
+        "windowStartSeconds": 1791510746
       }
     },
     {
@@ -1500,22 +1201,21 @@
       },
       "summary": {
         "wins": 0,
-        "losses": 0,
-        "resolvedMarkets": 0,
-        "winRate": null,
+        "losses": 1,
+        "resolvedMarkets": 1,
+        "winRate": 0,
         "earlyExitsCounted": 0,
         "exclusions": {
-          "same_second_as_resolution_ambiguous": 1550,
+          "same_second_as_resolution_ambiguous": 1565,
           "early_exit_before_resolution": 19,
-          "missing_first_entry_timestamp": 142,
-          "multiple_outcomes_held_in_same_market": 1
+          "missing_first_entry_timestamp": 142
         },
         "integrityPassed": true,
         "integrityFailures": [
           "missing_first_entry_timestamp"
         ],
         "complete": true,
-        "windowStartSeconds": 1791506505
+        "windowStartSeconds": 1791510746
       }
     },
     {
@@ -1538,36 +1238,19 @@
         "integrityPassed": true,
         "integrityFailures": [],
         "complete": true,
-        "windowStartSeconds": 1791506505
+        "windowStartSeconds": 1791510746
       }
     },
     {
       "wallet": "0x9703676286b93c2eca71ca96e8757104519a69c2",
       "username": "AnonymousUsername",
-      "complete": true,
+      "complete": false,
       "qualification": {
         "qualified": false,
-        "reason": "win_rate_below_threshold"
+        "reason": "audit_error"
       },
-      "summary": {
-        "wins": 49,
-        "losses": 1942,
-        "resolvedMarkets": 1991,
-        "winRate": 0.024610748367654443,
-        "earlyExitsCounted": 0,
-        "exclusions": {
-          "early_exit_before_resolution": 4800,
-          "missing_resolution_timestamp": 1880,
-          "same_second_as_resolution_ambiguous": 27,
-          "multiple_outcomes_held_in_same_market": 32
-        },
-        "integrityPassed": true,
-        "integrityFailures": [
-          "missing_resolution_timestamp"
-        ],
-        "complete": true,
-        "windowStartSeconds": 1791506505
-      }
+      "auditStage": "position_snapshots",
+      "error": "Polymarket Data API returned invalid JSON"
     },
     {
       "wallet": "0x217d1e586fc68b4543753caf4cb84008a47f1851",
@@ -1579,22 +1262,21 @@
       },
       "summary": {
         "wins": 0,
-        "losses": 0,
-        "resolvedMarkets": 0,
-        "winRate": null,
+        "losses": 1,
+        "resolvedMarkets": 1,
+        "winRate": 0,
         "earlyExitsCounted": 0,
         "exclusions": {
-          "same_second_as_resolution_ambiguous": 1555,
+          "same_second_as_resolution_ambiguous": 1570,
           "early_exit_before_resolution": 10,
-          "missing_first_entry_timestamp": 103,
-          "multiple_outcomes_held_in_same_market": 1
+          "missing_first_entry_timestamp": 103
         },
         "integrityPassed": true,
         "integrityFailures": [
           "missing_first_entry_timestamp"
         ],
         "complete": true,
-        "windowStartSeconds": 1791506505
+        "windowStartSeconds": 1791510746
       }
     },
     {
@@ -1617,36 +1299,19 @@
         "integrityPassed": true,
         "integrityFailures": [],
         "complete": true,
-        "windowStartSeconds": 1791506505
+        "windowStartSeconds": 1791510746
       }
     },
     {
       "wallet": "0x958bdb8aa30b8e5bd1fe4ee071f309c84e97f826",
       "username": "Multicoloured-Serf",
-      "complete": true,
+      "complete": false,
       "qualification": {
         "qualified": false,
-        "reason": "win_rate_below_threshold"
+        "reason": "audit_error"
       },
-      "summary": {
-        "wins": 24,
-        "losses": 1491,
-        "resolvedMarkets": 1515,
-        "winRate": 0.015841584158415842,
-        "earlyExitsCounted": 0,
-        "exclusions": {
-          "early_exit_before_resolution": 2791,
-          "same_second_as_resolution_ambiguous": 27,
-          "missing_resolution_timestamp": 5,
-          "multiple_outcomes_held_in_same_market": 37
-        },
-        "integrityPassed": true,
-        "integrityFailures": [
-          "missing_resolution_timestamp"
-        ],
-        "complete": true,
-        "windowStartSeconds": 1791506505
-      }
+      "auditStage": "position_snapshots",
+      "error": "Polymarket Data API returned invalid JSON"
     },
     {
       "wallet": "0x67542c3219b37fd1610aad290676ff91cdbfe3bc",
@@ -1672,7 +1337,7 @@
           "missing_resolution_timestamp"
         ],
         "complete": true,
-        "windowStartSeconds": 1791506505
+        "windowStartSeconds": 1791510746
       }
     },
     {
@@ -1699,7 +1364,7 @@
           "missing_resolution_timestamp"
         ],
         "complete": true,
-        "windowStartSeconds": 1791506505
+        "windowStartSeconds": 1791510746
       }
     },
     {
@@ -1724,7 +1389,7 @@
           "missing_resolution_timestamp"
         ],
         "complete": true,
-        "windowStartSeconds": 1791506505
+        "windowStartSeconds": 1791510746
       }
     },
     {
@@ -1763,7 +1428,7 @@
           "missing_resolution_timestamp"
         ],
         "complete": true,
-        "windowStartSeconds": 1791506505
+        "windowStartSeconds": 1791510746
       }
     },
     {
@@ -1776,22 +1441,21 @@
       },
       "summary": {
         "wins": 0,
-        "losses": 0,
-        "resolvedMarkets": 0,
-        "winRate": null,
+        "losses": 1,
+        "resolvedMarkets": 1,
+        "winRate": 0,
         "earlyExitsCounted": 0,
         "exclusions": {
-          "same_second_as_resolution_ambiguous": 1556,
+          "same_second_as_resolution_ambiguous": 1571,
           "early_exit_before_resolution": 8,
-          "missing_first_entry_timestamp": 94,
-          "multiple_outcomes_held_in_same_market": 1
+          "missing_first_entry_timestamp": 94
         },
         "integrityPassed": true,
         "integrityFailures": [
           "missing_first_entry_timestamp"
         ],
         "complete": true,
-        "windowStartSeconds": 1791506505
+        "windowStartSeconds": 1791510746
       }
     },
     {
@@ -1814,7 +1478,7 @@
         "integrityPassed": true,
         "integrityFailures": [],
         "complete": true,
-        "windowStartSeconds": 1791506505
+        "windowStartSeconds": 1791510746
       }
     },
     {
@@ -1827,22 +1491,21 @@
       },
       "summary": {
         "wins": 0,
-        "losses": 0,
-        "resolvedMarkets": 0,
-        "winRate": null,
+        "losses": 1,
+        "resolvedMarkets": 1,
+        "winRate": 0,
         "earlyExitsCounted": 0,
         "exclusions": {
-          "same_second_as_resolution_ambiguous": 1556,
+          "same_second_as_resolution_ambiguous": 1571,
           "early_exit_before_resolution": 10,
-          "missing_first_entry_timestamp": 119,
-          "multiple_outcomes_held_in_same_market": 1
+          "missing_first_entry_timestamp": 119
         },
         "integrityPassed": true,
         "integrityFailures": [
           "missing_first_entry_timestamp"
         ],
         "complete": true,
-        "windowStartSeconds": 1791506505
+        "windowStartSeconds": 1791510746
       }
     },
     {
@@ -1868,36 +1531,19 @@
           "missing_resolution_timestamp"
         ],
         "complete": true,
-        "windowStartSeconds": 1791506505
+        "windowStartSeconds": 1791510746
       }
     },
     {
       "wallet": "0x797ad2392ba98534582866b38338f17019710ca0",
       "username": "0xA0657D2B591E35eE216c76ad1AdF8e9386b7F043-1779887388672",
-      "complete": true,
+      "complete": false,
       "qualification": {
         "qualified": false,
-        "reason": "insufficient_resolved_markets"
+        "reason": "audit_error"
       },
-      "summary": {
-        "wins": 0,
-        "losses": 0,
-        "resolvedMarkets": 0,
-        "winRate": null,
-        "earlyExitsCounted": 0,
-        "exclusions": {
-          "same_second_as_resolution_ambiguous": 1552,
-          "early_exit_before_resolution": 10,
-          "missing_first_entry_timestamp": 92,
-          "multiple_outcomes_held_in_same_market": 1
-        },
-        "integrityPassed": true,
-        "integrityFailures": [
-          "missing_first_entry_timestamp"
-        ],
-        "complete": true,
-        "windowStartSeconds": 1791506505
-      }
+      "auditStage": "position_snapshots",
+      "error": "Polymarket Data API returned invalid JSON"
     },
     {
       "wallet": "0x7246868b2bef336829b633a78bc3c26ca2601e76",
@@ -1909,22 +1555,21 @@
       },
       "summary": {
         "wins": 0,
-        "losses": 0,
-        "resolvedMarkets": 0,
-        "winRate": null,
+        "losses": 1,
+        "resolvedMarkets": 1,
+        "winRate": 0,
         "earlyExitsCounted": 0,
         "exclusions": {
-          "same_second_as_resolution_ambiguous": 1553,
+          "same_second_as_resolution_ambiguous": 1568,
           "early_exit_before_resolution": 6,
-          "missing_first_entry_timestamp": 58,
-          "multiple_outcomes_held_in_same_market": 1
+          "missing_first_entry_timestamp": 58
         },
         "integrityPassed": true,
         "integrityFailures": [
           "missing_first_entry_timestamp"
         ],
         "complete": true,
-        "windowStartSeconds": 1791506505
+        "windowStartSeconds": 1791510746
       }
     },
     {
@@ -1947,7 +1592,7 @@
         "integrityPassed": true,
         "integrityFailures": [],
         "complete": true,
-        "windowStartSeconds": 1791506505
+        "windowStartSeconds": 1791510746
       }
     },
     {
@@ -1974,7 +1619,7 @@
           "missing_resolution_timestamp"
         ],
         "complete": true,
-        "windowStartSeconds": 1791506505
+        "windowStartSeconds": 1791510746
       }
     },
     {
@@ -1997,7 +1642,7 @@
         "integrityPassed": true,
         "integrityFailures": [],
         "complete": true,
-        "windowStartSeconds": 1791506505
+        "windowStartSeconds": 1791510746
       }
     },
     {
@@ -2009,10 +1654,10 @@
         "reason": "win_rate_below_threshold"
       },
       "summary": {
-        "wins": 40,
+        "wins": 44,
         "losses": 53,
-        "resolvedMarkets": 93,
-        "winRate": 0.43010752688172044,
+        "resolvedMarkets": 97,
+        "winRate": 0.4536082474226804,
         "earlyExitsCounted": 0,
         "exclusions": {
           "early_exit_before_resolution": 32,
@@ -2022,7 +1667,7 @@
         "integrityPassed": true,
         "integrityFailures": [],
         "complete": true,
-        "windowStartSeconds": 1791506505
+        "windowStartSeconds": 1791510746
       }
     },
     {
@@ -2047,7 +1692,7 @@
           "missing_resolution_timestamp"
         ],
         "complete": true,
-        "windowStartSeconds": 1791506505
+        "windowStartSeconds": 1791510746
       }
     },
     {
@@ -2060,22 +1705,21 @@
       },
       "summary": {
         "wins": 0,
-        "losses": 0,
-        "resolvedMarkets": 0,
-        "winRate": null,
+        "losses": 1,
+        "resolvedMarkets": 1,
+        "winRate": 0,
         "earlyExitsCounted": 0,
         "exclusions": {
-          "same_second_as_resolution_ambiguous": 1555,
+          "same_second_as_resolution_ambiguous": 1570,
           "early_exit_before_resolution": 2,
-          "missing_first_entry_timestamp": 38,
-          "multiple_outcomes_held_in_same_market": 1
+          "missing_first_entry_timestamp": 38
         },
         "integrityPassed": true,
         "integrityFailures": [
           "missing_first_entry_timestamp"
         ],
         "complete": true,
-        "windowStartSeconds": 1791506505
+        "windowStartSeconds": 1791510746
       }
     },
     {
@@ -2100,7 +1744,7 @@
           "missing_resolution_timestamp"
         ],
         "complete": true,
-        "windowStartSeconds": 1791506505
+        "windowStartSeconds": 1791510746
       }
     },
     {
@@ -2117,30 +1761,13 @@
     {
       "wallet": "0x9508bf54d325809dc4f6f70565d410a5a22de81a",
       "username": "0xCC480e2d20EC244425167E9463f9780f89ed45f1-1779887519627",
-      "complete": true,
+      "complete": false,
       "qualification": {
         "qualified": false,
-        "reason": "insufficient_resolved_markets"
+        "reason": "audit_error"
       },
-      "summary": {
-        "wins": 0,
-        "losses": 0,
-        "resolvedMarkets": 0,
-        "winRate": null,
-        "earlyExitsCounted": 0,
-        "exclusions": {
-          "same_second_as_resolution_ambiguous": 1551,
-          "early_exit_before_resolution": 4,
-          "missing_first_entry_timestamp": 53,
-          "multiple_outcomes_held_in_same_market": 1
-        },
-        "integrityPassed": true,
-        "integrityFailures": [
-          "missing_first_entry_timestamp"
-        ],
-        "complete": true,
-        "windowStartSeconds": 1791506505
-      }
+      "auditStage": "position_snapshots",
+      "error": "Polymarket Data API returned invalid JSON"
     },
     {
       "wallet": "0xc023bee917480fed315d186a7b223f33c09a0fe8",
@@ -2165,7 +1792,7 @@
           "missing_resolution_timestamp"
         ],
         "complete": true,
-        "windowStartSeconds": 1791506505
+        "windowStartSeconds": 1791510746
       }
     },
     {
@@ -2188,63 +1815,30 @@
         "integrityPassed": true,
         "integrityFailures": [],
         "complete": true,
-        "windowStartSeconds": 1791506505
+        "windowStartSeconds": 1791510746
       }
     },
     {
       "wallet": "0x556401ae030c6b699b5613827fb72095ad5a924d",
       "username": "0x3F7e03e23520fA94488aD1acd971894bC79823dD-1779887489748",
-      "complete": true,
+      "complete": false,
       "qualification": {
         "qualified": false,
-        "reason": "insufficient_resolved_markets"
+        "reason": "audit_error"
       },
-      "summary": {
-        "wins": 0,
-        "losses": 0,
-        "resolvedMarkets": 0,
-        "winRate": null,
-        "earlyExitsCounted": 0,
-        "exclusions": {
-          "same_second_as_resolution_ambiguous": 1555,
-          "early_exit_before_resolution": 4,
-          "missing_first_entry_timestamp": 69,
-          "multiple_outcomes_held_in_same_market": 1
-        },
-        "integrityPassed": true,
-        "integrityFailures": [
-          "missing_first_entry_timestamp"
-        ],
-        "complete": true,
-        "windowStartSeconds": 1791506505
-      }
+      "auditStage": "position_snapshots",
+      "error": "Polymarket Data API returned invalid JSON"
     },
     {
       "wallet": "0xc1b5f266564e6d4907cf84bdf5a8f91621ef5d85",
       "username": "kaxel78",
-      "complete": true,
+      "complete": false,
       "qualification": {
         "qualified": false,
-        "reason": "win_rate_below_threshold"
+        "reason": "audit_error"
       },
-      "summary": {
-        "wins": 0,
-        "losses": 94,
-        "resolvedMarkets": 94,
-        "winRate": 0,
-        "earlyExitsCounted": 0,
-        "exclusions": {
-          "missing_resolution_timestamp": 5953,
-          "early_exit_before_resolution": 303,
-          "post_resolution_acquisition_excluded": 4
-        },
-        "integrityPassed": true,
-        "integrityFailures": [
-          "missing_resolution_timestamp"
-        ],
-        "complete": true,
-        "windowStartSeconds": 1791506505
-      }
+      "auditStage": "position_snapshots",
+      "error": "Polymarket Data API returned invalid JSON"
     },
     {
       "wallet": "0x87a71804212f1ebbecaa486f269e961c4d408cea",
@@ -2266,7 +1860,7 @@
         "integrityPassed": true,
         "integrityFailures": [],
         "complete": true,
-        "windowStartSeconds": 1791506505
+        "windowStartSeconds": 1791510746
       }
     },
     {
@@ -2283,30 +1877,13 @@
     {
       "wallet": "0x9d5f1b8ea79119cd548d679a46cee99049c86421",
       "username": "0x97Fcc4569D9a129893C0daC6693c8FC812c5200A-1779887529910",
-      "complete": true,
+      "complete": false,
       "qualification": {
         "qualified": false,
-        "reason": "insufficient_resolved_markets"
+        "reason": "audit_error"
       },
-      "summary": {
-        "wins": 0,
-        "losses": 0,
-        "resolvedMarkets": 0,
-        "winRate": null,
-        "earlyExitsCounted": 0,
-        "exclusions": {
-          "same_second_as_resolution_ambiguous": 1556,
-          "early_exit_before_resolution": 3,
-          "missing_first_entry_timestamp": 47,
-          "multiple_outcomes_held_in_same_market": 1
-        },
-        "integrityPassed": true,
-        "integrityFailures": [
-          "missing_first_entry_timestamp"
-        ],
-        "complete": true,
-        "windowStartSeconds": 1791506505
-      }
+      "auditStage": "position_snapshots",
+      "error": "Polymarket Data API returned invalid JSON"
     },
     {
       "wallet": "0x507e52ef684ca2dd91f90a9d26d149dd3288beae",
@@ -2328,7 +1905,7 @@
         "integrityPassed": true,
         "integrityFailures": [],
         "complete": true,
-        "windowStartSeconds": 1791506505
+        "windowStartSeconds": 1791510746
       }
     },
     {
@@ -2341,22 +1918,21 @@
       },
       "summary": {
         "wins": 0,
-        "losses": 0,
-        "resolvedMarkets": 0,
-        "winRate": null,
+        "losses": 1,
+        "resolvedMarkets": 1,
+        "winRate": 0,
         "earlyExitsCounted": 0,
         "exclusions": {
-          "same_second_as_resolution_ambiguous": 1553,
+          "same_second_as_resolution_ambiguous": 1568,
           "early_exit_before_resolution": 9,
-          "missing_first_entry_timestamp": 74,
-          "multiple_outcomes_held_in_same_market": 1
+          "missing_first_entry_timestamp": 74
         },
         "integrityPassed": true,
         "integrityFailures": [
           "missing_first_entry_timestamp"
         ],
         "complete": true,
-        "windowStartSeconds": 1791506505
+        "windowStartSeconds": 1791510746
       }
     },
     {
@@ -2368,7 +1944,7 @@
         "reason": "audit_error"
       },
       "auditStage": "position_snapshots",
-      "error": "Polymarket Data API request failed"
+      "error": "Pagination page limit reached; history is incomplete"
     },
     {
       "wallet": "0x63d43bbb87f85af03b8f2f9e2fad7b54334fa2f1",
@@ -2379,7 +1955,7 @@
         "reason": "audit_error"
       },
       "auditStage": "position_snapshots",
-      "error": "Polymarket Data API request failed"
+      "error": "Polymarket Data API returned invalid JSON"
     },
     {
       "wallet": "0x34dd4a4b70eaf79a17878f7938263c801d4dfd83",
@@ -2399,7 +1975,7 @@
         "integrityPassed": true,
         "integrityFailures": [],
         "complete": true,
-        "windowStartSeconds": 1791506505
+        "windowStartSeconds": 1791510746
       }
     },
     {
@@ -2426,30 +2002,62 @@
           "missing_resolution_timestamp"
         ],
         "complete": true,
-        "windowStartSeconds": 1791506505
+        "windowStartSeconds": 1791510746
       }
     },
     {
       "wallet": "0x0524ed6ba7277dd7a68eb337ddfa2c2ff449a697",
       "username": "0x0dD4F75eA2A3bc3BDcf05E5c93AfB337E7D184fB-1779887408052",
-      "complete": false,
+      "complete": true,
       "qualification": {
         "qualified": false,
-        "reason": "audit_error"
+        "reason": "insufficient_resolved_markets"
       },
-      "auditStage": "position_snapshots",
-      "error": "Polymarket Data API request failed"
+      "summary": {
+        "wins": 0,
+        "losses": 1,
+        "resolvedMarkets": 1,
+        "winRate": 0,
+        "earlyExitsCounted": 0,
+        "exclusions": {
+          "same_second_as_resolution_ambiguous": 1567,
+          "early_exit_before_resolution": 10,
+          "missing_first_entry_timestamp": 83
+        },
+        "integrityPassed": true,
+        "integrityFailures": [
+          "missing_first_entry_timestamp"
+        ],
+        "complete": true,
+        "windowStartSeconds": 1791510746
+      }
     },
     {
       "wallet": "0xea6b553a5f0f75c337534cf81d28ea39fcbf789b",
       "username": "0x7Ca02326c99bdf7D6d246546Fb0f259296D47344-1779887467048",
-      "complete": false,
+      "complete": true,
       "qualification": {
         "qualified": false,
-        "reason": "audit_error"
+        "reason": "insufficient_resolved_markets"
       },
-      "auditStage": "position_snapshots",
-      "error": "Polymarket Data API request failed"
+      "summary": {
+        "wins": 0,
+        "losses": 1,
+        "resolvedMarkets": 1,
+        "winRate": 0,
+        "earlyExitsCounted": 0,
+        "exclusions": {
+          "same_second_as_resolution_ambiguous": 1571,
+          "early_exit_before_resolution": 9,
+          "missing_first_entry_timestamp": 70
+        },
+        "integrityPassed": true,
+        "integrityFailures": [
+          "missing_first_entry_timestamp"
+        ],
+        "complete": true,
+        "windowStartSeconds": 1791510746
+      }
     },
     {
       "wallet": "0xe549581668a5751c1972d3ad2d1991d900bd2d54",
@@ -2473,19 +2081,35 @@
           "missing_resolution_timestamp"
         ],
         "complete": true,
-        "windowStartSeconds": 1791506505
+        "windowStartSeconds": 1791510746
       }
     },
     {
       "wallet": "0xfc4a8f470ea4f69b55f56e0a19d109bfa3a22355",
       "username": "0x6Ccbd48BC12227b952b22f76405dF86De10Ca4BE-1779887420415",
-      "complete": false,
+      "complete": true,
       "qualification": {
         "qualified": false,
-        "reason": "audit_error"
+        "reason": "insufficient_resolved_markets"
       },
-      "auditStage": "position_snapshots",
-      "error": "Polymarket Data API request failed"
+      "summary": {
+        "wins": 0,
+        "losses": 1,
+        "resolvedMarkets": 1,
+        "winRate": 0,
+        "earlyExitsCounted": 0,
+        "exclusions": {
+          "same_second_as_resolution_ambiguous": 1567,
+          "early_exit_before_resolution": 9,
+          "missing_first_entry_timestamp": 84
+        },
+        "integrityPassed": true,
+        "integrityFailures": [
+          "missing_first_entry_timestamp"
+        ],
+        "complete": true,
+        "windowStartSeconds": 1791510746
+      }
     },
     {
       "wallet": "0xe0170bf5f52cfc8e2528b7582840c8b9a4c70372",
@@ -2508,7 +2132,7 @@
         "integrityPassed": true,
         "integrityFailures": [],
         "complete": true,
-        "windowStartSeconds": 1791506505
+        "windowStartSeconds": 1791510746
       }
     },
     {
@@ -2531,19 +2155,35 @@
         "integrityPassed": true,
         "integrityFailures": [],
         "complete": true,
-        "windowStartSeconds": 1791506505
+        "windowStartSeconds": 1791510746
       }
     },
     {
       "wallet": "0x2dda38b63bb9a3d005f77e3aa241737a94f23b34",
       "username": "0x091E5Bb3B1e8239d734DC59647Ca87f0EbE149e0-1779887425700",
-      "complete": false,
+      "complete": true,
       "qualification": {
         "qualified": false,
-        "reason": "audit_error"
+        "reason": "insufficient_resolved_markets"
       },
-      "auditStage": "position_snapshots",
-      "error": "Polymarket Data API request failed"
+      "summary": {
+        "wins": 0,
+        "losses": 1,
+        "resolvedMarkets": 1,
+        "winRate": 0,
+        "earlyExitsCounted": 0,
+        "exclusions": {
+          "same_second_as_resolution_ambiguous": 1569,
+          "early_exit_before_resolution": 10,
+          "missing_first_entry_timestamp": 71
+        },
+        "integrityPassed": true,
+        "integrityFailures": [
+          "missing_first_entry_timestamp"
+        ],
+        "complete": true,
+        "windowStartSeconds": 1791510746
+      }
     },
     {
       "wallet": "0x313706f2b891d29c023ea1f75a3bbe81523d723f",
@@ -2568,7 +2208,7 @@
           "missing_resolution_timestamp"
         ],
         "complete": true,
-        "windowStartSeconds": 1791506505
+        "windowStartSeconds": 1791510746
       }
     },
     {
@@ -2593,19 +2233,35 @@
           "missing_resolution_timestamp"
         ],
         "complete": true,
-        "windowStartSeconds": 1791506505
+        "windowStartSeconds": 1791510746
       }
     },
     {
       "wallet": "0xe60400d88fe2faec170c5a2ce3ad2774cebd50d5",
       "username": "0x110218dbA29f8A26B83e427BBC0453b7e9939652-1779887514454",
-      "complete": false,
+      "complete": true,
       "qualification": {
         "qualified": false,
-        "reason": "audit_error"
+        "reason": "insufficient_resolved_markets"
       },
-      "auditStage": "position_snapshots",
-      "error": "Polymarket Data API request failed"
+      "summary": {
+        "wins": 0,
+        "losses": 1,
+        "resolvedMarkets": 1,
+        "winRate": 0,
+        "earlyExitsCounted": 0,
+        "exclusions": {
+          "same_second_as_resolution_ambiguous": 1569,
+          "early_exit_before_resolution": 5,
+          "missing_first_entry_timestamp": 64
+        },
+        "integrityPassed": true,
+        "integrityFailures": [
+          "missing_first_entry_timestamp"
+        ],
+        "complete": true,
+        "windowStartSeconds": 1791510746
+      }
     },
     {
       "wallet": "0x494f2323f8c521d135d725523440907cc9d535f2",
@@ -2627,7 +2283,7 @@
         "integrityPassed": true,
         "integrityFailures": [],
         "complete": true,
-        "windowStartSeconds": 1791506505
+        "windowStartSeconds": 1791510746
       }
     },
     {
@@ -2652,30 +2308,63 @@
           "missing_resolution_timestamp"
         ],
         "complete": true,
-        "windowStartSeconds": 1791506505
+        "windowStartSeconds": 1791510746
       }
     },
     {
       "wallet": "0x0eaf251518f95c59e852921eb71ea4c8b34cdedd",
       "username": "0x5E3d5AEbFEd18c0DDd51cBE65486e0CFfae91D4B-1779887497011",
-      "complete": false,
+      "complete": true,
       "qualification": {
         "qualified": false,
-        "reason": "audit_error"
+        "reason": "insufficient_resolved_markets"
       },
-      "auditStage": "position_snapshots",
-      "error": "Polymarket Data API request failed"
+      "summary": {
+        "wins": 0,
+        "losses": 1,
+        "resolvedMarkets": 1,
+        "winRate": 0,
+        "earlyExitsCounted": 0,
+        "exclusions": {
+          "same_second_as_resolution_ambiguous": 1572,
+          "early_exit_before_resolution": 5,
+          "missing_first_entry_timestamp": 51
+        },
+        "integrityPassed": true,
+        "integrityFailures": [
+          "missing_first_entry_timestamp"
+        ],
+        "complete": true,
+        "windowStartSeconds": 1791510746
+      }
     },
     {
       "wallet": "0xe015b5a2a299167be835a2fd1e86f09c49e06ffd",
       "username": "1...2...3..FUTESPORTS",
-      "complete": false,
+      "complete": true,
       "qualification": {
         "qualified": false,
-        "reason": "audit_error"
+        "reason": "win_rate_below_threshold"
       },
-      "auditStage": "position_snapshots",
-      "error": "Polymarket Data API request failed"
+      "summary": {
+        "wins": 48,
+        "losses": 545,
+        "resolvedMarkets": 593,
+        "winRate": 0.08094435075885328,
+        "earlyExitsCounted": 0,
+        "exclusions": {
+          "early_exit_before_resolution": 963,
+          "missing_resolution_timestamp": 392,
+          "same_second_as_resolution_ambiguous": 13,
+          "multiple_outcomes_held_in_same_market": 7
+        },
+        "integrityPassed": true,
+        "integrityFailures": [
+          "missing_resolution_timestamp"
+        ],
+        "complete": true,
+        "windowStartSeconds": 1791510746
+      }
     },
     {
       "wallet": "0xf8831548531d56ad6a4331493243c447a827cd1f",
@@ -2697,7 +2386,7 @@
         "integrityPassed": true,
         "integrityFailures": [],
         "complete": true,
-        "windowStartSeconds": 1791506505
+        "windowStartSeconds": 1791510746
       }
     },
     {
@@ -2720,19 +2409,35 @@
         "integrityPassed": true,
         "integrityFailures": [],
         "complete": true,
-        "windowStartSeconds": 1791506505
+        "windowStartSeconds": 1791510746
       }
     },
     {
       "wallet": "0x41fa6f340b7f775c5d030da142c20b9fe638c765",
       "username": "0x0E7DA656EB8C8B7FE7aB8fFd7b8e8e8Eb3681082-1779887580828",
-      "complete": false,
+      "complete": true,
       "qualification": {
         "qualified": false,
-        "reason": "audit_error"
+        "reason": "insufficient_resolved_markets"
       },
-      "auditStage": "position_snapshots",
-      "error": "Polymarket Data API request failed"
+      "summary": {
+        "wins": 0,
+        "losses": 1,
+        "resolvedMarkets": 1,
+        "winRate": 0,
+        "earlyExitsCounted": 0,
+        "exclusions": {
+          "same_second_as_resolution_ambiguous": 1569,
+          "early_exit_before_resolution": 1,
+          "missing_first_entry_timestamp": 25
+        },
+        "integrityPassed": true,
+        "integrityFailures": [
+          "missing_first_entry_timestamp"
+        ],
+        "complete": true,
+        "windowStartSeconds": 1791510746
+      }
     },
     {
       "wallet": "0xf705fa045201391d9632b7f3cde06a5e24453ca7",
@@ -2758,19 +2463,36 @@
           "missing_resolution_timestamp"
         ],
         "complete": true,
-        "windowStartSeconds": 1791506505
+        "windowStartSeconds": 1791510746
       }
     },
     {
       "wallet": "0xd38b71f3e8ed1af71983e5c309eac3dfa9b35029",
       "username": "primm",
-      "complete": false,
+      "complete": true,
       "qualification": {
         "qualified": false,
-        "reason": "audit_error"
+        "reason": "win_rate_below_threshold"
       },
-      "auditStage": "position_snapshots",
-      "error": "Polymarket Data API request failed"
+      "summary": {
+        "wins": 9,
+        "losses": 2077,
+        "resolvedMarkets": 2086,
+        "winRate": 0.004314477468839885,
+        "earlyExitsCounted": 0,
+        "exclusions": {
+          "early_exit_before_resolution": 3214,
+          "same_second_as_resolution_ambiguous": 8,
+          "missing_resolution_timestamp": 278,
+          "multiple_outcomes_held_in_same_market": 7
+        },
+        "integrityPassed": true,
+        "integrityFailures": [
+          "missing_resolution_timestamp"
+        ],
+        "complete": true,
+        "windowStartSeconds": 1791510746
+      }
     },
     {
       "wallet": "0x684baa57c338c2549aec0aa3f034f695d72a8409",
@@ -2797,19 +2519,35 @@
           "missing_resolution_timestamp"
         ],
         "complete": true,
-        "windowStartSeconds": 1791506505
+        "windowStartSeconds": 1791510746
       }
     },
     {
       "wallet": "0x8eeaccd25b7c0368d04bf207cb4b990107a55bc3",
       "username": "0x6BE68b475d7B0f0382912C59A669B6C3E29339A0-1779887477443",
-      "complete": false,
+      "complete": true,
       "qualification": {
         "qualified": false,
-        "reason": "audit_error"
+        "reason": "insufficient_resolved_markets"
       },
-      "auditStage": "position_snapshots",
-      "error": "Polymarket Data API request failed"
+      "summary": {
+        "wins": 0,
+        "losses": 1,
+        "resolvedMarkets": 1,
+        "winRate": 0,
+        "earlyExitsCounted": 0,
+        "exclusions": {
+          "same_second_as_resolution_ambiguous": 1565,
+          "early_exit_before_resolution": 11,
+          "missing_first_entry_timestamp": 70
+        },
+        "integrityPassed": true,
+        "integrityFailures": [
+          "missing_first_entry_timestamp"
+        ],
+        "complete": true,
+        "windowStartSeconds": 1791510746
+      }
     },
     {
       "wallet": "0xefbc5fec8d7b0acdc8911bdd9a98d6964308f9a2",
@@ -2833,7 +2571,7 @@
           "missing_resolution_timestamp"
         ],
         "complete": true,
-        "windowStartSeconds": 1791506505
+        "windowStartSeconds": 1791510746
       }
     },
     {
@@ -2851,10 +2589,10 @@
         "winRate": 0.5380614657210402,
         "earlyExitsCounted": 0,
         "exclusions": {
-          "same_second_as_resolution_ambiguous": 57,
+          "same_second_as_resolution_ambiguous": 58,
           "early_exit_before_resolution": 608,
-          "missing_resolution_timestamp": 45,
-          "multiple_outcomes_held_in_same_market": 400,
+          "missing_resolution_timestamp": 44,
+          "multiple_outcomes_held_in_same_market": 399,
           "missing_or_nonbinary_token_resolution": 3
         },
         "integrityPassed": true,
@@ -2863,19 +2601,35 @@
           "missing_or_nonbinary_token_resolution"
         ],
         "complete": true,
-        "windowStartSeconds": 1791506505
+        "windowStartSeconds": 1791510746
       }
     },
     {
       "wallet": "0xc920d35b433df3f758277fcdd77c562b027cc181",
       "username": "0x10e7c26bf07aD2417db094484Ad5ee754437a5d4-1779887535097",
-      "complete": false,
+      "complete": true,
       "qualification": {
         "qualified": false,
-        "reason": "audit_error"
+        "reason": "insufficient_resolved_markets"
       },
-      "auditStage": "position_snapshots",
-      "error": "Polymarket Data API returned invalid JSON"
+      "summary": {
+        "wins": 0,
+        "losses": 1,
+        "resolvedMarkets": 1,
+        "winRate": 0,
+        "earlyExitsCounted": 0,
+        "exclusions": {
+          "same_second_as_resolution_ambiguous": 1568,
+          "early_exit_before_resolution": 5,
+          "missing_first_entry_timestamp": 29
+        },
+        "integrityPassed": true,
+        "integrityFailures": [
+          "missing_first_entry_timestamp"
+        ],
+        "complete": true,
+        "windowStartSeconds": 1791510746
+      }
     },
     {
       "wallet": "0x019782cab5d844f02bafb71f512758be78579f3c",
@@ -2897,7 +2651,7 @@
         "integrityPassed": true,
         "integrityFailures": [],
         "complete": true,
-        "windowStartSeconds": 1791506505
+        "windowStartSeconds": 1791510746
       }
     },
     {
@@ -2921,7 +2675,7 @@
         "integrityPassed": true,
         "integrityFailures": [],
         "complete": true,
-        "windowStartSeconds": 1791506505
+        "windowStartSeconds": 1791510746
       }
     },
     {
@@ -2949,7 +2703,7 @@
           "missing_resolution_timestamp"
         ],
         "complete": true,
-        "windowStartSeconds": 1791506505
+        "windowStartSeconds": 1791510746
       }
     },
     {
@@ -2967,7 +2721,7 @@
         "winRate": 0,
         "earlyExitsCounted": 0,
         "exclusions": {
-          "same_second_as_resolution_ambiguous": 1556,
+          "same_second_as_resolution_ambiguous": 1570,
           "early_exit_before_resolution": 8,
           "missing_first_entry_timestamp": 91
         },
@@ -2976,7 +2730,7 @@
           "missing_first_entry_timestamp"
         ],
         "complete": true,
-        "windowStartSeconds": 1791506505
+        "windowStartSeconds": 1791510746
       }
     },
     {
@@ -3001,19 +2755,35 @@
           "missing_resolution_timestamp"
         ],
         "complete": true,
-        "windowStartSeconds": 1791506505
+        "windowStartSeconds": 1791510746
       }
     },
     {
       "wallet": "0x6ac3d218dc5fe6a943a2a560734f66b2006d9c6f",
       "username": "0x3cdE8864B83064B6C3Fea5e28453026F96a46Fc0-1779887524769",
-      "complete": false,
+      "complete": true,
       "qualification": {
         "qualified": false,
-        "reason": "audit_error"
+        "reason": "insufficient_resolved_markets"
       },
-      "auditStage": "position_snapshots",
-      "error": "Polymarket Data API returned invalid JSON"
+      "summary": {
+        "wins": 0,
+        "losses": 2,
+        "resolvedMarkets": 2,
+        "winRate": 0,
+        "earlyExitsCounted": 0,
+        "exclusions": {
+          "same_second_as_resolution_ambiguous": 1570,
+          "early_exit_before_resolution": 2,
+          "missing_first_entry_timestamp": 49
+        },
+        "integrityPassed": true,
+        "integrityFailures": [
+          "missing_first_entry_timestamp"
+        ],
+        "complete": true,
+        "windowStartSeconds": 1791510746
+      }
     },
     {
       "wallet": "0x15508cacc0af5bdb52874a315b156a9d7a645481",
@@ -3024,10 +2794,10 @@
         "reason": "win_rate_below_threshold"
       },
       "summary": {
-        "wins": 34,
-        "losses": 324,
-        "resolvedMarkets": 358,
-        "winRate": 0.09497206703910614,
+        "wins": 36,
+        "losses": 325,
+        "resolvedMarkets": 361,
+        "winRate": 0.0997229916897507,
         "earlyExitsCounted": 0,
         "exclusions": {
           "early_exit_before_resolution": 355,
@@ -3040,7 +2810,7 @@
           "missing_resolution_timestamp"
         ],
         "complete": true,
-        "windowStartSeconds": 1791506505
+        "windowStartSeconds": 1791510746
       }
     },
     {
@@ -3067,7 +2837,7 @@
           "missing_resolution_timestamp"
         ],
         "complete": true,
-        "windowStartSeconds": 1791506505
+        "windowStartSeconds": 1791510746
       }
     },
     {
@@ -3091,12 +2861,12 @@
       },
       "summary": {
         "wins": 0,
-        "losses": 1,
-        "resolvedMarkets": 1,
+        "losses": 2,
+        "resolvedMarkets": 2,
         "winRate": 0,
         "earlyExitsCounted": 0,
         "exclusions": {
-          "same_second_as_resolution_ambiguous": 1557,
+          "same_second_as_resolution_ambiguous": 1571,
           "early_exit_before_resolution": 4,
           "missing_first_entry_timestamp": 47
         },
@@ -3105,7 +2875,7 @@
           "missing_first_entry_timestamp"
         ],
         "complete": true,
-        "windowStartSeconds": 1791506505
+        "windowStartSeconds": 1791510746
       }
     },
     {
@@ -3128,7 +2898,7 @@
         "integrityPassed": true,
         "integrityFailures": [],
         "complete": true,
-        "windowStartSeconds": 1791506505
+        "windowStartSeconds": 1791510746
       }
     },
     {
@@ -3154,35 +2924,19 @@
           "missing_resolution_timestamp"
         ],
         "complete": true,
-        "windowStartSeconds": 1791506505
+        "windowStartSeconds": 1791510746
       }
     },
     {
       "wallet": "0xdf402a8b969d94a4cbb488094095b88f5f03c48b",
       "username": "0x21d02104355B57AD1CAB8e779325cbfdDF16144a-1779887509314",
-      "complete": true,
+      "complete": false,
       "qualification": {
         "qualified": false,
-        "reason": "insufficient_resolved_markets"
+        "reason": "audit_error"
       },
-      "summary": {
-        "wins": 0,
-        "losses": 1,
-        "resolvedMarkets": 1,
-        "winRate": 0,
-        "earlyExitsCounted": 0,
-        "exclusions": {
-          "same_second_as_resolution_ambiguous": 1558,
-          "early_exit_before_resolution": 3,
-          "missing_first_entry_timestamp": 61
-        },
-        "integrityPassed": true,
-        "integrityFailures": [
-          "missing_first_entry_timestamp"
-        ],
-        "complete": true,
-        "windowStartSeconds": 1791506505
-      }
+      "auditStage": "position_snapshots",
+      "error": "Polymarket Data API returned invalid JSON"
     },
     {
       "wallet": "0x14964aefa2cd7caff7878b3820a690a03c5aa429",
@@ -3204,7 +2958,7 @@
         "integrityPassed": true,
         "integrityFailures": [],
         "complete": true,
-        "windowStartSeconds": 1791506505
+        "windowStartSeconds": 1791510746
       }
     },
     {
@@ -3217,12 +2971,12 @@
       },
       "summary": {
         "wins": 0,
-        "losses": 1,
-        "resolvedMarkets": 1,
+        "losses": 2,
+        "resolvedMarkets": 2,
         "winRate": 0,
         "earlyExitsCounted": 0,
         "exclusions": {
-          "same_second_as_resolution_ambiguous": 1556,
+          "same_second_as_resolution_ambiguous": 1570,
           "early_exit_before_resolution": 1,
           "missing_first_entry_timestamp": 20
         },
@@ -3231,7 +2985,7 @@
           "missing_first_entry_timestamp"
         ],
         "complete": true,
-        "windowStartSeconds": 1791506505
+        "windowStartSeconds": 1791510746
       }
     },
     {
@@ -3258,7 +3012,7 @@
           "missing_resolution_timestamp"
         ],
         "complete": true,
-        "windowStartSeconds": 1791506505
+        "windowStartSeconds": 1791510746
       }
     },
     {
@@ -3281,7 +3035,7 @@
         "integrityPassed": true,
         "integrityFailures": [],
         "complete": true,
-        "windowStartSeconds": 1791506505
+        "windowStartSeconds": 1791510746
       }
     },
     {
@@ -3299,16 +3053,18 @@
         "winRate": 0,
         "earlyExitsCounted": 0,
         "exclusions": {
-          "same_second_as_resolution_ambiguous": 1556,
+          "same_second_as_resolution_ambiguous": 1570,
           "early_exit_before_resolution": 7,
+          "redeemable_status_payout_mismatch": 1,
           "missing_first_entry_timestamp": 79
         },
         "integrityPassed": true,
         "integrityFailures": [
+          "redeemable_status_payout_mismatch",
           "missing_first_entry_timestamp"
         ],
         "complete": true,
-        "windowStartSeconds": 1791506505
+        "windowStartSeconds": 1791510746
       }
     },
     {
@@ -3331,7 +3087,7 @@
         "integrityPassed": true,
         "integrityFailures": [],
         "complete": true,
-        "windowStartSeconds": 1791506505
+        "windowStartSeconds": 1791510746
       }
     },
     {
@@ -3354,7 +3110,7 @@
         "integrityPassed": true,
         "integrityFailures": [],
         "complete": true,
-        "windowStartSeconds": 1791506505
+        "windowStartSeconds": 1791510746
       }
     },
     {
@@ -3379,7 +3135,7 @@
         "integrityPassed": true,
         "integrityFailures": [],
         "complete": true,
-        "windowStartSeconds": 1791506505
+        "windowStartSeconds": 1791510746
       }
     },
     {
@@ -3397,7 +3153,7 @@
         "winRate": 0,
         "earlyExitsCounted": 0,
         "exclusions": {
-          "same_second_as_resolution_ambiguous": 1553,
+          "same_second_as_resolution_ambiguous": 1567,
           "early_exit_before_resolution": 4,
           "missing_first_entry_timestamp": 27
         },
@@ -3406,7 +3162,7 @@
           "missing_first_entry_timestamp"
         ],
         "complete": true,
-        "windowStartSeconds": 1791506505
+        "windowStartSeconds": 1791510746
       }
     },
     {
@@ -3430,7 +3186,7 @@
         "integrityPassed": true,
         "integrityFailures": [],
         "complete": true,
-        "windowStartSeconds": 1791506505
+        "windowStartSeconds": 1791510746
       }
     },
     {
@@ -3448,7 +3204,7 @@
         "winRate": 0,
         "earlyExitsCounted": 0,
         "exclusions": {
-          "same_second_as_resolution_ambiguous": 1555,
+          "same_second_as_resolution_ambiguous": 1569,
           "early_exit_before_resolution": 2,
           "missing_first_entry_timestamp": 19
         },
@@ -3457,7 +3213,7 @@
           "missing_first_entry_timestamp"
         ],
         "complete": true,
-        "windowStartSeconds": 1791506505
+        "windowStartSeconds": 1791510746
       }
     },
     {
@@ -3477,103 +3233,219 @@
         "exclusions": {
           "same_second_as_resolution_ambiguous": 2,
           "missing_resolution_timestamp": 43,
-          "early_exit_before_resolution": 5
+          "early_exit_before_resolution": 4
         },
         "integrityPassed": true,
         "integrityFailures": [
           "missing_resolution_timestamp"
         ],
         "complete": true,
-        "windowStartSeconds": 1791506505
+        "windowStartSeconds": 1791510746
       }
     },
     {
       "wallet": "0x961e13b10dab09e3cbcbd8d2c54d045e94f623bb",
       "username": "0xaf08E9EA6eD88a9F4c67e6d2DF861bEafa69e8A7-1779887575814",
-      "complete": false,
+      "complete": true,
       "qualification": {
         "qualified": false,
-        "reason": "audit_error"
+        "reason": "insufficient_resolved_markets"
       },
-      "auditStage": "position_snapshots",
-      "error": "Polymarket Data API request failed"
+      "summary": {
+        "wins": 0,
+        "losses": 1,
+        "resolvedMarkets": 1,
+        "winRate": 0,
+        "earlyExitsCounted": 0,
+        "exclusions": {
+          "same_second_as_resolution_ambiguous": 1570,
+          "early_exit_before_resolution": 1,
+          "missing_first_entry_timestamp": 20
+        },
+        "integrityPassed": true,
+        "integrityFailures": [
+          "missing_first_entry_timestamp"
+        ],
+        "complete": true,
+        "windowStartSeconds": 1791510746
+      }
     },
     {
       "wallet": "0x94a428cfa4f84b264e01f70d93d02bc96cb36356",
       "username": "GCottrell93",
-      "complete": false,
+      "complete": true,
       "qualification": {
         "qualified": false,
-        "reason": "audit_error"
+        "reason": "insufficient_resolved_markets"
       },
-      "auditStage": "position_snapshots",
-      "error": "Polymarket Data API request failed"
+      "summary": {
+        "wins": 0,
+        "losses": 0,
+        "resolvedMarkets": 0,
+        "winRate": null,
+        "earlyExitsCounted": 0,
+        "exclusions": {
+          "missing_resolution_timestamp": 8
+        },
+        "integrityPassed": true,
+        "integrityFailures": [
+          "missing_resolution_timestamp"
+        ],
+        "complete": true,
+        "windowStartSeconds": 1791510746
+      }
     },
     {
       "wallet": "0x033a07b3de5947eab4306676ad74eb546da30d50",
       "username": "RandomGenius-190",
-      "complete": false,
+      "complete": true,
       "qualification": {
         "qualified": false,
-        "reason": "audit_error"
+        "reason": "insufficient_resolved_markets"
       },
-      "auditStage": "position_snapshots",
-      "error": "Polymarket Data API request failed"
+      "summary": {
+        "wins": 0,
+        "losses": 0,
+        "resolvedMarkets": 0,
+        "winRate": null,
+        "earlyExitsCounted": 0,
+        "exclusions": {
+          "prefilter_insufficient_possible_markets": 1
+        },
+        "integrityPassed": true,
+        "integrityFailures": [],
+        "complete": true,
+        "windowStartSeconds": 1791510746
+      }
     },
     {
       "wallet": "0x16bb9951a36fce71e2ef57890b786145e0ba8492",
       "username": "0x16bb9951a36fce71e2ef57890b786145e0ba8492",
-      "complete": false,
+      "complete": true,
       "qualification": {
         "qualified": false,
-        "reason": "audit_error"
+        "reason": "win_rate_below_threshold"
       },
-      "auditStage": "position_snapshots",
-      "error": "Polymarket Data API request failed"
+      "summary": {
+        "wins": 2,
+        "losses": 123,
+        "resolvedMarkets": 125,
+        "winRate": 0.016,
+        "earlyExitsCounted": 0,
+        "exclusions": {
+          "early_exit_before_resolution": 143,
+          "same_second_as_resolution_ambiguous": 2,
+          "missing_resolution_timestamp": 244
+        },
+        "integrityPassed": true,
+        "integrityFailures": [
+          "missing_resolution_timestamp"
+        ],
+        "complete": true,
+        "windowStartSeconds": 1791510746
+      }
     },
     {
       "wallet": "0x43da63e18095f542158bf2abefb4b06fd22411d5",
       "username": "0x48605Ae9a421F487B5DB2c1bf7e07487883f86b5-1779887550144",
-      "complete": false,
+      "complete": true,
       "qualification": {
         "qualified": false,
-        "reason": "audit_error"
+        "reason": "insufficient_resolved_markets"
       },
-      "auditStage": "position_snapshots",
-      "error": "Polymarket Data API request failed"
+      "summary": {
+        "wins": 0,
+        "losses": 1,
+        "resolvedMarkets": 1,
+        "winRate": 0,
+        "earlyExitsCounted": 0,
+        "exclusions": {
+          "same_second_as_resolution_ambiguous": 1570,
+          "missing_first_entry_timestamp": 43
+        },
+        "integrityPassed": true,
+        "integrityFailures": [
+          "missing_first_entry_timestamp"
+        ],
+        "complete": true,
+        "windowStartSeconds": 1791510746
+      }
     },
     {
       "wallet": "0xed2239a9150c3920000d0094d28fa51c7db03dd0",
       "username": "Michie",
-      "complete": false,
+      "complete": true,
       "qualification": {
         "qualified": false,
-        "reason": "audit_error"
+        "reason": "insufficient_resolved_markets"
       },
-      "auditStage": "position_snapshots",
-      "error": "Polymarket Data API request failed"
+      "summary": {
+        "wins": 0,
+        "losses": 0,
+        "resolvedMarkets": 0,
+        "winRate": null,
+        "earlyExitsCounted": 0,
+        "exclusions": {
+          "prefilter_insufficient_possible_markets": 1
+        },
+        "integrityPassed": true,
+        "integrityFailures": [],
+        "complete": true,
+        "windowStartSeconds": 1791510746
+      }
     },
     {
       "wallet": "0x4ebc2722adc772bde8680792d0a6fdf15499a33d",
       "username": "aaaa298",
-      "complete": false,
+      "complete": true,
       "qualification": {
         "qualified": false,
-        "reason": "audit_error"
+        "reason": "win_rate_below_threshold"
       },
-      "auditStage": "position_snapshots",
-      "error": "Polymarket Data API request failed"
+      "summary": {
+        "wins": 1,
+        "losses": 7,
+        "resolvedMarkets": 8,
+        "winRate": 0.125,
+        "earlyExitsCounted": 0,
+        "exclusions": {
+          "same_second_as_resolution_ambiguous": 69,
+          "early_exit_before_resolution": 1428,
+          "missing_resolution_timestamp": 53,
+          "multiple_outcomes_held_in_same_market": 9
+        },
+        "integrityPassed": true,
+        "integrityFailures": [
+          "missing_resolution_timestamp"
+        ],
+        "complete": true,
+        "windowStartSeconds": 1791510746
+      }
     },
     {
       "wallet": "0xf4f381476cda20730dbfb9204d7dbdd1203da1a1",
       "username": "hewhodoesit",
-      "complete": false,
+      "complete": true,
       "qualification": {
         "qualified": false,
-        "reason": "audit_error"
+        "reason": "win_rate_below_threshold"
       },
-      "auditStage": "position_snapshots",
-      "error": "Polymarket Data API request failed"
+      "summary": {
+        "wins": 3,
+        "losses": 69,
+        "resolvedMarkets": 72,
+        "winRate": 0.041666666666666664,
+        "earlyExitsCounted": 0,
+        "exclusions": {
+          "early_exit_before_resolution": 219,
+          "same_second_as_resolution_ambiguous": 10,
+          "multiple_outcomes_held_in_same_market": 2
+        },
+        "integrityPassed": true,
+        "integrityFailures": [],
+        "complete": true,
+        "windowStartSeconds": 1791510746
+      }
     },
     {
       "wallet": "0xa40dbb631aaf979672519db81b6804c7dd76f3b3",
@@ -3584,106 +3456,248 @@
         "reason": "audit_error"
       },
       "auditStage": "position_snapshots",
-      "error": "Polymarket Data API request failed"
+      "error": "Polymarket Data API returned invalid JSON"
     },
     {
       "wallet": "0x17db3fcd93ba12d38382a0cade24b200185c5f6d",
       "username": "fengdubiying",
-      "complete": false,
+      "complete": true,
       "qualification": {
         "qualified": false,
-        "reason": "audit_error"
+        "reason": "insufficient_resolved_markets"
       },
-      "auditStage": "position_snapshots",
-      "error": "Polymarket Data API request failed"
+      "summary": {
+        "wins": 0,
+        "losses": 0,
+        "resolvedMarkets": 0,
+        "winRate": null,
+        "earlyExitsCounted": 0,
+        "exclusions": {
+          "missing_resolution_timestamp": 26
+        },
+        "integrityPassed": true,
+        "integrityFailures": [
+          "missing_resolution_timestamp"
+        ],
+        "complete": true,
+        "windowStartSeconds": 1791510746
+      }
     },
     {
       "wallet": "0x80bac5c17aec3f5b3d0f01166b639cd453a02e78",
       "username": "Wealthfreedom001",
-      "complete": false,
+      "complete": true,
       "qualification": {
         "qualified": false,
-        "reason": "audit_error"
+        "reason": "win_rate_below_threshold"
       },
-      "auditStage": "position_snapshots",
-      "error": "Polymarket Data API request failed"
+      "summary": {
+        "wins": 54,
+        "losses": 458,
+        "resolvedMarkets": 512,
+        "winRate": 0.10546875,
+        "earlyExitsCounted": 0,
+        "exclusions": {
+          "same_second_as_resolution_ambiguous": 12,
+          "early_exit_before_resolution": 305,
+          "missing_resolution_timestamp": 502,
+          "multiple_outcomes_held_in_same_market": 5
+        },
+        "integrityPassed": true,
+        "integrityFailures": [
+          "missing_resolution_timestamp"
+        ],
+        "complete": true,
+        "windowStartSeconds": 1791510746
+      }
     },
     {
       "wallet": "0x224b9808e925ace36fddf8fff42c7fded9a17bfe",
       "username": "0xb289C35aa95D767bD5a37E30D92594756065850a-1779887565508",
-      "complete": false,
+      "complete": true,
       "qualification": {
         "qualified": false,
-        "reason": "audit_error"
+        "reason": "insufficient_resolved_markets"
       },
-      "auditStage": "position_snapshots",
-      "error": "Polymarket Data API request failed"
+      "summary": {
+        "wins": 0,
+        "losses": 1,
+        "resolvedMarkets": 1,
+        "winRate": 0,
+        "earlyExitsCounted": 0,
+        "exclusions": {
+          "same_second_as_resolution_ambiguous": 1572,
+          "missing_first_entry_timestamp": 26
+        },
+        "integrityPassed": true,
+        "integrityFailures": [
+          "missing_first_entry_timestamp"
+        ],
+        "complete": true,
+        "windowStartSeconds": 1791510746
+      }
     },
     {
       "wallet": "0x30a8e8050c2733b0d0fe0055255a035c4b6ff7fc",
       "username": "0xC84e712F3C47A7532BE17f758fE6Bd45695cA5D2-1779887461766",
-      "complete": false,
+      "complete": true,
       "qualification": {
         "qualified": false,
-        "reason": "audit_error"
+        "reason": "insufficient_resolved_markets"
       },
-      "auditStage": "position_snapshots",
-      "error": "Polymarket Data API request failed"
+      "summary": {
+        "wins": 0,
+        "losses": 1,
+        "resolvedMarkets": 1,
+        "winRate": 0,
+        "earlyExitsCounted": 0,
+        "exclusions": {
+          "same_second_as_resolution_ambiguous": 1570,
+          "early_exit_before_resolution": 7,
+          "missing_first_entry_timestamp": 82
+        },
+        "integrityPassed": true,
+        "integrityFailures": [
+          "missing_first_entry_timestamp"
+        ],
+        "complete": true,
+        "windowStartSeconds": 1791510746
+      }
     },
     {
       "wallet": "0x53757615de1c42b83f893b79d4241a009dc2aeea",
       "username": "0x53757615de1c42b83f893b79d4241a009dc2aeea",
-      "complete": false,
+      "complete": true,
       "qualification": {
         "qualified": false,
-        "reason": "audit_error"
+        "reason": "win_rate_below_threshold"
       },
-      "auditStage": "position_snapshots",
-      "error": "Polymarket Data API request failed"
+      "summary": {
+        "wins": 3,
+        "losses": 9,
+        "resolvedMarkets": 12,
+        "winRate": 0.25,
+        "earlyExitsCounted": 0,
+        "exclusions": {
+          "missing_resolution_timestamp": 80,
+          "early_exit_before_resolution": 10,
+          "same_second_as_resolution_ambiguous": 1,
+          "redeemable_status_payout_mismatch": 1,
+          "multiple_outcomes_held_in_same_market": 2
+        },
+        "integrityPassed": true,
+        "integrityFailures": [
+          "missing_resolution_timestamp",
+          "redeemable_status_payout_mismatch"
+        ],
+        "complete": true,
+        "windowStartSeconds": 1791510746
+      }
     },
     {
       "wallet": "0x03e8a544e97eeff5753bc1e90d46e5ef22af1697",
       "username": "weflyhigh",
-      "complete": false,
+      "complete": true,
       "qualification": {
         "qualified": false,
-        "reason": "audit_error"
+        "reason": "insufficient_resolved_markets"
       },
-      "auditStage": "position_snapshots",
-      "error": "Polymarket Data API request failed"
+      "summary": {
+        "wins": 0,
+        "losses": 0,
+        "resolvedMarkets": 0,
+        "winRate": null,
+        "earlyExitsCounted": 0,
+        "exclusions": {
+          "missing_resolution_timestamp": 30
+        },
+        "integrityPassed": true,
+        "integrityFailures": [
+          "missing_resolution_timestamp"
+        ],
+        "complete": true,
+        "windowStartSeconds": 1791510746
+      }
     },
     {
       "wallet": "0x96489abcb9f583d6835c8ef95ffc923d05a86825",
       "username": "anoin123",
-      "complete": false,
+      "complete": true,
       "qualification": {
         "qualified": false,
-        "reason": "audit_error"
+        "reason": "insufficient_resolved_markets"
       },
-      "auditStage": "position_snapshots",
-      "error": "Polymarket Data API request failed"
+      "summary": {
+        "wins": 0,
+        "losses": 0,
+        "resolvedMarkets": 0,
+        "winRate": null,
+        "earlyExitsCounted": 0,
+        "exclusions": {
+          "missing_resolution_timestamp": 1206,
+          "early_exit_before_resolution": 13,
+          "multiple_outcomes_held_in_same_market": 1
+        },
+        "integrityPassed": true,
+        "integrityFailures": [
+          "missing_resolution_timestamp"
+        ],
+        "complete": true,
+        "windowStartSeconds": 1791510746
+      }
     },
     {
       "wallet": "0xf2933cc216dec044b492b0db5c18a798fe5b55d2",
       "username": "0x139BF81A84A87Ef51c6c5AEaA214cD24f989f33C-1779887649222",
-      "complete": false,
+      "complete": true,
       "qualification": {
         "qualified": false,
-        "reason": "audit_error"
+        "reason": "insufficient_resolved_markets"
       },
-      "auditStage": "position_snapshots",
-      "error": "Polymarket Data API request failed"
+      "summary": {
+        "wins": 0,
+        "losses": 1,
+        "resolvedMarkets": 1,
+        "winRate": 0,
+        "earlyExitsCounted": 0,
+        "exclusions": {
+          "same_second_as_resolution_ambiguous": 1571,
+          "missing_first_entry_timestamp": 16
+        },
+        "integrityPassed": true,
+        "integrityFailures": [
+          "missing_first_entry_timestamp"
+        ],
+        "complete": true,
+        "windowStartSeconds": 1791510746
+      }
     },
     {
       "wallet": "0xb09d9905e17a49221003d765990178e3d206c7cd",
       "username": "0x809D969D0e49cEc8Ec920bc3623b5fF039A1593D-1779887586059",
-      "complete": false,
+      "complete": true,
       "qualification": {
         "qualified": false,
-        "reason": "audit_error"
+        "reason": "insufficient_resolved_markets"
       },
-      "auditStage": "position_snapshots",
-      "error": "Polymarket Data API request failed"
+      "summary": {
+        "wins": 0,
+        "losses": 1,
+        "resolvedMarkets": 1,
+        "winRate": 0,
+        "earlyExitsCounted": 0,
+        "exclusions": {
+          "same_second_as_resolution_ambiguous": 1570,
+          "early_exit_before_resolution": 2,
+          "missing_first_entry_timestamp": 31
+        },
+        "integrityPassed": true,
+        "integrityFailures": [
+          "missing_first_entry_timestamp"
+        ],
+        "complete": true,
+        "windowStartSeconds": 1791510746
+      }
     },
     {
       "wallet": "0xfe787d2da716d60e8acff57fb87eb13cd4d10319",
@@ -3694,73 +3708,167 @@
         "reason": "audit_error"
       },
       "auditStage": "position_snapshots",
-      "error": "Polymarket Data API request failed"
+      "error": "Pagination page limit reached; history is incomplete"
     },
     {
       "wallet": "0xe4a57385a34b0b32fd86be72efd25cda41003cad",
       "username": "chubbytoro",
-      "complete": false,
+      "complete": true,
       "qualification": {
         "qualified": false,
-        "reason": "audit_error"
+        "reason": "win_rate_below_threshold"
       },
-      "auditStage": "position_snapshots",
-      "error": "Polymarket Data API request failed"
+      "summary": {
+        "wins": 3,
+        "losses": 262,
+        "resolvedMarkets": 265,
+        "winRate": 0.011320754716981131,
+        "earlyExitsCounted": 0,
+        "exclusions": {
+          "early_exit_before_resolution": 212,
+          "same_second_as_resolution_ambiguous": 1,
+          "missing_resolution_timestamp": 3
+        },
+        "integrityPassed": true,
+        "integrityFailures": [
+          "missing_resolution_timestamp"
+        ],
+        "complete": true,
+        "windowStartSeconds": 1791510746
+      }
     },
     {
       "wallet": "0xdad7a29cab03729ff203e638b6a2382b79f030b1",
       "username": "0xB84d79d75d2c7B9a2803740F7C02E9B30EB56bAA-1779887677072",
-      "complete": false,
+      "complete": true,
       "qualification": {
         "qualified": false,
-        "reason": "audit_error"
+        "reason": "insufficient_resolved_markets"
       },
-      "auditStage": "position_snapshots",
-      "error": "Polymarket Data API request failed"
+      "summary": {
+        "wins": 0,
+        "losses": 1,
+        "resolvedMarkets": 1,
+        "winRate": 0,
+        "earlyExitsCounted": 0,
+        "exclusions": {
+          "same_second_as_resolution_ambiguous": 1570,
+          "early_exit_before_resolution": 1,
+          "missing_first_entry_timestamp": 4
+        },
+        "integrityPassed": true,
+        "integrityFailures": [
+          "missing_first_entry_timestamp"
+        ],
+        "complete": true,
+        "windowStartSeconds": 1791510746
+      }
     },
     {
       "wallet": "0x36a3f17401e395ef4cb1b7f42bcdb8ab8e15fafb",
       "username": "gfjoigfsjoigsjoi",
-      "complete": false,
+      "complete": true,
       "qualification": {
         "qualified": false,
-        "reason": "audit_error"
+        "reason": "insufficient_resolved_markets"
       },
-      "auditStage": "position_snapshots",
-      "error": "Polymarket Data API request failed"
+      "summary": {
+        "wins": 0,
+        "losses": 0,
+        "resolvedMarkets": 0,
+        "winRate": null,
+        "earlyExitsCounted": 0,
+        "exclusions": {
+          "prefilter_insufficient_possible_markets": 1
+        },
+        "integrityPassed": true,
+        "integrityFailures": [],
+        "complete": true,
+        "windowStartSeconds": 1791510746
+      }
     },
     {
       "wallet": "0xf4c95b636c71243531dfc82a97565a94c106f88c",
       "username": "milkteaboba",
-      "complete": false,
+      "complete": true,
       "qualification": {
         "qualified": false,
-        "reason": "audit_error"
+        "reason": "win_rate_below_threshold"
       },
-      "auditStage": "position_snapshots",
-      "error": "Polymarket Data API request failed"
+      "summary": {
+        "wins": 5,
+        "losses": 39,
+        "resolvedMarkets": 44,
+        "winRate": 0.11363636363636363,
+        "earlyExitsCounted": 0,
+        "exclusions": {
+          "missing_resolution_timestamp": 90,
+          "early_exit_before_resolution": 90
+        },
+        "integrityPassed": true,
+        "integrityFailures": [
+          "missing_resolution_timestamp"
+        ],
+        "complete": true,
+        "windowStartSeconds": 1791510746
+      }
     },
     {
       "wallet": "0xaa6c296af0ceea224b56fb7ee1e9cab1ccabe2d0",
       "username": "ax2026",
-      "complete": false,
+      "complete": true,
       "qualification": {
         "qualified": false,
-        "reason": "audit_error"
+        "reason": "win_rate_below_threshold"
       },
-      "auditStage": "position_snapshots",
-      "error": "Polymarket Data API request failed"
+      "summary": {
+        "wins": 291,
+        "losses": 702,
+        "resolvedMarkets": 993,
+        "winRate": 0.2930513595166163,
+        "earlyExitsCounted": 0,
+        "exclusions": {
+          "early_exit_before_resolution": 739,
+          "missing_resolution_timestamp": 516,
+          "same_second_as_resolution_ambiguous": 6,
+          "multiple_outcomes_held_in_same_market": 22,
+          "missing_or_nonbinary_token_resolution": 4
+        },
+        "integrityPassed": true,
+        "integrityFailures": [
+          "missing_resolution_timestamp",
+          "missing_or_nonbinary_token_resolution"
+        ],
+        "complete": true,
+        "windowStartSeconds": 1791510746
+      }
     },
     {
       "wallet": "0xc2f6ed4f0abeb804fd9b22bfba951c0232707879",
       "username": "0xa9B94Bb42E4a3a04160440FD5a8D17c216601f8e-1779887626817",
-      "complete": false,
+      "complete": true,
       "qualification": {
         "qualified": false,
-        "reason": "audit_error"
+        "reason": "insufficient_resolved_markets"
       },
-      "auditStage": "position_snapshots",
-      "error": "Polymarket Data API request failed"
+      "summary": {
+        "wins": 0,
+        "losses": 1,
+        "resolvedMarkets": 1,
+        "winRate": 0,
+        "earlyExitsCounted": 0,
+        "exclusions": {
+          "same_second_as_resolution_ambiguous": 1569,
+          "early_exit_before_resolution": 1,
+          "missing_first_entry_timestamp": 15
+        },
+        "integrityPassed": true,
+        "integrityFailures": [
+          "missing_first_entry_timestamp"
+        ],
+        "complete": true,
+        "windowStartSeconds": 1791510746
+      }
     },
     {
       "wallet": "0x821dab0565ebf5b327f51db06223fdcfe01acf16",
@@ -3795,7 +3903,7 @@
           "missing_resolution_timestamp"
         ],
         "complete": true,
-        "windowStartSeconds": 1791506505
+        "windowStartSeconds": 1791510746
       }
     },
     {
@@ -3819,7 +3927,7 @@
         "integrityPassed": true,
         "integrityFailures": [],
         "complete": true,
-        "windowStartSeconds": 1791506505
+        "windowStartSeconds": 1791510746
       }
     },
     {
@@ -3837,7 +3945,7 @@
         "winRate": 0,
         "earlyExitsCounted": 0,
         "exclusions": {
-          "same_second_as_resolution_ambiguous": 1556,
+          "same_second_as_resolution_ambiguous": 1570,
           "redeemable_status_payout_mismatch": 1,
           "missing_first_entry_timestamp": 10
         },
@@ -3847,7 +3955,7 @@
           "missing_first_entry_timestamp"
         ],
         "complete": true,
-        "windowStartSeconds": 1791506505
+        "windowStartSeconds": 1791510746
       }
     },
     {
@@ -3872,7 +3980,7 @@
           "missing_resolution_timestamp"
         ],
         "complete": true,
-        "windowStartSeconds": 1791506505
+        "windowStartSeconds": 1791510746
       }
     },
     {
@@ -3900,7 +4008,7 @@
           "missing_resolution_timestamp"
         ],
         "complete": true,
-        "windowStartSeconds": 1791506505
+        "windowStartSeconds": 1791510746
       }
     },
     {
@@ -3912,10 +4020,10 @@
         "reason": "win_rate_below_threshold"
       },
       "summary": {
-        "wins": 23,
-        "losses": 296,
-        "resolvedMarkets": 319,
-        "winRate": 0.07210031347962383,
+        "wins": 24,
+        "losses": 297,
+        "resolvedMarkets": 321,
+        "winRate": 0.07476635514018691,
         "earlyExitsCounted": 0,
         "exclusions": {
           "same_second_as_resolution_ambiguous": 22,
@@ -3928,7 +4036,7 @@
           "missing_resolution_timestamp"
         ],
         "complete": true,
-        "windowStartSeconds": 1791506505
+        "windowStartSeconds": 1791510746
       }
     },
     {
@@ -3946,18 +4054,16 @@
         "winRate": 0,
         "earlyExitsCounted": 0,
         "exclusions": {
-          "same_second_as_resolution_ambiguous": 1555,
+          "same_second_as_resolution_ambiguous": 1569,
           "early_exit_before_resolution": 2,
-          "redeemable_status_payout_mismatch": 1,
           "missing_first_entry_timestamp": 10
         },
         "integrityPassed": true,
         "integrityFailures": [
-          "redeemable_status_payout_mismatch",
           "missing_first_entry_timestamp"
         ],
         "complete": true,
-        "windowStartSeconds": 1791506505
+        "windowStartSeconds": 1791510746
       }
     },
     {
@@ -3980,7 +4086,7 @@
         "integrityPassed": true,
         "integrityFailures": [],
         "complete": true,
-        "windowStartSeconds": 1791506505
+        "windowStartSeconds": 1791510746
       }
     },
     {
@@ -3993,9 +4099,9 @@
       },
       "summary": {
         "wins": 39,
-        "losses": 2292,
-        "resolvedMarkets": 2331,
-        "winRate": 0.01673101673101673,
+        "losses": 2291,
+        "resolvedMarkets": 2330,
+        "winRate": 0.016738197424892704,
         "earlyExitsCounted": 0,
         "exclusions": {
           "early_exit_before_resolution": 2542,
@@ -4008,7 +4114,7 @@
           "missing_resolution_timestamp"
         ],
         "complete": true,
-        "windowStartSeconds": 1791506505
+        "windowStartSeconds": 1791510746
       }
     },
     {
@@ -4026,17 +4132,15 @@
         "winRate": 0,
         "earlyExitsCounted": 0,
         "exclusions": {
-          "same_second_as_resolution_ambiguous": 1557,
-          "redeemable_status_payout_mismatch": 1,
+          "same_second_as_resolution_ambiguous": 1571,
           "missing_first_entry_timestamp": 13
         },
         "integrityPassed": true,
         "integrityFailures": [
-          "redeemable_status_payout_mismatch",
           "missing_first_entry_timestamp"
         ],
         "complete": true,
-        "windowStartSeconds": 1791506505
+        "windowStartSeconds": 1791510746
       }
     },
     {
@@ -4059,7 +4163,7 @@
         "integrityPassed": true,
         "integrityFailures": [],
         "complete": true,
-        "windowStartSeconds": 1791506505
+        "windowStartSeconds": 1791510746
       }
     },
     {
@@ -4082,7 +4186,7 @@
         "integrityPassed": true,
         "integrityFailures": [],
         "complete": true,
-        "windowStartSeconds": 1791506505
+        "windowStartSeconds": 1791510746
       }
     },
     {
@@ -4100,18 +4204,16 @@
         "winRate": 0,
         "earlyExitsCounted": 0,
         "exclusions": {
-          "same_second_as_resolution_ambiguous": 1554,
+          "same_second_as_resolution_ambiguous": 1568,
           "early_exit_before_resolution": 6,
-          "redeemable_status_payout_mismatch": 1,
           "missing_first_entry_timestamp": 39
         },
         "integrityPassed": true,
         "integrityFailures": [
-          "redeemable_status_payout_mismatch",
           "missing_first_entry_timestamp"
         ],
         "complete": true,
-        "windowStartSeconds": 1791506505
+        "windowStartSeconds": 1791510746
       }
     },
     {
@@ -4138,7 +4240,7 @@
           "missing_resolution_timestamp"
         ],
         "complete": true,
-        "windowStartSeconds": 1791506505
+        "windowStartSeconds": 1791510746
       }
     },
     {
@@ -4166,7 +4268,7 @@
           "missing_resolution_timestamp"
         ],
         "complete": true,
-        "windowStartSeconds": 1791506505
+        "windowStartSeconds": 1791510746
       }
     },
     {
@@ -4184,18 +4286,16 @@
         "winRate": 0,
         "earlyExitsCounted": 0,
         "exclusions": {
-          "same_second_as_resolution_ambiguous": 1555,
+          "same_second_as_resolution_ambiguous": 1569,
           "early_exit_before_resolution": 1,
-          "redeemable_status_payout_mismatch": 1,
           "missing_first_entry_timestamp": 8
         },
         "integrityPassed": true,
         "integrityFailures": [
-          "redeemable_status_payout_mismatch",
           "missing_first_entry_timestamp"
         ],
         "complete": true,
-        "windowStartSeconds": 1791506505
+        "windowStartSeconds": 1791510746
       }
     },
     {
@@ -4220,7 +4320,7 @@
           "missing_resolution_timestamp"
         ],
         "complete": true,
-        "windowStartSeconds": 1791506505
+        "windowStartSeconds": 1791510746
       }
     },
     {
@@ -4238,18 +4338,16 @@
         "winRate": 0,
         "earlyExitsCounted": 0,
         "exclusions": {
-          "same_second_as_resolution_ambiguous": 1555,
+          "same_second_as_resolution_ambiguous": 1569,
           "early_exit_before_resolution": 2,
-          "redeemable_status_payout_mismatch": 1,
           "missing_first_entry_timestamp": 18
         },
         "integrityPassed": true,
         "integrityFailures": [
-          "redeemable_status_payout_mismatch",
           "missing_first_entry_timestamp"
         ],
         "complete": true,
-        "windowStartSeconds": 1791506505
+        "windowStartSeconds": 1791510746
       }
     },
     {
@@ -4272,7 +4370,7 @@
         "integrityPassed": true,
         "integrityFailures": [],
         "complete": true,
-        "windowStartSeconds": 1791506505
+        "windowStartSeconds": 1791510746
       }
     },
     {
@@ -4290,18 +4388,16 @@
         "winRate": 0,
         "earlyExitsCounted": 0,
         "exclusions": {
-          "same_second_as_resolution_ambiguous": 1555,
+          "same_second_as_resolution_ambiguous": 1569,
           "early_exit_before_resolution": 2,
-          "redeemable_status_payout_mismatch": 1,
           "missing_first_entry_timestamp": 14
         },
         "integrityPassed": true,
         "integrityFailures": [
-          "redeemable_status_payout_mismatch",
           "missing_first_entry_timestamp"
         ],
         "complete": true,
-        "windowStartSeconds": 1791506505
+        "windowStartSeconds": 1791510746
       }
     },
     {
@@ -4329,7 +4425,7 @@
           "missing_resolution_timestamp"
         ],
         "complete": true,
-        "windowStartSeconds": 1791506505
+        "windowStartSeconds": 1791510746
       }
     },
     {
@@ -4347,7 +4443,7 @@
         "winRate": 0,
         "earlyExitsCounted": 0,
         "exclusions": {
-          "same_second_as_resolution_ambiguous": 1555,
+          "same_second_as_resolution_ambiguous": 1569,
           "early_exit_before_resolution": 1,
           "missing_first_entry_timestamp": 7
         },
@@ -4356,7 +4452,7 @@
           "missing_first_entry_timestamp"
         ],
         "complete": true,
-        "windowStartSeconds": 1791506505
+        "windowStartSeconds": 1791510746
       }
     },
     {
@@ -4382,7 +4478,7 @@
           "missing_resolution_timestamp"
         ],
         "complete": true,
-        "windowStartSeconds": 1791506505
+        "windowStartSeconds": 1791510746
       }
     },
     {
@@ -4394,20 +4490,20 @@
         "reason": "win_rate_below_threshold"
       },
       "summary": {
-        "wins": 28,
-        "losses": 93,
+        "wins": 29,
+        "losses": 92,
         "resolvedMarkets": 121,
-        "winRate": 0.23140495867768596,
+        "winRate": 0.2396694214876033,
         "earlyExitsCounted": 0,
         "exclusions": {
-          "early_exit_before_resolution": 1884,
+          "early_exit_before_resolution": 1877,
           "same_second_as_resolution_ambiguous": 28,
-          "multiple_outcomes_held_in_same_market": 238
+          "multiple_outcomes_held_in_same_market": 241
         },
         "integrityPassed": true,
         "integrityFailures": [],
         "complete": true,
-        "windowStartSeconds": 1791506505
+        "windowStartSeconds": 1791510746
       }
     },
     {
@@ -4435,7 +4531,7 @@
           "missing_resolution_timestamp"
         ],
         "complete": true,
-        "windowStartSeconds": 1791506505
+        "windowStartSeconds": 1791510746
       }
     },
     {
@@ -4460,7 +4556,7 @@
           "missing_resolution_timestamp"
         ],
         "complete": true,
-        "windowStartSeconds": 1791506505
+        "windowStartSeconds": 1791510746
       }
     },
     {
@@ -4478,7 +4574,7 @@
         "winRate": 0,
         "earlyExitsCounted": 0,
         "exclusions": {
-          "same_second_as_resolution_ambiguous": 1557,
+          "same_second_as_resolution_ambiguous": 1571,
           "missing_first_entry_timestamp": 22
         },
         "integrityPassed": true,
@@ -4486,7 +4582,7 @@
           "missing_first_entry_timestamp"
         ],
         "complete": true,
-        "windowStartSeconds": 1791506505
+        "windowStartSeconds": 1791510746
       }
     },
     {
@@ -4509,7 +4605,7 @@
         "integrityPassed": true,
         "integrityFailures": [],
         "complete": true,
-        "windowStartSeconds": 1791506505
+        "windowStartSeconds": 1791510746
       }
     },
     {
@@ -4527,7 +4623,7 @@
         "winRate": 0,
         "earlyExitsCounted": 0,
         "exclusions": {
-          "same_second_as_resolution_ambiguous": 1556,
+          "same_second_as_resolution_ambiguous": 1570,
           "missing_first_entry_timestamp": 9
         },
         "integrityPassed": true,
@@ -4535,7 +4631,7 @@
           "missing_first_entry_timestamp"
         ],
         "complete": true,
-        "windowStartSeconds": 1791506505
+        "windowStartSeconds": 1791510746
       }
     },
     {
@@ -4548,19 +4644,19 @@
       },
       "summary": {
         "wins": 45,
-        "losses": 370,
-        "resolvedMarkets": 415,
-        "winRate": 0.10843373493975904,
+        "losses": 363,
+        "resolvedMarkets": 408,
+        "winRate": 0.11029411764705882,
         "earlyExitsCounted": 0,
         "exclusions": {
+          "same_second_as_resolution_ambiguous": 56,
           "early_exit_before_resolution": 426,
-          "same_second_as_resolution_ambiguous": 49,
           "multiple_outcomes_held_in_same_market": 3
         },
         "integrityPassed": true,
         "integrityFailures": [],
         "complete": true,
-        "windowStartSeconds": 1791506505
+        "windowStartSeconds": 1791510746
       }
     },
     {
@@ -4583,7 +4679,7 @@
         "integrityPassed": true,
         "integrityFailures": [],
         "complete": true,
-        "windowStartSeconds": 1791506505
+        "windowStartSeconds": 1791510746
       }
     },
     {
@@ -4611,7 +4707,7 @@
           "missing_resolution_timestamp"
         ],
         "complete": true,
-        "windowStartSeconds": 1791506505
+        "windowStartSeconds": 1791510746
       }
     },
     {
@@ -4629,7 +4725,7 @@
         "winRate": 0,
         "earlyExitsCounted": 0,
         "exclusions": {
-          "same_second_as_resolution_ambiguous": 1556,
+          "same_second_as_resolution_ambiguous": 1570,
           "early_exit_before_resolution": 2,
           "missing_first_entry_timestamp": 11
         },
@@ -4638,7 +4734,7 @@
           "missing_first_entry_timestamp"
         ],
         "complete": true,
-        "windowStartSeconds": 1791506505
+        "windowStartSeconds": 1791510746
       }
     },
     {
@@ -4656,7 +4752,7 @@
         "winRate": 0,
         "earlyExitsCounted": 0,
         "exclusions": {
-          "same_second_as_resolution_ambiguous": 1557,
+          "same_second_as_resolution_ambiguous": 1571,
           "missing_first_entry_timestamp": 18
         },
         "integrityPassed": true,
@@ -4664,7 +4760,7 @@
           "missing_first_entry_timestamp"
         ],
         "complete": true,
-        "windowStartSeconds": 1791506505
+        "windowStartSeconds": 1791510746
       }
     },
     {
@@ -4692,7 +4788,7 @@
           "missing_or_nonbinary_token_resolution"
         ],
         "complete": true,
-        "windowStartSeconds": 1791506505
+        "windowStartSeconds": 1791510746
       }
     },
     {
@@ -4719,7 +4815,7 @@
           "missing_resolution_timestamp"
         ],
         "complete": true,
-        "windowStartSeconds": 1791506505
+        "windowStartSeconds": 1791510746
       }
     },
     {
@@ -4744,34 +4840,19 @@
           "missing_resolution_timestamp"
         ],
         "complete": true,
-        "windowStartSeconds": 1791506505
+        "windowStartSeconds": 1791510746
       }
     },
     {
       "wallet": "0xb283f50d5ce593a9222801500a5283df0b34f601",
       "username": "0xF704DE3E39c1F7B16fD59D996959dA21cdefce7E-1779887671750",
-      "complete": true,
+      "complete": false,
       "qualification": {
         "qualified": false,
-        "reason": "insufficient_resolved_markets"
+        "reason": "audit_error"
       },
-      "summary": {
-        "wins": 0,
-        "losses": 1,
-        "resolvedMarkets": 1,
-        "winRate": 0,
-        "earlyExitsCounted": 0,
-        "exclusions": {
-          "same_second_as_resolution_ambiguous": 1556,
-          "missing_first_entry_timestamp": 8
-        },
-        "integrityPassed": true,
-        "integrityFailures": [
-          "missing_first_entry_timestamp"
-        ],
-        "complete": true,
-        "windowStartSeconds": 1791506505
-      }
+      "auditStage": "position_snapshots",
+      "error": "Polymarket Data API returned invalid JSON"
     },
     {
       "wallet": "0x5bffcf561bcae83af680ad600cb99f1184d6ffbe",
@@ -4795,34 +4876,19 @@
           "missing_resolution_timestamp"
         ],
         "complete": true,
-        "windowStartSeconds": 1791506505
+        "windowStartSeconds": 1791510746
       }
     },
     {
       "wallet": "0x3ffe66ea74a54417c8e5c27ac6099459c54ce90c",
       "username": "0x22955194097565847089814ea51c598d152675a8-1779887699590",
-      "complete": true,
+      "complete": false,
       "qualification": {
         "qualified": false,
-        "reason": "insufficient_resolved_markets"
+        "reason": "audit_error"
       },
-      "summary": {
-        "wins": 0,
-        "losses": 1,
-        "resolvedMarkets": 1,
-        "winRate": 0,
-        "earlyExitsCounted": 0,
-        "exclusions": {
-          "same_second_as_resolution_ambiguous": 1556,
-          "missing_first_entry_timestamp": 10
-        },
-        "integrityPassed": true,
-        "integrityFailures": [
-          "missing_first_entry_timestamp"
-        ],
-        "complete": true,
-        "windowStartSeconds": 1791506505
-      }
+      "auditStage": "position_snapshots",
+      "error": "Polymarket Data API returned invalid JSON"
     },
     {
       "wallet": "0x90baa75018130f07a82ef41d01ae66240bdae68d",
@@ -4845,7 +4911,7 @@
         "integrityPassed": true,
         "integrityFailures": [],
         "complete": true,
-        "windowStartSeconds": 1791506505
+        "windowStartSeconds": 1791510746
       }
     },
     {
@@ -4868,7 +4934,7 @@
         "integrityPassed": true,
         "integrityFailures": [],
         "complete": true,
-        "windowStartSeconds": 1791506505
+        "windowStartSeconds": 1791510746
       }
     },
     {
@@ -4886,7 +4952,7 @@
         "winRate": 0,
         "earlyExitsCounted": 0,
         "exclusions": {
-          "same_second_as_resolution_ambiguous": 1557,
+          "same_second_as_resolution_ambiguous": 1571,
           "missing_first_entry_timestamp": 7
         },
         "integrityPassed": true,
@@ -4894,7 +4960,7 @@
           "missing_first_entry_timestamp"
         ],
         "complete": true,
-        "windowStartSeconds": 1791506505
+        "windowStartSeconds": 1791510746
       }
     },
     {
@@ -4907,9 +4973,9 @@
       },
       "summary": {
         "wins": 21,
-        "losses": 196,
-        "resolvedMarkets": 217,
-        "winRate": 0.0967741935483871,
+        "losses": 197,
+        "resolvedMarkets": 218,
+        "winRate": 0.0963302752293578,
         "earlyExitsCounted": 0,
         "exclusions": {
           "missing_resolution_timestamp": 21,
@@ -4921,7 +4987,7 @@
           "missing_resolution_timestamp"
         ],
         "complete": true,
-        "windowStartSeconds": 1791506505
+        "windowStartSeconds": 1791510746
       }
     },
     {
@@ -4949,7 +5015,7 @@
           "missing_resolution_timestamp"
         ],
         "complete": true,
-        "windowStartSeconds": 1791506505
+        "windowStartSeconds": 1791510746
       }
     },
     {
@@ -4967,7 +5033,7 @@
         "winRate": 0,
         "earlyExitsCounted": 0,
         "exclusions": {
-          "same_second_as_resolution_ambiguous": 1556,
+          "same_second_as_resolution_ambiguous": 1570,
           "missing_first_entry_timestamp": 12
         },
         "integrityPassed": true,
@@ -4975,7 +5041,7 @@
           "missing_first_entry_timestamp"
         ],
         "complete": true,
-        "windowStartSeconds": 1791506505
+        "windowStartSeconds": 1791510746
       }
     },
     {
@@ -5000,7 +5066,7 @@
           "missing_resolution_timestamp"
         ],
         "complete": true,
-        "windowStartSeconds": 1791506505
+        "windowStartSeconds": 1791510746
       }
     },
     {
@@ -5026,7 +5092,7 @@
           "missing_resolution_timestamp"
         ],
         "complete": true,
-        "windowStartSeconds": 1791506505
+        "windowStartSeconds": 1791510746
       }
     },
     {
@@ -5053,7 +5119,7 @@
           "missing_resolution_timestamp"
         ],
         "complete": true,
-        "windowStartSeconds": 1791506505
+        "windowStartSeconds": 1791510746
       }
     },
     {
@@ -5071,7 +5137,7 @@
         "winRate": 0,
         "earlyExitsCounted": 0,
         "exclusions": {
-          "same_second_as_resolution_ambiguous": 1556,
+          "same_second_as_resolution_ambiguous": 1570,
           "missing_first_entry_timestamp": 10
         },
         "integrityPassed": true,
@@ -5079,7 +5145,7 @@
           "missing_first_entry_timestamp"
         ],
         "complete": true,
-        "windowStartSeconds": 1791506505
+        "windowStartSeconds": 1791510746
       }
     },
     {
@@ -5103,7 +5169,7 @@
         "integrityPassed": true,
         "integrityFailures": [],
         "complete": true,
-        "windowStartSeconds": 1791506505
+        "windowStartSeconds": 1791510746
       }
     },
     {
@@ -5126,7 +5192,7 @@
         "integrityPassed": true,
         "integrityFailures": [],
         "complete": true,
-        "windowStartSeconds": 1791506505
+        "windowStartSeconds": 1791510746
       }
     },
     {
@@ -5144,7 +5210,7 @@
         "winRate": 0,
         "earlyExitsCounted": 0,
         "exclusions": {
-          "same_second_as_resolution_ambiguous": 1556,
+          "same_second_as_resolution_ambiguous": 1570,
           "missing_first_entry_timestamp": 13
         },
         "integrityPassed": true,
@@ -5152,7 +5218,7 @@
           "missing_first_entry_timestamp"
         ],
         "complete": true,
-        "windowStartSeconds": 1791506505
+        "windowStartSeconds": 1791510746
       }
     },
     {
@@ -5180,7 +5246,7 @@
           "missing_resolution_timestamp"
         ],
         "complete": true,
-        "windowStartSeconds": 1791506505
+        "windowStartSeconds": 1791510746
       }
     },
     {
@@ -5214,7 +5280,7 @@
         "integrityPassed": true,
         "integrityFailures": [],
         "complete": true,
-        "windowStartSeconds": 1791506505
+        "windowStartSeconds": 1791510746
       }
     },
     {
@@ -5242,7 +5308,7 @@
           "missing_resolution_timestamp"
         ],
         "complete": true,
-        "windowStartSeconds": 1791506505
+        "windowStartSeconds": 1791510746
       }
     },
     {
@@ -5265,7 +5331,7 @@
         "integrityPassed": true,
         "integrityFailures": [],
         "complete": true,
-        "windowStartSeconds": 1791506505
+        "windowStartSeconds": 1791510746
       }
     },
     {
@@ -5288,7 +5354,7 @@
         "integrityPassed": true,
         "integrityFailures": [],
         "complete": true,
-        "windowStartSeconds": 1791506505
+        "windowStartSeconds": 1791510746
       }
     },
     {
@@ -5300,10 +5366,10 @@
         "reason": "win_rate_below_threshold"
       },
       "summary": {
-        "wins": 22,
+        "wins": 24,
         "losses": 128,
-        "resolvedMarkets": 150,
-        "winRate": 0.14666666666666667,
+        "resolvedMarkets": 152,
+        "winRate": 0.15789473684210525,
         "earlyExitsCounted": 0,
         "exclusions": {
           "early_exit_before_resolution": 269,
@@ -5316,7 +5382,7 @@
           "missing_resolution_timestamp"
         ],
         "complete": true,
-        "windowStartSeconds": 1791506505
+        "windowStartSeconds": 1791510746
       }
     },
     {
@@ -5339,7 +5405,7 @@
         "integrityPassed": true,
         "integrityFailures": [],
         "complete": true,
-        "windowStartSeconds": 1791506505
+        "windowStartSeconds": 1791510746
       }
     },
     {
@@ -5358,7 +5424,7 @@
         "earlyExitsCounted": 0,
         "exclusions": {
           "early_exit_before_resolution": 188,
-          "missing_resolution_timestamp": 1763,
+          "missing_resolution_timestamp": 1761,
           "same_second_as_resolution_ambiguous": 2,
           "multiple_outcomes_held_in_same_market": 1
         },
@@ -5367,7 +5433,7 @@
           "missing_resolution_timestamp"
         ],
         "complete": true,
-        "windowStartSeconds": 1791506505
+        "windowStartSeconds": 1791510746
       }
     },
     {
@@ -5388,7 +5454,7 @@
         "integrityPassed": true,
         "integrityFailures": [],
         "complete": true,
-        "windowStartSeconds": 1791506505
+        "windowStartSeconds": 1791510746
       }
     },
     {
@@ -5401,19 +5467,19 @@
       },
       "summary": {
         "wins": 1,
-        "losses": 120,
-        "resolvedMarkets": 121,
-        "winRate": 0.008264462809917356,
+        "losses": 121,
+        "resolvedMarkets": 122,
+        "winRate": 0.00819672131147541,
         "earlyExitsCounted": 0,
         "exclusions": {
           "same_second_as_resolution_ambiguous": 62,
-          "early_exit_before_resolution": 139,
+          "early_exit_before_resolution": 140,
           "multiple_outcomes_held_in_same_market": 2
         },
         "integrityPassed": true,
         "integrityFailures": [],
         "complete": true,
-        "windowStartSeconds": 1791506505
+        "windowStartSeconds": 1791510746
       }
     },
     {
@@ -5447,7 +5513,7 @@
         "integrityPassed": true,
         "integrityFailures": [],
         "complete": true,
-        "windowStartSeconds": 1791506505
+        "windowStartSeconds": 1791510746
       }
     },
     {
@@ -5472,7 +5538,7 @@
         "integrityPassed": true,
         "integrityFailures": [],
         "complete": true,
-        "windowStartSeconds": 1791506505
+        "windowStartSeconds": 1791510746
       }
     },
     {
@@ -5497,7 +5563,7 @@
           "missing_resolution_timestamp"
         ],
         "complete": true,
-        "windowStartSeconds": 1791506505
+        "windowStartSeconds": 1791510746
       }
     },
     {
@@ -5524,7 +5590,7 @@
           "missing_resolution_timestamp"
         ],
         "complete": true,
-        "windowStartSeconds": 1791506505
+        "windowStartSeconds": 1791510746
       }
     },
     {
@@ -5550,7 +5616,7 @@
           "missing_resolution_timestamp"
         ],
         "complete": true,
-        "windowStartSeconds": 1791506505
+        "windowStartSeconds": 1791510746
       }
     },
     {
@@ -5573,7 +5639,7 @@
         "integrityPassed": true,
         "integrityFailures": [],
         "complete": true,
-        "windowStartSeconds": 1791506505
+        "windowStartSeconds": 1791510746
       }
     },
     {
@@ -5601,7 +5667,7 @@
           "missing_resolution_timestamp"
         ],
         "complete": true,
-        "windowStartSeconds": 1791506505
+        "windowStartSeconds": 1791510746
       }
     },
     {
@@ -5629,7 +5695,7 @@
           "missing_resolution_timestamp"
         ],
         "complete": true,
-        "windowStartSeconds": 1791506505
+        "windowStartSeconds": 1791510746
       }
     },
     {
@@ -5654,7 +5720,7 @@
           "missing_resolution_timestamp"
         ],
         "complete": true,
-        "windowStartSeconds": 1791506505
+        "windowStartSeconds": 1791510746
       }
     },
     {
@@ -5678,7 +5744,7 @@
         "integrityPassed": true,
         "integrityFailures": [],
         "complete": true,
-        "windowStartSeconds": 1791506505
+        "windowStartSeconds": 1791510746
       }
     },
     {
@@ -5705,7 +5771,7 @@
           "missing_resolution_timestamp"
         ],
         "complete": true,
-        "windowStartSeconds": 1791506505
+        "windowStartSeconds": 1791510746
       }
     },
     {
@@ -5730,7 +5796,7 @@
           "missing_resolution_timestamp"
         ],
         "complete": true,
-        "windowStartSeconds": 1791506505
+        "windowStartSeconds": 1791510746
       }
     },
     {
@@ -5755,7 +5821,7 @@
           "missing_resolution_timestamp"
         ],
         "complete": true,
-        "windowStartSeconds": 1791506505
+        "windowStartSeconds": 1791510746
       }
     },
     {
@@ -5780,7 +5846,7 @@
           "missing_resolution_timestamp"
         ],
         "complete": true,
-        "windowStartSeconds": 1791506505
+        "windowStartSeconds": 1791510746
       }
     },
     {
@@ -5803,7 +5869,7 @@
         "integrityPassed": true,
         "integrityFailures": [],
         "complete": true,
-        "windowStartSeconds": 1791506505
+        "windowStartSeconds": 1791510746
       }
     },
     {
@@ -5824,7 +5890,7 @@
         "integrityPassed": true,
         "integrityFailures": [],
         "complete": true,
-        "windowStartSeconds": 1791506505
+        "windowStartSeconds": 1791510746
       }
     },
     {
@@ -5852,7 +5918,7 @@
           "missing_or_nonbinary_token_resolution"
         ],
         "complete": true,
-        "windowStartSeconds": 1791506505
+        "windowStartSeconds": 1791510746
       }
     },
     {
@@ -5876,7 +5942,7 @@
         "integrityPassed": true,
         "integrityFailures": [],
         "complete": true,
-        "windowStartSeconds": 1791506505
+        "windowStartSeconds": 1791510746
       }
     },
     {
@@ -5903,7 +5969,7 @@
           "missing_resolution_timestamp"
         ],
         "complete": true,
-        "windowStartSeconds": 1791506505
+        "windowStartSeconds": 1791510746
       }
     },
     {
@@ -5930,7 +5996,7 @@
           "missing_resolution_timestamp"
         ],
         "complete": true,
-        "windowStartSeconds": 1791506505
+        "windowStartSeconds": 1791510746
       }
     },
     {
@@ -5955,7 +6021,7 @@
           "missing_resolution_timestamp"
         ],
         "complete": true,
-        "windowStartSeconds": 1791506505
+        "windowStartSeconds": 1791510746
       }
     },
     {
@@ -5982,7 +6048,7 @@
           "missing_resolution_timestamp"
         ],
         "complete": true,
-        "windowStartSeconds": 1791506505
+        "windowStartSeconds": 1791510746
       }
     },
     {
@@ -6005,7 +6071,7 @@
         "integrityPassed": true,
         "integrityFailures": [],
         "complete": true,
-        "windowStartSeconds": 1791506505
+        "windowStartSeconds": 1791510746
       }
     },
     {
@@ -6031,7 +6097,7 @@
           "missing_resolution_timestamp"
         ],
         "complete": true,
-        "windowStartSeconds": 1791506505
+        "windowStartSeconds": 1791510746
       }
     },
     {
@@ -6056,7 +6122,7 @@
           "missing_resolution_timestamp"
         ],
         "complete": true,
-        "windowStartSeconds": 1791506505
+        "windowStartSeconds": 1791510746
       }
     },
     {
@@ -6081,7 +6147,7 @@
           "missing_resolution_timestamp"
         ],
         "complete": true,
-        "windowStartSeconds": 1791506505
+        "windowStartSeconds": 1791510746
       }
     },
     {
@@ -6094,13 +6160,13 @@
       },
       "summary": {
         "wins": 31,
-        "losses": 1232,
-        "resolvedMarkets": 1263,
-        "winRate": 0.02454473475851148,
+        "losses": 1230,
+        "resolvedMarkets": 1261,
+        "winRate": 0.02458366375892149,
         "earlyExitsCounted": 0,
         "exclusions": {
           "early_exit_before_resolution": 1650,
-          "missing_resolution_timestamp": 2839,
+          "missing_resolution_timestamp": 2838,
           "same_second_as_resolution_ambiguous": 12,
           "multiple_outcomes_held_in_same_market": 12
         },
@@ -6109,7 +6175,7 @@
           "missing_resolution_timestamp"
         ],
         "complete": true,
-        "windowStartSeconds": 1791506505
+        "windowStartSeconds": 1791510746
       }
     },
     {
@@ -6132,7 +6198,7 @@
         "integrityPassed": true,
         "integrityFailures": [],
         "complete": true,
-        "windowStartSeconds": 1791506505
+        "windowStartSeconds": 1791510746
       }
     },
     {
@@ -6158,7 +6224,7 @@
           "missing_resolution_timestamp"
         ],
         "complete": true,
-        "windowStartSeconds": 1791506505
+        "windowStartSeconds": 1791510746
       }
     },
     {
@@ -6170,7 +6236,7 @@
         "reason": "audit_error"
       },
       "auditStage": "position_snapshots",
-      "error": "Pagination page limit reached; history is incomplete"
+      "error": "Polymarket Data API returned invalid JSON"
     },
     {
       "wallet": "0xec981ed70ae69c5cbcac08c1ba063e734f6bafcd",
@@ -6181,7 +6247,7 @@
         "reason": "audit_error"
       },
       "auditStage": "position_snapshots",
-      "error": "Pagination page limit reached; history is incomplete"
+      "error": "Polymarket Data API returned invalid JSON"
     },
     {
       "wallet": "0xd1c537b2a7cba8d365e111bffb9de7b205e2cbd0",
@@ -6205,7 +6271,7 @@
           "missing_resolution_timestamp"
         ],
         "complete": true,
-        "windowStartSeconds": 1791506505
+        "windowStartSeconds": 1791510746
       }
     },
     {
@@ -6217,20 +6283,20 @@
         "reason": "win_rate_below_threshold"
       },
       "summary": {
-        "wins": 34,
+        "wins": 35,
         "losses": 40,
-        "resolvedMarkets": 74,
-        "winRate": 0.4594594594594595,
+        "resolvedMarkets": 75,
+        "winRate": 0.4666666666666667,
         "earlyExitsCounted": 0,
         "exclusions": {
           "same_second_as_resolution_ambiguous": 19,
           "early_exit_before_resolution": 478,
-          "multiple_outcomes_held_in_same_market": 27
+          "multiple_outcomes_held_in_same_market": 28
         },
         "integrityPassed": true,
         "integrityFailures": [],
         "complete": true,
-        "windowStartSeconds": 1791506505
+        "windowStartSeconds": 1791510746
       }
     },
     {
@@ -6254,7 +6320,7 @@
         "integrityPassed": true,
         "integrityFailures": [],
         "complete": true,
-        "windowStartSeconds": 1791506505
+        "windowStartSeconds": 1791510746
       }
     },
     {
@@ -6275,7 +6341,7 @@
         "integrityPassed": true,
         "integrityFailures": [],
         "complete": true,
-        "windowStartSeconds": 1791506505
+        "windowStartSeconds": 1791510746
       }
     },
     {
@@ -6287,7 +6353,7 @@
         "reason": "audit_error"
       },
       "auditStage": "position_snapshots",
-      "error": "Pagination page limit reached; history is incomplete"
+      "error": "Polymarket Data API returned invalid JSON"
     },
     {
       "wallet": "0x3b97230526de3440c8db439b7b4dff4a00538081",
@@ -6309,7 +6375,7 @@
         "integrityPassed": true,
         "integrityFailures": [],
         "complete": true,
-        "windowStartSeconds": 1791506505
+        "windowStartSeconds": 1791510746
       }
     },
     {
@@ -6337,7 +6403,7 @@
           "missing_resolution_timestamp"
         ],
         "complete": true,
-        "windowStartSeconds": 1791506505
+        "windowStartSeconds": 1791510746
       }
     },
     {
@@ -6360,7 +6426,7 @@
         "integrityPassed": true,
         "integrityFailures": [],
         "complete": true,
-        "windowStartSeconds": 1791506505
+        "windowStartSeconds": 1791510746
       }
     },
     {
@@ -6383,7 +6449,7 @@
         "integrityPassed": true,
         "integrityFailures": [],
         "complete": true,
-        "windowStartSeconds": 1791506505
+        "windowStartSeconds": 1791510746
       }
     },
     {
@@ -6409,7 +6475,7 @@
           "missing_resolution_timestamp"
         ],
         "complete": true,
-        "windowStartSeconds": 1791506505
+        "windowStartSeconds": 1791510746
       }
     },
     {
@@ -6432,7 +6498,7 @@
         "integrityPassed": true,
         "integrityFailures": [],
         "complete": true,
-        "windowStartSeconds": 1791506505
+        "windowStartSeconds": 1791510746
       }
     },
     {
@@ -6456,7 +6522,7 @@
         "integrityPassed": true,
         "integrityFailures": [],
         "complete": true,
-        "windowStartSeconds": 1791506505
+        "windowStartSeconds": 1791510746
       }
     },
     {
@@ -6481,7 +6547,7 @@
           "missing_resolution_timestamp"
         ],
         "complete": true,
-        "windowStartSeconds": 1791506505
+        "windowStartSeconds": 1791510746
       }
     },
     {
@@ -6506,7 +6572,7 @@
         "integrityPassed": true,
         "integrityFailures": [],
         "complete": true,
-        "windowStartSeconds": 1791506505
+        "windowStartSeconds": 1791510746
       }
     },
     {
@@ -6533,7 +6599,7 @@
           "missing_resolution_timestamp"
         ],
         "complete": true,
-        "windowStartSeconds": 1791506505
+        "windowStartSeconds": 1791510746
       }
     },
     {
@@ -6556,7 +6622,7 @@
         "integrityPassed": true,
         "integrityFailures": [],
         "complete": true,
-        "windowStartSeconds": 1791506505
+        "windowStartSeconds": 1791510746
       }
     },
     {
@@ -6582,7 +6648,7 @@
           "missing_resolution_timestamp"
         ],
         "complete": true,
-        "windowStartSeconds": 1791506505
+        "windowStartSeconds": 1791510746
       }
     },
     {
@@ -6607,7 +6673,7 @@
           "missing_resolution_timestamp"
         ],
         "complete": true,
-        "windowStartSeconds": 1791506505
+        "windowStartSeconds": 1791510746
       }
     },
     {
@@ -6635,7 +6701,7 @@
           "missing_resolution_timestamp"
         ],
         "complete": true,
-        "windowStartSeconds": 1791506505
+        "windowStartSeconds": 1791510746
       }
     },
     {
@@ -6660,7 +6726,7 @@
           "missing_resolution_timestamp"
         ],
         "complete": true,
-        "windowStartSeconds": 1791506505
+        "windowStartSeconds": 1791510746
       }
     },
     {
@@ -6685,7 +6751,7 @@
           "missing_resolution_timestamp"
         ],
         "complete": true,
-        "windowStartSeconds": 1791506505
+        "windowStartSeconds": 1791510746
       }
     },
     {
@@ -6709,7 +6775,7 @@
         "integrityPassed": true,
         "integrityFailures": [],
         "complete": true,
-        "windowStartSeconds": 1791506505
+        "windowStartSeconds": 1791510746
       }
     },
     {
@@ -6732,7 +6798,7 @@
         "integrityPassed": true,
         "integrityFailures": [],
         "complete": true,
-        "windowStartSeconds": 1791506505
+        "windowStartSeconds": 1791510746
       }
     },
     {
@@ -6744,14 +6810,14 @@
         "reason": "win_rate_below_threshold"
       },
       "summary": {
-        "wins": 71,
-        "losses": 2082,
-        "resolvedMarkets": 2153,
-        "winRate": 0.03297724105898746,
+        "wins": 72,
+        "losses": 2087,
+        "resolvedMarkets": 2159,
+        "winRate": 0.0333487725798981,
         "earlyExitsCounted": 0,
         "exclusions": {
-          "early_exit_before_resolution": 2724,
-          "missing_resolution_timestamp": 749,
+          "early_exit_before_resolution": 2718,
+          "missing_resolution_timestamp": 748,
           "same_second_as_resolution_ambiguous": 11,
           "multiple_outcomes_held_in_same_market": 2
         },
@@ -6760,7 +6826,7 @@
           "missing_resolution_timestamp"
         ],
         "complete": true,
-        "windowStartSeconds": 1791506505
+        "windowStartSeconds": 1791510746
       }
     },
     {
@@ -6786,7 +6852,7 @@
           "missing_resolution_timestamp"
         ],
         "complete": true,
-        "windowStartSeconds": 1791506505
+        "windowStartSeconds": 1791510746
       }
     },
     {
@@ -6809,7 +6875,7 @@
         "integrityPassed": true,
         "integrityFailures": [],
         "complete": true,
-        "windowStartSeconds": 1791506505
+        "windowStartSeconds": 1791510746
       }
     },
     {
@@ -6821,14 +6887,14 @@
         "reason": "win_rate_below_threshold"
       },
       "summary": {
-        "wins": 52,
-        "losses": 152,
+        "wins": 51,
+        "losses": 153,
         "resolvedMarkets": 204,
-        "winRate": 0.2549019607843137,
+        "winRate": 0.25,
         "earlyExitsCounted": 0,
         "exclusions": {
           "same_second_as_resolution_ambiguous": 25,
-          "early_exit_before_resolution": 269,
+          "early_exit_before_resolution": 268,
           "missing_resolution_timestamp": 293,
           "multiple_outcomes_held_in_same_market": 15
         },
@@ -6837,7 +6903,7 @@
           "missing_resolution_timestamp"
         ],
         "complete": true,
-        "windowStartSeconds": 1791506505
+        "windowStartSeconds": 1791510746
       }
     },
     {
@@ -6862,7 +6928,7 @@
         "integrityPassed": true,
         "integrityFailures": [],
         "complete": true,
-        "windowStartSeconds": 1791506505
+        "windowStartSeconds": 1791510746
       }
     },
     {
@@ -6886,7 +6952,7 @@
         "integrityPassed": true,
         "integrityFailures": [],
         "complete": true,
-        "windowStartSeconds": 1791506505
+        "windowStartSeconds": 1791510746
       }
     },
     {
@@ -6912,7 +6978,7 @@
           "missing_resolution_timestamp"
         ],
         "complete": true,
-        "windowStartSeconds": 1791506505
+        "windowStartSeconds": 1791510746
       }
     },
     {
@@ -6924,10 +6990,10 @@
         "reason": "win_rate_below_threshold"
       },
       "summary": {
-        "wins": 9,
+        "wins": 10,
         "losses": 63,
-        "resolvedMarkets": 72,
-        "winRate": 0.125,
+        "resolvedMarkets": 73,
+        "winRate": 0.136986301369863,
         "earlyExitsCounted": 0,
         "exclusions": {
           "same_second_as_resolution_ambiguous": 2,
@@ -6937,7 +7003,7 @@
         "integrityPassed": true,
         "integrityFailures": [],
         "complete": true,
-        "windowStartSeconds": 1791506505
+        "windowStartSeconds": 1791510746
       }
     },
     {
@@ -6963,7 +7029,7 @@
           "missing_resolution_timestamp"
         ],
         "complete": true,
-        "windowStartSeconds": 1791506505
+        "windowStartSeconds": 1791510746
       }
     },
     {
@@ -6989,7 +7055,7 @@
           "missing_resolution_timestamp"
         ],
         "complete": true,
-        "windowStartSeconds": 1791506505
+        "windowStartSeconds": 1791510746
       }
     },
     {
@@ -7001,14 +7067,14 @@
         "reason": "win_rate_below_threshold"
       },
       "summary": {
-        "wins": 17,
-        "losses": 5,
-        "resolvedMarkets": 22,
-        "winRate": 0.7727272727272727,
+        "wins": 18,
+        "losses": 6,
+        "resolvedMarkets": 24,
+        "winRate": 0.75,
         "earlyExitsCounted": 0,
         "exclusions": {
           "same_second_as_resolution_ambiguous": 97,
-          "missing_resolution_timestamp": 706,
+          "missing_resolution_timestamp": 705,
           "early_exit_before_resolution": 20,
           "multiple_outcomes_held_in_same_market": 2
         },
@@ -7017,7 +7083,7 @@
           "missing_resolution_timestamp"
         ],
         "complete": true,
-        "windowStartSeconds": 1791506505
+        "windowStartSeconds": 1791510746
       }
     },
     {
@@ -7035,7 +7101,7 @@
         "winRate": 0.022916666666666665,
         "earlyExitsCounted": 0,
         "exclusions": {
-          "early_exit_before_resolution": 536,
+          "early_exit_before_resolution": 535,
           "same_second_as_resolution_ambiguous": 4,
           "missing_resolution_timestamp": 3
         },
@@ -7044,7 +7110,7 @@
           "missing_resolution_timestamp"
         ],
         "complete": true,
-        "windowStartSeconds": 1791506505
+        "windowStartSeconds": 1791510746
       }
     },
     {
@@ -7067,7 +7133,7 @@
         "integrityPassed": true,
         "integrityFailures": [],
         "complete": true,
-        "windowStartSeconds": 1791506505
+        "windowStartSeconds": 1791510746
       }
     },
     {
@@ -7090,7 +7156,7 @@
         "integrityPassed": true,
         "integrityFailures": [],
         "complete": true,
-        "windowStartSeconds": 1791506505
+        "windowStartSeconds": 1791510746
       }
     },
     {
@@ -7117,7 +7183,7 @@
           "missing_resolution_timestamp"
         ],
         "complete": true,
-        "windowStartSeconds": 1791506505
+        "windowStartSeconds": 1791510746
       }
     },
     {
@@ -7143,7 +7209,7 @@
           "missing_resolution_timestamp"
         ],
         "complete": true,
-        "windowStartSeconds": 1791506505
+        "windowStartSeconds": 1791510746
       }
     },
     {
@@ -7169,7 +7235,7 @@
           "missing_resolution_timestamp"
         ],
         "complete": true,
-        "windowStartSeconds": 1791506505
+        "windowStartSeconds": 1791510746
       }
     },
     {
@@ -7196,7 +7262,7 @@
           "missing_resolution_timestamp"
         ],
         "complete": true,
-        "windowStartSeconds": 1791506505
+        "windowStartSeconds": 1791510746
       }
     },
     {
@@ -7208,10 +7274,10 @@
         "reason": "win_rate_below_threshold"
       },
       "summary": {
-        "wins": 72,
+        "wins": 75,
         "losses": 372,
-        "resolvedMarkets": 444,
-        "winRate": 0.16216216216216217,
+        "resolvedMarkets": 447,
+        "winRate": 0.16778523489932887,
         "earlyExitsCounted": 0,
         "exclusions": {
           "same_second_as_resolution_ambiguous": 75,
@@ -7224,7 +7290,7 @@
           "missing_or_nonbinary_token_resolution"
         ],
         "complete": true,
-        "windowStartSeconds": 1791506505
+        "windowStartSeconds": 1791510746
       }
     },
     {
@@ -7249,7 +7315,7 @@
           "missing_resolution_timestamp"
         ],
         "complete": true,
-        "windowStartSeconds": 1791506505
+        "windowStartSeconds": 1791510746
       }
     },
     {
@@ -7275,7 +7341,7 @@
           "missing_resolution_timestamp"
         ],
         "complete": true,
-        "windowStartSeconds": 1791506505
+        "windowStartSeconds": 1791510746
       }
     },
     {
@@ -7287,7 +7353,7 @@
         "reason": "audit_error"
       },
       "auditStage": "position_snapshots",
-      "error": "Polymarket Data API request failed"
+      "error": "Pagination page limit reached; history is incomplete"
     },
     {
       "wallet": "0x65018f9fc473f6e920b8929a375d39c26a461220",
@@ -7312,19 +7378,33 @@
           "missing_resolution_timestamp"
         ],
         "complete": true,
-        "windowStartSeconds": 1791506505
+        "windowStartSeconds": 1791510746
       }
     },
     {
       "wallet": "0xa6a856a8c8a7f14fd9be6ae11c367c7cbb755009",
       "username": "BetMechanic",
-      "complete": false,
+      "complete": true,
       "qualification": {
         "qualified": false,
-        "reason": "audit_error"
+        "reason": "insufficient_resolved_markets"
       },
-      "auditStage": "position_snapshots",
-      "error": "Polymarket Data API request failed"
+      "summary": {
+        "wins": 0,
+        "losses": 0,
+        "resolvedMarkets": 0,
+        "winRate": null,
+        "earlyExitsCounted": 0,
+        "exclusions": {
+          "missing_resolution_timestamp": 1326
+        },
+        "integrityPassed": true,
+        "integrityFailures": [
+          "missing_resolution_timestamp"
+        ],
+        "complete": true,
+        "windowStartSeconds": 1791510746
+      }
     },
     {
       "wallet": "0x4f53058cc60f2a4bcdfe5670b2da90196e1367d3",
@@ -7346,7 +7426,7 @@
         "integrityPassed": true,
         "integrityFailures": [],
         "complete": true,
-        "windowStartSeconds": 1791506505
+        "windowStartSeconds": 1791510746
       }
     },
     {
@@ -7372,7 +7452,7 @@
           "missing_resolution_timestamp"
         ],
         "complete": true,
-        "windowStartSeconds": 1791506505
+        "windowStartSeconds": 1791510746
       }
     },
     {
@@ -7395,7 +7475,7 @@
         "integrityPassed": true,
         "integrityFailures": [],
         "complete": true,
-        "windowStartSeconds": 1791506505
+        "windowStartSeconds": 1791510746
       }
     },
     {
@@ -7407,10 +7487,10 @@
         "reason": "win_rate_below_threshold"
       },
       "summary": {
-        "wins": 16,
+        "wins": 17,
         "losses": 23,
-        "resolvedMarkets": 39,
-        "winRate": 0.41025641025641024,
+        "resolvedMarkets": 40,
+        "winRate": 0.425,
         "earlyExitsCounted": 0,
         "exclusions": {
           "same_second_as_resolution_ambiguous": 3,
@@ -7423,19 +7503,36 @@
           "missing_resolution_timestamp"
         ],
         "complete": true,
-        "windowStartSeconds": 1791506505
+        "windowStartSeconds": 1791510746
       }
     },
     {
       "wallet": "0x997cb45c25e94b4ee58c234ce1f211496a0d51f3",
       "username": "lonmi2511",
-      "complete": false,
+      "complete": true,
       "qualification": {
         "qualified": false,
-        "reason": "audit_error"
+        "reason": "win_rate_below_threshold"
       },
-      "auditStage": "position_snapshots",
-      "error": "Polymarket Data API returned invalid JSON"
+      "summary": {
+        "wins": 75,
+        "losses": 1910,
+        "resolvedMarkets": 1985,
+        "winRate": 0.037783375314861464,
+        "earlyExitsCounted": 0,
+        "exclusions": {
+          "early_exit_before_resolution": 2872,
+          "same_second_as_resolution_ambiguous": 41,
+          "missing_resolution_timestamp": 121,
+          "multiple_outcomes_held_in_same_market": 54
+        },
+        "integrityPassed": true,
+        "integrityFailures": [
+          "missing_resolution_timestamp"
+        ],
+        "complete": true,
+        "windowStartSeconds": 1791510746
+      }
     },
     {
       "wallet": "0x77958accec3edfc6ea0194e8fb954647456b9a17",
@@ -7459,7 +7556,7 @@
           "missing_resolution_timestamp"
         ],
         "complete": true,
-        "windowStartSeconds": 1791506505
+        "windowStartSeconds": 1791510746
       }
     },
     {
@@ -7484,7 +7581,7 @@
           "missing_resolution_timestamp"
         ],
         "complete": true,
-        "windowStartSeconds": 1791506505
+        "windowStartSeconds": 1791510746
       }
     },
     {
@@ -7508,7 +7605,7 @@
         "integrityPassed": true,
         "integrityFailures": [],
         "complete": true,
-        "windowStartSeconds": 1791506505
+        "windowStartSeconds": 1791510746
       }
     },
     {
@@ -7533,7 +7630,7 @@
           "missing_resolution_timestamp"
         ],
         "complete": true,
-        "windowStartSeconds": 1791506505
+        "windowStartSeconds": 1791510746
       }
     },
     {
@@ -7557,7 +7654,7 @@
         "integrityPassed": true,
         "integrityFailures": [],
         "complete": true,
-        "windowStartSeconds": 1791506505
+        "windowStartSeconds": 1791510746
       }
     },
     {
@@ -7584,7 +7681,7 @@
           "missing_resolution_timestamp"
         ],
         "complete": true,
-        "windowStartSeconds": 1791506505
+        "windowStartSeconds": 1791510746
       }
     },
     {
@@ -7596,10 +7693,10 @@
         "reason": "win_rate_below_threshold"
       },
       "summary": {
-        "wins": 17,
+        "wins": 18,
         "losses": 326,
-        "resolvedMarkets": 343,
-        "winRate": 0.04956268221574344,
+        "resolvedMarkets": 344,
+        "winRate": 0.05232558139534884,
         "earlyExitsCounted": 0,
         "exclusions": {
           "same_second_as_resolution_ambiguous": 21,
@@ -7612,7 +7709,7 @@
           "missing_resolution_timestamp"
         ],
         "complete": true,
-        "windowStartSeconds": 1791506505
+        "windowStartSeconds": 1791510746
       }
     },
     {
@@ -7640,7 +7737,7 @@
           "missing_resolution_timestamp"
         ],
         "complete": true,
-        "windowStartSeconds": 1791506505
+        "windowStartSeconds": 1791510746
       }
     },
     {
@@ -7663,7 +7760,7 @@
         "integrityPassed": true,
         "integrityFailures": [],
         "complete": true,
-        "windowStartSeconds": 1791506505
+        "windowStartSeconds": 1791510746
       }
     },
     {
@@ -7695,7 +7792,7 @@
         "integrityPassed": true,
         "integrityFailures": [],
         "complete": true,
-        "windowStartSeconds": 1791506505
+        "windowStartSeconds": 1791510746
       }
     },
     {
@@ -7718,7 +7815,7 @@
         "integrityPassed": true,
         "integrityFailures": [],
         "complete": true,
-        "windowStartSeconds": 1791506505
+        "windowStartSeconds": 1791510746
       }
     },
     {
@@ -7742,7 +7839,7 @@
         "integrityPassed": true,
         "integrityFailures": [],
         "complete": true,
-        "windowStartSeconds": 1791506505
+        "windowStartSeconds": 1791510746
       }
     },
     {
@@ -7770,7 +7867,7 @@
           "missing_resolution_timestamp"
         ],
         "complete": true,
-        "windowStartSeconds": 1791506505
+        "windowStartSeconds": 1791510746
       }
     },
     {
@@ -7796,7 +7893,7 @@
           "missing_resolution_timestamp"
         ],
         "complete": true,
-        "windowStartSeconds": 1791506505
+        "windowStartSeconds": 1791510746
       }
     },
     {
@@ -7823,7 +7920,7 @@
           "missing_resolution_timestamp"
         ],
         "complete": true,
-        "windowStartSeconds": 1791506505
+        "windowStartSeconds": 1791510746
       }
     },
     {
@@ -7848,7 +7945,7 @@
           "missing_resolution_timestamp"
         ],
         "complete": true,
-        "windowStartSeconds": 1791506505
+        "windowStartSeconds": 1791510746
       }
     },
     {
@@ -7882,7 +7979,7 @@
         "integrityPassed": true,
         "integrityFailures": [],
         "complete": true,
-        "windowStartSeconds": 1791506505
+        "windowStartSeconds": 1791510746
       }
     },
     {
@@ -7908,7 +8005,7 @@
           "missing_resolution_timestamp"
         ],
         "complete": true,
-        "windowStartSeconds": 1791506505
+        "windowStartSeconds": 1791510746
       }
     },
     {
@@ -7931,7 +8028,7 @@
         "integrityPassed": true,
         "integrityFailures": [],
         "complete": true,
-        "windowStartSeconds": 1791506505
+        "windowStartSeconds": 1791510746
       }
     },
     {
@@ -7957,7 +8054,7 @@
           "missing_resolution_timestamp"
         ],
         "complete": true,
-        "windowStartSeconds": 1791506505
+        "windowStartSeconds": 1791510746
       }
     },
     {
@@ -7983,7 +8080,7 @@
           "missing_resolution_timestamp"
         ],
         "complete": true,
-        "windowStartSeconds": 1791506505
+        "windowStartSeconds": 1791510746
       }
     },
     {
@@ -8004,7 +8101,7 @@
         "integrityPassed": true,
         "integrityFailures": [],
         "complete": true,
-        "windowStartSeconds": 1791506505
+        "windowStartSeconds": 1791510746
       }
     },
     {
@@ -8027,7 +8124,7 @@
         "integrityPassed": true,
         "integrityFailures": [],
         "complete": true,
-        "windowStartSeconds": 1791506505
+        "windowStartSeconds": 1791510746
       }
     },
     {
@@ -8052,7 +8149,7 @@
           "missing_resolution_timestamp"
         ],
         "complete": true,
-        "windowStartSeconds": 1791506505
+        "windowStartSeconds": 1791510746
       }
     },
     {
@@ -8079,7 +8176,7 @@
           "missing_resolution_timestamp"
         ],
         "complete": true,
-        "windowStartSeconds": 1791506505
+        "windowStartSeconds": 1791510746
       }
     },
     {
@@ -8104,7 +8201,7 @@
           "missing_resolution_timestamp"
         ],
         "complete": true,
-        "windowStartSeconds": 1791506505
+        "windowStartSeconds": 1791510746
       }
     },
     {
@@ -8132,7 +8229,7 @@
           "missing_or_nonbinary_token_resolution"
         ],
         "complete": true,
-        "windowStartSeconds": 1791506505
+        "windowStartSeconds": 1791510746
       }
     },
     {
@@ -8157,7 +8254,7 @@
           "missing_resolution_timestamp"
         ],
         "complete": true,
-        "windowStartSeconds": 1791506505
+        "windowStartSeconds": 1791510746
       }
     },
     {
@@ -8183,7 +8280,7 @@
           "missing_resolution_timestamp"
         ],
         "complete": true,
-        "windowStartSeconds": 1791506505
+        "windowStartSeconds": 1791510746
       }
     },
     {
@@ -8207,7 +8304,7 @@
         "integrityPassed": true,
         "integrityFailures": [],
         "complete": true,
-        "windowStartSeconds": 1791506505
+        "windowStartSeconds": 1791510746
       }
     },
     {
@@ -8230,36 +8327,19 @@
         "integrityPassed": true,
         "integrityFailures": [],
         "complete": true,
-        "windowStartSeconds": 1791506505
+        "windowStartSeconds": 1791510746
       }
     },
     {
       "wallet": "0x66e7ce01c6831b8a2503d09edd6167152ee68bcd",
       "username": "0x66E7ce01C6831B8A2503D09eDD6167152Ee68BcD-1771870353938",
-      "complete": true,
+      "complete": false,
       "qualification": {
         "qualified": false,
-        "reason": "win_rate_below_threshold"
+        "reason": "audit_error"
       },
-      "summary": {
-        "wins": 26,
-        "losses": 115,
-        "resolvedMarkets": 141,
-        "winRate": 0.18439716312056736,
-        "earlyExitsCounted": 0,
-        "exclusions": {
-          "missing_resolution_timestamp": 10336,
-          "early_exit_before_resolution": 209,
-          "same_second_as_resolution_ambiguous": 1,
-          "multiple_outcomes_held_in_same_market": 1
-        },
-        "integrityPassed": true,
-        "integrityFailures": [
-          "missing_resolution_timestamp"
-        ],
-        "complete": true,
-        "windowStartSeconds": 1791506505
-      }
+      "auditStage": "position_snapshots",
+      "error": "Polymarket Data API returned invalid JSON"
     },
     {
       "wallet": "0xd0b4c4c020abdc88ad9a884f999f3d8cff8ffed6",
@@ -8283,7 +8363,7 @@
           "missing_resolution_timestamp"
         ],
         "complete": true,
-        "windowStartSeconds": 1791506505
+        "windowStartSeconds": 1791510746
       }
     },
     {
@@ -8309,7 +8389,7 @@
           "missing_resolution_timestamp"
         ],
         "complete": true,
-        "windowStartSeconds": 1791506505
+        "windowStartSeconds": 1791510746
       }
     },
     {
@@ -8332,7 +8412,7 @@
         "integrityPassed": true,
         "integrityFailures": [],
         "complete": true,
-        "windowStartSeconds": 1791506505
+        "windowStartSeconds": 1791510746
       }
     },
     {
@@ -8360,7 +8440,7 @@
           "missing_resolution_timestamp"
         ],
         "complete": true,
-        "windowStartSeconds": 1791506505
+        "windowStartSeconds": 1791510746
       }
     },
     {
@@ -8387,7 +8467,7 @@
           "missing_resolution_timestamp"
         ],
         "complete": true,
-        "windowStartSeconds": 1791506505
+        "windowStartSeconds": 1791510746
       }
     },
     {
@@ -8423,7 +8503,7 @@
           "missing_resolution_timestamp"
         ],
         "complete": true,
-        "windowStartSeconds": 1791506505
+        "windowStartSeconds": 1791510746
       }
     },
     {
@@ -8449,7 +8529,7 @@
           "missing_resolution_timestamp"
         ],
         "complete": true,
-        "windowStartSeconds": 1791506505
+        "windowStartSeconds": 1791510746
       }
     },
     {
@@ -8462,14 +8542,14 @@
       },
       "summary": {
         "wins": 37,
-        "losses": 855,
-        "resolvedMarkets": 892,
-        "winRate": 0.04147982062780269,
+        "losses": 856,
+        "resolvedMarkets": 893,
+        "winRate": 0.04143337066069429,
         "earlyExitsCounted": 0,
         "exclusions": {
           "early_exit_before_resolution": 1177,
           "same_second_as_resolution_ambiguous": 28,
-          "missing_resolution_timestamp": 120,
+          "missing_resolution_timestamp": 117,
           "multiple_outcomes_held_in_same_market": 12,
           "missing_or_nonbinary_token_resolution": 2
         },
@@ -8479,7 +8559,7 @@
           "missing_or_nonbinary_token_resolution"
         ],
         "complete": true,
-        "windowStartSeconds": 1791506505
+        "windowStartSeconds": 1791510746
       }
     },
     {
@@ -8504,7 +8584,7 @@
           "missing_resolution_timestamp"
         ],
         "complete": true,
-        "windowStartSeconds": 1791506505
+        "windowStartSeconds": 1791510746
       }
     },
     {
@@ -8539,9 +8619,9 @@
       },
       "summary": {
         "wins": 15,
-        "losses": 428,
-        "resolvedMarkets": 443,
-        "winRate": 0.033860045146726865,
+        "losses": 427,
+        "resolvedMarkets": 442,
+        "winRate": 0.033936651583710405,
         "earlyExitsCounted": 0,
         "exclusions": {
           "early_exit_before_resolution": 555,
@@ -8554,7 +8634,7 @@
           "missing_resolution_timestamp"
         ],
         "complete": true,
-        "windowStartSeconds": 1791506505
+        "windowStartSeconds": 1791510746
       }
     },
     {
@@ -8567,9 +8647,9 @@
       },
       "summary": {
         "wins": 17,
-        "losses": 11,
-        "resolvedMarkets": 28,
-        "winRate": 0.6071428571428571,
+        "losses": 12,
+        "resolvedMarkets": 29,
+        "winRate": 0.5862068965517241,
         "earlyExitsCounted": 0,
         "exclusions": {
           "early_exit_before_resolution": 18,
@@ -8578,7 +8658,7 @@
         "integrityPassed": true,
         "integrityFailures": [],
         "complete": true,
-        "windowStartSeconds": 1791506505
+        "windowStartSeconds": 1791510746
       }
     },
     {
@@ -8606,7 +8686,7 @@
           "missing_resolution_timestamp"
         ],
         "complete": true,
-        "windowStartSeconds": 1791506505
+        "windowStartSeconds": 1791510746
       }
     },
     {
@@ -8632,7 +8712,7 @@
           "missing_resolution_timestamp"
         ],
         "complete": true,
-        "windowStartSeconds": 1791506505
+        "windowStartSeconds": 1791510746
       }
     },
     {
@@ -8657,7 +8737,7 @@
           "missing_resolution_timestamp"
         ],
         "complete": true,
-        "windowStartSeconds": 1791506505
+        "windowStartSeconds": 1791510746
       }
     },
     {
@@ -8691,63 +8771,136 @@
         "integrityPassed": true,
         "integrityFailures": [],
         "complete": true,
-        "windowStartSeconds": 1791506505
+        "windowStartSeconds": 1791510746
       }
     },
     {
       "wallet": "0x8a4c788f043023b8b28a762216d037e9f148532b",
       "username": "occasionalAwareness",
-      "complete": false,
+      "complete": true,
       "qualification": {
         "qualified": false,
-        "reason": "audit_error"
+        "reason": "insufficient_resolved_markets"
       },
-      "auditStage": "position_snapshots",
-      "error": "Polymarket Data API request failed"
+      "summary": {
+        "wins": 0,
+        "losses": 1,
+        "resolvedMarkets": 1,
+        "winRate": 0,
+        "earlyExitsCounted": 0,
+        "exclusions": {
+          "missing_resolution_timestamp": 57
+        },
+        "integrityPassed": true,
+        "integrityFailures": [
+          "missing_resolution_timestamp"
+        ],
+        "complete": true,
+        "windowStartSeconds": 1791510746
+      }
     },
     {
       "wallet": "0x927cf2bb94d15707993f954552e56c74eb6d6633",
       "username": "jarosbill",
-      "complete": false,
+      "complete": true,
       "qualification": {
         "qualified": false,
-        "reason": "audit_error"
+        "reason": "win_rate_below_threshold"
       },
-      "auditStage": "position_snapshots",
-      "error": "Polymarket Data API request failed"
+      "summary": {
+        "wins": 8,
+        "losses": 110,
+        "resolvedMarkets": 118,
+        "winRate": 0.06779661016949153,
+        "earlyExitsCounted": 0,
+        "exclusions": {
+          "early_exit_before_resolution": 137,
+          "same_second_as_resolution_ambiguous": 2,
+          "missing_resolution_timestamp": 25
+        },
+        "integrityPassed": true,
+        "integrityFailures": [
+          "missing_resolution_timestamp"
+        ],
+        "complete": true,
+        "windowStartSeconds": 1791510746
+      }
     },
     {
       "wallet": "0xd0d6053c3c37e727402d84c14069780d360993aa",
       "username": "k9Q2mX4L8A7ZP3R",
-      "complete": false,
+      "complete": true,
       "qualification": {
         "qualified": false,
-        "reason": "audit_error"
+        "reason": "insufficient_resolved_markets"
       },
-      "auditStage": "position_snapshots",
-      "error": "Polymarket Data API request failed"
+      "summary": {
+        "wins": 0,
+        "losses": 0,
+        "resolvedMarkets": 0,
+        "winRate": null,
+        "earlyExitsCounted": 0,
+        "exclusions": {},
+        "integrityPassed": true,
+        "integrityFailures": [],
+        "complete": true,
+        "windowStartSeconds": 1791510746
+      }
     },
     {
       "wallet": "0x0eed60c611269d774feae6a660e1ae36572f020f",
       "username": "vilkaiiIshamil",
-      "complete": false,
+      "complete": true,
       "qualification": {
         "qualified": false,
-        "reason": "audit_error"
+        "reason": "win_rate_below_threshold"
       },
-      "auditStage": "position_snapshots",
-      "error": "Polymarket Data API request failed"
+      "summary": {
+        "wins": 6,
+        "losses": 52,
+        "resolvedMarkets": 58,
+        "winRate": 0.10344827586206896,
+        "earlyExitsCounted": 0,
+        "exclusions": {
+          "early_exit_before_resolution": 45,
+          "same_second_as_resolution_ambiguous": 2,
+          "missing_resolution_timestamp": 1
+        },
+        "integrityPassed": true,
+        "integrityFailures": [
+          "missing_resolution_timestamp"
+        ],
+        "complete": true,
+        "windowStartSeconds": 1791510746
+      }
     },
     {
       "wallet": "0x3e04fbc51adb75418129f6ce2091ae633070564d",
       "username": "roldy",
-      "complete": false,
+      "complete": true,
       "qualification": {
         "qualified": false,
-        "reason": "audit_error"
+        "reason": "win_rate_below_threshold"
       },
-      "auditStage": "position_snapshots",
-      "error": "Polymarket Data API request failed"
+      "summary": {
+        "wins": 5,
+        "losses": 230,
+        "resolvedMarkets": 235,
+        "winRate": 0.02127659574468085,
+        "earlyExitsCounted": 0,
+        "exclusions": {
+          "early_exit_before_resolution": 364,
+          "same_second_as_resolution_ambiguous": 2,
+          "missing_resolution_timestamp": 1072,
+          "multiple_outcomes_held_in_same_market": 1
+        },
+        "integrityPassed": true,
+        "integrityFailures": [
+          "missing_resolution_timestamp"
+        ],
+        "complete": true,
+        "windowStartSeconds": 1791510746
+      }
     },
     {
       "wallet": "0x55be7aa03ecfbe37aa5460db791205f7ac9ddca3",
@@ -8771,7 +8924,7 @@
           "missing_resolution_timestamp"
         ],
         "complete": true,
-        "windowStartSeconds": 1791506505
+        "windowStartSeconds": 1791510746
       }
     },
     {
@@ -8792,7 +8945,7 @@
         "integrityPassed": true,
         "integrityFailures": [],
         "complete": true,
-        "windowStartSeconds": 1791506505
+        "windowStartSeconds": 1791510746
       }
     },
     {
@@ -8805,9 +8958,9 @@
       },
       "summary": {
         "wins": 22,
-        "losses": 199,
-        "resolvedMarkets": 221,
-        "winRate": 0.09954751131221719,
+        "losses": 200,
+        "resolvedMarkets": 222,
+        "winRate": 0.0990990990990991,
         "earlyExitsCounted": 0,
         "exclusions": {
           "early_exit_before_resolution": 211,
@@ -8819,7 +8972,7 @@
           "missing_resolution_timestamp"
         ],
         "complete": true,
-        "windowStartSeconds": 1791506505
+        "windowStartSeconds": 1791510746
       }
     },
     {
@@ -8844,7 +8997,7 @@
           "missing_resolution_timestamp"
         ],
         "complete": true,
-        "windowStartSeconds": 1791506505
+        "windowStartSeconds": 1791510746
       }
     },
     {
@@ -8869,7 +9022,7 @@
           "missing_resolution_timestamp"
         ],
         "complete": true,
-        "windowStartSeconds": 1791506505
+        "windowStartSeconds": 1791510746
       }
     },
     {
@@ -8895,7 +9048,7 @@
           "missing_resolution_timestamp"
         ],
         "complete": true,
-        "windowStartSeconds": 1791506505
+        "windowStartSeconds": 1791510746
       }
     },
     {
@@ -8931,7 +9084,7 @@
           "missing_resolution_timestamp"
         ],
         "complete": true,
-        "windowStartSeconds": 1791506505
+        "windowStartSeconds": 1791510746
       }
     },
     {
@@ -8954,7 +9107,7 @@
         "integrityPassed": true,
         "integrityFailures": [],
         "complete": true,
-        "windowStartSeconds": 1791506505
+        "windowStartSeconds": 1791510746
       }
     },
     {
@@ -8981,7 +9134,7 @@
           "missing_resolution_timestamp"
         ],
         "complete": true,
-        "windowStartSeconds": 1791506505
+        "windowStartSeconds": 1791510746
       }
     },
     {
@@ -8999,13 +9152,13 @@
         "winRate": 0,
         "earlyExitsCounted": 0,
         "exclusions": {
-          "early_exit_before_resolution": 28,
+          "early_exit_before_resolution": 27,
           "same_second_as_resolution_ambiguous": 1
         },
         "integrityPassed": true,
         "integrityFailures": [],
         "complete": true,
-        "windowStartSeconds": 1791506505
+        "windowStartSeconds": 1791510746
       }
     },
     {
@@ -9028,7 +9181,7 @@
         "integrityPassed": true,
         "integrityFailures": [],
         "complete": true,
-        "windowStartSeconds": 1791506505
+        "windowStartSeconds": 1791510746
       }
     },
     {
@@ -9051,7 +9204,7 @@
         "integrityPassed": true,
         "integrityFailures": [],
         "complete": true,
-        "windowStartSeconds": 1791506505
+        "windowStartSeconds": 1791510746
       }
     },
     {
@@ -9074,7 +9227,7 @@
         "integrityPassed": true,
         "integrityFailures": [],
         "complete": true,
-        "windowStartSeconds": 1791506505
+        "windowStartSeconds": 1791510746
       }
     },
     {
@@ -9102,7 +9255,7 @@
           "missing_resolution_timestamp"
         ],
         "complete": true,
-        "windowStartSeconds": 1791506505
+        "windowStartSeconds": 1791510746
       }
     },
     {
@@ -9121,7 +9274,7 @@
         "earlyExitsCounted": 0,
         "exclusions": {
           "early_exit_before_resolution": 232,
-          "missing_resolution_timestamp": 55,
+          "missing_resolution_timestamp": 53,
           "same_second_as_resolution_ambiguous": 1,
           "multiple_outcomes_held_in_same_market": 3
         },
@@ -9130,7 +9283,7 @@
           "missing_resolution_timestamp"
         ],
         "complete": true,
-        "windowStartSeconds": 1791506505
+        "windowStartSeconds": 1791510746
       }
     },
     {
@@ -9154,7 +9307,7 @@
         "integrityPassed": true,
         "integrityFailures": [],
         "complete": true,
-        "windowStartSeconds": 1791506505
+        "windowStartSeconds": 1791510746
       }
     },
     {
@@ -9180,7 +9333,7 @@
           "missing_resolution_timestamp"
         ],
         "complete": true,
-        "windowStartSeconds": 1791506505
+        "windowStartSeconds": 1791510746
       }
     },
     {
@@ -9205,7 +9358,7 @@
           "missing_resolution_timestamp"
         ],
         "complete": true,
-        "windowStartSeconds": 1791506505
+        "windowStartSeconds": 1791510746
       }
     },
     {
@@ -9218,12 +9371,12 @@
       },
       "summary": {
         "wins": 39,
-        "losses": 1874,
-        "resolvedMarkets": 1913,
-        "winRate": 0.020386826973340304,
+        "losses": 1872,
+        "resolvedMarkets": 1911,
+        "winRate": 0.02040816326530612,
         "earlyExitsCounted": 0,
         "exclusions": {
-          "early_exit_before_resolution": 2294,
+          "early_exit_before_resolution": 2292,
           "missing_resolution_timestamp": 1511,
           "same_second_as_resolution_ambiguous": 23,
           "multiple_outcomes_held_in_same_market": 20
@@ -9233,7 +9386,7 @@
           "missing_resolution_timestamp"
         ],
         "complete": true,
-        "windowStartSeconds": 1791506505
+        "windowStartSeconds": 1791510746
       }
     },
     {
@@ -9256,7 +9409,7 @@
         "integrityPassed": true,
         "integrityFailures": [],
         "complete": true,
-        "windowStartSeconds": 1791506505
+        "windowStartSeconds": 1791510746
       }
     },
     {
@@ -9281,7 +9434,7 @@
           "missing_resolution_timestamp"
         ],
         "complete": true,
-        "windowStartSeconds": 1791506505
+        "windowStartSeconds": 1791510746
       }
     },
     {
@@ -9306,7 +9459,7 @@
           "missing_resolution_timestamp"
         ],
         "complete": true,
-        "windowStartSeconds": 1791506505
+        "windowStartSeconds": 1791510746
       }
     },
     {
@@ -9333,7 +9486,7 @@
           "missing_resolution_timestamp"
         ],
         "complete": true,
-        "windowStartSeconds": 1791506505
+        "windowStartSeconds": 1791510746
       }
     },
     {
@@ -9351,20 +9504,18 @@
         "winRate": 0.2222222222222222,
         "earlyExitsCounted": 0,
         "exclusions": {
-          "same_second_as_resolution_ambiguous": 15,
+          "same_second_as_resolution_ambiguous": 16,
           "early_exit_before_resolution": 25,
-          "token_resolution_state_mismatch": 1,
           "missing_resolution_timestamp": 4,
           "missing_or_nonbinary_token_resolution": 1
         },
         "integrityPassed": true,
         "integrityFailures": [
-          "token_resolution_state_mismatch",
           "missing_resolution_timestamp",
           "missing_or_nonbinary_token_resolution"
         ],
         "complete": true,
-        "windowStartSeconds": 1791506505
+        "windowStartSeconds": 1791510746
       }
     },
     {
@@ -9389,7 +9540,7 @@
           "missing_resolution_timestamp"
         ],
         "complete": true,
-        "windowStartSeconds": 1791506505
+        "windowStartSeconds": 1791510746
       }
     },
     {
@@ -9412,7 +9563,7 @@
         "integrityPassed": true,
         "integrityFailures": [],
         "complete": true,
-        "windowStartSeconds": 1791506505
+        "windowStartSeconds": 1791510746
       }
     },
     {
@@ -9440,7 +9591,7 @@
           "missing_resolution_timestamp"
         ],
         "complete": true,
-        "windowStartSeconds": 1791506505
+        "windowStartSeconds": 1791510746
       }
     },
     {
@@ -9466,7 +9617,7 @@
           "missing_resolution_timestamp"
         ],
         "complete": true,
-        "windowStartSeconds": 1791506505
+        "windowStartSeconds": 1791510746
       }
     },
     {
@@ -9496,7 +9647,7 @@
           "missing_or_nonbinary_token_resolution"
         ],
         "complete": true,
-        "windowStartSeconds": 1791506505
+        "windowStartSeconds": 1791510746
       }
     },
     {
@@ -9508,10 +9659,10 @@
         "reason": "win_rate_below_threshold"
       },
       "summary": {
-        "wins": 58,
-        "losses": 411,
-        "resolvedMarkets": 469,
-        "winRate": 0.12366737739872068,
+        "wins": 59,
+        "losses": 412,
+        "resolvedMarkets": 471,
+        "winRate": 0.12526539278131635,
         "earlyExitsCounted": 0,
         "exclusions": {
           "early_exit_before_resolution": 313,
@@ -9524,7 +9675,7 @@
           "missing_resolution_timestamp"
         ],
         "complete": true,
-        "windowStartSeconds": 1791506505
+        "windowStartSeconds": 1791510746
       }
     },
     {
@@ -9549,7 +9700,7 @@
           "missing_resolution_timestamp"
         ],
         "complete": true,
-        "windowStartSeconds": 1791506505
+        "windowStartSeconds": 1791510746
       }
     },
     {
@@ -9577,7 +9728,7 @@
           "missing_resolution_timestamp"
         ],
         "complete": true,
-        "windowStartSeconds": 1791506505
+        "windowStartSeconds": 1791510746
       }
     },
     {
@@ -9602,7 +9753,7 @@
           "missing_resolution_timestamp"
         ],
         "complete": true,
-        "windowStartSeconds": 1791506505
+        "windowStartSeconds": 1791510746
       }
     },
     {
@@ -9625,7 +9776,7 @@
         "integrityPassed": true,
         "integrityFailures": [],
         "complete": true,
-        "windowStartSeconds": 1791506505
+        "windowStartSeconds": 1791510746
       }
     },
     {
@@ -9653,7 +9804,7 @@
           "missing_resolution_timestamp"
         ],
         "complete": true,
-        "windowStartSeconds": 1791506505
+        "windowStartSeconds": 1791510746
       }
     },
     {
@@ -9681,7 +9832,7 @@
           "missing_resolution_timestamp"
         ],
         "complete": true,
-        "windowStartSeconds": 1791506505
+        "windowStartSeconds": 1791510746
       }
     },
     {
@@ -9702,7 +9853,7 @@
         "integrityPassed": true,
         "integrityFailures": [],
         "complete": true,
-        "windowStartSeconds": 1791506505
+        "windowStartSeconds": 1791510746
       }
     },
     {
@@ -9715,9 +9866,9 @@
       },
       "summary": {
         "wins": 43,
-        "losses": 491,
-        "resolvedMarkets": 534,
-        "winRate": 0.08052434456928839,
+        "losses": 489,
+        "resolvedMarkets": 532,
+        "winRate": 0.08082706766917293,
         "earlyExitsCounted": 0,
         "exclusions": {
           "early_exit_before_resolution": 421,
@@ -9730,7 +9881,7 @@
           "missing_resolution_timestamp"
         ],
         "complete": true,
-        "windowStartSeconds": 1791506505
+        "windowStartSeconds": 1791510746
       }
     },
     {
@@ -9756,7 +9907,7 @@
           "missing_resolution_timestamp"
         ],
         "complete": true,
-        "windowStartSeconds": 1791506505
+        "windowStartSeconds": 1791510746
       }
     },
     {
@@ -9782,7 +9933,7 @@
           "missing_resolution_timestamp"
         ],
         "complete": true,
-        "windowStartSeconds": 1791506505
+        "windowStartSeconds": 1791510746
       }
     },
     {
@@ -9817,7 +9968,7 @@
         "integrityPassed": true,
         "integrityFailures": [],
         "complete": true,
-        "windowStartSeconds": 1791506505
+        "windowStartSeconds": 1791510746
       }
     },
     {
@@ -9842,7 +9993,7 @@
           "missing_resolution_timestamp"
         ],
         "complete": true,
-        "windowStartSeconds": 1791506505
+        "windowStartSeconds": 1791510746
       }
     },
     {
@@ -9855,24 +10006,22 @@
       },
       "summary": {
         "wins": 11,
-        "losses": 48,
-        "resolvedMarkets": 59,
-        "winRate": 0.1864406779661017,
+        "losses": 49,
+        "resolvedMarkets": 60,
+        "winRate": 0.18333333333333332,
         "earlyExitsCounted": 0,
         "exclusions": {
-          "same_second_as_resolution_ambiguous": 58,
-          "token_resolution_state_mismatch": 1,
+          "same_second_as_resolution_ambiguous": 59,
           "early_exit_before_resolution": 55,
           "missing_resolution_timestamp": 6,
           "multiple_outcomes_held_in_same_market": 19
         },
         "integrityPassed": true,
         "integrityFailures": [
-          "token_resolution_state_mismatch",
           "missing_resolution_timestamp"
         ],
         "complete": true,
-        "windowStartSeconds": 1791506505
+        "windowStartSeconds": 1791510746
       }
     },
     {
@@ -9895,7 +10044,7 @@
         "integrityPassed": true,
         "integrityFailures": [],
         "complete": true,
-        "windowStartSeconds": 1791506505
+        "windowStartSeconds": 1791510746
       }
     },
     {
@@ -9918,7 +10067,7 @@
         "integrityPassed": true,
         "integrityFailures": [],
         "complete": true,
-        "windowStartSeconds": 1791506505
+        "windowStartSeconds": 1791510746
       }
     },
     {
@@ -9945,7 +10094,7 @@
           "missing_resolution_timestamp"
         ],
         "complete": true,
-        "windowStartSeconds": 1791506505
+        "windowStartSeconds": 1791510746
       }
     },
     {
@@ -9971,7 +10120,7 @@
           "missing_resolution_timestamp"
         ],
         "complete": true,
-        "windowStartSeconds": 1791506505
+        "windowStartSeconds": 1791510746
       }
     },
     {
@@ -9999,7 +10148,7 @@
           "missing_resolution_timestamp"
         ],
         "complete": true,
-        "windowStartSeconds": 1791506505
+        "windowStartSeconds": 1791510746
       }
     },
     {
@@ -10022,7 +10171,7 @@
         "integrityPassed": true,
         "integrityFailures": [],
         "complete": true,
-        "windowStartSeconds": 1791506505
+        "windowStartSeconds": 1791510746
       }
     },
     {
@@ -10061,7 +10210,7 @@
           "missing_resolution_timestamp"
         ],
         "complete": true,
-        "windowStartSeconds": 1791506505
+        "windowStartSeconds": 1791510746
       }
     },
     {
@@ -10086,7 +10235,7 @@
           "missing_resolution_timestamp"
         ],
         "complete": true,
-        "windowStartSeconds": 1791506505
+        "windowStartSeconds": 1791510746
       }
     },
     {
@@ -10111,7 +10260,7 @@
           "missing_resolution_timestamp"
         ],
         "complete": true,
-        "windowStartSeconds": 1791506505
+        "windowStartSeconds": 1791510746
       }
     },
     {
@@ -10136,7 +10285,7 @@
           "missing_resolution_timestamp"
         ],
         "complete": true,
-        "windowStartSeconds": 1791506505
+        "windowStartSeconds": 1791510746
       }
     },
     {
@@ -10161,7 +10310,7 @@
           "missing_resolution_timestamp"
         ],
         "complete": true,
-        "windowStartSeconds": 1791506505
+        "windowStartSeconds": 1791510746
       }
     },
     {
@@ -10184,7 +10333,7 @@
         "integrityPassed": true,
         "integrityFailures": [],
         "complete": true,
-        "windowStartSeconds": 1791506505
+        "windowStartSeconds": 1791510746
       }
     },
     {
@@ -10209,7 +10358,7 @@
           "missing_resolution_timestamp"
         ],
         "complete": true,
-        "windowStartSeconds": 1791506505
+        "windowStartSeconds": 1791510746
       }
     },
     {
@@ -10232,7 +10381,7 @@
         "integrityPassed": true,
         "integrityFailures": [],
         "complete": true,
-        "windowStartSeconds": 1791506505
+        "windowStartSeconds": 1791510746
       }
     },
     {
@@ -10255,7 +10404,7 @@
         "integrityPassed": true,
         "integrityFailures": [],
         "complete": true,
-        "windowStartSeconds": 1791506505
+        "windowStartSeconds": 1791510746
       }
     },
     {
@@ -10283,7 +10432,7 @@
           "missing_resolution_timestamp"
         ],
         "complete": true,
-        "windowStartSeconds": 1791506505
+        "windowStartSeconds": 1791510746
       }
     },
     {
@@ -10304,7 +10453,7 @@
         "integrityPassed": true,
         "integrityFailures": [],
         "complete": true,
-        "windowStartSeconds": 1791506505
+        "windowStartSeconds": 1791510746
       }
     },
     {
@@ -10330,7 +10479,7 @@
           "missing_resolution_timestamp"
         ],
         "complete": true,
-        "windowStartSeconds": 1791506505
+        "windowStartSeconds": 1791510746
       }
     },
     {
@@ -10357,7 +10506,7 @@
           "missing_resolution_timestamp"
         ],
         "complete": true,
-        "windowStartSeconds": 1791506505
+        "windowStartSeconds": 1791510746
       }
     },
     {
@@ -10380,7 +10529,7 @@
         "integrityPassed": true,
         "integrityFailures": [],
         "complete": true,
-        "windowStartSeconds": 1791506505
+        "windowStartSeconds": 1791510746
       }
     },
     {
@@ -10405,7 +10554,7 @@
         "integrityPassed": true,
         "integrityFailures": [],
         "complete": true,
-        "windowStartSeconds": 1791506505
+        "windowStartSeconds": 1791510746
       }
     },
     {
@@ -10430,7 +10579,7 @@
         "integrityPassed": true,
         "integrityFailures": [],
         "complete": true,
-        "windowStartSeconds": 1791506505
+        "windowStartSeconds": 1791510746
       }
     },
     {
@@ -10443,9 +10592,9 @@
       },
       "summary": {
         "wins": 9,
-        "losses": 496,
-        "resolvedMarkets": 505,
-        "winRate": 0.01782178217821782,
+        "losses": 498,
+        "resolvedMarkets": 507,
+        "winRate": 0.01775147928994083,
         "earlyExitsCounted": 0,
         "exclusions": {
           "early_exit_before_resolution": 496,
@@ -10455,7 +10604,7 @@
         "integrityPassed": true,
         "integrityFailures": [],
         "complete": true,
-        "windowStartSeconds": 1791506505
+        "windowStartSeconds": 1791510746
       }
     },
     {
@@ -10468,14 +10617,14 @@
       },
       "summary": {
         "wins": 94,
-        "losses": 1111,
-        "resolvedMarkets": 1205,
-        "winRate": 0.07800829875518672,
+        "losses": 1112,
+        "resolvedMarkets": 1206,
+        "winRate": 0.0779436152570481,
         "earlyExitsCounted": 0,
         "exclusions": {
           "early_exit_before_resolution": 1992,
           "same_second_as_resolution_ambiguous": 35,
-          "multiple_outcomes_held_in_same_market": 3,
+          "multiple_outcomes_held_in_same_market": 4,
           "missing_or_nonbinary_token_resolution": 1
         },
         "integrityPassed": true,
@@ -10483,7 +10632,7 @@
           "missing_or_nonbinary_token_resolution"
         ],
         "complete": true,
-        "windowStartSeconds": 1791506505
+        "windowStartSeconds": 1791510746
       }
     },
     {
@@ -10506,7 +10655,7 @@
         "integrityPassed": true,
         "integrityFailures": [],
         "complete": true,
-        "windowStartSeconds": 1791506505
+        "windowStartSeconds": 1791510746
       }
     },
     {
@@ -10529,7 +10678,7 @@
         "integrityPassed": true,
         "integrityFailures": [],
         "complete": true,
-        "windowStartSeconds": 1791506505
+        "windowStartSeconds": 1791510746
       }
     },
     {
@@ -10552,7 +10701,7 @@
         "integrityPassed": true,
         "integrityFailures": [],
         "complete": true,
-        "windowStartSeconds": 1791506505
+        "windowStartSeconds": 1791510746
       }
     },
     {
@@ -10587,7 +10736,7 @@
         "integrityPassed": true,
         "integrityFailures": [],
         "complete": true,
-        "windowStartSeconds": 1791506505
+        "windowStartSeconds": 1791510746
       }
     },
     {
@@ -10613,7 +10762,7 @@
           "missing_resolution_timestamp"
         ],
         "complete": true,
-        "windowStartSeconds": 1791506505
+        "windowStartSeconds": 1791510746
       }
     },
     {
@@ -10636,7 +10785,7 @@
         "integrityPassed": true,
         "integrityFailures": [],
         "complete": true,
-        "windowStartSeconds": 1791506505
+        "windowStartSeconds": 1791510746
       }
     },
     {
@@ -10661,7 +10810,7 @@
           "missing_resolution_timestamp"
         ],
         "complete": true,
-        "windowStartSeconds": 1791506505
+        "windowStartSeconds": 1791510746
       }
     },
     {
@@ -10689,7 +10838,7 @@
           "missing_resolution_timestamp"
         ],
         "complete": true,
-        "windowStartSeconds": 1791506505
+        "windowStartSeconds": 1791510746
       }
     },
     {
@@ -10717,7 +10866,7 @@
           "missing_resolution_timestamp"
         ],
         "complete": true,
-        "windowStartSeconds": 1791506505
+        "windowStartSeconds": 1791510746
       }
     },
     {
@@ -10757,7 +10906,7 @@
           "missing_or_nonbinary_token_resolution"
         ],
         "complete": true,
-        "windowStartSeconds": 1791506505
+        "windowStartSeconds": 1791510746
       }
     },
     {
@@ -10782,7 +10931,7 @@
           "missing_resolution_timestamp"
         ],
         "complete": true,
-        "windowStartSeconds": 1791506505
+        "windowStartSeconds": 1791510746
       }
     },
     {
@@ -10816,7 +10965,7 @@
         "integrityPassed": true,
         "integrityFailures": [],
         "complete": true,
-        "windowStartSeconds": 1791506505
+        "windowStartSeconds": 1791510746
       }
     },
     {
@@ -10841,7 +10990,7 @@
           "missing_resolution_timestamp"
         ],
         "complete": true,
-        "windowStartSeconds": 1791506505
+        "windowStartSeconds": 1791510746
       }
     },
     {
@@ -10854,9 +11003,9 @@
       },
       "summary": {
         "wins": 3,
-        "losses": 152,
-        "resolvedMarkets": 155,
-        "winRate": 0.01935483870967742,
+        "losses": 151,
+        "resolvedMarkets": 154,
+        "winRate": 0.01948051948051948,
         "earlyExitsCounted": 0,
         "exclusions": {
           "early_exit_before_resolution": 207,
@@ -10869,7 +11018,7 @@
           "missing_resolution_timestamp"
         ],
         "complete": true,
-        "windowStartSeconds": 1791506505
+        "windowStartSeconds": 1791510746
       }
     },
     {
@@ -10892,7 +11041,7 @@
         "integrityPassed": true,
         "integrityFailures": [],
         "complete": true,
-        "windowStartSeconds": 1791506505
+        "windowStartSeconds": 1791510746
       }
     },
     {
@@ -10917,7 +11066,7 @@
           "missing_resolution_timestamp"
         ],
         "complete": true,
-        "windowStartSeconds": 1791506505
+        "windowStartSeconds": 1791510746
       }
     },
     {
@@ -10940,7 +11089,7 @@
         "integrityPassed": true,
         "integrityFailures": [],
         "complete": true,
-        "windowStartSeconds": 1791506505
+        "windowStartSeconds": 1791510746
       }
     },
     {
@@ -10952,10 +11101,10 @@
         "reason": "win_rate_below_threshold"
       },
       "summary": {
-        "wins": 273,
-        "losses": 416,
-        "resolvedMarkets": 689,
-        "winRate": 0.39622641509433965,
+        "wins": 274,
+        "losses": 418,
+        "resolvedMarkets": 692,
+        "winRate": 0.3959537572254335,
         "earlyExitsCounted": 0,
         "exclusions": {
           "missing_resolution_timestamp": 7368,
@@ -10968,7 +11117,7 @@
           "missing_resolution_timestamp"
         ],
         "complete": true,
-        "windowStartSeconds": 1791506505
+        "windowStartSeconds": 1791510746
       }
     },
     {
@@ -10993,7 +11142,7 @@
           "missing_resolution_timestamp"
         ],
         "complete": true,
-        "windowStartSeconds": 1791506505
+        "windowStartSeconds": 1791510746
       }
     },
     {
@@ -11016,7 +11165,7 @@
         "integrityPassed": true,
         "integrityFailures": [],
         "complete": true,
-        "windowStartSeconds": 1791506505
+        "windowStartSeconds": 1791510746
       }
     },
     {
@@ -11041,7 +11190,7 @@
           "missing_resolution_timestamp"
         ],
         "complete": true,
-        "windowStartSeconds": 1791506505
+        "windowStartSeconds": 1791510746
       }
     },
     {
@@ -11066,7 +11215,7 @@
           "missing_resolution_timestamp"
         ],
         "complete": true,
-        "windowStartSeconds": 1791506505
+        "windowStartSeconds": 1791510746
       }
     },
     {
@@ -11100,7 +11249,7 @@
         "integrityPassed": true,
         "integrityFailures": [],
         "complete": true,
-        "windowStartSeconds": 1791506505
+        "windowStartSeconds": 1791510746
       }
     },
     {
@@ -11113,21 +11262,18 @@
       },
       "summary": {
         "wins": 0,
-        "losses": 1,
-        "resolvedMarkets": 1,
+        "losses": 2,
+        "resolvedMarkets": 2,
         "winRate": 0,
         "earlyExitsCounted": 0,
         "exclusions": {
           "early_exit_before_resolution": 1,
-          "same_second_as_resolution_ambiguous": 3,
-          "redeemable_status_payout_mismatch": 1
+          "same_second_as_resolution_ambiguous": 3
         },
         "integrityPassed": true,
-        "integrityFailures": [
-          "redeemable_status_payout_mismatch"
-        ],
+        "integrityFailures": [],
         "complete": true,
-        "windowStartSeconds": 1791506505
+        "windowStartSeconds": 1791510746
       }
     },
     {
@@ -11152,7 +11298,7 @@
           "missing_resolution_timestamp"
         ],
         "complete": true,
-        "windowStartSeconds": 1791506505
+        "windowStartSeconds": 1791510746
       }
     },
     {
@@ -11175,7 +11321,7 @@
         "integrityPassed": true,
         "integrityFailures": [],
         "complete": true,
-        "windowStartSeconds": 1791506505
+        "windowStartSeconds": 1791510746
       }
     },
     {
@@ -11202,7 +11348,7 @@
           "missing_resolution_timestamp"
         ],
         "complete": true,
-        "windowStartSeconds": 1791506505
+        "windowStartSeconds": 1791510746
       }
     },
     {
@@ -11239,7 +11385,7 @@
           "missing_resolution_timestamp"
         ],
         "complete": true,
-        "windowStartSeconds": 1791506505
+        "windowStartSeconds": 1791510746
       }
     },
     {
@@ -11265,7 +11411,7 @@
           "missing_resolution_timestamp"
         ],
         "complete": true,
-        "windowStartSeconds": 1791506505
+        "windowStartSeconds": 1791510746
       }
     },
     {
@@ -11290,7 +11436,7 @@
           "missing_resolution_timestamp"
         ],
         "complete": true,
-        "windowStartSeconds": 1791506505
+        "windowStartSeconds": 1791510746
       }
     },
     {
@@ -11313,7 +11459,7 @@
         "integrityPassed": true,
         "integrityFailures": [],
         "complete": true,
-        "windowStartSeconds": 1791506505
+        "windowStartSeconds": 1791510746
       }
     },
     {
@@ -11339,7 +11485,7 @@
           "missing_resolution_timestamp"
         ],
         "complete": true,
-        "windowStartSeconds": 1791506505
+        "windowStartSeconds": 1791510746
       }
     },
     {
@@ -11376,7 +11522,7 @@
           "missing_resolution_timestamp"
         ],
         "complete": true,
-        "windowStartSeconds": 1791506505
+        "windowStartSeconds": 1791510746
       }
     },
     {
@@ -11401,7 +11547,7 @@
           "missing_resolution_timestamp"
         ],
         "complete": true,
-        "windowStartSeconds": 1791506505
+        "windowStartSeconds": 1791510746
       }
     },
     {
@@ -11435,7 +11581,7 @@
         "integrityPassed": true,
         "integrityFailures": [],
         "complete": true,
-        "windowStartSeconds": 1791506505
+        "windowStartSeconds": 1791510746
       }
     },
     {
@@ -11460,7 +11606,7 @@
           "missing_resolution_timestamp"
         ],
         "complete": true,
-        "windowStartSeconds": 1791506505
+        "windowStartSeconds": 1791510746
       }
     },
     {
@@ -11481,7 +11627,7 @@
         "integrityPassed": true,
         "integrityFailures": [],
         "complete": true,
-        "windowStartSeconds": 1791506505
+        "windowStartSeconds": 1791510746
       }
     },
     {
@@ -11508,17 +11654,22 @@
           "missing_resolution_timestamp"
         ],
         "complete": true,
-        "windowStartSeconds": 1791506505
+        "windowStartSeconds": 1791510746
       }
     }
   ],
-  "failed": 85,
+  "failed": 74,
   "errorCounts": {
-    "position_snapshots: Pagination page limit reached; history is incomplete": 38,
-    "position_snapshots: Polymarket Data API request failed": 44,
-    "position_snapshots: Polymarket Data API returned invalid JSON": 3
+    "position_snapshots: Polymarket Data API returned invalid JSON": 24,
+    "position_snapshots: Pagination page limit reached; history is incomplete": 31,
+    "position_snapshots: Polymarket Data API request failed": 19
   },
   "errorSamples": [
+    {
+      "wallet": "0x2c335066fe58fe9237c3d3dc7b275c2a034a0563",
+      "stage": "position_snapshots",
+      "message": "Polymarket Data API returned invalid JSON"
+    },
     {
       "wallet": "0xad5353afe30c2da57709e2704ef3ccdcf67eef24",
       "stage": "position_snapshots",
@@ -11527,7 +11678,7 @@
     {
       "wallet": "0x0d6a1ada6d7ff785ab4b7263d9ce8e2baa85aa98",
       "stage": "position_snapshots",
-      "message": "Pagination page limit reached; history is incomplete"
+      "message": "Polymarket Data API returned invalid JSON"
     },
     {
       "wallet": "0xeaab5847277e54bac3b3c63d4306f08208fdb786",
@@ -11537,7 +11688,7 @@
     {
       "wallet": "0x2005d16a84ceefa912d4e380cd32e7ff827875ea",
       "stage": "position_snapshots",
-      "message": "Pagination page limit reached; history is incomplete"
+      "message": "Polymarket Data API returned invalid JSON"
     },
     {
       "wallet": "0x84cfffc3f16dcc353094de30d4a45226eccd2f63",
@@ -11545,39 +11696,34 @@
       "message": "Pagination page limit reached; history is incomplete"
     },
     {
-      "wallet": "0x56280cd4cf8f902b3971338ddb04038e9dbfabbc",
+      "wallet": "0xe16d3f2a5807999b358affd9445c3a09e45e5e30",
       "stage": "position_snapshots",
-      "message": "Pagination page limit reached; history is incomplete"
+      "message": "Polymarket Data API request failed"
     },
     {
-      "wallet": "0xd218e474776403a330142299f7796e8ba32eb5c9",
+      "wallet": "0xed64a7bf029040aa331abc87902434d815ef217d",
       "stage": "position_snapshots",
-      "message": "Pagination page limit reached; history is incomplete"
+      "message": "Polymarket Data API request failed"
     },
     {
-      "wallet": "0x4f1d5ae26fc31472966e951af3183308736d8de2",
+      "wallet": "0xee00ba338c59557141789b127927a55f5cc5cea1",
       "stage": "position_snapshots",
-      "message": "Pagination page limit reached; history is incomplete"
+      "message": "Polymarket Data API request failed"
     },
     {
-      "wallet": "0xdc41c39b95453c943174f369926018f6963bdd7e",
+      "wallet": "0x983eedfbd75803602e4a6e6ea9aab6dc6b9c6748",
       "stage": "position_snapshots",
-      "message": "Pagination page limit reached; history is incomplete"
+      "message": "Polymarket Data API request failed"
     },
     {
-      "wallet": "0x62d56a93516db0181f7cdea919191ec07fa43d4f",
+      "wallet": "0x8b4bca1d794779e66e023d44391b2a86c5ab541b",
       "stage": "position_snapshots",
-      "message": "Pagination page limit reached; history is incomplete"
+      "message": "Polymarket Data API request failed"
     },
     {
-      "wallet": "0x5268527977f700f9bf9b6d5cd843859e4e70135d",
+      "wallet": "0xbc11a64ab34a03a043fbe80598fa065ee87eeec6",
       "stage": "position_snapshots",
-      "message": "Pagination page limit reached; history is incomplete"
-    },
-    {
-      "wallet": "0x2559b5bae55fc693e15896e816aae2761d8eb2e3",
-      "stage": "position_snapshots",
-      "message": "Pagination page limit reached; history is incomplete"
+      "message": "Polymarket Data API request failed"
     }
   ],
   "allAuditsComplete": false
