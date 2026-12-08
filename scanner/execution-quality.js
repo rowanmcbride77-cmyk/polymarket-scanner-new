@@ -37,8 +37,21 @@ export function analyzeOrderBook(book, { targetUsd = DEFAULTS.targetUsd, maxSpre
   minAskDepthUsd = DEFAULTS.minAskDepthUsd, minBidDepthUsd = DEFAULTS.minBidDepthUsd,
   observedAt = new Date().toISOString() } = {}) {
   const bids = levels(book?.bids), asks = levels(book?.asks);
+  const bookDiagnostics = {
+    rawBidLevelCount: Array.isArray(book?.bids) ? book.bids.length : 0,
+    rawAskLevelCount: Array.isArray(book?.asks) ? book.asks.length : 0,
+    validBidLevelCount: bids.length,
+    validAskLevelCount: asks.length,
+  };
   if (!bids.length || !asks.length || !Number.isFinite(targetUsd) || targetUsd <= 0) {
-    return { modelVersion: 3, status: "unavailable", reason: "Missing or invalid two-sided order book", observedAt,
+    const reason = !bids.length && !asks.length
+      ? "CLOB returned an empty order book: no bids or asks"
+      : !bids.length
+        ? "CLOB returned no valid bids; exit liquidity cannot be verified"
+        : !asks.length
+          ? "CLOB returned no valid asks; entry liquidity cannot be verified"
+          : "Invalid execution target";
+    return { modelVersion: 3, status: "unavailable", reason, observedAt, bookDiagnostics,
       targetUsd, bestBid: null, bestAsk: null, spreadPct: null, askDepthUsd: 0, bidDepthUsd: 0,
       buy: { complete: false, filledUsd: 0, vwap: null, slippagePct: null },
       sell: { complete: false, proceeds: 0, vwap: null, slippagePct: null } };
@@ -47,7 +60,7 @@ export function analyzeOrderBook(book, { targetUsd = DEFAULTS.targetUsd, maxSpre
   const bestAsk = Math.min(...asks.map(x=>x.price));
   const mid = (bestBid + bestAsk) / 2;
   if (bestAsk <= bestBid) {
-    return { modelVersion: 3, status: "unavailable", reason: "Crossed or locked order book; execution estimate withheld", observedAt,
+    return { modelVersion: 3, status: "unavailable", reason: "Crossed or locked order book; execution estimate withheld", observedAt, bookDiagnostics,
       targetUsd, bestBid, bestAsk, spreadPct: null, askDepthUsd: 0,
       buy: { complete: false, filledUsd: 0, vwap: null, slippagePct: null },
       sell: { complete: false, proceeds: 0, vwap: null, slippagePct: null } };
@@ -99,7 +112,7 @@ export function analyzeOrderBook(book, { targetUsd = DEFAULTS.targetUsd, maxSpre
       sell.complete && sell.slippagePct !== null && sell.slippagePct <= maxSellSlippagePct*2 &&
       bidDepthUsd >= minBidDepthUsd*0.5 ? "caution" : "fail");
   return { modelVersion: 3, status, feeRateBps: validFee ? feeRateBps : null, reason: reasons.join("; ") || "Spread, entry and exit depth, and buy/sell slippage pass configured limits",
-    observedAt, targetUsd, bestBid, bestAsk, mid, spreadPct, askDepthUsd, bidDepthUsd, buy, sell,
+    observedAt, targetUsd, bestBid, bestAsk, mid, spreadPct, askDepthUsd, bidDepthUsd, bookDiagnostics, buy, sell,
     limits: { maxSpreadPct, maxBuySlippagePct, maxSellSlippagePct, minAskDepthUsd, minBidDepthUsd } };
 }
 
