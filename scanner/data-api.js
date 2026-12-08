@@ -23,7 +23,7 @@ export class DataApiError extends Error {
 export function createDataApiClient({
   baseUrl = DEFAULT_BASE_URL,
   fetchImpl = globalThis.fetch,
-  timeoutMs = 20_000,
+  timeoutMs = 60_000,
   maxRetries = 8,
   baseDelayMs = 500,
   maxDelayMs = 60_000,
