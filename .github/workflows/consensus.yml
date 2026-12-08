@@ -52,7 +52,7 @@ jobs:
           const ready = status.state === "success" && status.validation?.passed === true &&
             status.validation?.complete === true &&
             Number.isInteger(status.sourceCandidateCount) && status.sourceCandidateCount >= status.discoveredWallets &&
-            status.discoveredWallets === Math.min(2000, status.sourceCandidateCount) &&
+            status.discoveredWallets === status.sourceCandidateCount &&
             status.auditedWallets === status.discoveredWallets && status.discoveredWallets > 0 &&
             status.earlyExitsIncluded === false;
           console.log("ready=" + ready);
@@ -87,7 +87,7 @@ jobs:
               status.validation?.complete !== true ||
               !Number.isInteger(status.sourceCandidateCount) ||
               status.sourceCandidateCount < status.discoveredWallets ||
-              status.discoveredWallets !== Math.min(2000, status.sourceCandidateCount) ||
+              status.discoveredWallets !== status.sourceCandidateCount ||
               status.auditedWallets !== status.discoveredWallets ||
               status.earlyExitsIncluded !== false || !rules(status.qualification)) {
             throw new Error("A complete 60-day settlement audit of the selected top-ranked candidates is required before consensus.");
@@ -155,7 +155,7 @@ jobs:
               consensus.signals.some(signal => {
                 const q = signal.executionQuality;
                 const gate = signal.tradeGate;
-                return !q || q.modelVersion !== 2 || !["pass", "caution", "fail", "unavailable"].includes(q.status) ||
+                return !q || q.modelVersion !== 3 || !["pass", "caution", "fail", "unavailable"].includes(q.status) ||
                   !Number.isFinite(Date.parse(q.observedAt ?? "")) ||
                   !gate || !["approved", "research_only", "rejected"].includes(gate.decision) ||
                   gate.eligible !== (gate.decision === "approved");
