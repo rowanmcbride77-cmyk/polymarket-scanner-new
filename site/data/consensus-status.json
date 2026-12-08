@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-08T05:02:21.000Z",
-  "completedAt": "2026-12-08T05:07:04.783Z",
+  "generatedAt": "2026-12-08T05:42:58.000Z",
+  "completedAt": "2026-12-08T05:48:39.858Z",
   "validation": {
     "passed": true
   },
@@ -9,7 +9,7 @@
   "provisional": false,
   "qualificationGeneratedAt": "2026-12-07T00:32:37.000Z",
   "auditUniverseGeneratedAt": "2026-12-07T00:32:15.229Z",
-  "message": "Complete same-side signals only; recent sells are netted against buys and partial wallet snapshots block publication. Every signal is evaluated by a fail-closed pre-trade gate; signals remain visible for auditability, and approval requires fresh passing execution evidence plus independent positive expected value.",
+  "message": "Complete same-side signals only; recent sells are netted against buys and partial wallet snapshots block publication. Every signal is evaluated by a fail-closed pre-trade gate; signals remain visible for auditability, and approval requires fresh passing execution evidence plus positive net expected value from historical consensus calibration.",
   "discoveredWallets": 20000,
   "sourceCandidateCount": 20000,
   "auditUniverseComplete": true,
@@ -21,22 +21,22 @@
   "monthlyCount": 100,
   "consensusWalletsChecked": 2496,
   "consensusWalletAuditFailures": 0,
-  "consensusCount": 40,
+  "consensusCount": 44,
   "tradeGateCounts": {
     "approved": 0,
-    "research_only": 13,
-    "rejected": 27
+    "research_only": 0,
+    "rejected": 44
   },
   "exitAlertCount": 200,
   "history": {
-    "totalSignals": 1156,
-    "tracking": 92,
-    "resolved": 1064,
-    "wins": 814,
-    "losses": 250,
-    "winRate": 0.7650375939849624,
-    "unresolvedMarketsPolled": 84,
-    "metadataReturnedForHistory": 84,
-    "pendingVerification": 92
+    "totalSignals": 1162,
+    "tracking": 69,
+    "resolved": 1093,
+    "wins": 837,
+    "losses": 256,
+    "winRate": 0.7657822506861848,
+    "unresolvedMarketsPolled": 62,
+    "metadataReturnedForHistory": 62,
+    "pendingVerification": 69
   }
 }
