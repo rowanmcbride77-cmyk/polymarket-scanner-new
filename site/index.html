@@ -52,13 +52,14 @@
 <article class="wide">
 <div class="section-kicker">LIVE SAME-SIDE OPPORTUNITIES</div>
 <h2>Consensus markets</h2>
-<p>Markets require at least 2 qualified traders holding the same outcome, at least $10 in current marked value per trader, and complete wallet snapshots. Only open sports, esports, and crypto markets resolving within 24 hours qualify. Dollar amounts are the estimated current value of the retained shares, not guaranteed returns. Each signal includes an expandable evidence report and an automatic pre-trade gate decision with explicit rejection or review reasons. A missing book is marked unavailable; fees are not included in the estimate.</p>
+<p>Markets require at least 2 qualified traders holding the same outcome, at least $10 in current marked value per trader, and complete wallet snapshots. Only open sports, esports, and crypto markets resolving within 24 hours qualify. Signals are grouped as Strong (5+ traders, trade gate approved, execution pass, positive validated edge, and no trader above 50% of position value), Good (3+ traders with the same verified trade-quality checks and no trader above 75%), or Watchlist (genuine consensus that does not meet every higher-tier evidence check). These tiers do not relax the automatic trade gate. Dollar amounts are current marked position value, not guaranteed returns.</p>
 <div class="pretrade-note"><strong>Before copying:</strong> Recheck the live market price, bid/ask spread, available liquidity, market rules, and whether the traders still hold the position. Consensus is a research signal, not a guarantee or an instruction to trade.</div>
 <div id="consensus-status" class="feed-note">Checking latest verified consensus scan…</div>
 <div id="consensus-summary" class="consensus-summary" aria-live="polite"></div>
 <div class="filters" aria-label="Consensus market filters">
 <label>Category <select id="consensus-category"><option value="all">All categories</option><option value="sports">Sports</option><option value="esports">Esports</option><option value="crypto">Crypto</option></select></label>
 <label>Minimum traders <select id="consensus-min-traders"><option value="2">2+</option><option value="3" selected>3+</option><option value="4">4+</option><option value="5">5+</option></select></label>
+<label>Signal tier <select id="consensus-tier"><option value="all" selected>All tiers</option><option value="strong">Strong consensus</option><option value="good">Good consensus</option><option value="watchlist">Watchlist</option></select></label>
 <label>Execution quality <select id="execution-filter"><option value="all" selected>All statuses</option><option value="pass-caution">Pass + caution</option><option value="pass">Pass only</option><option value="measured">Hide unavailable</option></select></label>
 <label>Sort by <select id="consensus-sort"><option value="traders">Most traders</option><option value="volume">Most combined buys</option><option value="strength">Highest consensus strength</option><option value="soonest">Resolving soonest</option></select></label>
 <button id="consensus-refresh" type="button">Refresh now</button>
