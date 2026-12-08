@@ -60,6 +60,28 @@ test("falls back to CLOB token IDs when condition ID lookup returns no markets",
   assert.deepEqual(calls[1].tokens, ["123456789"]);
 });
 
+test("falls back by token IDs when condition lookup is only partially successful", async () => {
+  const calls = [];
+  const result = await fetchGammaMarkets(["0xknown", "0xmissing"], {
+    tokenIds: ["token-known", "token-missing"],
+    fetchImpl: async (url) => {
+      const parsed = new URL(url);
+      const conditions = parsed.searchParams.getAll("condition_ids");
+      const tokens = parsed.searchParams.getAll("clob_token_ids");
+      calls.push({ conditions, tokens });
+      const rows = conditions.length
+        ? [{ conditionId: "0xknown", question: "Known market", active: true, closed: false }]
+        : [{ conditionId: "0xknown", question: "Known market", active: true, closed: false },
+           { conditionId: "0xmissing", question: "Recovered market", active: true, closed: false }];
+      return new Response(JSON.stringify(rows), { status: 200 });
+    },
+  });
+  assert.equal(result.size, 2);
+  assert.equal(result.get("0xmissing").title, "Recovered market");
+  assert.equal(calls.length, 2);
+  assert.deepEqual(calls[1].tokens, ["token-known", "token-missing"]);
+});
+
 test("fails instead of reporting successful zero-metadata consensus", async () => {
   await assert.rejects(fetchGammaMarkets(["0xcondition"], {
     fetchImpl: async () => new Response("[]", { status: 200 }),
