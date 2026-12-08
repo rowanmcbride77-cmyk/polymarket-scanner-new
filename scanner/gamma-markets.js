@@ -90,10 +90,11 @@ export async function fetchGammaMarkets(conditionIds, {
   }
 
   await fetchBatches(ids, "condition_ids");
-  // Some Data API position snapshots expose token identifiers that Gamma can
-  // resolve more reliably than condition IDs. Retry by CLOB token ID rather
-  // than silently publishing a successful scan with zero market metadata.
-  if (markets.size === 0 && tokenIds.length > 0) {
+  // Condition-ID lookups can be partially successful: Gamma may return some
+  // markets while omitting others. Always enrich by CLOB token IDs as well,
+  // otherwise a single successful condition lookup suppresses fallback for
+  // every missing market and silently drops valid consensus candidates.
+  if (tokenIds.length > 0) {
     const tokens = [...new Set(tokenIds.map((id) => String(id)).filter(Boolean))];
     await fetchBatches(tokens, "clob_token_ids");
   }
