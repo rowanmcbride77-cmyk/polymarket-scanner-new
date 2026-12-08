@@ -94,7 +94,7 @@ test("rejects zero or negative independently estimated EV", () => {
       expectedValue: { status: "validated", source: "historical-consensus-calibration-v1", edgePct },
     }), { nowMs });
     assert.equal(result.decision, "rejected");
-    assert.match(result.rejectReasons.join(" "), /not positive/);
+    assert.match(result.rejectReasons.join(" "), /non-positive/);
   }
 });
 
