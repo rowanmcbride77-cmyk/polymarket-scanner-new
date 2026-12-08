@@ -26,7 +26,7 @@ test("keeps signals research-only when independent EV is unavailable", () => {
   const result = evaluateTradeGate(signal(), { nowMs });
   assert.equal(result.decision, "research_only");
   assert.equal(result.eligible, false);
-  assert.match(result.reviewReasons.join(" "), /Independent fair probability/);
+  assert.match(result.reviewReasons.join(" "), /historical consensus outcomes/);
 });
 
 test("classifies caution and unavailable books as research-only, not rejected", () => {
@@ -82,7 +82,7 @@ test("keeps genuinely missing evidence research-only, not falsely rejected", () 
 
 test("only approves positive EV when separately sourced and all checks pass", () => {
   const result = evaluateTradeGate(signal({
-    expectedValue: { status: "validated", source: "independent-calibrated-model-v1", edgePct: 2.5 },
+    expectedValue: { status: "validated", source: "historical-consensus-calibration-v1", edgePct: 2.5 },
   }), { nowMs });
   assert.equal(result.decision, "approved");
   assert.equal(result.eligible, true);
@@ -91,7 +91,7 @@ test("only approves positive EV when separately sourced and all checks pass", ()
 test("rejects zero or negative independently estimated EV", () => {
   for (const edgePct of [0, -1.2]) {
     const result = evaluateTradeGate(signal({
-      expectedValue: { status: "validated", source: "independent-calibrated-model-v1", edgePct },
+      expectedValue: { status: "validated", source: "historical-consensus-calibration-v1", edgePct },
     }), { nowMs });
     assert.equal(result.decision, "rejected");
     assert.match(result.rejectReasons.join(" "), /not positive/);
