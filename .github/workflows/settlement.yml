@@ -14,6 +14,7 @@ on:
       - "scanner/qualify.js"
       - "scanner/wallet-positions.js"
       - "scanner/resolutions.js"
+      - "scanner/data-api.js"
   workflow_run:
     workflows: ["Fetch Polymarket Top 20,000"]
     types: [completed]
@@ -69,7 +70,7 @@ jobs:
       - name: Qualify candidates using 60-day closed-market results
         run: npm run qualify
         env:
-          SCANNER_CONCURRENCY: 64
+          SCANNER_CONCURRENCY: 32
           SCANNER_RUN_WALLET_LIMIT: 2000
           # Tier 1: refresh and validate the full 20K leaderboard universe.
           # Tier 2: deeply settlement-audit the top 2K ranked candidates.
@@ -82,9 +83,8 @@ jobs:
           SCANNER_RETRY_INCOMPLETE: 0
           SCANNER_DIAGNOSTIC_LIMIT: 0
           SCANNER_AUDIT_CHUNK_SIZE: 100
-          # 5 x 100-wallet chunks per durable Git checkpoint: 5x fewer fetch/reset/commit/push cycles.
-          # At most 499 newly audited wallets are repeated if a run is interrupted.
-          SCANNER_CHECKPOINT_EVERY_CHUNKS: 5
+          # 2 x 100-wallet chunks per durable checkpoint; limits lost work if a run is interrupted.
+          SCANNER_CHECKPOINT_EVERY_CHUNKS: 2
           SCANNER_PERSIST_CHECKPOINTS: 1
           NODE_OPTIONS: --max-old-space-size=6144 --expose-gc
       - name: Validate settlement-qualified dashboard data
