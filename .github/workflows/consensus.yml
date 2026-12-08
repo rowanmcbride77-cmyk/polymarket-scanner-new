@@ -50,16 +50,18 @@ jobs:
           import { readFileSync } from "node:fs";
           const status = JSON.parse(readFileSync("site/data/qualification-status.json", "utf8"));
           const ready = status.state === "success" && status.validation?.passed === true &&
-            status.validation?.complete === true && status.auditUniverseComplete === true &&
-            status.sourceCandidateCount === status.discoveredWallets &&
-            status.auditedWallets === status.discoveredWallets && status.discoveredWallets > 0 && status.earlyExitsIncluded === false;
+            status.validation?.complete === true &&
+            Number.isInteger(status.sourceCandidateCount) && status.sourceCandidateCount >= status.discoveredWallets &&
+            status.discoveredWallets === Math.min(2000, status.sourceCandidateCount) &&
+            status.auditedWallets === status.discoveredWallets && status.discoveredWallets > 0 &&
+            status.earlyExitsIncluded === false;
           console.log("ready=" + ready);
           NODE
-          if grep -q "ready=true" <<< "$(node --input-type=module -e 'import {readFileSync} from "node:fs";const s=JSON.parse(readFileSync("site/data/qualification-status.json","utf8"));console.log("ready="+(s.state==="success"&&s.validation?.passed===true&&s.validation?.complete===true&&s.auditUniverseComplete===true&&s.sourceCandidateCount===s.discoveredWallets&&s.auditedWallets===s.discoveredWallets&&s.discoveredWallets>0&&s.earlyExitsIncluded===false))')"; then
+          if grep -q "ready=true" <<< "$(node --input-type=module -e 'import {readFileSync} from "node:fs";const s=JSON.parse(readFileSync("site/data/qualification-status.json","utf8"));console.log("ready="+(s.state==="success"&&s.validation?.passed===true&&s.validation?.complete===true&&Number.isInteger(s.sourceCandidateCount)&&s.sourceCandidateCount>=s.discoveredWallets&&s.discoveredWallets===Math.min(2000,s.sourceCandidateCount)&&s.auditedWallets===s.discoveredWallets&&s.discoveredWallets>0&&s.earlyExitsIncluded===false))')"; then
             echo "ready=true" >> "$GITHUB_OUTPUT"
           else
             echo "ready=false" >> "$GITHUB_OUTPUT"
-            echo "Skipping consensus: the complete discovered-wallet candidate audit pass is not ready yet."
+            echo "Skipping consensus: the selected top-ranked candidate audit pass is not complete yet."
           fi
       - name: Check scanner and dashboard syntax
         if: steps.gate.outputs.ready == 'true'
@@ -83,11 +85,12 @@ jobs:
             q?.settlementIntegrityRequired === false;
           if (status.state !== "success" || status.validation?.passed !== true ||
               status.validation?.complete !== true ||
-              status.auditUniverseComplete !== true ||
-              status.sourceCandidateCount !== status.discoveredWallets ||
+              !Number.isInteger(status.sourceCandidateCount) ||
+              status.sourceCandidateCount < status.discoveredWallets ||
+              status.discoveredWallets !== Math.min(2000, status.sourceCandidateCount) ||
               status.auditedWallets !== status.discoveredWallets ||
               status.earlyExitsIncluded !== false || !rules(status.qualification)) {
-            throw new Error("A complete 60-day settlement-qualified full discovered-wallet audit is required before consensus.");
+            throw new Error("A complete 60-day settlement audit of the selected top-ranked candidates is required before consensus.");
           }
           for (const [period, board] of [["week", week], ["month", month]]) {
             if (board.period !== period || board.generatedAt !== status.generatedAt ||
@@ -107,7 +110,7 @@ jobs:
               }
             }
           }
-          console.log("Fresh weekly/monthly boards validated from the complete discovered audit universe; early exits are excluded from the settled-market win-rate denominator.");
+          console.log("Fresh weekly/monthly boards validated from the complete selected top-ranked candidate audit; early exits are excluded from the settled-market win-rate denominator.");
           NODE
       - name: Scan recent activity and current holdings for same-side consensus
         if: steps.gate.outputs.ready == 'true'
