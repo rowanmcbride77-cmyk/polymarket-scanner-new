@@ -1,5 +1,6 @@
 import { reliabilityScore } from "./reliability.js";
 import { calculateConsensusStrength } from "./consensus-strength.js";
+import { consensusQualityTier } from "./consensus-tier.js";
 import { buildTraderEvidenceReport } from "./trader-evidence.js";
 
 const $ = (s) => document.querySelector(s);
@@ -47,20 +48,6 @@ function renderReliability(qualification){
  table.append(body);target.append(table);
 }
 function consensusStrengthTier(score){return score>=80?"Strong signal structure":score>=65?"Moderate signal structure":"Weak signal structure";}
-function consensusQualityTier(signal){
- const gate=signal.tradeGate||{};
- const traders=Number(signal.qualifiedWalletCount)||0;
- const execution=signal.executionQuality||{};
- const ev=signal.expectedValue||{};
- const values=(signal.wallets||[]).map(row=>Number(row.currentValueUsd??row.usdSize)).filter(value=>Number.isFinite(value)&&value>0);
- const total=values.reduce((sum,value)=>sum+value,0);
- const concentration=total>0&&values.length===(signal.wallets||[]).length?Math.max(...values)/total:null;
- const verifiedPositiveEdge=ev.status==="validated"&&Number.isFinite(ev.edgePct)&&ev.edgePct>0;
- const tradeApproved=gate.decision==="approved"&&execution.status==="pass"&&verifiedPositiveEdge;
- if(tradeApproved&&traders>=5&&concentration!==null&&concentration<=0.5)return "strong";
- if(tradeApproved&&traders>=3&&concentration!==null&&concentration<=0.75)return "good";
- return "watchlist";
-}
 function renderConsensus(data){
  latestConsensus=data;
  const target=$("#consensus-markets");if(!target)return;
