@@ -57,7 +57,7 @@ jobs:
             status.earlyExitsIncluded === false;
           console.log("ready=" + ready);
           NODE
-          if grep -q "ready=true" <<< "$(node --input-type=module -e 'import {readFileSync} from "node:fs";const s=JSON.parse(readFileSync("site/data/qualification-status.json","utf8"));console.log("ready="+(s.state==="success"&&s.validation?.passed===true&&s.validation?.complete===true&&Number.isInteger(s.sourceCandidateCount)&&s.sourceCandidateCount>=s.discoveredWallets&&s.discoveredWallets===Math.min(2000,s.sourceCandidateCount)&&s.auditedWallets===s.discoveredWallets&&s.discoveredWallets>0&&s.earlyExitsIncluded===false))')"; then
+          if grep -q "ready=true" <<< "$(node --input-type=module -e 'import {readFileSync} from "node:fs";const s=JSON.parse(readFileSync("site/data/qualification-status.json","utf8"));console.log("ready="+(s.state==="success"&&s.validation?.passed===true&&s.validation?.complete===true&&Number.isInteger(s.sourceCandidateCount)&&s.sourceCandidateCount>=s.discoveredWallets&&s.discoveredWallets===s.sourceCandidateCount&&s.auditedWallets===s.discoveredWallets&&s.discoveredWallets>0&&s.earlyExitsIncluded===false))')"; then
             echo "ready=true" >> "$GITHUB_OUTPUT"
           else
             echo "ready=false" >> "$GITHUB_OUTPUT"
