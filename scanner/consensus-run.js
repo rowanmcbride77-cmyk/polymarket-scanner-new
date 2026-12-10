@@ -200,7 +200,7 @@ export async function runConsensus({ nowSeconds = Math.floor(Date.now() / 1000),
   }
   const windowMinutes = 60;
   const startSeconds = nowSeconds - windowMinutes * 60;
-  process.stdout.write(`Live copy-signal scan: ${wallets.length} 90%+ qualified traders; grouping same-side positions currently held. Recent sells are still tracked separately for exit alerts.\n`);
+  process.stdout.write(`Live copy-signal scan: ${wallets.length} 90%+ qualified traders; requiring verified same-side BUY activity in the last 60 minutes; current holdings only confirm the position remains open. Recent sells are tracked for exit alerts.\n`);
 
   const generatedAt = new Date(nowSeconds * 1000).toISOString();
   const qualificationBasis = {
@@ -347,7 +347,7 @@ export async function runConsensus({ nowSeconds = Math.floor(Date.now() / 1000),
   const marketFacts = await fetchGammaMarkets([...new Set([...conditionIds, ...historyIds])], { tokenIds, fetchImpl: createPacedFetch({ intervalMs: 90 }), batchSize: 100 });
   const result = buildConsensusSignals({ complete: true, results: batch.results }, marketFacts, {
     nowSeconds, windowMinutes, maxResolutionHours: 24,
-    minWallets: 2, minUsdPerWallet: 10, requireRecentBuy: false,
+    minWallets: 2, minUsdPerWallet: 10, requireRecentBuy: true,
   });
 
   process.stdout.write(`Checking live CLOB order books for ${result.signals.length} consensus markets.\\n`);
