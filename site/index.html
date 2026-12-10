@@ -52,7 +52,7 @@
 <article class="wide">
 <div class="section-kicker">LIVE SAME-SIDE OPPORTUNITIES</div>
 <h2>Consensus markets</h2>
-<p>Markets require at least 2 qualified traders holding the same outcome, at least $10 in current marked value per trader, and complete wallet snapshots. Only open sports, esports, and crypto markets resolving within 24 hours qualify. Consensus strength is classified separately from trade approval: Strong means 5+ traders with no trader above 50% of combined position value; Good means 3+ traders with no trader above 75%; otherwise Watchlist. Every card separately shows the execution check and trade-gate decision. A Strong or Good consensus is not automatically a good trade: only TRADE GATE: APPROVED is eligible, and there are currently no approved trades. Dollar amounts are current marked position value, not guaranteed returns.</p>
+<p>Markets require at least 2 qualified traders with verified BUY trades on the same outcome within the last 60 minutes, at least $10 in retained current position value per trader, and complete wallet/activity snapshots. Only open sports, esports, and crypto markets resolving within 24 hours qualify. Consensus strength is classified separately from trade approval: Strong means 5+ traders with no trader above 50% of combined position value; Good means 3+ traders with no trader above 75%; otherwise Watchlist. Every card separately shows the execution check and trade-gate decision. A Strong or Good consensus is not automatically a good trade: only TRADE GATE: APPROVED is eligible, and there are currently no approved trades. Dollar amounts are retained current marked position value, not guaranteed returns. Holdings without timestamped recent buys are never shown as live consensus.</p>
 <div class="pretrade-note"><strong>Before copying:</strong> Recheck the live market price, bid/ask spread, available liquidity, market rules, and whether the traders still hold the position. Consensus is a research signal, not a guarantee or an instruction to trade.</div>
 <div id="consensus-status" class="feed-note">Checking latest verified consensus scan…</div>
 <div id="consensus-summary" class="consensus-summary" aria-live="polite"></div>
@@ -76,7 +76,7 @@
 </section>
 <footer>Independent scanner · Public Polymarket data · Past results do not guarantee future performance</footer>
 </main>
-<script type="module" src="./app.js?v=20261210-consensus-min2"></script>
+<script type="module" src="./app.js?v=20261210-recent-buys-only"></script>
 </body>
 <!-- Redeploy verified settlement qualification data, 2026-12-06 -->
 </html>
