@@ -236,3 +236,14 @@ test("timestamps market prices from the Gamma response rather than the wallet sc
   assert.equal(result.signals[0].marketPrice, 0.62);
   assert.equal(result.signals[0].marketPriceObservedAt, observedAt);
 });
+
+test("default live consensus never treats current holdings as recent purchases", () => {
+  const results = Array.from({length:3},(_,i)=>({
+    wallet:`holder-only-${i}`, complete:true, qualification:{qualified:true},
+    recentBuys:[],
+    currentPositions:[{conditionId:condition,tokenId:"yes-token",currentSize:25,currentValue:18}],
+  }));
+  const result=buildConsensusSignals({complete:true,results},new Map([[condition,market()]]),{nowSeconds:now});
+  assert.equal(result.signals.length,0);
+  assert.equal(result.thresholds.requireRecentBuy,true);
+});
