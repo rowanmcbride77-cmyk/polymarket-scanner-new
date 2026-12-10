@@ -148,6 +148,7 @@ jobs:
           mkdir -p "$snapshot_dir"
           paths=(
             data/qualification-progress-60d.json
+            site/data/qualification.json
             site/data/qualified-week.json
             site/data/qualified-month.json
             site/data/qualification-status.json
@@ -176,7 +177,9 @@ jobs:
               fi
             done
 
-            git add -A -- "${paths[@]}"
+            # The output files may be newly created (not present in origin/main).
+            # Stage the clean working tree after restoring only this run's snapshots.
+            git add -A
             if git diff --cached --quiet; then
               echo "Qualification outputs already match main."
               exit 0
