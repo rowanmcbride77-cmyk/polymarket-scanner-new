@@ -138,15 +138,13 @@ jobs:
           }
           console.log("Validated weekly and monthly boards: every displayed trader meets 90% / 5 resolved markets, and early exits are excluded from settled-market win-rate calculations.");
           NODE
-      - name: Publish validated qualification outputs without rebasing a dirty tree
+      - name: Publish validated qualification outputs
         shell: bash
         run: |
           set -euo pipefail
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
 
-          snapshot_dir="$RUNNER_TEMP/qualification-publish-snapshot"
-          mkdir -p "$snapshot_dir"
           paths=(
             data/qualification-progress-60d.json
             site/data/qualification.json
@@ -155,49 +153,30 @@ jobs:
             site/data/qualification-status.json
           )
 
-          for index in "${!paths[@]}"; do
-            path="${paths[$index]}"
-            if [[ -f "$path" ]]; then
-              mkdir -p "$snapshot_dir/$(dirname "$path")"
-              cp "$path" "$snapshot_dir/$path"
-              printf 'present\\n' > "$snapshot_dir/$index.state"
-            else
-              printf 'deleted\\n' > "$snapshot_dir/$index.state"
-            fi
-          done
+          # Verify the complete output set before staging or changing branches.
+          test -s site/data/qualification.json
+          test -s site/data/qualified-week.json
+          test -s site/data/qualified-month.json
+          test -s site/data/qualification-status.json
 
+          # Stage these exact outputs (including newly created files and checkpoint deletion).
+          git add -f -A -- "${paths[@]}"
+          if git diff --cached --quiet; then
+            echo "Qualification outputs already match main."
+            exit 0
+          fi
+
+          git commit -m "Publish verified settlement-qualified trader boards"
+
+          # Rebase the committed outputs onto the newest main; do not reset away generated files.
           for attempt in 1 2 3 4 5 6; do
             git fetch origin main
-            git reset --hard origin/main
-
-            for index in "${!paths[@]}"; do
-              path="${paths[$index]}"
-              if [[ "$(cat "$snapshot_dir/$index.state")" == "present" ]]; then
-                mkdir -p "$(dirname "$path")"
-                cp "$snapshot_dir/$path" "$path"
-              else
-                rm -f "$path"
-              fi
-            done
-
-            # Never publish a "successful" qualification without all four artifacts.
-            test -s site/data/qualification.json
-            test -s site/data/qualified-week.json
-            test -s site/data/qualified-month.json
-            test -s site/data/qualification-status.json
-            # Force-add newly created qualification artifacts as well as the status update.
-            git add -f -A -- "${paths[@]}"
-            if git diff --cached --quiet; then
-              echo "Qualification outputs already match main."
-              exit 0
-            fi
-
-            git commit -m "Publish verified settlement-qualified trader boards"
+            git rebase -X theirs origin/main
             if git push origin HEAD:main; then
               echo "Validated qualification outputs published successfully."
               exit 0
             fi
-            echo "Push raced with another publisher (attempt $attempt/6); retrying from latest main."
+            echo "Push raced with another publisher (attempt $attempt/6); rebasing and retrying."
           done
 
           echo "Could not publish qualification outputs after six attempts." >&2
