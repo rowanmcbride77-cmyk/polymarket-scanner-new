@@ -126,3 +126,22 @@ test("retains official Gamma resolution fields for historical verification", asy
   assert.equal(market.resolvedBy, "0xresolver");
   assert.equal(market.closedTime, "2026-12-01T00:45:00Z");
 });
+
+test("splits long Gamma ID query strings before the gateway returns HTTP 414", async () => {
+  const ids = Array.from({ length: 101 }, (_, i) => "0x" + i.toString(16).padStart(64, "0"));
+  const lengths = [];
+  const result = await fetchGammaMarkets(ids, {
+    fetchImpl: async (url) => {
+      const parsed = new URL(url);
+      lengths.push(url.toString().length);
+      if (url.toString().length > 3500) return new Response("", { status: 414 });
+      const rows = parsed.searchParams.getAll("condition_ids").map(conditionId => ({
+        conditionId, question: "Long ID market", active: true, closed: false,
+      }));
+      return new Response(JSON.stringify(rows), { status: 200, headers: { "content-type": "application/json" } });
+    },
+  });
+  assert.equal(result.size, 101);
+  assert.ok(lengths.length > 2);
+  assert.ok(lengths.every(length => length <= 3500));
+});
