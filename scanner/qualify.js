@@ -32,10 +32,10 @@ export function isReusableCheckpoint(checkpoint, candidateCount, universeGenerat
   return checkpoint?.schemaVersion === 7 &&
     checkpoint?.auditUniverseGeneratedAt === universeGeneratedAt &&
     Number.isInteger(savedAuditLimit) &&
-    savedAuditLimit === candidateCount &&
+    savedAuditLimit <= candidateCount &&
     checkpoint?.candidateCount === savedAuditLimit &&
     Array.isArray(results) &&
-    results.length <= candidateCount &&
+    results.length <= savedAuditLimit &&
     results.length === checkpoint?.nextOffset &&
     wallets.every((wallet) => /^0x[a-f0-9]{40}$/.test(wallet)) &&
     new Set(wallets).size === wallets.length &&
