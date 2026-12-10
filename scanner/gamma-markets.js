@@ -59,6 +59,11 @@ export async function fetchGammaMarkets(conditionIds, {
     if (!response.ok) throw new Error(`Gamma API returned HTTP ${response.status}`);
     const body = await response.json();
     if (!Array.isArray(body)) throw new Error("Gamma markets response was not an array");
+    // Timestamp the price metadata when Gamma actually returns it, not when the
+    // much longer wallet-audit phase began. The trade gate rejects snapshots
+    // older than five minutes, so using the scan start time made every signal
+    // stale after a long but successful wallet scan.
+    const priceObservedAt = new Date().toISOString();
       for (const market of body) {
         const conditionId = market?.conditionId ?? market?.condition_id;
         if (typeof conditionId !== "string") throw new Error("Gamma market is missing conditionId");
@@ -84,6 +89,7 @@ export async function fetchGammaMarkets(conditionIds, {
         clobTokenIds: market.clobTokenIds ?? market.clob_token_ids ?? [],
         outcomes: market.outcomes ?? [],
         outcomePrices: market.outcomePrices ?? market.outcome_prices ?? [],
+        priceObservedAt,
         });
       }
     }
