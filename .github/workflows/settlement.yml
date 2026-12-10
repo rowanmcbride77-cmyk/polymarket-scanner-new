@@ -72,9 +72,10 @@ jobs:
         env:
           SCANNER_CONCURRENCY: 32
           SCANNER_RUN_WALLET_LIMIT: 2000
-          # Tier 1: refresh and validate the full 20K leaderboard universe.
-          # Tier 2: deeply settlement-audit the top 2K ranked candidates.
-          SCANNER_AUDIT_LIMIT: 2000
+          # Audit the entire validated Top 20,000 leaderboard universe.
+          # Each run processes the next 2,000 wallets and resumes from the
+          # same-snapshot checkpoint until all 20,000 have terminal results.
+          SCANNER_AUDIT_LIMIT: 20000
           SCANNER_API_INTERVAL_MS: 50
           SCANNER_POSITION_MAX_PAGES: 10
           SCANNER_RETRY_POSITION_MAX_PAGES: 20
