@@ -1,0 +1,6784 @@
+{
+  "schemaVersion": 1,
+  "generatedAt": "2026-12-08T10:11:15.000Z",
+  "auditUniverse": {
+    "generatedAt": "2026-12-08T10:10:52.890Z",
+    "auditedCandidateCount": 20000,
+    "discoveredCandidateCount": 20000,
+    "complete": true
+  },
+  "source": "Polymarket Data API v2 closed positions, redeemable positions, tokens and resolutions",
+  "qualification": {
+    "minimumResolvedMarkets": 5,
+    "minimumWinRate": 0.9,
+    "maximumEarlyExitRate": null,
+    "lookbackDays": 60,
+    "earlyExitsCounted": false,
+    "settlementIntegrityRequired": false
+  },
+  "auditSummary": {
+    "disqualifiedWallets": 19627,
+    "incompleteWalletAudits": 551,
+    "incompleteAuditErrors": {
+      "position_snapshots: Pagination page limit reached; history is incomplete": 545,
+      "position_snapshots: Closed position snapshot contains malformed rows": 6
+    },
+    "disqualificationReasons": {
+      "insufficient_resolved_markets": 11300,
+      "audit_error": 551,
+      "win_rate_below_threshold": 7776
+    },
+    "earlyExitsIncluded": false
+  },
+  "validation": {
+    "passed": true,
+    "allWalletAuditsComplete": false,
+    "discoveredWallets": 20000,
+    "sourceCandidateCount": 20000,
+    "auditUniverseComplete": true,
+    "auditedWallets": 20000,
+    "fullyAuditedWallets": 19449,
+    "failedWalletAudits": 551,
+    "incompleteAuditErrors": {
+      "position_snapshots: Pagination page limit reached; history is incomplete": 545,
+      "position_snapshots: Closed position snapshot contains malformed rows": 6
+    },
+    "qualifiedWallets": 373
+  },
+  "qualifiedWallets": [
+    {
+      "wallet": "0xa19cbababc312f9df185e49d7004c249ed1ade6b",
+      "username": "Tokor",
+      "summary": {
+        "wins": 51,
+        "losses": 5,
+        "resolvedMarkets": 56,
+        "winRate": 0.9107142857142857
+      }
+    },
+    {
+      "wallet": "0xf0e9c339e5006231de664d025eee0ec172221a15",
+      "username": "0xF0e9c339E5006231dE664d025eEe0Ec172221a15-1781996078048",
+      "summary": {
+        "wins": 6,
+        "losses": 0,
+        "resolvedMarkets": 6,
+        "winRate": 1
+      }
+    },
+    {
+      "wallet": "0x38169304184f4e1a86cf4e7ea91e5e7cc0b150b4",
+      "username": "haveanedge.xyz",
+      "summary": {
+        "wins": 637,
+        "losses": 1,
+        "resolvedMarkets": 638,
+        "winRate": 0.9984326018808778
+      }
+    },
+    {
+      "wallet": "0x751a2b86cab503496efd325c8344e10159349ea1",
+      "username": "Sharky6999",
+      "summary": {
+        "wins": 375,
+        "losses": 0,
+        "resolvedMarkets": 375,
+        "winRate": 1
+      }
+    },
+    {
+      "wallet": "0x549840cf3dc15cea65c1296264f361007d7e126f",
+      "username": "45hfgh56uj5j7o",
+      "summary": {
+        "wins": 75,
+        "losses": 8,
+        "resolvedMarkets": 83,
+        "winRate": 0.9036144578313253
+      }
+    },
+    {
+      "wallet": "0x671a326088dea34b79c51947e4a92c83545a2f1e",
+      "username": "GingerMcKenna",
+      "summary": {
+        "wins": 10,
+        "losses": 0,
+        "resolvedMarkets": 10,
+        "winRate": 1
+      }
+    },
+    {
+      "wallet": "0x292f242d62653d674ffbb5a0782f035069067fc2",
+      "username": "jackpeter888",
+      "summary": {
+        "wins": 13,
+        "losses": 0,
+        "resolvedMarkets": 13,
+        "winRate": 1
+      }
+    },
+    {
+      "wallet": "0xfc25f141ed27bb1787338d2c4e7f51e3a15e1f7f",
+      "username": "Malfunction.",
+      "summary": {
+        "wins": 232,
+        "losses": 11,
+        "resolvedMarkets": 243,
+        "winRate": 0.9547325102880658
+      }
+    },
+    {
+      "wallet": "0xd13ee003049cc96a26fc6e463cc4a10075b76f62",
+      "username": "ognissanti404",
+      "summary": {
+        "wins": 69,
+        "losses": 5,
+        "resolvedMarkets": 74,
+        "winRate": 0.9324324324324325
+      }
+    },
+    {
+      "wallet": "0x6ffb4354cbe6e0f9989e3b55564ec5fb8646a834",
+      "username": "AgricultureSecretary",
+      "summary": {
+        "wins": 12,
+        "losses": 0,
+        "resolvedMarkets": 12,
+        "winRate": 1
+      }
+    },
+    {
+      "wallet": "0x4402dc2e878849a51048636eab59750e9e2dc797",
+      "username": "loltyler1",
+      "summary": {
+        "wins": 38,
+        "losses": 0,
+        "resolvedMarkets": 38,
+        "winRate": 1
+      }
+    },
+    {
+      "wallet": "0x6ab689f6f05ac71279e71f99f45ba3ef7d0e91b5",
+      "username": "moumoumou1",
+      "summary": {
+        "wins": 278,
+        "losses": 13,
+        "resolvedMarkets": 291,
+        "winRate": 0.9553264604810997
+      }
+    },
+    {
+      "wallet": "0x02b4401ae7ead14477e944f79e9db07ce9ab7092",
+      "username": "alohaa",
+      "summary": {
+        "wins": 21,
+        "losses": 1,
+        "resolvedMarkets": 22,
+        "winRate": 0.9545454545454546
+      }
+    },
+    {
+      "wallet": "0xa3c7578db2f51c3e2e69fc81c04feb36d7e7af62",
+      "username": "johnbuchanan69",
+      "summary": {
+        "wins": 213,
+        "losses": 4,
+        "resolvedMarkets": 217,
+        "winRate": 0.9815668202764977
+      }
+    },
+    {
+      "wallet": "0xdfa633fc711f49b6ede7d86a23a5322d1822779a",
+      "username": "testTopMis",
+      "summary": {
+        "wins": 7,
+        "losses": 0,
+        "resolvedMarkets": 7,
+        "winRate": 1
+      }
+    },
+    {
+      "wallet": "0x834074be3d8ce6ebca809f5df0d5b016a025b29b",
+      "username": "0x8340...b29B",
+      "summary": {
+        "wins": 1742,
+        "losses": 158,
+        "resolvedMarkets": 1900,
+        "winRate": 0.9168421052631579
+      }
+    },
+    {
+      "wallet": "0xe8d78397160e13edc306a63b1d88c9c1f3dd1252",
+      "username": "coinlaundry",
+      "summary": {
+        "wins": 42,
+        "losses": 0,
+        "resolvedMarkets": 42,
+        "winRate": 1
+      }
+    },
+    {
+      "wallet": "0xc7681a3b05052fdb3ec737bf6a6cfe175e1efdbf",
+      "username": "tallgrandson",
+      "summary": {
+        "wins": 4386,
+        "losses": 104,
+        "resolvedMarkets": 4490,
+        "winRate": 0.976837416481069
+      }
+    },
+    {
+      "wallet": "0x503742d8024edeb8a7e22ceebd9bcbf29be788e7",
+      "username": "0x503742d8024edeb8a7e22ceebd9bcbf29be788e7",
+      "summary": {
+        "wins": 2510,
+        "losses": 227,
+        "resolvedMarkets": 2737,
+        "winRate": 0.917062477164779
+      }
+    },
+    {
+      "wallet": "0xdda944ef0465cabd83a3f4e7924f4c83eb9d35c9",
+      "username": "0xDDA944Ef0465CAbd83A3f4e7924f4C83Eb9D35C9-1762264321212",
+      "summary": {
+        "wins": 21,
+        "losses": 2,
+        "resolvedMarkets": 23,
+        "winRate": 0.9130434782608695
+      }
+    },
+    {
+      "wallet": "0x01ae304aa468504f8325197fd84e5d894492652d",
+      "username": "goofyturtle9886",
+      "summary": {
+        "wins": 714,
+        "losses": 44,
+        "resolvedMarkets": 758,
+        "winRate": 0.941952506596306
+      }
+    },
+    {
+      "wallet": "0xb7cf0b3eaf59a46b46cdc84c679054dcf1350965",
+      "username": "Pulsarstar19863",
+      "summary": {
+        "wins": 6,
+        "losses": 0,
+        "resolvedMarkets": 6,
+        "winRate": 1
+      }
+    },
+    {
+      "wallet": "0x6e1f1ae16526018ae72f3be7b2f609b1c01c650e",
+      "username": "0x6e1f1ae16526018ae72f3be7b2f609b1c01c650e",
+      "summary": {
+        "wins": 6,
+        "losses": 0,
+        "resolvedMarkets": 6,
+        "winRate": 1
+      }
+    },
+    {
+      "wallet": "0xef8b33debdc96e360cbe5e723456b17386891e95",
+      "username": "usgartioll",
+      "summary": {
+        "wins": 3375,
+        "losses": 106,
+        "resolvedMarkets": 3481,
+        "winRate": 0.9695489801781098
+      }
+    },
+    {
+      "wallet": "0xe70d6840c812364bd41a304564918519a8e8dd35",
+      "username": "fxcker514",
+      "summary": {
+        "wins": 1916,
+        "losses": 167,
+        "resolvedMarkets": 2083,
+        "winRate": 0.9198271723475756
+      }
+    },
+    {
+      "wallet": "0xd99a5d8bd08d9ffc91dc42905dd84504b9ac94f6",
+      "username": "0xd99a5D8Bd08D9fFc91dC42905DD84504b9AC94F6-1776518815520",
+      "summary": {
+        "wins": 125,
+        "losses": 5,
+        "resolvedMarkets": 130,
+        "winRate": 0.9615384615384616
+      }
+    },
+    {
+      "wallet": "0x8970b56535153baadee991ca25a178ac085636b5",
+      "username": "averagerandomman",
+      "summary": {
+        "wins": 677,
+        "losses": 49,
+        "resolvedMarkets": 726,
+        "winRate": 0.9325068870523416
+      }
+    },
+    {
+      "wallet": "0xeba7be146396301075344bb2d477f2ffdba92d1f",
+      "username": "0xEba7BE1463963O1075344Bb2D477f2fFDba92d1f",
+      "summary": {
+        "wins": 6093,
+        "losses": 25,
+        "resolvedMarkets": 6118,
+        "winRate": 0.995913697286695
+      }
+    },
+    {
+      "wallet": "0x127ee851684cb52363121d9d5b54c15404ca0a22",
+      "username": "Alfonso45",
+      "summary": {
+        "wins": 5589,
+        "losses": 190,
+        "resolvedMarkets": 5779,
+        "winRate": 0.9671223395051047
+      }
+    },
+    {
+      "wallet": "0xd1dc8c80d1a86450bba357c7a047062702c1cc46",
+      "username": "x317",
+      "summary": {
+        "wins": 1148,
+        "losses": 120,
+        "resolvedMarkets": 1268,
+        "winRate": 0.9053627760252366
+      }
+    },
+    {
+      "wallet": "0x40740e29fcc17615be8e585fcf2c9b7c9a2942b0",
+      "username": "kaligpossaz",
+      "summary": {
+        "wins": 3322,
+        "losses": 100,
+        "resolvedMarkets": 3422,
+        "winRate": 0.9707773232028054
+      }
+    },
+    {
+      "wallet": "0x5a5887e0e3ddccdc9b20043290afa5137adc1069",
+      "username": "fgolaqkgd",
+      "summary": {
+        "wins": 3331,
+        "losses": 110,
+        "resolvedMarkets": 3441,
+        "winRate": 0.9680325486777099
+      }
+    },
+    {
+      "wallet": "0xa01a2e97cb9016932a1ae0e66610d58620163139",
+      "username": "jarakiddan",
+      "summary": {
+        "wins": 3195,
+        "losses": 115,
+        "resolvedMarkets": 3310,
+        "winRate": 0.9652567975830816
+      }
+    },
+    {
+      "wallet": "0xd44e29936409019f93993de8bd603ef6cb1bb15e",
+      "username": "sherlockhomie",
+      "summary": {
+        "wins": 629,
+        "losses": 20,
+        "resolvedMarkets": 649,
+        "winRate": 0.9691833590138675
+      }
+    },
+    {
+      "wallet": "0xe5d17badb17107aa1c5cdb0446e898776d74a9d7",
+      "username": "imthegoat.",
+      "summary": {
+        "wins": 9,
+        "losses": 1,
+        "resolvedMarkets": 10,
+        "winRate": 0.9
+      }
+    },
+    {
+      "wallet": "0x614f69a00220f1d7bf518e5a21841efe09bdfd37",
+      "username": "qqwe12",
+      "summary": {
+        "wins": 34,
+        "losses": 2,
+        "resolvedMarkets": 36,
+        "winRate": 0.9444444444444444
+      }
+    },
+    {
+      "wallet": "0xd67324576fed75365fb320cc4fe69df8e5564bce",
+      "username": "McBurn",
+      "summary": {
+        "wins": 21,
+        "losses": 1,
+        "resolvedMarkets": 22,
+        "winRate": 0.9545454545454546
+      }
+    },
+    {
+      "wallet": "0xf6204b373f769058f2619141fd0fa978e2374a33",
+      "username": "amituofu",
+      "summary": {
+        "wins": 22,
+        "losses": 1,
+        "resolvedMarkets": 23,
+        "winRate": 0.9565217391304348
+      }
+    },
+    {
+      "wallet": "0xa5e9072668d0acda2455869f4244ddbb9edd74c6",
+      "username": "chairh4ter",
+      "summary": {
+        "wins": 5756,
+        "losses": 507,
+        "resolvedMarkets": 6263,
+        "winRate": 0.9190483793709086
+      }
+    },
+    {
+      "wallet": "0xa3eb7c5ff848d073ac9b6dd91c6a9eee6c3985e2",
+      "username": "andy8980",
+      "summary": {
+        "wins": 12,
+        "losses": 1,
+        "resolvedMarkets": 13,
+        "winRate": 0.9230769230769231
+      }
+    },
+    {
+      "wallet": "0x73b18f50526851ac8e52f07ae0f3cc665bfdbd8b",
+      "username": "landighertz",
+      "summary": {
+        "wins": 88,
+        "losses": 2,
+        "resolvedMarkets": 90,
+        "winRate": 0.9777777777777777
+      }
+    },
+    {
+      "wallet": "0xfeb053dbf56399c1a4f7759bfe3c87b5d12a3d4f",
+      "username": "Querulous-Flatboat-Pork",
+      "summary": {
+        "wins": 29,
+        "losses": 1,
+        "resolvedMarkets": 30,
+        "winRate": 0.9666666666666667
+      }
+    },
+    {
+      "wallet": "0xc51847e7e9793b9f4adfbd4756bdee19c6dbce0b",
+      "username": "mrgawllui",
+      "summary": {
+        "wins": 2912,
+        "losses": 97,
+        "resolvedMarkets": 3009,
+        "winRate": 0.9677633765370555
+      }
+    },
+    {
+      "wallet": "0x55b636e5639b4de5e0c79f09a1f005d6bee109e2",
+      "username": "WeDownBad",
+      "summary": {
+        "wins": 6,
+        "losses": 0,
+        "resolvedMarkets": 6,
+        "winRate": 1
+      }
+    },
+    {
+      "wallet": "0x66c1a6fe836ff555ca32848646acedbbe93bfa3f",
+      "username": "QuantDeLaFugazi",
+      "summary": {
+        "wins": 9,
+        "losses": 1,
+        "resolvedMarkets": 10,
+        "winRate": 0.9
+      }
+    },
+    {
+      "wallet": "0x39577d4e67f1e9cee2d542c1589a1d1f34070d6e",
+      "username": "wittysloth0176",
+      "summary": {
+        "wins": 180,
+        "losses": 14,
+        "resolvedMarkets": 194,
+        "winRate": 0.9278350515463918
+      }
+    },
+    {
+      "wallet": "0x8dda8bae6b3532fd148f467a4c97f7bfc218e0d2",
+      "username": "yolox0",
+      "summary": {
+        "wins": 97,
+        "losses": 4,
+        "resolvedMarkets": 101,
+        "winRate": 0.9603960396039604
+      }
+    },
+    {
+      "wallet": "0x49c40bd313d8599f54b62fff13324a790c4fbf77",
+      "username": "Cyberflems",
+      "summary": {
+        "wins": 5,
+        "losses": 0,
+        "resolvedMarkets": 5,
+        "winRate": 1
+      }
+    },
+    {
+      "wallet": "0x0f6e1dcadd338a3cc061605c40cf816b730d1001",
+      "username": "0x0f6e1dcadd338a3cc061605c40cf816b730d1001-1793187311922",
+      "summary": {
+        "wins": 190,
+        "losses": 9,
+        "resolvedMarkets": 199,
+        "winRate": 0.9547738693467337
+      }
+    },
+    {
+      "wallet": "0x708b45c2703ed27508572a0f67a5e6a81155d54a",
+      "username": "zzzzzgg",
+      "summary": {
+        "wins": 47,
+        "losses": 2,
+        "resolvedMarkets": 49,
+        "winRate": 0.9591836734693877
+      }
+    },
+    {
+      "wallet": "0xcd3675803ac7c8242a83fd6ecdfe3d2239ae0f01",
+      "username": "atredis",
+      "summary": {
+        "wins": 85,
+        "losses": 2,
+        "resolvedMarkets": 87,
+        "winRate": 0.9770114942528736
+      }
+    },
+    {
+      "wallet": "0x4a1a27c4af018a874e97e551410953cb29e70208",
+      "username": "0x4a1a27c4af018a874e97e551410953cb29e70208",
+      "summary": {
+        "wins": 120,
+        "losses": 4,
+        "resolvedMarkets": 124,
+        "winRate": 0.967741935483871
+      }
+    },
+    {
+      "wallet": "0x2bc7e939bf48259488c991b095977d1f3beee411",
+      "username": "jtradegbr",
+      "summary": {
+        "wins": 5,
+        "losses": 0,
+        "resolvedMarkets": 5,
+        "winRate": 1
+      }
+    },
+    {
+      "wallet": "0x3889446f46d208432d301910e374ed6afa883063",
+      "username": "pevacicssdalo",
+      "summary": {
+        "wins": 1500,
+        "losses": 33,
+        "resolvedMarkets": 1533,
+        "winRate": 0.9784735812133072
+      }
+    },
+    {
+      "wallet": "0xbd91007337c3db2b40bf7b35bf52bca15cf0fa45",
+      "username": "carel7777",
+      "summary": {
+        "wins": 53,
+        "losses": 2,
+        "resolvedMarkets": 55,
+        "winRate": 0.9636363636363636
+      }
+    },
+    {
+      "wallet": "0xe3605e45aecc721410262f0e14f57f8ca9e3365a",
+      "username": "0xE3605e45AeCc721410262F0E14f57f8cA9E3365A-1771421869361",
+      "summary": {
+        "wins": 3176,
+        "losses": 83,
+        "resolvedMarkets": 3259,
+        "winRate": 0.9745320650506291
+      }
+    },
+    {
+      "wallet": "0xc4b5a673f69683a5e58730755ed51a49ed59171e",
+      "username": "paravos4u",
+      "summary": {
+        "wins": 277,
+        "losses": 6,
+        "resolvedMarkets": 283,
+        "winRate": 0.9787985865724381
+      }
+    },
+    {
+      "wallet": "0x1283d6da1eeaa2bfee2e897593232da8351c032d",
+      "username": "Alexanderz9",
+      "summary": {
+        "wins": 327,
+        "losses": 14,
+        "resolvedMarkets": 341,
+        "winRate": 0.9589442815249267
+      }
+    },
+    {
+      "wallet": "0x352e00f4fd8086897b29bb93e935e0044a46222a",
+      "username": "ewes",
+      "summary": {
+        "wins": 5,
+        "losses": 0,
+        "resolvedMarkets": 5,
+        "winRate": 1
+      }
+    },
+    {
+      "wallet": "0xa29991ac869ef1929ad792798804a82c0c0fbf98",
+      "username": "guzseweslzopp",
+      "summary": {
+        "wins": 2809,
+        "losses": 107,
+        "resolvedMarkets": 2916,
+        "winRate": 0.9633058984910837
+      }
+    },
+    {
+      "wallet": "0x9055a9e36aa73274e3a92dc2dbb081bb4d9e756a",
+      "username": "okalright",
+      "summary": {
+        "wins": 63,
+        "losses": 4,
+        "resolvedMarkets": 67,
+        "winRate": 0.9402985074626866
+      }
+    },
+    {
+      "wallet": "0xd24e8ac9d6aafba0227504846afcba634866bde1",
+      "username": "kuraaaaac",
+      "summary": {
+        "wins": 5,
+        "losses": 0,
+        "resolvedMarkets": 5,
+        "winRate": 1
+      }
+    },
+    {
+      "wallet": "0x1295269296e51cd28a3db85fa6728c0e352b5cfd",
+      "username": "FlyingPlaty",
+      "summary": {
+        "wins": 10,
+        "losses": 0,
+        "resolvedMarkets": 10,
+        "winRate": 1
+      }
+    },
+    {
+      "wallet": "0x404ea6b6591d2d140c9e29fd5417bc54c6014cd2",
+      "username": "PM-MarketMaker",
+      "summary": {
+        "wins": 3091,
+        "losses": 318,
+        "resolvedMarkets": 3409,
+        "winRate": 0.9067175124669992
+      }
+    },
+    {
+      "wallet": "0x9f0f47361e16b4fcc66df69ff68b803c29ca53b3",
+      "username": "poligluk",
+      "summary": {
+        "wins": 5,
+        "losses": 0,
+        "resolvedMarkets": 5,
+        "winRate": 1
+      }
+    },
+    {
+      "wallet": "0x5cb7aa719f16a72a4775724736bcf5662adcd2a6",
+      "username": "gurband",
+      "summary": {
+        "wins": 5,
+        "losses": 0,
+        "resolvedMarkets": 5,
+        "winRate": 1
+      }
+    },
+    {
+      "wallet": "0x515ccbfef54237723a4fca9acac146f5ca5d3e91",
+      "username": "systemicsystems",
+      "summary": {
+        "wins": 3919,
+        "losses": 97,
+        "resolvedMarkets": 4016,
+        "winRate": 0.9758466135458167
+      }
+    },
+    {
+      "wallet": "0xe557e4a25d385bf03395153a32faa989f5999597",
+      "username": "bajacaligold",
+      "summary": {
+        "wins": 71,
+        "losses": 0,
+        "resolvedMarkets": 71,
+        "winRate": 1
+      }
+    },
+    {
+      "wallet": "0x36901eb0f21519cc9055662a6d2483e96da1e16f",
+      "username": "melchior1248",
+      "summary": {
+        "wins": 42,
+        "losses": 0,
+        "resolvedMarkets": 42,
+        "winRate": 1
+      }
+    },
+    {
+      "wallet": "0x3e65375ee2cf3704d311c73d0b3fb30ff0c710be",
+      "username": "Blitz7",
+      "summary": {
+        "wins": 6126,
+        "losses": 255,
+        "resolvedMarkets": 6381,
+        "winRate": 0.9600376116596144
+      }
+    },
+    {
+      "wallet": "0x40e7b626444c235a46aa11a974c713d5d031506e",
+      "username": "1298371928",
+      "summary": {
+        "wins": 7,
+        "losses": 0,
+        "resolvedMarkets": 7,
+        "winRate": 1
+      }
+    },
+    {
+      "wallet": "0xc682d7943aad07c246986a7aa2989cfcb17817bb",
+      "username": "zthunderfury",
+      "summary": {
+        "wins": 336,
+        "losses": 7,
+        "resolvedMarkets": 343,
+        "winRate": 0.9795918367346939
+      }
+    },
+    {
+      "wallet": "0x31fed1eb28687d3ec173f44c417be1a9addfad2d",
+      "username": "thisis-",
+      "summary": {
+        "wins": 322,
+        "losses": 5,
+        "resolvedMarkets": 327,
+        "winRate": 0.9847094801223242
+      }
+    },
+    {
+      "wallet": "0x58024b552753ef53e2b956214d736fe34b7fe7fb",
+      "username": "Eurostep22",
+      "summary": {
+        "wins": 712,
+        "losses": 14,
+        "resolvedMarkets": 726,
+        "winRate": 0.9807162534435262
+      }
+    },
+    {
+      "wallet": "0xb3ba8a8b66f068b81fa809ee24f23578bf35f84e",
+      "username": "0xb3ba8a8b66f068b81fa809ee24f23578bf35f84e",
+      "summary": {
+        "wins": 665,
+        "losses": 0,
+        "resolvedMarkets": 665,
+        "winRate": 1
+      }
+    },
+    {
+      "wallet": "0x9b017265de2960c5bdce753315c0a19838a82e61",
+      "username": "shiftyjay6460",
+      "summary": {
+        "wins": 263,
+        "losses": 9,
+        "resolvedMarkets": 272,
+        "winRate": 0.9669117647058824
+      }
+    },
+    {
+      "wallet": "0xb6a245e41ed52cc616c9d2283c5424fc1a8710ce",
+      "username": "squishyermine0104",
+      "summary": {
+        "wins": 208,
+        "losses": 4,
+        "resolvedMarkets": 212,
+        "winRate": 0.9811320754716981
+      }
+    },
+    {
+      "wallet": "0x4bf9f374ab755e84efad49a19e48ec23d70485d4",
+      "username": "forever-young-soul",
+      "summary": {
+        "wins": 196,
+        "losses": 1,
+        "resolvedMarkets": 197,
+        "winRate": 0.9949238578680203
+      }
+    },
+    {
+      "wallet": "0xd5a90e3586d8be2b5b2cbf8a1700b5a1c6a0bfb9",
+      "username": "0xd5a90E3586D8be2B5b2cbf8A1700B5A1c6A0bFB9-1766185150185",
+      "summary": {
+        "wins": 37,
+        "losses": 3,
+        "resolvedMarkets": 40,
+        "winRate": 0.925
+      }
+    },
+    {
+      "wallet": "0x6bef4ccbadd3892ecdbb0cc186b8db8966f251ca",
+      "username": "Alberto83",
+      "summary": {
+        "wins": 1854,
+        "losses": 23,
+        "resolvedMarkets": 1877,
+        "winRate": 0.9877464038359084
+      }
+    },
+    {
+      "wallet": "0xb7543630695ee399d2da7cf26e39d26066685aed",
+      "username": "Paveliks",
+      "summary": {
+        "wins": 15,
+        "losses": 1,
+        "resolvedMarkets": 16,
+        "winRate": 0.9375
+      }
+    },
+    {
+      "wallet": "0x0e4569f1ae964add0ae95ae26e0a968e4bb7ae93",
+      "username": "papayonci",
+      "summary": {
+        "wins": 11,
+        "losses": 1,
+        "resolvedMarkets": 12,
+        "winRate": 0.9166666666666666
+      }
+    },
+    {
+      "wallet": "0x3884acd922095fc579938f2c6d1569decc38416d",
+      "username": "Chepell-plus",
+      "summary": {
+        "wins": 5618,
+        "losses": 72,
+        "resolvedMarkets": 5690,
+        "winRate": 0.9873462214411248
+      }
+    },
+    {
+      "wallet": "0x927ed710af1f32f7741c7c3f675d2d980fb0d6e2",
+      "username": "legendary-guga",
+      "summary": {
+        "wins": 67,
+        "losses": 1,
+        "resolvedMarkets": 68,
+        "winRate": 0.9852941176470589
+      }
+    },
+    {
+      "wallet": "0xb2cbf3389906f0cadb8d727bc166cfcc818b2bad",
+      "username": "0xb2cbf3389906f0cadb8d727bc166cfcc818b2bad",
+      "summary": {
+        "wins": 34,
+        "losses": 3,
+        "resolvedMarkets": 37,
+        "winRate": 0.918918918918919
+      }
+    },
+    {
+      "wallet": "0xcbd0f3b660c1c0609ac25919ec0cea828f7edec4",
+      "username": "kodeoed",
+      "summary": {
+        "wins": 54,
+        "losses": 0,
+        "resolvedMarkets": 54,
+        "winRate": 1
+      }
+    },
+    {
+      "wallet": "0xadc1df72951c02bc37da9d8d27d4f2f3c782c19b",
+      "username": "pressff",
+      "summary": {
+        "wins": 102,
+        "losses": 0,
+        "resolvedMarkets": 102,
+        "winRate": 1
+      }
+    },
+    {
+      "wallet": "0x2ea73b38318efe771a7df81095b2eb5b6b541be7",
+      "username": "AsJayviJayvi",
+      "summary": {
+        "wins": 3291,
+        "losses": 67,
+        "resolvedMarkets": 3358,
+        "winRate": 0.9800476474091722
+      }
+    },
+    {
+      "wallet": "0x0997f4b1f822423c65907c57963fe7191e1ec9f6",
+      "username": "0x0997f4B1f822423c65907C57963Fe7191e1ec9f6-1774334426166",
+      "summary": {
+        "wins": 3318,
+        "losses": 3,
+        "resolvedMarkets": 3321,
+        "winRate": 0.999096657633243
+      }
+    },
+    {
+      "wallet": "0x2037bb7a0773499b3afc9b4a4c18ff8fb715473d",
+      "username": "AnonymousPerson",
+      "summary": {
+        "wins": 118,
+        "losses": 0,
+        "resolvedMarkets": 118,
+        "winRate": 1
+      }
+    },
+    {
+      "wallet": "0x5c14eb6a6d5083c003daa8241ed559d2dc82cc49",
+      "username": "forinnerpsandr1x11222",
+      "summary": {
+        "wins": 5,
+        "losses": 0,
+        "resolvedMarkets": 5,
+        "winRate": 1
+      }
+    },
+    {
+      "wallet": "0x76ed1673a5bc077002628b6b6fc3623e48feee2e",
+      "username": "Both-Epauliere-Executor",
+      "summary": {
+        "wins": 90,
+        "losses": 0,
+        "resolvedMarkets": 90,
+        "winRate": 1
+      }
+    },
+    {
+      "wallet": "0x957f0f337bc175a8113defe2a1f60b12fdd2aee0",
+      "username": "ShaneLin",
+      "summary": {
+        "wins": 48,
+        "losses": 4,
+        "resolvedMarkets": 52,
+        "winRate": 0.9230769230769231
+      }
+    },
+    {
+      "wallet": "0x523cc04e94afde6349c51339dbd4e302bb959663",
+      "username": "TuotuoGood",
+      "summary": {
+        "wins": 26,
+        "losses": 0,
+        "resolvedMarkets": 26,
+        "winRate": 1
+      }
+    },
+    {
+      "wallet": "0x2dad1d7d34bafd498bacc8ce6238595f18092efc",
+      "username": "V612",
+      "summary": {
+        "wins": 2819,
+        "losses": 19,
+        "resolvedMarkets": 2838,
+        "winRate": 0.9933051444679352
+      }
+    },
+    {
+      "wallet": "0x037de52b65b14ba2b50c0776f6d0aa57ff871cb0",
+      "username": "leafyiyi",
+      "summary": {
+        "wins": 472,
+        "losses": 11,
+        "resolvedMarkets": 483,
+        "winRate": 0.9772256728778468
+      }
+    },
+    {
+      "wallet": "0x092796f364b8228c3d12a9518c55df9faf83409a",
+      "username": "vrginafff",
+      "summary": {
+        "wins": 5,
+        "losses": 0,
+        "resolvedMarkets": 5,
+        "winRate": 1
+      }
+    },
+    {
+      "wallet": "0x64aebe85ee115962b5bd4be9ac788e9eb5942bb4",
+      "username": "gamdompromo",
+      "summary": {
+        "wins": 5,
+        "losses": 0,
+        "resolvedMarkets": 5,
+        "winRate": 1
+      }
+    },
+    {
+      "wallet": "0xa7614974faca5be9a1b809c978d0a8fc532a866b",
+      "username": "0xA7614974FAca5Be9A1b809c978d0A8FC532a866B-1777736641378",
+      "summary": {
+        "wins": 57,
+        "losses": 0,
+        "resolvedMarkets": 57,
+        "winRate": 1
+      }
+    },
+    {
+      "wallet": "0xace0fa969c2ebd7f3ea9119c830fcb53f2f683db",
+      "username": "vrloschet",
+      "summary": {
+        "wins": 9,
+        "losses": 1,
+        "resolvedMarkets": 10,
+        "winRate": 0.9
+      }
+    },
+    {
+      "wallet": "0xe71e1083173479d31e2e70e8dadb59ac67c24f46",
+      "username": "DarkWolf-",
+      "summary": {
+        "wins": 9,
+        "losses": 0,
+        "resolvedMarkets": 9,
+        "winRate": 1
+      }
+    },
+    {
+      "wallet": "0x780f770d8530778a992c5a718d3b838875897ebf",
+      "username": "rtgdfbert",
+      "summary": {
+        "wins": 8,
+        "losses": 0,
+        "resolvedMarkets": 8,
+        "winRate": 1
+      }
+    },
+    {
+      "wallet": "0xe911bf7edd6dd56234f958f5edf809e7848c5a67",
+      "username": "happydudu418",
+      "summary": {
+        "wins": 377,
+        "losses": 25,
+        "resolvedMarkets": 402,
+        "winRate": 0.9378109452736318
+      }
+    },
+    {
+      "wallet": "0x5aabb91868f3f641b903c7cdfc567f96b44aea5f",
+      "username": "goofytoad8354",
+      "summary": {
+        "wins": 12,
+        "losses": 0,
+        "resolvedMarkets": 12,
+        "winRate": 1
+      }
+    },
+    {
+      "wallet": "0x3b4c4ff8459237e1c65c981d7a8ee43746e5e850",
+      "username": "cc9999",
+      "summary": {
+        "wins": 13,
+        "losses": 0,
+        "resolvedMarkets": 13,
+        "winRate": 1
+      }
+    },
+    {
+      "wallet": "0xffa9d3169d9012065c36e5ff29726c9294321168",
+      "username": "Po1yBot-QesxOuhaBA",
+      "summary": {
+        "wins": 625,
+        "losses": 62,
+        "resolvedMarkets": 687,
+        "winRate": 0.9097525473071325
+      }
+    },
+    {
+      "wallet": "0x37fcc944a1d7626a2122961ffe1cab78091668a4",
+      "username": "purple-orange",
+      "summary": {
+        "wins": 8,
+        "losses": 0,
+        "resolvedMarkets": 8,
+        "winRate": 1
+      }
+    },
+    {
+      "wallet": "0xd154d336febe3a19fd1fc57be8ff0a0ac10d9c74",
+      "username": "mengmeng6",
+      "summary": {
+        "wins": 10,
+        "losses": 1,
+        "resolvedMarkets": 11,
+        "winRate": 0.9090909090909091
+      }
+    },
+    {
+      "wallet": "0x21c543de6c1afe1be7d7217efa8b2b0090817228",
+      "username": "zvoboda",
+      "summary": {
+        "wins": 1484,
+        "losses": 65,
+        "resolvedMarkets": 1549,
+        "winRate": 0.9580374435119432
+      }
+    },
+    {
+      "wallet": "0x9977760c6bd6f824cac834d1a36ee99478d63020",
+      "username": "meropi",
+      "summary": {
+        "wins": 49,
+        "losses": 0,
+        "resolvedMarkets": 49,
+        "winRate": 1
+      }
+    },
+    {
+      "wallet": "0x6fc44ec445d73c635ae9029cdaff52f8eb62c89d",
+      "username": "0x6fc44EC445D73c635ae9029CDaFf52F8eB62c89D-1774334469194",
+      "summary": {
+        "wins": 362,
+        "losses": 0,
+        "resolvedMarkets": 362,
+        "winRate": 1
+      }
+    },
+    {
+      "wallet": "0x1bd1c05d0ec5256479ec8e1a83783edb9b4720bc",
+      "username": "0x8888B",
+      "summary": {
+        "wins": 63,
+        "losses": 0,
+        "resolvedMarkets": 63,
+        "winRate": 1
+      }
+    },
+    {
+      "wallet": "0x6b246e6c5865355d4eced379780e4799d2259f31",
+      "username": "smellyparrot0338",
+      "summary": {
+        "wins": 301,
+        "losses": 19,
+        "resolvedMarkets": 320,
+        "winRate": 0.940625
+      }
+    },
+    {
+      "wallet": "0xf023849098892992d753945629f35a89c24247f4",
+      "username": "andriu584",
+      "summary": {
+        "wins": 190,
+        "losses": 1,
+        "resolvedMarkets": 191,
+        "winRate": 0.9947643979057592
+      }
+    },
+    {
+      "wallet": "0x207707798937471f248a6a4cf2211078c6eb2f4b",
+      "username": "jeybancecrrr",
+      "summary": {
+        "wins": 5,
+        "losses": 0,
+        "resolvedMarkets": 5,
+        "winRate": 1
+      }
+    },
+    {
+      "wallet": "0x21c52a310ce110d58270e2d5a9676c217a5e3533",
+      "username": "Rin2x",
+      "summary": {
+        "wins": 49,
+        "losses": 2,
+        "resolvedMarkets": 51,
+        "winRate": 0.9607843137254902
+      }
+    },
+    {
+      "wallet": "0xb520013cfe573c3750138cfd5cc56c9d8a74e61e",
+      "username": "Santosbp",
+      "summary": {
+        "wins": 11,
+        "losses": 0,
+        "resolvedMarkets": 11,
+        "winRate": 1
+      }
+    },
+    {
+      "wallet": "0x8a25f9c7d093089c808f514b161a1e40be44ba81",
+      "username": "YuanX33",
+      "summary": {
+        "wins": 566,
+        "losses": 49,
+        "resolvedMarkets": 615,
+        "winRate": 0.9203252032520325
+      }
+    },
+    {
+      "wallet": "0x9abcef74bd261c587d57983c535e24e15375decf",
+      "username": "duneprod1",
+      "summary": {
+        "wins": 11,
+        "losses": 0,
+        "resolvedMarkets": 11,
+        "winRate": 1
+      }
+    },
+    {
+      "wallet": "0x204e14f11a08a465479e437b0e37b7e9e0358d08",
+      "username": "noneanymore",
+      "summary": {
+        "wins": 64,
+        "losses": 4,
+        "resolvedMarkets": 68,
+        "winRate": 0.9411764705882353
+      }
+    },
+    {
+      "wallet": "0xcca3d47cee6328f5e9e32c15aa065ff1af770b06",
+      "username": "newera17",
+      "summary": {
+        "wins": 6760,
+        "losses": 722,
+        "resolvedMarkets": 7482,
+        "winRate": 0.9035017375033414
+      }
+    },
+    {
+      "wallet": "0x8151fac9b2aef309b49ff4b930d8efc818cf53f2",
+      "username": "checkmyname",
+      "summary": {
+        "wins": 948,
+        "losses": 46,
+        "resolvedMarkets": 994,
+        "winRate": 0.9537223340040242
+      }
+    },
+    {
+      "wallet": "0x45294e47d397e08e07627fb7bc344a349161638f",
+      "username": "dirtshark270",
+      "summary": {
+        "wins": 1979,
+        "losses": 1,
+        "resolvedMarkets": 1980,
+        "winRate": 0.9994949494949495
+      }
+    },
+    {
+      "wallet": "0x8e777ef6a33550aad76fd6d0b2808860c79025f8",
+      "username": "0x8E777EF6A33550aAD76Fd6D0b2808860C79025f8-1780227985955",
+      "summary": {
+        "wins": 612,
+        "losses": 4,
+        "resolvedMarkets": 616,
+        "winRate": 0.9935064935064936
+      }
+    },
+    {
+      "wallet": "0x7bdea0e808fbe3ecdff4a32c4b3ef87f144c6c83",
+      "username": "lllucifan",
+      "summary": {
+        "wins": 5,
+        "losses": 0,
+        "resolvedMarkets": 5,
+        "winRate": 1
+      }
+    },
+    {
+      "wallet": "0x2eaa693ca8a7bf512f98958db6379855d0a17d1a",
+      "username": "zvon3",
+      "summary": {
+        "wins": 42,
+        "losses": 0,
+        "resolvedMarkets": 42,
+        "winRate": 1
+      }
+    },
+    {
+      "wallet": "0xf8be436ebfa38bd1b6ce285fcfd7c1491e76ce90",
+      "username": "0xf8be436EBFA38bd1B6CE285fcfd7c1491e76CE90-1780254602511",
+      "summary": {
+        "wins": 639,
+        "losses": 5,
+        "resolvedMarkets": 644,
+        "winRate": 0.9922360248447205
+      }
+    },
+    {
+      "wallet": "0x68f6c51dbb0ecb12ee66a937434e6190c9f19533",
+      "username": "btc5mScour",
+      "summary": {
+        "wins": 949,
+        "losses": 17,
+        "resolvedMarkets": 966,
+        "winRate": 0.9824016563146998
+      }
+    },
+    {
+      "wallet": "0x9ad6c5316aea1f5dade839e607bfb5437fb54251",
+      "username": "0x9AD6c5316aEA1F5DAde839e607BfB5437fb54251-1774334450917",
+      "summary": {
+        "wins": 400,
+        "losses": 0,
+        "resolvedMarkets": 400,
+        "winRate": 1
+      }
+    },
+    {
+      "wallet": "0x4025a99c01cbf42511f850865d76d0eba75088b6",
+      "username": "hermesss123",
+      "summary": {
+        "wins": 25,
+        "losses": 0,
+        "resolvedMarkets": 25,
+        "winRate": 1
+      }
+    },
+    {
+      "wallet": "0x4638702f203aaabc57fe2b9676c5cd9a2a686b0a",
+      "username": "ezMerge",
+      "summary": {
+        "wins": 316,
+        "losses": 7,
+        "resolvedMarkets": 323,
+        "winRate": 0.978328173374613
+      }
+    },
+    {
+      "wallet": "0x9362e18c995819dc8e628018568d480aec7cfdb7",
+      "username": "TCS1",
+      "summary": {
+        "wins": 5,
+        "losses": 0,
+        "resolvedMarkets": 5,
+        "winRate": 1
+      }
+    },
+    {
+      "wallet": "0xd12f6ce2a2b66c2f4745044dd238c1cd5030f334",
+      "username": "mr.zucker",
+      "summary": {
+        "wins": 5,
+        "losses": 0,
+        "resolvedMarkets": 5,
+        "winRate": 1
+      }
+    },
+    {
+      "wallet": "0x0b8e8595a5cd50f9c7f1b38a7891cc234f6cbb87",
+      "username": "cozggrin",
+      "summary": {
+        "wins": 5,
+        "losses": 0,
+        "resolvedMarkets": 5,
+        "winRate": 1
+      }
+    },
+    {
+      "wallet": "0x0f5b6176c94b5b059df1c8822b5182a1408b8ac7",
+      "username": "mjmjbaccck",
+      "summary": {
+        "wins": 57,
+        "losses": 1,
+        "resolvedMarkets": 58,
+        "winRate": 0.9827586206896551
+      }
+    },
+    {
+      "wallet": "0x728743327541b8b57e9b8bbe25c9e5a53ff35375",
+      "username": "0x728743327541B8b57E9b8Bbe25C9E5a53fF35375-1780497866237",
+      "summary": {
+        "wins": 107,
+        "losses": 1,
+        "resolvedMarkets": 108,
+        "winRate": 0.9907407407407407
+      }
+    },
+    {
+      "wallet": "0x5f486fdf01685dc2fd8880d0d1fc3495858aba84",
+      "username": "owlgorithm-beta",
+      "summary": {
+        "wins": 1052,
+        "losses": 5,
+        "resolvedMarkets": 1057,
+        "winRate": 0.9952696310312205
+      }
+    },
+    {
+      "wallet": "0x31429923cd75c0a1b5fb0e2b74af266b59a98cbc",
+      "username": "demo008",
+      "summary": {
+        "wins": 3171,
+        "losses": 98,
+        "resolvedMarkets": 3269,
+        "winRate": 0.9700214132762313
+      }
+    },
+    {
+      "wallet": "0xe857dfa1b8f22e748bd7886da4904c75a02539fd",
+      "username": "0xe857dfa1b8f22e748bd7886da4904c75a02539fd",
+      "summary": {
+        "wins": 398,
+        "losses": 7,
+        "resolvedMarkets": 405,
+        "winRate": 0.9827160493827161
+      }
+    },
+    {
+      "wallet": "0x87e3bbacf3b9a5f86fa1e9c8f01e4d1fc16f3cd2",
+      "username": "0x87E3bBaCf3b9a5F86fa1e9c8F01e4D1FC16F3CD2-1780223149144",
+      "summary": {
+        "wins": 588,
+        "losses": 3,
+        "resolvedMarkets": 591,
+        "winRate": 0.9949238578680203
+      }
+    },
+    {
+      "wallet": "0x5a45565906b8478fe456a0d313ce8839b3e7f628",
+      "username": "FFIE.",
+      "summary": {
+        "wins": 6,
+        "losses": 0,
+        "resolvedMarkets": 6,
+        "winRate": 1
+      }
+    },
+    {
+      "wallet": "0xc556f8595d90c9a3d19c96c0db3b531f79a32ba2",
+      "username": "duneprd2",
+      "summary": {
+        "wins": 10,
+        "losses": 0,
+        "resolvedMarkets": 10,
+        "winRate": 1
+      }
+    },
+    {
+      "wallet": "0x4ed49a22e45ef97e4236a735560c417228599876",
+      "username": "0x4eD49A22E45ef97E4236a735560c417228599876-1780202260538",
+      "summary": {
+        "wins": 572,
+        "losses": 6,
+        "resolvedMarkets": 578,
+        "winRate": 0.9896193771626297
+      }
+    },
+    {
+      "wallet": "0x66e0f884e495ab2b2283a2014c6252ca6ca1e8f0",
+      "username": "gotonetry33",
+      "summary": {
+        "wins": 54,
+        "losses": 2,
+        "resolvedMarkets": 56,
+        "winRate": 0.9642857142857143
+      }
+    },
+    {
+      "wallet": "0x5e04e12c3376a6a68f8cdffc8b972df3bd9e08a2",
+      "username": "avonking",
+      "summary": {
+        "wins": 52,
+        "losses": 0,
+        "resolvedMarkets": 52,
+        "winRate": 1
+      }
+    },
+    {
+      "wallet": "0x615c1fd67aeea850bf5b798265c34b72bfae678e",
+      "username": "akserbbg",
+      "summary": {
+        "wins": 5,
+        "losses": 0,
+        "resolvedMarkets": 5,
+        "winRate": 1
+      }
+    },
+    {
+      "wallet": "0x4ead1a933b40577854795bde2900d6612712f30c",
+      "username": "yellowpp",
+      "summary": {
+        "wins": 47,
+        "losses": 0,
+        "resolvedMarkets": 47,
+        "winRate": 1
+      }
+    },
+    {
+      "wallet": "0x543b6b3d6b86c630e06a0cad3260b294a3806c81",
+      "username": "Xander-XX",
+      "summary": {
+        "wins": 399,
+        "losses": 0,
+        "resolvedMarkets": 399,
+        "winRate": 1
+      }
+    },
+    {
+      "wallet": "0xbad222430c8f76d1fe295790b69aa37dd4a7a7af",
+      "username": "posissula",
+      "summary": {
+        "wins": 5,
+        "losses": 0,
+        "resolvedMarkets": 5,
+        "winRate": 1
+      }
+    },
+    {
+      "wallet": "0xa8ecc7462fdb0a56c41008b2e3a7ecfcafc14d49",
+      "username": "promoterr",
+      "summary": {
+        "wins": 20,
+        "losses": 1,
+        "resolvedMarkets": 21,
+        "winRate": 0.9523809523809523
+      }
+    },
+    {
+      "wallet": "0xfe155bd5f660e0d2b9af6be74aa0d36dbeb480b5",
+      "username": "TurboSpotTRex",
+      "summary": {
+        "wins": 14,
+        "losses": 0,
+        "resolvedMarkets": 14,
+        "winRate": 1
+      }
+    },
+    {
+      "wallet": "0x3079668e349540d96805771af7454ea4b736f98b",
+      "username": "dsephi",
+      "summary": {
+        "wins": 418,
+        "losses": 46,
+        "resolvedMarkets": 464,
+        "winRate": 0.9008620689655172
+      }
+    },
+    {
+      "wallet": "0x071641292ee6fac7bc752e05a1a536f7654c522b",
+      "username": "0x071641292ee6fac7bc752e05a1a536f7654c522b",
+      "summary": {
+        "wins": 61,
+        "losses": 3,
+        "resolvedMarkets": 64,
+        "winRate": 0.953125
+      }
+    },
+    {
+      "wallet": "0x00fa0d9b993f8065dd6259900cc0677edf409260",
+      "username": "0x00fa0d9b993f8065dd6259900cc0677edf409260",
+      "summary": {
+        "wins": 33,
+        "losses": 2,
+        "resolvedMarkets": 35,
+        "winRate": 0.9428571428571428
+      }
+    },
+    {
+      "wallet": "0xd2d7b600763aac780bbbf44f25a17f5860a482e2",
+      "username": "punyapple",
+      "summary": {
+        "wins": 401,
+        "losses": 0,
+        "resolvedMarkets": 401,
+        "winRate": 1
+      }
+    },
+    {
+      "wallet": "0x48335c01c0899a18ced19f7495a19c7fe166c16a",
+      "username": "0x48335c01c0899a18ced19f7495a19c7fe166c16a",
+      "summary": {
+        "wins": 40,
+        "losses": 0,
+        "resolvedMarkets": 40,
+        "winRate": 1
+      }
+    },
+    {
+      "wallet": "0x85861c00462cc3033b558347cdaa2fe1fd66bedf",
+      "username": "bollutrrel",
+      "summary": {
+        "wins": 5,
+        "losses": 0,
+        "resolvedMarkets": 5,
+        "winRate": 1
+      }
+    },
+    {
+      "wallet": "0x4e402b16e4f76c97ffb9b60b2df7e6a787a64ec3",
+      "username": "daylemicke",
+      "summary": {
+        "wins": 56,
+        "losses": 2,
+        "resolvedMarkets": 58,
+        "winRate": 0.9655172413793104
+      }
+    },
+    {
+      "wallet": "0x3e69375f65f77f2923b5fa3b1f7c9e1367b77a30",
+      "username": "Yanis2603",
+      "summary": {
+        "wins": 568,
+        "losses": 50,
+        "resolvedMarkets": 618,
+        "winRate": 0.919093851132686
+      }
+    },
+    {
+      "wallet": "0x13f0bcec1e2e60ec9acc3bee4d2da2fe9694a50f",
+      "username": "0x13F0Bcec1e2E60EC9acc3bEE4D2da2FE9694A50f-1774334442364",
+      "summary": {
+        "wins": 463,
+        "losses": 0,
+        "resolvedMarkets": 463,
+        "winRate": 1
+      }
+    },
+    {
+      "wallet": "0xb41f5e590f7b80e1a1bb034016fe88a2e7c527fa",
+      "username": "hanbaoji888",
+      "summary": {
+        "wins": 3255,
+        "losses": 79,
+        "resolvedMarkets": 3334,
+        "winRate": 0.9763047390521895
+      }
+    },
+    {
+      "wallet": "0xcf58f1b115c40de6c0ac3a5fbbbc41019ec4cd3a",
+      "username": "eww1a",
+      "summary": {
+        "wins": 6,
+        "losses": 0,
+        "resolvedMarkets": 6,
+        "winRate": 1
+      }
+    },
+    {
+      "wallet": "0x1c77d5921244c3810ec622afc011bfe2eacddb77",
+      "username": "buddy69",
+      "summary": {
+        "wins": 24,
+        "losses": 1,
+        "resolvedMarkets": 25,
+        "winRate": 0.96
+      }
+    },
+    {
+      "wallet": "0xd27834421e64261c6bf5d6f8d4d5097aa52b2142",
+      "username": "NeonCactuse",
+      "summary": {
+        "wins": 9,
+        "losses": 1,
+        "resolvedMarkets": 10,
+        "winRate": 0.9
+      }
+    },
+    {
+      "wallet": "0x043716418a77335210350da5f83f5a3cf72513d2",
+      "username": "SevaFund-1",
+      "summary": {
+        "wins": 4004,
+        "losses": 158,
+        "resolvedMarkets": 4162,
+        "winRate": 0.9620374819798174
+      }
+    },
+    {
+      "wallet": "0x9566554c4fa142b53061a16197e837957ab96f25",
+      "username": "0x9566554c4Fa142B53061a16197E837957AB96F25-1780219499664",
+      "summary": {
+        "wins": 576,
+        "losses": 3,
+        "resolvedMarkets": 579,
+        "winRate": 0.9948186528497409
+      }
+    },
+    {
+      "wallet": "0x6c2be10fb07747a3c751c77774938a15fbcf36f4",
+      "username": "lmcaimiku",
+      "summary": {
+        "wins": 1033,
+        "losses": 30,
+        "resolvedMarkets": 1063,
+        "winRate": 0.9717779868297272
+      }
+    },
+    {
+      "wallet": "0x0aa2d06d9be4db432bfcba0b4db491515e010b8d",
+      "username": "LuckyCobra",
+      "summary": {
+        "wins": 78,
+        "losses": 1,
+        "resolvedMarkets": 79,
+        "winRate": 0.9873417721518988
+      }
+    },
+    {
+      "wallet": "0x7db26f764623b0df0bafeb70aa287a368b5b1b3b",
+      "username": "0x7dB26f764623B0dF0Bafeb70Aa287A368b5b1b3B-1759926835930",
+      "summary": {
+        "wins": 720,
+        "losses": 1,
+        "resolvedMarkets": 721,
+        "winRate": 0.9986130374479889
+      }
+    },
+    {
+      "wallet": "0x8fce065d5820ea3deb72976640290959bb952566",
+      "username": "PollyPrissypants",
+      "summary": {
+        "wins": 106,
+        "losses": 4,
+        "resolvedMarkets": 110,
+        "winRate": 0.9636363636363636
+      }
+    },
+    {
+      "wallet": "0xe8d0e6f73b49ef07078562db4b12974eef365542",
+      "username": "0xe8d0E6f73B49Ef07078562dB4b12974EEf365542-1722338495689",
+      "summary": {
+        "wins": 1267,
+        "losses": 3,
+        "resolvedMarkets": 1270,
+        "winRate": 0.9976377952755906
+      }
+    },
+    {
+      "wallet": "0x044f334595a7fd42c143e11c8ec47f23c8d1d1f1",
+      "username": "gghff",
+      "summary": {
+        "wins": 59,
+        "losses": 3,
+        "resolvedMarkets": 62,
+        "winRate": 0.9516129032258065
+      }
+    },
+    {
+      "wallet": "0xf11a22f84672147a395bf117fbf113b6399d70b6",
+      "username": "septiariangel25",
+      "summary": {
+        "wins": 52,
+        "losses": 3,
+        "resolvedMarkets": 55,
+        "winRate": 0.9454545454545454
+      }
+    },
+    {
+      "wallet": "0x18753761c7d4e481ede322ea2d420d9884c7a782",
+      "username": "mmmi",
+      "summary": {
+        "wins": 12,
+        "losses": 0,
+        "resolvedMarkets": 12,
+        "winRate": 1
+      }
+    },
+    {
+      "wallet": "0x96e9f98e8c6ee8613cf23b6e73f095094a20de66",
+      "username": "L8K7Y9A8",
+      "summary": {
+        "wins": 37,
+        "losses": 4,
+        "resolvedMarkets": 41,
+        "winRate": 0.9024390243902439
+      }
+    },
+    {
+      "wallet": "0x5204cc05829c4e50444ee52c7f94386901bd23c2",
+      "username": "nndrekop",
+      "summary": {
+        "wins": 18,
+        "losses": 0,
+        "resolvedMarkets": 18,
+        "winRate": 1
+      }
+    },
+    {
+      "wallet": "0x6c1942aa36cd2c64a9d075acb7ac93a509a2f606",
+      "username": "0x6c1942aa36Cd2c64A9D075Acb7aC93a509A2F606-1778879015542",
+      "summary": {
+        "wins": 319,
+        "losses": 4,
+        "resolvedMarkets": 323,
+        "winRate": 0.9876160990712074
+      }
+    },
+    {
+      "wallet": "0xabf97c34977b8b9bb204eccf9ae030ff0db68214",
+      "username": "Trader2024",
+      "summary": {
+        "wins": 192,
+        "losses": 19,
+        "resolvedMarkets": 211,
+        "winRate": 0.909952606635071
+      }
+    },
+    {
+      "wallet": "0xfb9091291943dfe92481cd2a33584fcf6b384eac",
+      "username": "0xFB9091291943dFe92481cd2a33584FcF6b384eAC-1774644683692",
+      "summary": {
+        "wins": 25,
+        "losses": 0,
+        "resolvedMarkets": 25,
+        "winRate": 1
+      }
+    },
+    {
+      "wallet": "0xfdf17710c572a46e992978d380cd27b1538c7195",
+      "username": "GvLBV",
+      "summary": {
+        "wins": 16,
+        "losses": 1,
+        "resolvedMarkets": 17,
+        "winRate": 0.9411764705882353
+      }
+    },
+    {
+      "wallet": "0x9f81dc423c9dd1db6c86424c79cca7fe2a42f873",
+      "username": "qianqian2025",
+      "summary": {
+        "wins": 948,
+        "losses": 8,
+        "resolvedMarkets": 956,
+        "winRate": 0.9916317991631799
+      }
+    },
+    {
+      "wallet": "0xe805e287803b42a9874612a55f3c5b1190459526",
+      "username": "212MA",
+      "summary": {
+        "wins": 368,
+        "losses": 8,
+        "resolvedMarkets": 376,
+        "winRate": 0.9787234042553191
+      }
+    },
+    {
+      "wallet": "0x4c09d948a0eef982864fb9ea0d72592601b6c918",
+      "username": "toybridge",
+      "summary": {
+        "wins": 488,
+        "losses": 0,
+        "resolvedMarkets": 488,
+        "winRate": 1
+      }
+    },
+    {
+      "wallet": "0xf39dc21477f5ccea92c5756ed2e39de2ebb6db63",
+      "username": "213DZ",
+      "summary": {
+        "wins": 227,
+        "losses": 2,
+        "resolvedMarkets": 229,
+        "winRate": 0.9912663755458515
+      }
+    },
+    {
+      "wallet": "0xf16fffe62432a3087b2a647df6cf05b566819f16",
+      "username": "nearping",
+      "summary": {
+        "wins": 10,
+        "losses": 0,
+        "resolvedMarkets": 10,
+        "winRate": 1
+      }
+    },
+    {
+      "wallet": "0x4c5111be00bac799502cce29fc6bd16d87a7b114",
+      "username": "TheOnlyKhofo",
+      "summary": {
+        "wins": 779,
+        "losses": 29,
+        "resolvedMarkets": 808,
+        "winRate": 0.9641089108910891
+      }
+    },
+    {
+      "wallet": "0x1b8905b0ca6472d4d370c77eac87fb9d9d88cb5a",
+      "username": "rkt.dev",
+      "summary": {
+        "wins": 1230,
+        "losses": 6,
+        "resolvedMarkets": 1236,
+        "winRate": 0.9951456310679612
+      }
+    },
+    {
+      "wallet": "0xba04735c10f476e20182a5d3809de57123e7e9b0",
+      "username": "BaleaSafado",
+      "summary": {
+        "wins": 2178,
+        "losses": 101,
+        "resolvedMarkets": 2279,
+        "winRate": 0.9556823168056165
+      }
+    },
+    {
+      "wallet": "0x6f7b59fbb4d266cf1e322e51d5e2561867da7d2e",
+      "username": "0x6f7b59fbb4d266cf1e322e51d5e2561867da7d2e",
+      "summary": {
+        "wins": 2099,
+        "losses": 68,
+        "resolvedMarkets": 2167,
+        "winRate": 0.9686202122750346
+      }
+    },
+    {
+      "wallet": "0x0d44d2a1ebf0de197b28251b5b7740e7ab636b0a",
+      "username": "fcdd",
+      "summary": {
+        "wins": 73,
+        "losses": 1,
+        "resolvedMarkets": 74,
+        "winRate": 0.9864864864864865
+      }
+    },
+    {
+      "wallet": "0x95870ad84b55010d1365da7e5d7715015be4c10a",
+      "username": "kbs-1",
+      "summary": {
+        "wins": 1235,
+        "losses": 3,
+        "resolvedMarkets": 1238,
+        "winRate": 0.9975767366720517
+      }
+    },
+    {
+      "wallet": "0xaee5a1610f9d1aa52c0878bb88d0d7b8955aae9f",
+      "username": "RAKL",
+      "summary": {
+        "wins": 1636,
+        "losses": 67,
+        "resolvedMarkets": 1703,
+        "winRate": 0.9606576629477392
+      }
+    },
+    {
+      "wallet": "0xb16be594611b1ff5260f2671de5449843d63dbd6",
+      "username": "JuanilloBid",
+      "summary": {
+        "wins": 8492,
+        "losses": 16,
+        "resolvedMarkets": 8508,
+        "winRate": 0.998119417019276
+      }
+    },
+    {
+      "wallet": "0x9d8019321990b0e9d3947c74e7832f855b2afcaf",
+      "username": "CakeBake",
+      "summary": {
+        "wins": 8,
+        "losses": 0,
+        "resolvedMarkets": 8,
+        "winRate": 1
+      }
+    },
+    {
+      "wallet": "0x88b21efc4aa4e08cdc125300ad6b3a520811e1d1",
+      "username": "welcometowinnercircle",
+      "summary": {
+        "wins": 136,
+        "losses": 8,
+        "resolvedMarkets": 144,
+        "winRate": 0.9444444444444444
+      }
+    },
+    {
+      "wallet": "0xc77604062aa8a9603ee31d13445b80556e571e92",
+      "username": "b3908",
+      "summary": {
+        "wins": 13,
+        "losses": 0,
+        "resolvedMarkets": 13,
+        "winRate": 1
+      }
+    },
+    {
+      "wallet": "0x3e3d362468e8676196bc374203ec242f40f5d674",
+      "username": "Navigator77",
+      "summary": {
+        "wins": 22,
+        "losses": 0,
+        "resolvedMarkets": 22,
+        "winRate": 1
+      }
+    },
+    {
+      "wallet": "0x34438398c54d4615488b4b2b59c5486c0256c568",
+      "username": "DonKiko15",
+      "summary": {
+        "wins": 836,
+        "losses": 43,
+        "resolvedMarkets": 879,
+        "winRate": 0.9510807736063709
+      }
+    },
+    {
+      "wallet": "0x4e5caec58491dcc6b8b81a4d37c910fa93a81721",
+      "username": "leakymoose3368",
+      "summary": {
+        "wins": 7,
+        "losses": 0,
+        "resolvedMarkets": 7,
+        "winRate": 1
+      }
+    },
+    {
+      "wallet": "0x23222038e8255625fff4fff060af8fff89833ede",
+      "username": "Tttyh",
+      "summary": {
+        "wins": 46,
+        "losses": 0,
+        "resolvedMarkets": 46,
+        "winRate": 1
+      }
+    },
+    {
+      "wallet": "0x55c621398dd47e44283cdcc23efde4816c71af49",
+      "username": "0x55c621398dd47e44283cdcc23efde4816c71af49",
+      "summary": {
+        "wins": 5,
+        "losses": 0,
+        "resolvedMarkets": 5,
+        "winRate": 1
+      }
+    },
+    {
+      "wallet": "0x088d0a471958173d067b0f5063f6f807d03a82f9",
+      "username": "dddsssfff",
+      "summary": {
+        "wins": 1404,
+        "losses": 43,
+        "resolvedMarkets": 1447,
+        "winRate": 0.9702833448514168
+      }
+    },
+    {
+      "wallet": "0x2620a1993f0acc3dba768f94c2893ca2b01869db",
+      "username": "SuuuA",
+      "summary": {
+        "wins": 11,
+        "losses": 1,
+        "resolvedMarkets": 12,
+        "winRate": 0.9166666666666666
+      }
+    },
+    {
+      "wallet": "0x31c038bcb8c87c353021656c4d27ebbd229f20ad",
+      "username": "MythOnly",
+      "summary": {
+        "wins": 680,
+        "losses": 7,
+        "resolvedMarkets": 687,
+        "winRate": 0.9898107714701602
+      }
+    },
+    {
+      "wallet": "0x99a411b3ba822169e34f4f2855c84bb4acb3d89f",
+      "username": "amandeep336",
+      "summary": {
+        "wins": 1055,
+        "losses": 38,
+        "resolvedMarkets": 1093,
+        "winRate": 0.9652333028362305
+      }
+    },
+    {
+      "wallet": "0xb82b4205cefecb1a3281c4b94f9397681c9d730e",
+      "username": "Vipine",
+      "summary": {
+        "wins": 11,
+        "losses": 0,
+        "resolvedMarkets": 11,
+        "winRate": 1
+      }
+    },
+    {
+      "wallet": "0x93b17079ed4bc37109135eb2bb4eca027f359623",
+      "username": "wbhk-trader1",
+      "summary": {
+        "wins": 1352,
+        "losses": 90,
+        "resolvedMarkets": 1442,
+        "winRate": 0.9375866851595007
+      }
+    },
+    {
+      "wallet": "0x957e590775d27bd25c76b706a21d9f4383e9e616",
+      "username": "alex10.24",
+      "summary": {
+        "wins": 428,
+        "losses": 14,
+        "resolvedMarkets": 442,
+        "winRate": 0.9683257918552036
+      }
+    },
+    {
+      "wallet": "0xd703c88c0b726ae01ee9602a422013ca8d4171bf",
+      "username": "ilushin",
+      "summary": {
+        "wins": 40,
+        "losses": 0,
+        "resolvedMarkets": 40,
+        "winRate": 1
+      }
+    },
+    {
+      "wallet": "0x0762cace99b54798f82d053e21776400a592ef92",
+      "username": "jalain",
+      "summary": {
+        "wins": 3760,
+        "losses": 277,
+        "resolvedMarkets": 4037,
+        "winRate": 0.9313846916026752
+      }
+    },
+    {
+      "wallet": "0x649c9e22cb7ad3b22dd12eadc1668565c6ade02d",
+      "username": "TTTTSTSTST",
+      "summary": {
+        "wins": 1280,
+        "losses": 117,
+        "resolvedMarkets": 1397,
+        "winRate": 0.9162491052254832
+      }
+    },
+    {
+      "wallet": "0x041d5bb35c2149e1fd360d71080e27b6025125b6",
+      "username": "NexaraL3",
+      "summary": {
+        "wins": 519,
+        "losses": 23,
+        "resolvedMarkets": 542,
+        "winRate": 0.9575645756457565
+      }
+    },
+    {
+      "wallet": "0xf84d10bcae66a69c39ee2292c6898aa107b25e65",
+      "username": "leke",
+      "summary": {
+        "wins": 53,
+        "losses": 0,
+        "resolvedMarkets": 53,
+        "winRate": 1
+      }
+    },
+    {
+      "wallet": "0x202f6e06827635987a410e61532dd2f63c126957",
+      "username": "arbikreme",
+      "summary": {
+        "wins": 1577,
+        "losses": 3,
+        "resolvedMarkets": 1580,
+        "winRate": 0.9981012658227848
+      }
+    },
+    {
+      "wallet": "0x41c71e6daf8fb1a4ae199ecb4f54cbdf3a5c0df5",
+      "username": "VortexTrading",
+      "summary": {
+        "wins": 560,
+        "losses": 1,
+        "resolvedMarkets": 561,
+        "winRate": 0.9982174688057041
+      }
+    },
+    {
+      "wallet": "0x457985075cef954861eee8f0af9c2adbe1848f46",
+      "username": "alpha.tarder",
+      "summary": {
+        "wins": 32,
+        "losses": 3,
+        "resolvedMarkets": 35,
+        "winRate": 0.9142857142857143
+      }
+    },
+    {
+      "wallet": "0x9cd3a0d87bfc37ac5427664aef4fc5726407b4d5",
+      "username": "chutmopllijt",
+      "summary": {
+        "wins": 5,
+        "losses": 0,
+        "resolvedMarkets": 5,
+        "winRate": 1
+      }
+    },
+    {
+      "wallet": "0x487fafa2281596ccb154aa6a9e01f9ff43ae1cfe",
+      "username": "KupaKeepKlan",
+      "summary": {
+        "wins": 116,
+        "losses": 9,
+        "resolvedMarkets": 125,
+        "winRate": 0.928
+      }
+    },
+    {
+      "wallet": "0x5e66cfd30b1a1f593b6e7909fa53cb3b2d63f899",
+      "username": "Medussoth",
+      "summary": {
+        "wins": 51,
+        "losses": 1,
+        "resolvedMarkets": 52,
+        "winRate": 0.9807692307692307
+      }
+    },
+    {
+      "wallet": "0x874c8ded0436307b146bd890f022eae9131bdaa9",
+      "username": "itdginapjreet",
+      "summary": {
+        "wins": 5,
+        "losses": 0,
+        "resolvedMarkets": 5,
+        "winRate": 1
+      }
+    },
+    {
+      "wallet": "0xd87faa2fa3ce944c0601136dc254fa38d5986e4b",
+      "username": "mxqq",
+      "summary": {
+        "wins": 463,
+        "losses": 45,
+        "resolvedMarkets": 508,
+        "winRate": 0.9114173228346457
+      }
+    },
+    {
+      "wallet": "0xcfc5c9b7635990ced27735fd90f8e01db1967921",
+      "username": "laolumanjuuma",
+      "summary": {
+        "wins": 131,
+        "losses": 3,
+        "resolvedMarkets": 134,
+        "winRate": 0.9776119402985075
+      }
+    },
+    {
+      "wallet": "0xad1d4d0de65a81376d2f7cc3a7d0aab3ba1d6621",
+      "username": "0xad1d4d0de65a81376d2f7cc3a7d0aab3ba1d6621",
+      "summary": {
+        "wins": 27,
+        "losses": 3,
+        "resolvedMarkets": 30,
+        "winRate": 0.9
+      }
+    },
+    {
+      "wallet": "0x5a6f813e8eb300cf563bd1a3d36f9765b93c0e13",
+      "username": "awrg",
+      "summary": {
+        "wins": 709,
+        "losses": 9,
+        "resolvedMarkets": 718,
+        "winRate": 0.9874651810584958
+      }
+    },
+    {
+      "wallet": "0x784aa36b70831413da2945a270454cda2cc2cdde",
+      "username": "0x784aa36b70831413da2945a270454cda2cc2cdde",
+      "summary": {
+        "wins": 352,
+        "losses": 14,
+        "resolvedMarkets": 366,
+        "winRate": 0.9617486338797814
+      }
+    },
+    {
+      "wallet": "0x3023c44ad25dd1921d3b056e8c15cfb664961ed8",
+      "username": "0x3023C44AD25dD1921D3b056E8c15cfb664961Ed8-1776405610315",
+      "summary": {
+        "wins": 37,
+        "losses": 4,
+        "resolvedMarkets": 41,
+        "winRate": 0.9024390243902439
+      }
+    },
+    {
+      "wallet": "0x742fb85fea56214af070ce88e7b4aa042ba7de7e",
+      "username": "dkim-54",
+      "summary": {
+        "wins": 29,
+        "losses": 0,
+        "resolvedMarkets": 29,
+        "winRate": 1
+      }
+    },
+    {
+      "wallet": "0xf653c27e82ca6d1fdc18c612a66baed232648be5",
+      "username": "Buy1Get1Free",
+      "summary": {
+        "wins": 68,
+        "losses": 6,
+        "resolvedMarkets": 74,
+        "winRate": 0.918918918918919
+      }
+    },
+    {
+      "wallet": "0x403d7edbf7d8d80b765efd18323330ee4b9108e1",
+      "username": "dunepol",
+      "summary": {
+        "wins": 6,
+        "losses": 0,
+        "resolvedMarkets": 6,
+        "winRate": 1
+      }
+    },
+    {
+      "wallet": "0xc98757affe7e4b7e9e7dfec48611ae57d98f2720",
+      "username": "0xc98757affe7e4b7e9e7dfec48611ae57d98f2720",
+      "summary": {
+        "wins": 29,
+        "losses": 1,
+        "resolvedMarkets": 30,
+        "winRate": 0.9666666666666667
+      }
+    },
+    {
+      "wallet": "0xe6f7e1ab26e502bc52477d63521668e58d81adf9",
+      "username": "erluxbc",
+      "summary": {
+        "wins": 2866,
+        "losses": 225,
+        "resolvedMarkets": 3091,
+        "winRate": 0.9272080232934325
+      }
+    },
+    {
+      "wallet": "0xb61ef6a4b4e07bf8536754f4854a9765e140671c",
+      "username": "dangngo",
+      "summary": {
+        "wins": 40,
+        "losses": 0,
+        "resolvedMarkets": 40,
+        "winRate": 1
+      }
+    },
+    {
+      "wallet": "0xea7b193a0a2ac57a94713ea008748547c4b79c4d",
+      "username": "jkbasfvpbaef",
+      "summary": {
+        "wins": 876,
+        "losses": 91,
+        "resolvedMarkets": 967,
+        "winRate": 0.905894519131334
+      }
+    },
+    {
+      "wallet": "0xc07decfbfe66310cc862f8ceb7fef36ecbcdc0da",
+      "username": "tyrion-xdd",
+      "summary": {
+        "wins": 8267,
+        "losses": 229,
+        "resolvedMarkets": 8496,
+        "winRate": 0.9730461393596986
+      }
+    },
+    {
+      "wallet": "0x6ba69afcfd7dfb22575285993c56dc2c12475530",
+      "username": "0x6BA69AfCFD7dfB22575285993C56Dc2c12475530-1762357614039",
+      "summary": {
+        "wins": 1455,
+        "losses": 29,
+        "resolvedMarkets": 1484,
+        "winRate": 0.9804582210242587
+      }
+    },
+    {
+      "wallet": "0x0d6c47a08f0ace3d80331d875d1b21df91d34dba",
+      "username": "tkrktkdsflkjsdfj",
+      "summary": {
+        "wins": 1593,
+        "losses": 13,
+        "resolvedMarkets": 1606,
+        "winRate": 0.9919053549190535
+      }
+    },
+    {
+      "wallet": "0x8a3addf87a7b5cd33050378e948f11d41030bdb9",
+      "username": "0xBF23E0c92A5eFF16277EE572533B9b3f3cFc0Fc1-1720188758225",
+      "summary": {
+        "wins": 53,
+        "losses": 4,
+        "resolvedMarkets": 57,
+        "winRate": 0.9298245614035088
+      }
+    },
+    {
+      "wallet": "0x693912c12586f694fd58a76e2b06a7f9ae21ed6a",
+      "username": "kball01",
+      "summary": {
+        "wins": 2155,
+        "losses": 47,
+        "resolvedMarkets": 2202,
+        "winRate": 0.9786557674841053
+      }
+    },
+    {
+      "wallet": "0x9919a655c2694462950d9ca5a0307202740a0a5d",
+      "username": "nasp-bugatti",
+      "summary": {
+        "wins": 8442,
+        "losses": 231,
+        "resolvedMarkets": 8673,
+        "winRate": 0.9733656174334141
+      }
+    },
+    {
+      "wallet": "0xb452e00719fc4bc31ba8f41f641fa72989a8db61",
+      "username": "0xB452E00719fc4bC31ba8F41f641Fa72989a8Db61-1759479456145",
+      "summary": {
+        "wins": 348,
+        "losses": 19,
+        "resolvedMarkets": 367,
+        "winRate": 0.9482288828337875
+      }
+    },
+    {
+      "wallet": "0xc856e6f1ba5b1479ae2ce6252e5aa7d9bdf96d43",
+      "username": "uoonda",
+      "summary": {
+        "wins": 51,
+        "losses": 0,
+        "resolvedMarkets": 51,
+        "winRate": 1
+      }
+    },
+    {
+      "wallet": "0xefa1cee7a6461d10129c663ad41659019fb526a0",
+      "username": "carlonzo",
+      "summary": {
+        "wins": 1667,
+        "losses": 161,
+        "resolvedMarkets": 1828,
+        "winRate": 0.911925601750547
+      }
+    },
+    {
+      "wallet": "0x1442df5d890a793f28f2b1916e7d130824418be2",
+      "username": "0x1442df5d890a793f28f2b1916e7d130824418be2",
+      "summary": {
+        "wins": 21,
+        "losses": 2,
+        "resolvedMarkets": 23,
+        "winRate": 0.9130434782608695
+      }
+    },
+    {
+      "wallet": "0xfe01f10e179b679b15a7f5d460cbc681280f6f13",
+      "username": "0xFe01F10e179B679B15A7f5d460cbc681280f6f13-1778215858537",
+      "summary": {
+        "wins": 2089,
+        "losses": 127,
+        "resolvedMarkets": 2216,
+        "winRate": 0.9426895306859205
+      }
+    },
+    {
+      "wallet": "0x9b14996b04c9663b3d3cd8f077314e2dfb6999c8",
+      "username": "0x9b14996b04c9663b3d3cd8f077314e2dfb6999c8",
+      "summary": {
+        "wins": 4397,
+        "losses": 102,
+        "resolvedMarkets": 4499,
+        "winRate": 0.9773282951767059
+      }
+    },
+    {
+      "wallet": "0xf176da5f44676fdc5994d274c4ee6f9dbeca8697",
+      "username": "jamessloan-60",
+      "summary": {
+        "wins": 5,
+        "losses": 0,
+        "resolvedMarkets": 5,
+        "winRate": 1
+      }
+    },
+    {
+      "wallet": "0x255cc1fd8ea18f2b20a277ffb1153f1d482b5d8d",
+      "username": "Jimmy.HK",
+      "summary": {
+        "wins": 694,
+        "losses": 72,
+        "resolvedMarkets": 766,
+        "winRate": 0.9060052219321149
+      }
+    },
+    {
+      "wallet": "0xb533d12f10c0b87929be4cbdf0d652bec9265d49",
+      "username": "0x85a6932e2ea53434653deB319ba9e164dFe58573-1723962933846",
+      "summary": {
+        "wins": 48,
+        "losses": 1,
+        "resolvedMarkets": 49,
+        "winRate": 0.9795918367346939
+      }
+    },
+    {
+      "wallet": "0x101bf8d529967d9ffe0229cbb2ff5d6e761debbe",
+      "username": "karl-pm",
+      "summary": {
+        "wins": 2728,
+        "losses": 266,
+        "resolvedMarkets": 2994,
+        "winRate": 0.9111556446225785
+      }
+    },
+    {
+      "wallet": "0x891c78dd395fe24ad2148c64377fdabe5cf1e455",
+      "username": "blisni",
+      "summary": {
+        "wins": 48,
+        "losses": 0,
+        "resolvedMarkets": 48,
+        "winRate": 1
+      }
+    },
+    {
+      "wallet": "0x093db68ffb0a4c97aca7fab45817c16a4461220e",
+      "username": "41c",
+      "summary": {
+        "wins": 6047,
+        "losses": 120,
+        "resolvedMarkets": 6167,
+        "winRate": 0.9805415923463596
+      }
+    },
+    {
+      "wallet": "0x95bf79ed937afb5aba85b3ef3d5265c89da3c200",
+      "username": "0x95bf79ed937afb5aba85b3ef3d5265c89da3c200",
+      "summary": {
+        "wins": 35,
+        "losses": 0,
+        "resolvedMarkets": 35,
+        "winRate": 1
+      }
+    },
+    {
+      "wallet": "0xda58787f4cdf052a58c7c560cf8acbe4a4e64e79",
+      "username": "Castiell",
+      "summary": {
+        "wins": 17,
+        "losses": 0,
+        "resolvedMarkets": 17,
+        "winRate": 1
+      }
+    },
+    {
+      "wallet": "0x881713021866ab84467b2b552b6cd7a51ac9cda8",
+      "username": "BeginnersLuck2",
+      "summary": {
+        "wins": 768,
+        "losses": 42,
+        "resolvedMarkets": 810,
+        "winRate": 0.9481481481481482
+      }
+    },
+    {
+      "wallet": "0xd887da8c15e7bd07c89b3ae5185ba3d9de05d1aa",
+      "username": "0xD887Da8C15E7bd07c89B3aE5185ba3d9de05d1AA-1790513047873",
+      "summary": {
+        "wins": 122,
+        "losses": 7,
+        "resolvedMarkets": 129,
+        "winRate": 0.9457364341085271
+      }
+    },
+    {
+      "wallet": "0xcd8e489b40ee6f9e7841b1ba9c2b8498e10652a6",
+      "username": "anthropologist",
+      "summary": {
+        "wins": 1270,
+        "losses": 53,
+        "resolvedMarkets": 1323,
+        "winRate": 0.9599395313681028
+      }
+    },
+    {
+      "wallet": "0x7e5c00d2dc06e2a9b8f97e91efca380cfa929554",
+      "username": "hhhhhhh5555",
+      "summary": {
+        "wins": 904,
+        "losses": 12,
+        "resolvedMarkets": 916,
+        "winRate": 0.9868995633187773
+      }
+    },
+    {
+      "wallet": "0x54ab26fb98111128b9832a68119436d3699fcd5b",
+      "username": "hipop",
+      "summary": {
+        "wins": 485,
+        "losses": 43,
+        "resolvedMarkets": 528,
+        "winRate": 0.9185606060606061
+      }
+    },
+    {
+      "wallet": "0x368f2f99781fa127753286a823e6bba0ecd432f6",
+      "username": "0x368f2F99781Fa127753286a823E6bbA0ecd432F6-1767633783215",
+      "summary": {
+        "wins": 1339,
+        "losses": 104,
+        "resolvedMarkets": 1443,
+        "winRate": 0.9279279279279279
+      }
+    },
+    {
+      "wallet": "0xd5e755ad5ae12bc13d1f62a4d2f6df4c04d4ec06",
+      "username": "dadamoon",
+      "summary": {
+        "wins": 2624,
+        "losses": 222,
+        "resolvedMarkets": 2846,
+        "winRate": 0.9219957835558679
+      }
+    },
+    {
+      "wallet": "0xbb56599583cae795cf6544e7500c8ff1e17f1b53",
+      "username": "bambelbooze",
+      "summary": {
+        "wins": 25,
+        "losses": 0,
+        "resolvedMarkets": 25,
+        "winRate": 1
+      }
+    },
+    {
+      "wallet": "0xdc87a362302ed5fd13d8c1eaf523d11e22466b19",
+      "username": "Levi3",
+      "summary": {
+        "wins": 735,
+        "losses": 42,
+        "resolvedMarkets": 777,
+        "winRate": 0.9459459459459459
+      }
+    },
+    {
+      "wallet": "0xce0a72f8f99b4b00712d15eb2d9a2f1f0fa699ea",
+      "username": "BottinaTheBeautiful",
+      "summary": {
+        "wins": 254,
+        "losses": 6,
+        "resolvedMarkets": 260,
+        "winRate": 0.9769230769230769
+      }
+    },
+    {
+      "wallet": "0x7808f788f218bdc74c31f91162e01f6480fcc1e4",
+      "username": "0x7808f788f218bdc74c31f91162e01f6480fcc1e4",
+      "summary": {
+        "wins": 604,
+        "losses": 7,
+        "resolvedMarkets": 611,
+        "winRate": 0.9885433715220949
+      }
+    },
+    {
+      "wallet": "0xc24b46ec2e54e21cc9f8632aa5e360ef5d81dc76",
+      "username": "betmaxx",
+      "summary": {
+        "wins": 527,
+        "losses": 48,
+        "resolvedMarkets": 575,
+        "winRate": 0.9165217391304348
+      }
+    },
+    {
+      "wallet": "0x48f04d3164ef060cb69d297097123061955e4463",
+      "username": "mianbaoxiaoziuma",
+      "summary": {
+        "wins": 119,
+        "losses": 3,
+        "resolvedMarkets": 122,
+        "winRate": 0.9754098360655737
+      }
+    },
+    {
+      "wallet": "0xb89bfe9b9813607adf83489e0dca6ab25c4d1a22",
+      "username": "fastestclick",
+      "summary": {
+        "wins": 16,
+        "losses": 0,
+        "resolvedMarkets": 16,
+        "winRate": 1
+      }
+    },
+    {
+      "wallet": "0x338ebc8ae35233389f517a0c0a99e163c5b6733f",
+      "username": "Kirby1",
+      "summary": {
+        "wins": 382,
+        "losses": 8,
+        "resolvedMarkets": 390,
+        "winRate": 0.9794871794871794
+      }
+    },
+    {
+      "wallet": "0xaa04418bffa1ae69c8d25d013aab49202fd244d1",
+      "username": "swilliams-133",
+      "summary": {
+        "wins": 45,
+        "losses": 3,
+        "resolvedMarkets": 48,
+        "winRate": 0.9375
+      }
+    },
+    {
+      "wallet": "0xf7c9fcfa2b0ef40a340c43f524d63e1053bc7094",
+      "username": "Karls-Dublin",
+      "summary": {
+        "wins": 2578,
+        "losses": 231,
+        "resolvedMarkets": 2809,
+        "winRate": 0.9177643289426842
+      }
+    },
+    {
+      "wallet": "0x930616ca074fe3110896045b38950ae649c19d58",
+      "username": "annisso",
+      "summary": {
+        "wins": 849,
+        "losses": 83,
+        "resolvedMarkets": 932,
+        "winRate": 0.9109442060085837
+      }
+    },
+    {
+      "wallet": "0x676ec2de0fcf3c8afd180d489daccf938ee98aa7",
+      "username": "ping0125",
+      "summary": {
+        "wins": 41,
+        "losses": 0,
+        "resolvedMarkets": 41,
+        "winRate": 1
+      }
+    },
+    {
+      "wallet": "0x322dd3a4b1d6edb3b6121568e715f54c48ee660b",
+      "username": "cnp001",
+      "summary": {
+        "wins": 75,
+        "losses": 2,
+        "resolvedMarkets": 77,
+        "winRate": 0.974025974025974
+      }
+    },
+    {
+      "wallet": "0x74445c301194c3b9f5bd0e43a7ba1e36262b2a4c",
+      "username": "htitm",
+      "summary": {
+        "wins": 1100,
+        "losses": 61,
+        "resolvedMarkets": 1161,
+        "winRate": 0.9474590869939707
+      }
+    },
+    {
+      "wallet": "0x279be7f8ead3798afeaf4758eba7514c718df340",
+      "username": "nickmkv",
+      "summary": {
+        "wins": 1034,
+        "losses": 111,
+        "resolvedMarkets": 1145,
+        "winRate": 0.903056768558952
+      }
+    },
+    {
+      "wallet": "0x05242d9cd3d0531299fe9ff03c327fffa2b21e15",
+      "username": "4uckthesystem",
+      "summary": {
+        "wins": 1565,
+        "losses": 13,
+        "resolvedMarkets": 1578,
+        "winRate": 0.9917617237008872
+      }
+    },
+    {
+      "wallet": "0xaa06e5aa7c8b61c537f0acc6f2c2aabcb44f4e52",
+      "username": "scrpn",
+      "summary": {
+        "wins": 58,
+        "losses": 0,
+        "resolvedMarkets": 58,
+        "winRate": 1
+      }
+    },
+    {
+      "wallet": "0xe887707358c67379e507d1c69effcbd14e619d22",
+      "username": "Hejaddrrrx",
+      "summary": {
+        "wins": 1105,
+        "losses": 78,
+        "resolvedMarkets": 1183,
+        "winRate": 0.9340659340659341
+      }
+    },
+    {
+      "wallet": "0x48a5f0e49930f25dca97031e00b81586055f0d51",
+      "username": "move4",
+      "summary": {
+        "wins": 6598,
+        "losses": 618,
+        "resolvedMarkets": 7216,
+        "winRate": 0.9143569844789357
+      }
+    },
+    {
+      "wallet": "0x56be47d5335850e4994d9173a6bcc9583b177456",
+      "username": "0x56be47d5335850e4994d9173a6bcc9583b177456",
+      "summary": {
+        "wins": 53,
+        "losses": 1,
+        "resolvedMarkets": 54,
+        "winRate": 0.9814814814814815
+      }
+    },
+    {
+      "wallet": "0x55183957ba29dee6746ef265512db49153105451",
+      "username": "northa",
+      "summary": {
+        "wins": 2679,
+        "losses": 19,
+        "resolvedMarkets": 2698,
+        "winRate": 0.9929577464788732
+      }
+    },
+    {
+      "wallet": "0xb803d0eed57c4ba625ffc1deec1fc9a2eb02c431",
+      "username": "h13stockholm2",
+      "summary": {
+        "wins": 202,
+        "losses": 2,
+        "resolvedMarkets": 204,
+        "winRate": 0.9901960784313726
+      }
+    },
+    {
+      "wallet": "0x83451c358d50b3f8982124fc741e8bda4b4edd93",
+      "username": "Oldstreet",
+      "summary": {
+        "wins": 1980,
+        "losses": 3,
+        "resolvedMarkets": 1983,
+        "winRate": 0.9984871406959153
+      }
+    },
+    {
+      "wallet": "0xaa7e51e3324d1f407aadb81ce52a7b8e4c633e8d",
+      "username": "0xaa7e51e3324d1f407aadb81ce52a7b8e4c633e8d",
+      "summary": {
+        "wins": 51,
+        "losses": 3,
+        "resolvedMarkets": 54,
+        "winRate": 0.9444444444444444
+      }
+    },
+    {
+      "wallet": "0x6a65c1d83053225c3d1cab3980a94c839e17c064",
+      "username": "0x6a65c1d83053225c3d1cab3980a94c839e17c064",
+      "summary": {
+        "wins": 829,
+        "losses": 68,
+        "resolvedMarkets": 897,
+        "winRate": 0.9241917502787068
+      }
+    },
+    {
+      "wallet": "0xb3a4b7b20aed19baf3e2205221034aef017fee37",
+      "username": "ereborminer",
+      "summary": {
+        "wins": 686,
+        "losses": 0,
+        "resolvedMarkets": 686,
+        "winRate": 1
+      }
+    },
+    {
+      "wallet": "0xf0e24193e4c2154909d4c4083d678ab151a6c50b",
+      "username": "ppfth",
+      "summary": {
+        "wins": 4003,
+        "losses": 332,
+        "resolvedMarkets": 4335,
+        "winRate": 0.9234140715109573
+      }
+    },
+    {
+      "wallet": "0x078882da3a3f0e40d0ac82259d83b6fb70779cad",
+      "username": "touafazercommas",
+      "summary": {
+        "wins": 3397,
+        "losses": 25,
+        "resolvedMarkets": 3422,
+        "winRate": 0.9926943308007014
+      }
+    },
+    {
+      "wallet": "0xcaad1b3a62d286214f94ace993a1e80e44aa255c",
+      "username": "0xCAaD1B3A62d286214f94AcE993a1e80E44Aa255C-1773827575663",
+      "summary": {
+        "wins": 794,
+        "losses": 37,
+        "resolvedMarkets": 831,
+        "winRate": 0.9554753309265944
+      }
+    },
+    {
+      "wallet": "0x04c3e0754b73eb7738eaf3e2f5ce77017841a2e9",
+      "username": "0x04c3e0754b73eb7738eaf3e2f5ce77017841a2e9",
+      "summary": {
+        "wins": 67,
+        "losses": 1,
+        "resolvedMarkets": 68,
+        "winRate": 0.9852941176470589
+      }
+    },
+    {
+      "wallet": "0x18cda925145a03cd1650ad1036f6b152ece1d8d2",
+      "username": "AxiaSystem",
+      "summary": {
+        "wins": 1755,
+        "losses": 107,
+        "resolvedMarkets": 1862,
+        "winRate": 0.9425349087003222
+      }
+    },
+    {
+      "wallet": "0xdcc02d51ec15f7d4b9e2f16c068045a8f3916872",
+      "username": "dCc02",
+      "summary": {
+        "wins": 5,
+        "losses": 0,
+        "resolvedMarkets": 5,
+        "winRate": 1
+      }
+    },
+    {
+      "wallet": "0xc996e9695f5ab12aa2555b308688f59adaccf526",
+      "username": "kiolmao68",
+      "summary": {
+        "wins": 9,
+        "losses": 1,
+        "resolvedMarkets": 10,
+        "winRate": 0.9
+      }
+    },
+    {
+      "wallet": "0xce4ea827e35cfb05a4ccfe805aaac1f748357cb9",
+      "username": "ppko",
+      "summary": {
+        "wins": 1379,
+        "losses": 111,
+        "resolvedMarkets": 1490,
+        "winRate": 0.925503355704698
+      }
+    },
+    {
+      "wallet": "0x0aefef4eec565d6a768423ff4d87f8c1c9f934cf",
+      "username": "0x0aefef4eec565d6a768423ff4d87f8c1c9f934cf",
+      "summary": {
+        "wins": 16,
+        "losses": 0,
+        "resolvedMarkets": 16,
+        "winRate": 1
+      }
+    },
+    {
+      "wallet": "0x8474d0a30b316de18bd682631d98cc2dc806c1a5",
+      "username": "0x8474d0a30b316de18bd682631d98cc2dc806c1a5",
+      "summary": {
+        "wins": 62,
+        "losses": 5,
+        "resolvedMarkets": 67,
+        "winRate": 0.9253731343283582
+      }
+    },
+    {
+      "wallet": "0x20b5ad65f22dde9ea34a58f0e1ed168a7fc323bf",
+      "username": "0x20b5ad65f22dDe9Ea34A58f0e1ed168A7fc323Bf-1769039830212",
+      "summary": {
+        "wins": 5,
+        "losses": 0,
+        "resolvedMarkets": 5,
+        "winRate": 1
+      }
+    },
+    {
+      "wallet": "0x5139cbd66f371e1916f0e0156671cc950f0ad446",
+      "username": "0x5139cbd66f371e1916f0e0156671cc950f0ad446",
+      "summary": {
+        "wins": 63,
+        "losses": 1,
+        "resolvedMarkets": 64,
+        "winRate": 0.984375
+      }
+    },
+    {
+      "wallet": "0xde0fa43faad1c0da4881c63681ad07a8c850a4e7",
+      "username": "supermeow",
+      "summary": {
+        "wins": 4048,
+        "losses": 322,
+        "resolvedMarkets": 4370,
+        "winRate": 0.9263157894736842
+      }
+    },
+    {
+      "wallet": "0x9fa50cb277c8503210dd69c1c526c27501a6d07d",
+      "username": "0x9Fa50cB277C8503210DD69C1c526c27501A6d07D-1774839746178",
+      "summary": {
+        "wins": 4630,
+        "losses": 266,
+        "resolvedMarkets": 4896,
+        "winRate": 0.9456699346405228
+      }
+    },
+    {
+      "wallet": "0x255a27ee955da03f4ed6ce71f7b06908a66f76a6",
+      "username": "allesgoed",
+      "summary": {
+        "wins": 1407,
+        "losses": 46,
+        "resolvedMarkets": 1453,
+        "winRate": 0.9683413626978665
+      }
+    },
+    {
+      "wallet": "0x659899fd7d45e908909abf2e92e3b78ca4bc18d7",
+      "username": "0x659899Fd7d45E908909abf2E92e3B78ca4bc18d7-1787303240773",
+      "summary": {
+        "wins": 17,
+        "losses": 0,
+        "resolvedMarkets": 17,
+        "winRate": 1
+      }
+    },
+    {
+      "wallet": "0x03d8ad1e411f827e3c7c683bb7db06766cdbddfc",
+      "username": "DoNotSkipMeals",
+      "summary": {
+        "wins": 338,
+        "losses": 35,
+        "resolvedMarkets": 373,
+        "winRate": 0.9061662198391421
+      }
+    },
+    {
+      "wallet": "0xf125b242162c5096500f31f7f72b15830ef51edd",
+      "username": "0xf125b242162c5096500f31f7f72b15830ef51edd",
+      "summary": {
+        "wins": 51,
+        "losses": 4,
+        "resolvedMarkets": 55,
+        "winRate": 0.9272727272727272
+      }
+    },
+    {
+      "wallet": "0x0380c7e3badb822ea73a6b9cbc220c182313fefc",
+      "username": "yolin8",
+      "summary": {
+        "wins": 28,
+        "losses": 2,
+        "resolvedMarkets": 30,
+        "winRate": 0.9333333333333333
+      }
+    },
+    {
+      "wallet": "0xc889e12da2c1226526657be44eb25b55e951f8c1",
+      "username": "k5u",
+      "summary": {
+        "wins": 500,
+        "losses": 5,
+        "resolvedMarkets": 505,
+        "winRate": 0.9900990099009901
+      }
+    },
+    {
+      "wallet": "0xa491770edae202c0b24686cb315acb9f68f73177",
+      "username": "chopsticks12",
+      "summary": {
+        "wins": 13,
+        "losses": 1,
+        "resolvedMarkets": 14,
+        "winRate": 0.9285714285714286
+      }
+    },
+    {
+      "wallet": "0xe9cde1b52f2192fcea3100b7aa0a5504949a6605",
+      "username": "HolyProfit",
+      "summary": {
+        "wins": 3259,
+        "losses": 58,
+        "resolvedMarkets": 3317,
+        "winRate": 0.9825143201688272
+      }
+    },
+    {
+      "wallet": "0x9478eec2cc9f3f37fdc7a93a704032ef03d107b9",
+      "username": "nicmacto",
+      "summary": {
+        "wins": 693,
+        "losses": 33,
+        "resolvedMarkets": 726,
+        "winRate": 0.9545454545454546
+      }
+    },
+    {
+      "wallet": "0x8dc8d8c6bb4f5707e8b3b344659fac4368b61975",
+      "username": "OAsur",
+      "summary": {
+        "wins": 879,
+        "losses": 2,
+        "resolvedMarkets": 881,
+        "winRate": 0.9977298524404086
+      }
+    },
+    {
+      "wallet": "0x452b529c364f5a02c3947b567b68f8aca464b5ba",
+      "username": "add10",
+      "summary": {
+        "wins": 22,
+        "losses": 2,
+        "resolvedMarkets": 24,
+        "winRate": 0.9166666666666666
+      }
+    },
+    {
+      "wallet": "0xcb9046f65377e3f2ae5d2c2e9b6f2127265c4d19",
+      "username": "Nick0x",
+      "summary": {
+        "wins": 400,
+        "losses": 1,
+        "resolvedMarkets": 401,
+        "winRate": 0.9975062344139651
+      }
+    },
+    {
+      "wallet": "0xa13ba9cf8d08643dea1a46308ecbca82d3725732",
+      "username": "lunariftBot",
+      "summary": {
+        "wins": 2471,
+        "losses": 27,
+        "resolvedMarkets": 2498,
+        "winRate": 0.989191353082466
+      }
+    },
+    {
+      "wallet": "0x8c46f5749cdd38e3649d7f648bce236e00c4d64d",
+      "username": "yolo.master",
+      "summary": {
+        "wins": 11,
+        "losses": 0,
+        "resolvedMarkets": 11,
+        "winRate": 1
+      }
+    },
+    {
+      "wallet": "0xc19bfa088afd85a8a9a90b46e4489c6d85d1b1f9",
+      "username": "0xc19bfa088afd85a8a9a90b46e4489c6d85d1b1f9",
+      "summary": {
+        "wins": 44,
+        "losses": 2,
+        "resolvedMarkets": 46,
+        "winRate": 0.9565217391304348
+      }
+    },
+    {
+      "wallet": "0x4c3e8752a5e06ee5fb0d6e31f8a23e17b2e30ceb",
+      "username": "0x4c3e8752a5e06ee5fb0d6e31f8a23e17b2e30ceb",
+      "summary": {
+        "wins": 17,
+        "losses": 1,
+        "resolvedMarkets": 18,
+        "winRate": 0.9444444444444444
+      }
+    },
+    {
+      "wallet": "0x43b0702c9867e20683bc3f8db6ee3f961efee278",
+      "username": "0x43b0702c9867e20683bc3f8db6ee3f961efee278",
+      "summary": {
+        "wins": 29,
+        "losses": 3,
+        "resolvedMarkets": 32,
+        "winRate": 0.90625
+      }
+    },
+    {
+      "wallet": "0xeebb5df0499332764d02e7bdab7e1a125ea0ef1f",
+      "username": "alexkhri",
+      "summary": {
+        "wins": 91,
+        "losses": 0,
+        "resolvedMarkets": 91,
+        "winRate": 1
+      }
+    },
+    {
+      "wallet": "0x6cdcde705c1f21ae2dfc4eac41e424970740e23e",
+      "username": "0x6cdcde705c1f21ae2dfc4eac41e424970740e23e",
+      "summary": {
+        "wins": 46,
+        "losses": 2,
+        "resolvedMarkets": 48,
+        "winRate": 0.9583333333333334
+      }
+    },
+    {
+      "wallet": "0x9219dd565d7521e95f273b7eea68dbb08d40027c",
+      "username": "aka-baka-tiki-taka",
+      "summary": {
+        "wins": 45,
+        "losses": 2,
+        "resolvedMarkets": 47,
+        "winRate": 0.9574468085106383
+      }
+    },
+    {
+      "wallet": "0xaad03b403c831d0a8b484abe59ac25188b49f61d",
+      "username": "gangwarharshit",
+      "summary": {
+        "wins": 262,
+        "losses": 6,
+        "resolvedMarkets": 268,
+        "winRate": 0.9776119402985075
+      }
+    },
+    {
+      "wallet": "0x148c5ea21134a04c89e9b3fd373ef07ac1b2b1e2",
+      "username": "HuellBabineaux",
+      "summary": {
+        "wins": 83,
+        "losses": 5,
+        "resolvedMarkets": 88,
+        "winRate": 0.9431818181818182
+      }
+    },
+    {
+      "wallet": "0x722d1f8ebe107ad7f24530b56e019da7dbdd46c5",
+      "username": "lotus07",
+      "summary": {
+        "wins": 7537,
+        "losses": 205,
+        "resolvedMarkets": 7742,
+        "winRate": 0.9735210539912167
+      }
+    },
+    {
+      "wallet": "0xb096a963389c0299508747cffad5f6e95f15ee78",
+      "username": "bbman1",
+      "summary": {
+        "wins": 1105,
+        "losses": 64,
+        "resolvedMarkets": 1169,
+        "winRate": 0.9452523524379812
+      }
+    },
+    {
+      "wallet": "0xf51b1d560e33b1c56f8a9a4e8fec3d4800c0ca1b",
+      "username": "0xf51b1d560e33b1c56f8a9a4e8fec3d4800c0ca1b",
+      "summary": {
+        "wins": 17,
+        "losses": 0,
+        "resolvedMarkets": 17,
+        "winRate": 1
+      }
+    },
+    {
+      "wallet": "0xfb7294ea186091b2b56b37594c058918e78d1ac1",
+      "username": "newbeginning2",
+      "summary": {
+        "wins": 4160,
+        "losses": 69,
+        "resolvedMarkets": 4229,
+        "winRate": 0.9836840860723576
+      }
+    },
+    {
+      "wallet": "0xb5ce8463d47f167ccaeda795f5a7761dc39be2af",
+      "username": "ExpaVertex",
+      "summary": {
+        "wins": 45,
+        "losses": 0,
+        "resolvedMarkets": 45,
+        "winRate": 1
+      }
+    },
+    {
+      "wallet": "0x2216b3b0c8f80a08bc0f25ed3c6179ac93a2aecc",
+      "username": "0x2216b3B",
+      "summary": {
+        "wins": 6118,
+        "losses": 38,
+        "resolvedMarkets": 6156,
+        "winRate": 0.9938271604938271
+      }
+    },
+    {
+      "wallet": "0xfdbd3a9b056a592576bb7223617204334e84771b",
+      "username": "GrandaBloord",
+      "summary": {
+        "wins": 61,
+        "losses": 4,
+        "resolvedMarkets": 65,
+        "winRate": 0.9384615384615385
+      }
+    },
+    {
+      "wallet": "0x295c97496761165e39c366fa6dcd8a13acef82f1",
+      "username": "eweeew",
+      "summary": {
+        "wins": 61,
+        "losses": 3,
+        "resolvedMarkets": 64,
+        "winRate": 0.953125
+      }
+    },
+    {
+      "wallet": "0x5ebe797e635afd7bfc15a8cb48fbe8b6e4503566",
+      "username": "floppytoucan9243",
+      "summary": {
+        "wins": 27,
+        "losses": 2,
+        "resolvedMarkets": 29,
+        "winRate": 0.9310344827586207
+      }
+    },
+    {
+      "wallet": "0x27ecc8aa342af8138023f51feb982997ef70e521",
+      "username": "Unfeared",
+      "summary": {
+        "wins": 17,
+        "losses": 1,
+        "resolvedMarkets": 18,
+        "winRate": 0.9444444444444444
+      }
+    },
+    {
+      "wallet": "0x882f7c4c861df9fb2f964df7195038c6e0430671",
+      "username": "0x882f7c4c861df9fb2f964df7195038c6e0430671",
+      "summary": {
+        "wins": 43,
+        "losses": 1,
+        "resolvedMarkets": 44,
+        "winRate": 0.9772727272727273
+      }
+    },
+    {
+      "wallet": "0xef17f80cc9a06ee4e57bc287bbaada7a620596bf",
+      "username": "0xEF17f80CC9a06ee4E57Bc287BbaADa7a620596bF-1777316944630",
+      "summary": {
+        "wins": 1405,
+        "losses": 65,
+        "resolvedMarkets": 1470,
+        "winRate": 0.95578231292517
+      }
+    },
+    {
+      "wallet": "0x1f7f9033a5565a97374008745e78dd6334f8fdb7",
+      "username": "stubbybeetle8131",
+      "summary": {
+        "wins": 6,
+        "losses": 0,
+        "resolvedMarkets": 6,
+        "winRate": 1
+      }
+    },
+    {
+      "wallet": "0x537e606cb19ea80d0ee5b373c487f1dfdcee8f47",
+      "username": "michelle12-211",
+      "summary": {
+        "wins": 58,
+        "losses": 4,
+        "resolvedMarkets": 62,
+        "winRate": 0.9354838709677419
+      }
+    },
+    {
+      "wallet": "0x34a494fe9a7751d20d0381b93853f1f138957fa4",
+      "username": "pppppppp223",
+      "summary": {
+        "wins": 4173,
+        "losses": 75,
+        "resolvedMarkets": 4248,
+        "winRate": 0.9823446327683616
+      }
+    },
+    {
+      "wallet": "0xfc412dfe3b7a70c5fe1428804d5f3151db4c3356",
+      "username": "0xfc412dfe3b7a70C5fE1428804D5f3151dB4C3356-1762092569746",
+      "summary": {
+        "wins": 408,
+        "losses": 20,
+        "resolvedMarkets": 428,
+        "winRate": 0.9532710280373832
+      }
+    },
+    {
+      "wallet": "0x3ea943fc72222e8cb2ae3c412281f4502a8012ad",
+      "username": "chubbyibex0286",
+      "summary": {
+        "wins": 217,
+        "losses": 0,
+        "resolvedMarkets": 217,
+        "winRate": 1
+      }
+    },
+    {
+      "wallet": "0xb4450e90480373023ccfd98f1f50d3c33a59ae71",
+      "username": "cvv8808",
+      "summary": {
+        "wins": 422,
+        "losses": 15,
+        "resolvedMarkets": 437,
+        "winRate": 0.965675057208238
+      }
+    },
+    {
+      "wallet": "0xd05f7f6f8b0611e6aaabf575a4af43b5687a75d3",
+      "username": "fibs",
+      "summary": {
+        "wins": 5627,
+        "losses": 114,
+        "resolvedMarkets": 5741,
+        "winRate": 0.9801428322591883
+      }
+    },
+    {
+      "wallet": "0xa5d0c79c5bb70ac874b1c1975679c971022ed2de",
+      "username": "duneprd1",
+      "summary": {
+        "wins": 6,
+        "losses": 0,
+        "resolvedMarkets": 6,
+        "winRate": 1
+      }
+    },
+    {
+      "wallet": "0x5bc2e8bcc5c9c395ac20c23cc3be28fcc1eb3e11",
+      "username": "0x5bc2e8bcc5c9c395ac20c23cc3be28fcc1eb3e11",
+      "summary": {
+        "wins": 34,
+        "losses": 2,
+        "resolvedMarkets": 36,
+        "winRate": 0.9444444444444444
+      }
+    },
+    {
+      "wallet": "0xfd9077f956fb40983da9bcdcc14ad33fb8eef40b",
+      "username": "0xfd9077f956fb40983da9bcdcc14ad33fb8eef40b",
+      "summary": {
+        "wins": 70,
+        "losses": 3,
+        "resolvedMarkets": 73,
+        "winRate": 0.958904109589041
+      }
+    },
+    {
+      "wallet": "0x569ad121a7653e42ca2e5d16a8ca9fdfb2a78ca5",
+      "username": "meiyitinghuouma",
+      "summary": {
+        "wins": 131,
+        "losses": 3,
+        "resolvedMarkets": 134,
+        "winRate": 0.9776119402985075
+      }
+    },
+    {
+      "wallet": "0xae6d1b5181d17157c6111fc574a3ff6b1a45ded2",
+      "username": "0xAE6d1b5181d17157c6111fC574a3ff6b1A45DED2-1770555317426",
+      "summary": {
+        "wins": 128,
+        "losses": 0,
+        "resolvedMarkets": 128,
+        "winRate": 1
+      }
+    },
+    {
+      "wallet": "0x70cb37337ea45bd4ef00067232fdddcc21075538",
+      "username": "K0RB3ND4LL4S",
+      "summary": {
+        "wins": 5,
+        "losses": 0,
+        "resolvedMarkets": 5,
+        "winRate": 1
+      }
+    },
+    {
+      "wallet": "0x307f1afa38e17e6277de43b17f37c2efac604012",
+      "username": "WhiteKnight17",
+      "summary": {
+        "wins": 3140,
+        "losses": 57,
+        "resolvedMarkets": 3197,
+        "winRate": 0.9821707851110416
+      }
+    },
+    {
+      "wallet": "0xd1f5c3dda3fe8d21f592c5f4d241c69fa2e793f4",
+      "username": "0xd1f5c3dda3fe8d21f592c5f4d241c69fa2e793f4",
+      "summary": {
+        "wins": 28,
+        "losses": 1,
+        "resolvedMarkets": 29,
+        "winRate": 0.9655172413793104
+      }
+    },
+    {
+      "wallet": "0x30bfb3dc989b1ef19f9c79c6810cf4c1a3db9eba",
+      "username": "0x30bfb3dc989b1ef19f9c79c6810cf4c1a3db9eba",
+      "summary": {
+        "wins": 30,
+        "losses": 0,
+        "resolvedMarkets": 30,
+        "winRate": 1
+      }
+    },
+    {
+      "wallet": "0x9276a06e653bb5c9be6854ba37c8f9167f405786",
+      "username": "0x9276a06e653bb5c9be6854ba37c8f9167f405786",
+      "summary": {
+        "wins": 42,
+        "losses": 2,
+        "resolvedMarkets": 44,
+        "winRate": 0.9545454545454546
+      }
+    },
+    {
+      "wallet": "0x6584c4efe2831e389f00e858e9378230e1853f95",
+      "username": "indrajeetor",
+      "summary": {
+        "wins": 1292,
+        "losses": 137,
+        "resolvedMarkets": 1429,
+        "winRate": 0.9041287613715885
+      }
+    },
+    {
+      "wallet": "0x689fbf1183cb33f3b02842b769bdb107a7cd849f",
+      "username": "coolisthenew",
+      "summary": {
+        "wins": 2761,
+        "losses": 170,
+        "resolvedMarkets": 2931,
+        "winRate": 0.941999317639031
+      }
+    },
+    {
+      "wallet": "0xa3e10129f8d2b40dae5b3598d090810609e4752c",
+      "username": "6meteor",
+      "summary": {
+        "wins": 6,
+        "losses": 0,
+        "resolvedMarkets": 6,
+        "winRate": 1
+      }
+    },
+    {
+      "wallet": "0x944250f45bde611b72da1a366d393a36f0a47067",
+      "username": "alexThousand",
+      "summary": {
+        "wins": 386,
+        "losses": 22,
+        "resolvedMarkets": 408,
+        "winRate": 0.946078431372549
+      }
+    },
+    {
+      "wallet": "0x9842afc310d07304577bddefae4711bb9fc800d7",
+      "username": "The-Resolver",
+      "summary": {
+        "wins": 4951,
+        "losses": 180,
+        "resolvedMarkets": 5131,
+        "winRate": 0.9649191190801013
+      }
+    },
+    {
+      "wallet": "0x77a4cc1b72c3e0a214794d707fe9734e8454297d",
+      "username": "TJBOT-HSTRATEGY",
+      "summary": {
+        "wins": 354,
+        "losses": 36,
+        "resolvedMarkets": 390,
+        "winRate": 0.9076923076923077
+      }
+    },
+    {
+      "wallet": "0xdff04128b762808553e2fc7306b35cd5783896f2",
+      "username": "sucit",
+      "summary": {
+        "wins": 6983,
+        "losses": 313,
+        "resolvedMarkets": 7296,
+        "winRate": 0.9570997807017544
+      }
+    },
+    {
+      "wallet": "0x368061bc161a471af8c753426c9f987d2a1bf087",
+      "username": "Sunnydays",
+      "summary": {
+        "wins": 135,
+        "losses": 15,
+        "resolvedMarkets": 150,
+        "winRate": 0.9
+      }
+    },
+    {
+      "wallet": "0x3cc7f4af8e7254bd98b2ec79054f8c06d5503976",
+      "username": "polspols",
+      "summary": {
+        "wins": 5,
+        "losses": 0,
+        "resolvedMarkets": 5,
+        "winRate": 1
+      }
+    },
+    {
+      "wallet": "0xb369dcd05d628e47340cacf5e3df3f235c06739f",
+      "username": "0xb369dcd05d628e47340cacf5e3df3f235c06739f",
+      "summary": {
+        "wins": 64,
+        "losses": 1,
+        "resolvedMarkets": 65,
+        "winRate": 0.9846153846153847
+      }
+    },
+    {
+      "wallet": "0x6acbfc6623873a8579195f4f3025a92ab5f81850",
+      "username": "feardelans",
+      "summary": {
+        "wins": 10,
+        "losses": 0,
+        "resolvedMarkets": 10,
+        "winRate": 1
+      }
+    },
+    {
+      "wallet": "0xbc33f94ad8b1b0ea6f1735bd44b9d9dbf342f2a9",
+      "username": "Jinghaohan",
+      "summary": {
+        "wins": 39,
+        "losses": 3,
+        "resolvedMarkets": 42,
+        "winRate": 0.9285714285714286
+      }
+    },
+    {
+      "wallet": "0xe36ab728b5a4a0db0a2ad1f42c8d22f4f3546a85",
+      "username": "0xe36Ab7",
+      "summary": {
+        "wins": 5510,
+        "losses": 35,
+        "resolvedMarkets": 5545,
+        "winRate": 0.9936880072137061
+      }
+    },
+    {
+      "wallet": "0xa38464e096472e35edd1d96732d1a9a59825cce7",
+      "username": "yoomy",
+      "summary": {
+        "wins": 51,
+        "losses": 2,
+        "resolvedMarkets": 53,
+        "winRate": 0.9622641509433962
+      }
+    },
+    {
+      "wallet": "0xc7b5cc25cbd2f091bf78fb9305b6a512d987f6aa",
+      "username": "donna91-313",
+      "summary": {
+        "wins": 41,
+        "losses": 0,
+        "resolvedMarkets": 41,
+        "winRate": 1
+      }
+    },
+    {
+      "wallet": "0x81d11260386a3bba11e8d27427ec40e86e229b9a",
+      "username": "Stolto",
+      "summary": {
+        "wins": 6,
+        "losses": 0,
+        "resolvedMarkets": 6,
+        "winRate": 1
+      }
+    },
+    {
+      "wallet": "0x9e8eddeb4a1261ba9c7530a0386202cb6c12d006",
+      "username": "0x9e8eddeb4a1261ba9c7530a0386202cb6c12d006",
+      "summary": {
+        "wins": 50,
+        "losses": 1,
+        "resolvedMarkets": 51,
+        "winRate": 0.9803921568627451
+      }
+    },
+    {
+      "wallet": "0xa555faf8c364de412d887c71bbfbd47e1902d816",
+      "username": "0xa555fAF8C364dE412D887c71BbfBd47E1902d816-1769793035496",
+      "summary": {
+        "wins": 144,
+        "losses": 12,
+        "resolvedMarkets": 156,
+        "winRate": 0.9230769230769231
+      }
+    },
+    {
+      "wallet": "0x7c5afd26d6cf00b49203977671ea2bd24e29e323",
+      "username": "0xMeatHook",
+      "summary": {
+        "wins": 2918,
+        "losses": 170,
+        "resolvedMarkets": 3088,
+        "winRate": 0.9449481865284974
+      }
+    },
+    {
+      "wallet": "0xd8302db1fddbc94b19227404ecce0c6a4ce467ef",
+      "username": "nahava",
+      "summary": {
+        "wins": 6432,
+        "losses": 43,
+        "resolvedMarkets": 6475,
+        "winRate": 0.9933590733590734
+      }
+    },
+    {
+      "wallet": "0x1d3640202bc27515d99ca825263b11a255154bcc",
+      "username": "0x1d3640202bc27515d99Ca825263B11a255154BCc-1782698377468",
+      "summary": {
+        "wins": 33,
+        "losses": 3,
+        "resolvedMarkets": 36,
+        "winRate": 0.9166666666666666
+      }
+    },
+    {
+      "wallet": "0xedb84155355c4514ef85edc5f88364a37b01778c",
+      "username": "liaoweitao",
+      "summary": {
+        "wins": 3356,
+        "losses": 83,
+        "resolvedMarkets": 3439,
+        "winRate": 0.9758650770572841
+      }
+    }
+  ],
+  "weekly": [
+    {
+      "wallet": "0xa19cbababc312f9df185e49d7004c249ed1ade6b",
+      "username": "Tokor",
+      "verified": false,
+      "category": "overall",
+      "leaderboardPnl": 322107.9011347461,
+      "volumeShares": 1935013.0608229996,
+      "sourceRank": 72,
+      "winRate": 0.9107142857142857,
+      "resolvedMarkets": 56,
+      "wins": 51,
+      "losses": 5,
+      "earlyExitsCounted": 0,
+      "rank": 1
+    },
+    {
+      "wallet": "0x549840cf3dc15cea65c1296264f361007d7e126f",
+      "username": "45hfgh56uj5j7o",
+      "verified": false,
+      "category": "overall",
+      "leaderboardPnl": 50983.66438999997,
+      "volumeShares": 1912880.4000250006,
+      "sourceRank": 216,
+      "winRate": 0.9036144578313253,
+      "resolvedMarkets": 83,
+      "wins": 75,
+      "losses": 8,
+      "earlyExitsCounted": 0,
+      "rank": 2
+    },
+    {
+      "wallet": "0x292f242d62653d674ffbb5a0782f035069067fc2",
+      "username": "jackpeter888",
+      "verified": false,
+      "category": "overall",
+      "leaderboardPnl": 29052.797737999936,
+      "volumeShares": 2704906.826046,
+      "sourceRank": 314,
+      "winRate": 1,
+      "resolvedMarkets": 13,
+      "wins": 13,
+      "losses": 0,
+      "earlyExitsCounted": 0,
+      "rank": 3
+    },
+    {
+      "wallet": "0x4402dc2e878849a51048636eab59750e9e2dc797",
+      "username": "loltyler1",
+      "verified": false,
+      "category": "overall",
+      "leaderboardPnl": 23356.096828000027,
+      "volumeShares": 1650692.8476149992,
+      "sourceRank": 373,
+      "winRate": 1,
+      "resolvedMarkets": 38,
+      "wins": 38,
+      "losses": 0,
+      "earlyExitsCounted": 0,
+      "rank": 4
+    },
+    {
+      "wallet": "0x6ab689f6f05ac71279e71f99f45ba3ef7d0e91b5",
+      "username": "moumoumou1",
+      "verified": false,
+      "category": "overall",
+      "leaderboardPnl": 20904.22899599997,
+      "volumeShares": 425927.05698200024,
+      "sourceRank": 398,
+      "winRate": 0.9553264604810997,
+      "resolvedMarkets": 291,
+      "wins": 278,
+      "losses": 13,
+      "earlyExitsCounted": 0,
+      "rank": 5
+    },
+    {
+      "wallet": "0xa3c7578db2f51c3e2e69fc81c04feb36d7e7af62",
+      "username": "johnbuchanan69",
+      "verified": false,
+      "category": "overall",
+      "leaderboardPnl": 16179.455438941412,
+      "volumeShares": 1561976.665433,
+      "sourceRank": 490,
+      "winRate": 0.9815668202764977,
+      "resolvedMarkets": 217,
+      "wins": 213,
+      "losses": 4,
+      "earlyExitsCounted": 0,
+      "rank": 6
+    },
+    {
+      "wallet": "0xdfa633fc711f49b6ede7d86a23a5322d1822779a",
+      "username": "testTopMis",
+      "verified": false,
+      "category": "overall",
+      "leaderboardPnl": 15335.69278209598,
+      "volumeShares": 263449.81355,
+      "sourceRank": 502,
+      "winRate": 1,
+      "resolvedMarkets": 7,
+      "wins": 7,
+      "losses": 0,
+      "earlyExitsCounted": 0,
+      "rank": 7
+    },
+    {
+      "wallet": "0xf0e9c339e5006231de664d025eee0ec172221a15",
+      "username": "0xF0e9c339E5006231dE664d025eEe0Ec172221a15-1781996078048",
+      "verified": false,
+      "category": "overall",
+      "leaderboardPnl": 13983.769306000002,
+      "volumeShares": 240005.980677,
+      "sourceRank": 540,
+      "winRate": 1,
+      "resolvedMarkets": 6,
+      "wins": 6,
+      "losses": 0,
+      "earlyExitsCounted": 0,
+      "rank": 8
+    },
+    {
+      "wallet": "0x02b4401ae7ead14477e944f79e9db07ce9ab7092",
+      "username": "alohaa",
+      "verified": false,
+      "category": "overall",
+      "leaderboardPnl": 13093.011389999949,
+      "volumeShares": 6149761.460677,
+      "sourceRank": 565,
+      "winRate": 0.9545454545454546,
+      "resolvedMarkets": 22,
+      "wins": 21,
+      "losses": 1,
+      "earlyExitsCounted": 0,
+      "rank": 9
+    },
+    {
+      "wallet": "0xe8d78397160e13edc306a63b1d88c9c1f3dd1252",
+      "username": "coinlaundry",
+      "verified": false,
+      "category": "overall",
+      "leaderboardPnl": 11078.594659977498,
+      "volumeShares": 131423.32333500002,
+      "sourceRank": 643,
+      "winRate": 1,
+      "resolvedMarkets": 42,
+      "wins": 42,
+      "losses": 0,
+      "earlyExitsCounted": 0,
+      "rank": 10
+    },
+    {
+      "wallet": "0xc7681a3b05052fdb3ec737bf6a6cfe175e1efdbf",
+      "username": "tallgrandson",
+      "verified": false,
+      "category": "overall",
+      "leaderboardPnl": 9716.097979999999,
+      "volumeShares": 773259.5487500004,
+      "sourceRank": 708,
+      "winRate": 0.976837416481069,
+      "resolvedMarkets": 4490,
+      "wins": 4386,
+      "losses": 104,
+      "earlyExitsCounted": 0,
+      "rank": 11
+    },
+    {
+      "wallet": "0x671a326088dea34b79c51947e4a92c83545a2f1e",
+      "username": "GingerMcKenna",
+      "verified": false,
+      "category": "overall",
+      "leaderboardPnl": 9645.719537714049,
+      "volumeShares": 14040.199726000003,
+      "sourceRank": 712,
+      "winRate": 1,
+      "resolvedMarkets": 10,
+      "wins": 10,
+      "losses": 0,
+      "earlyExitsCounted": 0,
+      "rank": 12
+    },
+    {
+      "wallet": "0x6e1f1ae16526018ae72f3be7b2f609b1c01c650e",
+      "username": "0x6e1f1ae16526018ae72f3be7b2f609b1c01c650e",
+      "verified": false,
+      "category": "overall",
+      "leaderboardPnl": 8404.746108,
+      "volumeShares": 0,
+      "sourceRank": 791,
+      "winRate": 1,
+      "resolvedMarkets": 6,
+      "wins": 6,
+      "losses": 0,
+      "earlyExitsCounted": 0,
+      "rank": 13
+    },
+    {
+      "wallet": "0xef8b33debdc96e360cbe5e723456b17386891e95",
+      "username": "usgartioll",
+      "verified": false,
+      "category": "overall",
+      "leaderboardPnl": 8347.589837415004,
+      "volumeShares": 29156.721965000168,
+      "sourceRank": 799,
+      "winRate": 0.9695489801781098,
+      "resolvedMarkets": 3481,
+      "wins": 3375,
+      "losses": 106,
+      "earlyExitsCounted": 0,
+      "rank": 14
+    },
+    {
+      "wallet": "0x40740e29fcc17615be8e585fcf2c9b7c9a2942b0",
+      "username": "kaligpossaz",
+      "verified": false,
+      "category": "overall",
+      "leaderboardPnl": 7346.464360070005,
+      "volumeShares": 26574.843698000124,
+      "sourceRank": 870,
+      "winRate": 0.9707773232028054,
+      "resolvedMarkets": 3422,
+      "wins": 3322,
+      "losses": 100,
+      "earlyExitsCounted": 0,
+      "rank": 15
+    },
+    {
+      "wallet": "0x834074be3d8ce6ebca809f5df0d5b016a025b29b",
+      "username": "0x8340...b29B",
+      "verified": false,
+      "category": "overall",
+      "leaderboardPnl": 7231.971996694002,
+      "volumeShares": 658467.828365,
+      "sourceRank": 877,
+      "winRate": 0.9168421052631579,
+      "resolvedMarkets": 1900,
+      "wins": 1742,
+      "losses": 158,
+      "earlyExitsCounted": 0,
+      "rank": 16
+    },
+    {
+      "wallet": "0x5a5887e0e3ddccdc9b20043290afa5137adc1069",
+      "username": "fgolaqkgd",
+      "verified": false,
+      "category": "overall",
+      "leaderboardPnl": 7213.0115730000025,
+      "volumeShares": 26549.140280000112,
+      "sourceRank": 880,
+      "winRate": 0.9680325486777099,
+      "resolvedMarkets": 3441,
+      "wins": 3331,
+      "losses": 110,
+      "earlyExitsCounted": 0,
+      "rank": 17
+    },
+    {
+      "wallet": "0xa01a2e97cb9016932a1ae0e66610d58620163139",
+      "username": "jarakiddan",
+      "verified": false,
+      "category": "overall",
+      "leaderboardPnl": 5901.8464257400055,
+      "volumeShares": 23327.30269700012,
+      "sourceRank": 1015,
+      "winRate": 0.9652567975830816,
+      "resolvedMarkets": 3310,
+      "wins": 3195,
+      "losses": 115,
+      "earlyExitsCounted": 0,
+      "rank": 18
+    },
+    {
+      "wallet": "0xd1dc8c80d1a86450bba357c7a047062702c1cc46",
+      "username": "x317",
+      "verified": false,
+      "category": "overall",
+      "leaderboardPnl": 4892.196519999999,
+      "volumeShares": 147086.58933099997,
+      "sourceRank": 1156,
+      "winRate": 0.9053627760252366,
+      "resolvedMarkets": 1268,
+      "wins": 1148,
+      "losses": 120,
+      "earlyExitsCounted": 0,
+      "rank": 19
+    },
+    {
+      "wallet": "0xd13ee003049cc96a26fc6e463cc4a10075b76f62",
+      "username": "ognissanti404",
+      "verified": false,
+      "category": "overall",
+      "leaderboardPnl": 4330.029917874994,
+      "volumeShares": 114380.121693,
+      "sourceRank": 1250,
+      "winRate": 0.9324324324324325,
+      "resolvedMarkets": 74,
+      "wins": 69,
+      "losses": 5,
+      "earlyExitsCounted": 0,
+      "rank": 20
+    },
+    {
+      "wallet": "0xa5e9072668d0acda2455869f4244ddbb9edd74c6",
+      "username": "chairh4ter",
+      "verified": false,
+      "category": "overall",
+      "leaderboardPnl": 4138.575961663499,
+      "volumeShares": 387862.34744099993,
+      "sourceRank": 1302,
+      "winRate": 0.9190483793709086,
+      "resolvedMarkets": 6263,
+      "wins": 5756,
+      "losses": 507,
+      "earlyExitsCounted": 0,
+      "rank": 21
+    },
+    {
+      "wallet": "0x73b18f50526851ac8e52f07ae0f3cc665bfdbd8b",
+      "username": "landighertz",
+      "verified": false,
+      "category": "overall",
+      "leaderboardPnl": 4066.486990000347,
+      "volumeShares": 3946125.485561,
+      "sourceRank": 1324,
+      "winRate": 0.9777777777777777,
+      "resolvedMarkets": 90,
+      "wins": 88,
+      "losses": 2,
+      "earlyExitsCounted": 0,
+      "rank": 22
+    },
+    {
+      "wallet": "0xfeb053dbf56399c1a4f7759bfe3c87b5d12a3d4f",
+      "username": "Querulous-Flatboat-Pork",
+      "verified": false,
+      "category": "overall",
+      "leaderboardPnl": 4054.7028509999964,
+      "volumeShares": 245113.35853400003,
+      "sourceRank": 1326,
+      "winRate": 0.9666666666666667,
+      "resolvedMarkets": 30,
+      "wins": 29,
+      "losses": 1,
+      "earlyExitsCounted": 0,
+      "rank": 23
+    },
+    {
+      "wallet": "0xc51847e7e9793b9f4adfbd4756bdee19c6dbce0b",
+      "username": "mrgawllui",
+      "verified": false,
+      "category": "overall",
+      "leaderboardPnl": 4020.4037897500125,
+      "volumeShares": 18941.28417600009,
+      "sourceRank": 1336,
+      "winRate": 0.9677633765370555,
+      "resolvedMarkets": 3009,
+      "wins": 2912,
+      "losses": 97,
+      "earlyExitsCounted": 0,
+      "rank": 24
+    },
+    {
+      "wallet": "0x2bc7e939bf48259488c991b095977d1f3beee411",
+      "username": "jtradegbr",
+      "verified": false,
+      "category": "overall",
+      "leaderboardPnl": 3558.737354799998,
+      "volumeShares": 73557.638962,
+      "sourceRank": 1480,
+      "winRate": 1,
+      "resolvedMarkets": 5,
+      "wins": 5,
+      "losses": 0,
+      "earlyExitsCounted": 0,
+      "rank": 25
+    },
+    {
+      "wallet": "0x3889446f46d208432d301910e374ed6afa883063",
+      "username": "pevacicssdalo",
+      "verified": false,
+      "category": "overall",
+      "leaderboardPnl": 3521.0182940000063,
+      "volumeShares": 13999.500384000037,
+      "sourceRank": 1486,
+      "winRate": 0.9784735812133072,
+      "resolvedMarkets": 1533,
+      "wins": 1500,
+      "losses": 33,
+      "earlyExitsCounted": 0,
+      "rank": 26
+    },
+    {
+      "wallet": "0x614f69a00220f1d7bf518e5a21841efe09bdfd37",
+      "username": "qqwe12",
+      "verified": false,
+      "category": "overall",
+      "leaderboardPnl": 3468.8534639999325,
+      "volumeShares": 982727.6765780005,
+      "sourceRank": 1500,
+      "winRate": 0.9444444444444444,
+      "resolvedMarkets": 36,
+      "wins": 34,
+      "losses": 2,
+      "earlyExitsCounted": 0,
+      "rank": 27
+    },
+    {
+      "wallet": "0x1283d6da1eeaa2bfee2e897593232da8351c032d",
+      "username": "Alexanderz9",
+      "verified": false,
+      "category": "overall",
+      "leaderboardPnl": 3313.1669029999985,
+      "volumeShares": 269904.80010299996,
+      "sourceRank": 1553,
+      "winRate": 0.9589442815249267,
+      "resolvedMarkets": 341,
+      "wins": 327,
+      "losses": 14,
+      "earlyExitsCounted": 0,
+      "rank": 28
+    },
+    {
+      "wallet": "0xa29991ac869ef1929ad792798804a82c0c0fbf98",
+      "username": "guzseweslzopp",
+      "verified": false,
+      "category": "overall",
+      "leaderboardPnl": 3065.4766410000125,
+      "volumeShares": 21307.903679000126,
+      "sourceRank": 1642,
+      "winRate": 0.9633058984910837,
+      "resolvedMarkets": 2916,
+      "wins": 2809,
+      "losses": 107,
+      "earlyExitsCounted": 0,
+      "rank": 29
+    },
+    {
+      "wallet": "0x9055a9e36aa73274e3a92dc2dbb081bb4d9e756a",
+      "username": "okalright",
+      "verified": false,
+      "category": "overall",
+      "leaderboardPnl": 2965.3926639999936,
+      "volumeShares": 426572.5171329999,
+      "sourceRank": 1680,
+      "winRate": 0.9402985074626866,
+      "resolvedMarkets": 67,
+      "wins": 63,
+      "losses": 4,
+      "earlyExitsCounted": 0,
+      "rank": 30
+    },
+    {
+      "wallet": "0x01ae304aa468504f8325197fd84e5d894492652d",
+      "username": "goofyturtle9886",
+      "verified": false,
+      "category": "overall",
+      "leaderboardPnl": 2843.1037289999986,
+      "volumeShares": 105169.466322,
+      "sourceRank": 1724,
+      "winRate": 0.941952506596306,
+      "resolvedMarkets": 758,
+      "wins": 714,
+      "losses": 44,
+      "earlyExitsCounted": 0,
+      "rank": 31
+    },
+    {
+      "wallet": "0xe557e4a25d385bf03395153a32faa989f5999597",
+      "username": "bajacaligold",
+      "verified": false,
+      "category": "overall",
+      "leaderboardPnl": 2697.6398699996716,
+      "volumeShares": 2697241.36,
+      "sourceRank": 1796,
+      "winRate": 1,
+      "resolvedMarkets": 71,
+      "wins": 71,
+      "losses": 0,
+      "earlyExitsCounted": 0,
+      "rank": 32
+    },
+    {
+      "wallet": "0xc4b5a673f69683a5e58730755ed51a49ed59171e",
+      "username": "paravos4u",
+      "verified": false,
+      "category": "overall",
+      "leaderboardPnl": 2662.561595331509,
+      "volumeShares": 100087.79010299999,
+      "sourceRank": 1809,
+      "winRate": 0.9787985865724381,
+      "resolvedMarkets": 283,
+      "wins": 277,
+      "losses": 6,
+      "earlyExitsCounted": 0,
+      "rank": 33
+    },
+    {
+      "wallet": "0x503742d8024edeb8a7e22ceebd9bcbf29be788e7",
+      "username": "0x503742d8024edeb8a7e22ceebd9bcbf29be788e7",
+      "verified": false,
+      "category": "overall",
+      "leaderboardPnl": 2314.234466000031,
+      "volumeShares": 250836.61333399997,
+      "sourceRank": 2012,
+      "winRate": 0.917062477164779,
+      "resolvedMarkets": 2737,
+      "wins": 2510,
+      "losses": 227,
+      "earlyExitsCounted": 0,
+      "rank": 34
+    },
+    {
+      "wallet": "0x31fed1eb28687d3ec173f44c417be1a9addfad2d",
+      "username": "thisis-",
+      "verified": false,
+      "category": "overall",
+      "leaderboardPnl": 2297.269273154505,
+      "volumeShares": 77813.318551,
+      "sourceRank": 2024,
+      "winRate": 0.9847094801223242,
+      "resolvedMarkets": 327,
+      "wins": 322,
+      "losses": 5,
+      "earlyExitsCounted": 0,
+      "rank": 35
+    },
+    {
+      "wallet": "0x0e4569f1ae964add0ae95ae26e0a968e4bb7ae93",
+      "username": "papayonci",
+      "verified": false,
+      "category": "overall",
+      "leaderboardPnl": 2234.531468154999,
+      "volumeShares": 0,
+      "sourceRank": 2070,
+      "winRate": 0.9166666666666666,
+      "resolvedMarkets": 12,
+      "wins": 11,
+      "losses": 1,
+      "earlyExitsCounted": 0,
+      "rank": 36
+    },
+    {
+      "wallet": "0x352e00f4fd8086897b29bb93e935e0044a46222a",
+      "username": "ewes",
+      "verified": false,
+      "category": "overall",
+      "leaderboardPnl": 2208.9599999999996,
+      "volumeShares": 28416,
+      "sourceRank": 2093,
+      "winRate": 1,
+      "resolvedMarkets": 5,
+      "wins": 5,
+      "losses": 0,
+      "earlyExitsCounted": 0,
+      "rank": 37
+    },
+    {
+      "wallet": "0xcbd0f3b660c1c0609ac25919ec0cea828f7edec4",
+      "username": "kodeoed",
+      "verified": false,
+      "category": "overall",
+      "leaderboardPnl": 2078.5284800000063,
+      "volumeShares": 77134.00966,
+      "sourceRank": 2178,
+      "winRate": 1,
+      "resolvedMarkets": 54,
+      "wins": 54,
+      "losses": 0,
+      "earlyExitsCounted": 0,
+      "rank": 38
+    },
+    {
+      "wallet": "0x2ea73b38318efe771a7df81095b2eb5b6b541be7",
+      "username": "AsJayviJayvi",
+      "verified": false,
+      "category": "overall",
+      "leaderboardPnl": 2005.1851900000001,
+      "volumeShares": 149508.71488899994,
+      "sourceRank": 2228,
+      "winRate": 0.9800476474091722,
+      "resolvedMarkets": 3358,
+      "wins": 3291,
+      "losses": 67,
+      "earlyExitsCounted": 0,
+      "rank": 39
+    },
+    {
+      "wallet": "0x2037bb7a0773499b3afc9b4a4c18ff8fb715473d",
+      "username": "AnonymousPerson",
+      "verified": false,
+      "category": "overall",
+      "leaderboardPnl": 1962.5574300000007,
+      "volumeShares": 1757065.56286,
+      "sourceRank": 2268,
+      "winRate": 1,
+      "resolvedMarkets": 118,
+      "wins": 118,
+      "losses": 0,
+      "earlyExitsCounted": 0,
+      "rank": 40
+    },
+    {
+      "wallet": "0x76ed1673a5bc077002628b6b6fc3623e48feee2e",
+      "username": "Both-Epauliere-Executor",
+      "verified": false,
+      "category": "overall",
+      "leaderboardPnl": 1934.8124469999989,
+      "volumeShares": 188543.383616,
+      "sourceRank": 2298,
+      "winRate": 1,
+      "resolvedMarkets": 90,
+      "wins": 90,
+      "losses": 0,
+      "earlyExitsCounted": 0,
+      "rank": 41
+    },
+    {
+      "wallet": "0x3884acd922095fc579938f2c6d1569decc38416d",
+      "username": "Chepell-plus",
+      "verified": false,
+      "category": "overall",
+      "leaderboardPnl": 1916.7835459999883,
+      "volumeShares": 618140.478601,
+      "sourceRank": 2313,
+      "winRate": 0.9873462214411248,
+      "resolvedMarkets": 5690,
+      "wins": 5618,
+      "losses": 72,
+      "earlyExitsCounted": 0,
+      "rank": 42
+    },
+    {
+      "wallet": "0x523cc04e94afde6349c51339dbd4e302bb959663",
+      "username": "TuotuoGood",
+      "verified": false,
+      "category": "overall",
+      "leaderboardPnl": 1893.2936813360209,
+      "volumeShares": 171073.861391,
+      "sourceRank": 2333,
+      "winRate": 1,
+      "resolvedMarkets": 26,
+      "wins": 26,
+      "losses": 0,
+      "earlyExitsCounted": 0,
+      "rank": 43
+    },
+    {
+      "wallet": "0x8dda8bae6b3532fd148f467a4c97f7bfc218e0d2",
+      "username": "yolox0",
+      "verified": false,
+      "category": "overall",
+      "leaderboardPnl": 1713.348951,
+      "volumeShares": 27435.407557000002,
+      "sourceRank": 2477,
+      "winRate": 0.9603960396039604,
+      "resolvedMarkets": 101,
+      "wins": 97,
+      "losses": 4,
+      "earlyExitsCounted": 0,
+      "rank": 44
+    },
+    {
+      "wallet": "0x780f770d8530778a992c5a718d3b838875897ebf",
+      "username": "rtgdfbert",
+      "verified": false,
+      "category": "overall",
+      "leaderboardPnl": 1709.5162203699995,
+      "volumeShares": 16591.025846999997,
+      "sourceRank": 2482,
+      "winRate": 1,
+      "resolvedMarkets": 8,
+      "wins": 8,
+      "losses": 0,
+      "earlyExitsCounted": 0,
+      "rank": 45
+    },
+    {
+      "wallet": "0x5aabb91868f3f641b903c7cdfc567f96b44aea5f",
+      "username": "goofytoad8354",
+      "verified": false,
+      "category": "overall",
+      "leaderboardPnl": 1697.9605739999943,
+      "volumeShares": 386670.622609,
+      "sourceRank": 2493,
+      "winRate": 1,
+      "resolvedMarkets": 12,
+      "wins": 12,
+      "losses": 0,
+      "earlyExitsCounted": 0,
+      "rank": 46
+    },
+    {
+      "wallet": "0xcd3675803ac7c8242a83fd6ecdfe3d2239ae0f01",
+      "username": "atredis",
+      "verified": false,
+      "category": "overall",
+      "leaderboardPnl": 1672.1377683460742,
+      "volumeShares": 2108171.6100000003,
+      "sourceRank": 2520,
+      "winRate": 0.9770114942528736,
+      "resolvedMarkets": 87,
+      "wins": 85,
+      "losses": 2,
+      "earlyExitsCounted": 0,
+      "rank": 47
+    },
+    {
+      "wallet": "0x55b636e5639b4de5e0c79f09a1f005d6bee109e2",
+      "username": "WeDownBad",
+      "verified": false,
+      "category": "overall",
+      "leaderboardPnl": 1653.4722110000102,
+      "volumeShares": 73105.324299,
+      "sourceRank": 2542,
+      "winRate": 1,
+      "resolvedMarkets": 6,
+      "wins": 6,
+      "losses": 0,
+      "earlyExitsCounted": 0,
+      "rank": 48
+    },
+    {
+      "wallet": "0xdda944ef0465cabd83a3f4e7924f4c83eb9d35c9",
+      "username": "0xDDA944Ef0465CAbd83A3f4e7924f4C83Eb9D35C9-1762264321212",
+      "verified": false,
+      "category": "overall",
+      "leaderboardPnl": 1647.4881959999993,
+      "volumeShares": 19482.522142,
+      "sourceRank": 2551,
+      "winRate": 0.9130434782608695,
+      "resolvedMarkets": 23,
+      "wins": 21,
+      "losses": 2,
+      "earlyExitsCounted": 0,
+      "rank": 49
+    },
+    {
+      "wallet": "0x0997f4b1f822423c65907c57963fe7191e1ec9f6",
+      "username": "0x0997f4B1f822423c65907C57963Fe7191e1ec9f6-1774334426166",
+      "verified": false,
+      "category": "overall",
+      "leaderboardPnl": 1638.130210000018,
+      "volumeShares": 348673.55000000016,
+      "sourceRank": 2563,
+      "winRate": 0.999096657633243,
+      "resolvedMarkets": 3321,
+      "wins": 3318,
+      "losses": 3,
+      "earlyExitsCounted": 0,
+      "rank": 50
+    },
+    {
+      "wallet": "0xd154d336febe3a19fd1fc57be8ff0a0ac10d9c74",
+      "username": "mengmeng6",
+      "verified": false,
+      "category": "overall",
+      "leaderboardPnl": 1601.6211970000015,
+      "volumeShares": 59985.58611999999,
+      "sourceRank": 2603,
+      "winRate": 0.9090909090909091,
+      "resolvedMarkets": 11,
+      "wins": 10,
+      "losses": 1,
+      "earlyExitsCounted": 0,
+      "rank": 51
+    },
+    {
+      "wallet": "0x6bef4ccbadd3892ecdbb0cc186b8db8966f251ca",
+      "username": "Alberto83",
+      "verified": false,
+      "category": "overall",
+      "leaderboardPnl": 1569.3749800000003,
+      "volumeShares": 132653.65499999997,
+      "sourceRank": 2644,
+      "winRate": 0.9877464038359084,
+      "resolvedMarkets": 1877,
+      "wins": 1854,
+      "losses": 23,
+      "earlyExitsCounted": 0,
+      "rank": 52
+    },
+    {
+      "wallet": "0x9977760c6bd6f824cac834d1a36ee99478d63020",
+      "username": "meropi",
+      "verified": false,
+      "category": "overall",
+      "leaderboardPnl": 1552.7453180969646,
+      "volumeShares": 620692.8099999999,
+      "sourceRank": 2670,
+      "winRate": 1,
+      "resolvedMarkets": 49,
+      "wins": 49,
+      "losses": 0,
+      "earlyExitsCounted": 0,
+      "rank": 53
+    },
+    {
+      "wallet": "0x404ea6b6591d2d140c9e29fd5417bc54c6014cd2",
+      "username": "PM-MarketMaker",
+      "verified": false,
+      "category": "overall",
+      "leaderboardPnl": 1381.1419739999997,
+      "volumeShares": 109422.830897,
+      "sourceRank": 2885,
+      "winRate": 0.9067175124669992,
+      "resolvedMarkets": 3409,
+      "wins": 3091,
+      "losses": 318,
+      "earlyExitsCounted": 0,
+      "rank": 54
+    },
+    {
+      "wallet": "0x8e777ef6a33550aad76fd6d0b2808860c79025f8",
+      "username": "0x8E777EF6A33550aAD76Fd6D0b2808860C79025f8-1780227985955",
+      "verified": false,
+      "category": "overall",
+      "leaderboardPnl": 1310.7188430000015,
+      "volumeShares": 111624.66490999999,
+      "sourceRank": 2968,
+      "winRate": 0.9935064935064936,
+      "resolvedMarkets": 616,
+      "wins": 612,
+      "losses": 4,
+      "earlyExitsCounted": 0,
+      "rank": 55
+    },
+    {
+      "wallet": "0x4025a99c01cbf42511f850865d76d0eba75088b6",
+      "username": "hermesss123",
+      "verified": false,
+      "category": "overall",
+      "leaderboardPnl": 1253.642730000001,
+      "volumeShares": 44791.705498999996,
+      "sourceRank": 3044,
+      "winRate": 1,
+      "resolvedMarkets": 25,
+      "wins": 25,
+      "losses": 0,
+      "earlyExitsCounted": 0,
+      "rank": 56
+    },
+    {
+      "wallet": "0xb2cbf3389906f0cadb8d727bc166cfcc818b2bad",
+      "username": "0xb2cbf3389906f0cadb8d727bc166cfcc818b2bad",
+      "verified": false,
+      "category": "overall",
+      "leaderboardPnl": 1252.0688955990008,
+      "volumeShares": 538178.0278739998,
+      "sourceRank": 3046,
+      "winRate": 0.918918918918919,
+      "resolvedMarkets": 37,
+      "wins": 34,
+      "losses": 3,
+      "earlyExitsCounted": 0,
+      "rank": 57
+    },
+    {
+      "wallet": "0xd12f6ce2a2b66c2f4745044dd238c1cd5030f334",
+      "username": "mr.zucker",
+      "verified": false,
+      "category": "overall",
+      "leaderboardPnl": 1214.4537747179995,
+      "volumeShares": 23106.628654999997,
+      "sourceRank": 3110,
+      "winRate": 1,
+      "resolvedMarkets": 5,
+      "wins": 5,
+      "losses": 0,
+      "earlyExitsCounted": 0,
+      "rank": 58
+    },
+    {
+      "wallet": "0x2eaa693ca8a7bf512f98958db6379855d0a17d1a",
+      "username": "zvon3",
+      "verified": false,
+      "category": "overall",
+      "leaderboardPnl": 1187.938920000037,
+      "volumeShares": 1187938.9200000002,
+      "sourceRank": 3157,
+      "winRate": 1,
+      "resolvedMarkets": 42,
+      "wins": 42,
+      "losses": 0,
+      "earlyExitsCounted": 0,
+      "rank": 59
+    },
+    {
+      "wallet": "0xb6a245e41ed52cc616c9d2283c5424fc1a8710ce",
+      "username": "squishyermine0104",
+      "verified": false,
+      "category": "overall",
+      "leaderboardPnl": 1166.607364999998,
+      "volumeShares": 174431.604388,
+      "sourceRank": 3186,
+      "winRate": 0.9811320754716981,
+      "resolvedMarkets": 212,
+      "wins": 208,
+      "losses": 4,
+      "earlyExitsCounted": 0,
+      "rank": 60
+    },
+    {
+      "wallet": "0xadc1df72951c02bc37da9d8d27d4f2f3c782c19b",
+      "username": "pressff",
+      "verified": false,
+      "category": "overall",
+      "leaderboardPnl": 1163.6163449999976,
+      "volumeShares": 103556.288,
+      "sourceRank": 3189,
+      "winRate": 1,
+      "resolvedMarkets": 102,
+      "wins": 102,
+      "losses": 0,
+      "earlyExitsCounted": 0,
+      "rank": 61
+    },
+    {
+      "wallet": "0xe857dfa1b8f22e748bd7886da4904c75a02539fd",
+      "username": "0xe857dfa1b8f22e748bd7886da4904c75a02539fd",
+      "verified": false,
+      "category": "overall",
+      "leaderboardPnl": 1153.6021894909973,
+      "volumeShares": 222986.51846099997,
+      "sourceRank": 3206,
+      "winRate": 0.9827160493827161,
+      "resolvedMarkets": 405,
+      "wins": 398,
+      "losses": 7,
+      "earlyExitsCounted": 0,
+      "rank": 62
+    },
+    {
+      "wallet": "0x87e3bbacf3b9a5f86fa1e9c8f01e4d1fc16f3cd2",
+      "username": "0x87E3bBaCf3b9a5F86fa1e9c8F01e4D1FC16F3CD2-1780223149144",
+      "verified": false,
+      "category": "overall",
+      "leaderboardPnl": 1141.6847840000005,
+      "volumeShares": 88915.14109700001,
+      "sourceRank": 3230,
+      "winRate": 0.9949238578680203,
+      "resolvedMarkets": 591,
+      "wins": 588,
+      "losses": 3,
+      "earlyExitsCounted": 0,
+      "rank": 63
+    },
+    {
+      "wallet": "0x4ed49a22e45ef97e4236a735560c417228599876",
+      "username": "0x4eD49A22E45ef97E4236a735560c417228599876-1780202260538",
+      "verified": false,
+      "category": "overall",
+      "leaderboardPnl": 1127.2976810000005,
+      "volumeShares": 98819.064007,
+      "sourceRank": 3259,
+      "winRate": 0.9896193771626297,
+      "resolvedMarkets": 578,
+      "wins": 572,
+      "losses": 6,
+      "earlyExitsCounted": 0,
+      "rank": 64
+    },
+    {
+      "wallet": "0xe3605e45aecc721410262f0e14f57f8ca9e3365a",
+      "username": "0xE3605e45AeCc721410262F0E14f57f8cA9E3365A-1771421869361",
+      "verified": false,
+      "category": "overall",
+      "leaderboardPnl": 1117.2488258045037,
+      "volumeShares": 215891.6033109998,
+      "sourceRank": 3277,
+      "winRate": 0.9745320650506291,
+      "resolvedMarkets": 3259,
+      "wins": 3176,
+      "losses": 83,
+      "earlyExitsCounted": 0,
+      "rank": 65
+    },
+    {
+      "wallet": "0xb7543630695ee399d2da7cf26e39d26066685aed",
+      "username": "Paveliks",
+      "verified": false,
+      "category": "overall",
+      "leaderboardPnl": 1109.8399400755009,
+      "volumeShares": 102255.27994100002,
+      "sourceRank": 3292,
+      "winRate": 0.9375,
+      "resolvedMarkets": 16,
+      "wins": 15,
+      "losses": 1,
+      "earlyExitsCounted": 0,
+      "rank": 66
+    },
+    {
+      "wallet": "0x5a45565906b8478fe456a0d313ce8839b3e7f628",
+      "username": "FFIE.",
+      "verified": false,
+      "category": "overall",
+      "leaderboardPnl": 1104.9429024570054,
+      "volumeShares": 48625.220628,
+      "sourceRank": 3301,
+      "winRate": 1,
+      "resolvedMarkets": 6,
+      "wins": 6,
+      "losses": 0,
+      "earlyExitsCounted": 0,
+      "rank": 67
+    },
+    {
+      "wallet": "0x5e04e12c3376a6a68f8cdffc8b972df3bd9e08a2",
+      "username": "avonking",
+      "verified": false,
+      "category": "overall",
+      "leaderboardPnl": 1101.112189999992,
+      "volumeShares": 1101112.19,
+      "sourceRank": 3308,
+      "winRate": 1,
+      "resolvedMarkets": 52,
+      "wins": 52,
+      "losses": 0,
+      "earlyExitsCounted": 0,
+      "rank": 68
+    },
+    {
+      "wallet": "0x543b6b3d6b86c630e06a0cad3260b294a3806c81",
+      "username": "Xander-XX",
+      "verified": false,
+      "category": "overall",
+      "leaderboardPnl": 1056.204112999957,
+      "volumeShares": 1027549.0670570006,
+      "sourceRank": 3398,
+      "winRate": 1,
+      "resolvedMarkets": 399,
+      "wins": 399,
+      "losses": 0,
+      "earlyExitsCounted": 0,
+      "rank": 69
+    },
+    {
+      "wallet": "0xc556f8595d90c9a3d19c96c0db3b531f79a32ba2",
+      "username": "duneprd2",
+      "verified": false,
+      "category": "overall",
+      "leaderboardPnl": 1054.4655900000007,
+      "volumeShares": 116056.47000000002,
+      "sourceRank": 3401,
+      "winRate": 1,
+      "resolvedMarkets": 10,
+      "wins": 10,
+      "losses": 0,
+      "earlyExitsCounted": 0,
+      "rank": 70
+    },
+    {
+      "wallet": "0x4638702f203aaabc57fe2b9676c5cd9a2a686b0a",
+      "username": "ezMerge",
+      "verified": false,
+      "category": "overall",
+      "leaderboardPnl": 1049.5771059999875,
+      "volumeShares": 964366.2313799998,
+      "sourceRank": 3411,
+      "winRate": 0.978328173374613,
+      "resolvedMarkets": 323,
+      "wins": 316,
+      "losses": 7,
+      "earlyExitsCounted": 0,
+      "rank": 71
+    },
+    {
+      "wallet": "0xd67324576fed75365fb320cc4fe69df8e5564bce",
+      "username": "McBurn",
+      "verified": false,
+      "category": "overall",
+      "leaderboardPnl": 1035.051944766994,
+      "volumeShares": 105835.091218,
+      "sourceRank": 3443,
+      "winRate": 0.9545454545454546,
+      "resolvedMarkets": 22,
+      "wins": 21,
+      "losses": 1,
+      "earlyExitsCounted": 0,
+      "rank": 72
+    },
+    {
+      "wallet": "0xfe155bd5f660e0d2b9af6be74aa0d36dbeb480b5",
+      "username": "TurboSpotTRex",
+      "verified": false,
+      "category": "overall",
+      "leaderboardPnl": 1030.7267046919987,
+      "volumeShares": 113758.24999999999,
+      "sourceRank": 3454,
+      "winRate": 1,
+      "resolvedMarkets": 14,
+      "wins": 14,
+      "losses": 0,
+      "earlyExitsCounted": 0,
+      "rank": 73
+    },
+    {
+      "wallet": "0xd2d7b600763aac780bbbf44f25a17f5860a482e2",
+      "username": "punyapple",
+      "verified": false,
+      "category": "overall",
+      "leaderboardPnl": 1013.5669599998946,
+      "volumeShares": 1002398.79,
+      "sourceRank": 3489,
+      "winRate": 1,
+      "resolvedMarkets": 401,
+      "wins": 401,
+      "losses": 0,
+      "earlyExitsCounted": 0,
+      "rank": 74
+    },
+    {
+      "wallet": "0xf8be436ebfa38bd1b6ce285fcfd7c1491e76ce90",
+      "username": "0xf8be436EBFA38bd1B6CE285fcfd7c1491e76CE90-1780254602511",
+      "verified": false,
+      "category": "overall",
+      "leaderboardPnl": 1003.901447,
+      "volumeShares": 91088.83541400004,
+      "sourceRank": 3504,
+      "winRate": 0.9922360248447205,
+      "resolvedMarkets": 644,
+      "wins": 639,
+      "losses": 5,
+      "earlyExitsCounted": 0,
+      "rank": 75
+    },
+    {
+      "wallet": "0xd99a5d8bd08d9ffc91dc42905dd84504b9ac94f6",
+      "username": "0xd99a5D8Bd08D9fFc91dC42905DD84504b9AC94F6-1776518815520",
+      "verified": false,
+      "category": "overall",
+      "leaderboardPnl": 993.9242130000001,
+      "volumeShares": 61191.328294999985,
+      "sourceRank": 3525,
+      "winRate": 0.9615384615384616,
+      "resolvedMarkets": 130,
+      "wins": 125,
+      "losses": 5,
+      "earlyExitsCounted": 0,
+      "rank": 76
+    },
+    {
+      "wallet": "0xb41f5e590f7b80e1a1bb034016fe88a2e7c527fa",
+      "username": "hanbaoji888",
+      "verified": false,
+      "category": "overall",
+      "leaderboardPnl": 940.129756999999,
+      "volumeShares": 47400.943413000015,
+      "sourceRank": 3662,
+      "winRate": 0.9763047390521895,
+      "resolvedMarkets": 3334,
+      "wins": 3255,
+      "losses": 79,
+      "earlyExitsCounted": 0,
+      "rank": 77
+    },
+    {
+      "wallet": "0x9abcef74bd261c587d57983c535e24e15375decf",
+      "username": "duneprod1",
+      "verified": false,
+      "category": "overall",
+      "leaderboardPnl": 899.0725099999981,
+      "volumeShares": 125153.97000000002,
+      "sourceRank": 3745,
+      "winRate": 1,
+      "resolvedMarkets": 11,
+      "wins": 11,
+      "losses": 0,
+      "earlyExitsCounted": 0,
+      "rank": 78
+    },
+    {
+      "wallet": "0x043716418a77335210350da5f83f5a3cf72513d2",
+      "username": "SevaFund-1",
+      "verified": false,
+      "category": "overall",
+      "leaderboardPnl": 896.3037410000003,
+      "volumeShares": 174921.51947899998,
+      "sourceRank": 3750,
+      "winRate": 0.9620374819798174,
+      "resolvedMarkets": 4162,
+      "wins": 4004,
+      "losses": 158,
+      "earlyExitsCounted": 0,
+      "rank": 79
+    },
+    {
+      "wallet": "0x5c14eb6a6d5083c003daa8241ed559d2dc82cc49",
+      "username": "forinnerpsandr1x11222",
+      "verified": false,
+      "category": "overall",
+      "leaderboardPnl": 874.5386926039355,
+      "volumeShares": 0,
+      "sourceRank": 3817,
+      "winRate": 1,
+      "resolvedMarkets": 5,
+      "wins": 5,
+      "losses": 0,
+      "earlyExitsCounted": 0,
+      "rank": 80
+    },
+    {
+      "wallet": "0x8fce065d5820ea3deb72976640290959bb952566",
+      "username": "PollyPrissypants",
+      "verified": false,
+      "category": "overall",
+      "leaderboardPnl": 857.8081955475022,
+      "volumeShares": 27893.65769799999,
+      "sourceRank": 3867,
+      "winRate": 0.9636363636363636,
+      "resolvedMarkets": 110,
+      "wins": 106,
+      "losses": 4,
+      "earlyExitsCounted": 0,
+      "rank": 81
+    },
+    {
+      "wallet": "0xc682d7943aad07c246986a7aa2989cfcb17817bb",
+      "username": "zthunderfury",
+      "verified": false,
+      "category": "overall",
+      "leaderboardPnl": 829.1748332260095,
+      "volumeShares": 116645.516725,
+      "sourceRank": 3951,
+      "winRate": 0.9795918367346939,
+      "resolvedMarkets": 343,
+      "wins": 336,
+      "losses": 7,
+      "earlyExitsCounted": 0,
+      "rank": 82
+    },
+    {
+      "wallet": "0x5204cc05829c4e50444ee52c7f94386901bd23c2",
+      "username": "nndrekop",
+      "verified": false,
+      "category": "overall",
+      "leaderboardPnl": 825.5046139999995,
+      "volumeShares": 0,
+      "sourceRank": 3961,
+      "winRate": 1,
+      "resolvedMarkets": 18,
+      "wins": 18,
+      "losses": 0,
+      "earlyExitsCounted": 0,
+      "rank": 83
+    },
+    {
+      "wallet": "0x0f5b6176c94b5b059df1c8822b5182a1408b8ac7",
+      "username": "mjmjbaccck",
+      "verified": false,
+      "category": "overall",
+      "leaderboardPnl": 797.216197000002,
+      "volumeShares": 71201.993376,
+      "sourceRank": 4056,
+      "winRate": 0.9827586206896551,
+      "resolvedMarkets": 58,
+      "wins": 57,
+      "losses": 1,
+      "earlyExitsCounted": 0,
+      "rank": 84
+    },
+    {
+      "wallet": "0x4c09d948a0eef982864fb9ea0d72592601b6c918",
+      "username": "toybridge",
+      "verified": false,
+      "category": "overall",
+      "leaderboardPnl": 784.2035800001102,
+      "volumeShares": 783511.6499999999,
+      "sourceRank": 4102,
+      "winRate": 1,
+      "resolvedMarkets": 488,
+      "wins": 488,
+      "losses": 0,
+      "earlyExitsCounted": 0,
+      "rank": 85
+    },
+    {
+      "wallet": "0xabf97c34977b8b9bb204eccf9ae030ff0db68214",
+      "username": "Trader2024",
+      "verified": false,
+      "category": "overall",
+      "leaderboardPnl": 749.7688268990038,
+      "volumeShares": 189571.158683,
+      "sourceRank": 4216,
+      "winRate": 0.909952606635071,
+      "resolvedMarkets": 211,
+      "wins": 192,
+      "losses": 19,
+      "earlyExitsCounted": 0,
+      "rank": 86
+    },
+    {
+      "wallet": "0x0d44d2a1ebf0de197b28251b5b7740e7ab636b0a",
+      "username": "fcdd",
+      "verified": false,
+      "category": "overall",
+      "leaderboardPnl": 747.5527060000092,
+      "volumeShares": 354153.45152299997,
+      "sourceRank": 4226,
+      "winRate": 0.9864864864864865,
+      "resolvedMarkets": 74,
+      "wins": 73,
+      "losses": 1,
+      "earlyExitsCounted": 0,
+      "rank": 87
+    },
+    {
+      "wallet": "0xba04735c10f476e20182a5d3809de57123e7e9b0",
+      "username": "BaleaSafado",
+      "verified": false,
+      "category": "overall",
+      "leaderboardPnl": 739.6876353085,
+      "volumeShares": 51886.11205100002,
+      "sourceRank": 4255,
+      "winRate": 0.9556823168056165,
+      "resolvedMarkets": 2279,
+      "wins": 2178,
+      "losses": 101,
+      "earlyExitsCounted": 0,
+      "rank": 88
+    },
+    {
+      "wallet": "0x9d8019321990b0e9d3947c74e7832f855b2afcaf",
+      "username": "CakeBake",
+      "verified": false,
+      "category": "overall",
+      "leaderboardPnl": 719.7164836675001,
+      "volumeShares": 54202.603,
+      "sourceRank": 4330,
+      "winRate": 1,
+      "resolvedMarkets": 8,
+      "wins": 8,
+      "losses": 0,
+      "earlyExitsCounted": 0,
+      "rank": 89
+    },
+    {
+      "wallet": "0x3e3d362468e8676196bc374203ec242f40f5d674",
+      "username": "Navigator77",
+      "verified": false,
+      "category": "overall",
+      "leaderboardPnl": 707.7105420824983,
+      "volumeShares": 83382.73499900001,
+      "sourceRank": 4374,
+      "winRate": 1,
+      "resolvedMarkets": 22,
+      "wins": 22,
+      "losses": 0,
+      "earlyExitsCounted": 0,
+      "rank": 90
+    },
+    {
+      "wallet": "0xa8ecc7462fdb0a56c41008b2e3a7ecfcafc14d49",
+      "username": "promoterr",
+      "verified": false,
+      "category": "overall",
+      "leaderboardPnl": 678.5545569999997,
+      "volumeShares": 10300.059861999998,
+      "sourceRank": 4488,
+      "winRate": 0.9523809523809523,
+      "resolvedMarkets": 21,
+      "wins": 20,
+      "losses": 1,
+      "earlyExitsCounted": 0,
+      "rank": 91
+    },
+    {
+      "wallet": "0x4e5caec58491dcc6b8b81a4d37c910fa93a81721",
+      "username": "leakymoose3368",
+      "verified": false,
+      "category": "overall",
+      "leaderboardPnl": 671.9453419999999,
+      "volumeShares": 15186.66862,
+      "sourceRank": 4513,
+      "winRate": 1,
+      "resolvedMarkets": 7,
+      "wins": 7,
+      "losses": 0,
+      "earlyExitsCounted": 0,
+      "rank": 92
+    },
+    {
+      "wallet": "0x23222038e8255625fff4fff060af8fff89833ede",
+      "username": "Tttyh",
+      "verified": false,
+      "category": "overall",
+      "leaderboardPnl": 671.7451329999749,
+      "volumeShares": 434715.750758,
+      "sourceRank": 4514,
+      "winRate": 1,
+      "resolvedMarkets": 46,
+      "wins": 46,
+      "losses": 0,
+      "earlyExitsCounted": 0,
+      "rank": 93
+    },
+    {
+      "wallet": "0x66c1a6fe836ff555ca32848646acedbbe93bfa3f",
+      "username": "QuantDeLaFugazi",
+      "verified": false,
+      "category": "overall",
+      "leaderboardPnl": 671.2196445550089,
+      "volumeShares": 10840.107499999998,
+      "sourceRank": 4517,
+      "winRate": 0.9,
+      "resolvedMarkets": 10,
+      "wins": 9,
+      "losses": 1,
+      "earlyExitsCounted": 0,
+      "rank": 94
+    },
+    {
+      "wallet": "0xbd91007337c3db2b40bf7b35bf52bca15cf0fa45",
+      "username": "carel7777",
+      "verified": false,
+      "category": "overall",
+      "leaderboardPnl": 668.7485999999988,
+      "volumeShares": 34264.379686,
+      "sourceRank": 4531,
+      "winRate": 0.9636363636363636,
+      "resolvedMarkets": 55,
+      "wins": 53,
+      "losses": 2,
+      "earlyExitsCounted": 0,
+      "rank": 95
+    },
+    {
+      "wallet": "0x2620a1993f0acc3dba768f94c2893ca2b01869db",
+      "username": "SuuuA",
+      "verified": false,
+      "category": "overall",
+      "leaderboardPnl": 648.4455299999099,
+      "volumeShares": 648445.53,
+      "sourceRank": 4604,
+      "winRate": 0.9166666666666666,
+      "resolvedMarkets": 12,
+      "wins": 11,
+      "losses": 1,
+      "earlyExitsCounted": 0,
+      "rank": 96
+    },
+    {
+      "wallet": "0xfdf17710c572a46e992978d380cd27b1538c7195",
+      "username": "GvLBV",
+      "verified": false,
+      "category": "overall",
+      "leaderboardPnl": 646.3499906400011,
+      "volumeShares": 0,
+      "sourceRank": 4615,
+      "winRate": 0.9411764705882353,
+      "resolvedMarkets": 17,
+      "wins": 16,
+      "losses": 1,
+      "earlyExitsCounted": 0,
+      "rank": 97
+    },
+    {
+      "wallet": "0xb82b4205cefecb1a3281c4b94f9397681c9d730e",
+      "username": "Vipine",
+      "verified": false,
+      "category": "overall",
+      "leaderboardPnl": 635.2798019824995,
+      "volumeShares": 15963.197262000002,
+      "sourceRank": 4676,
+      "winRate": 1,
+      "resolvedMarkets": 11,
+      "wins": 11,
+      "losses": 0,
+      "earlyExitsCounted": 0,
+      "rank": 98
+    },
+    {
+      "wallet": "0x4c5111be00bac799502cce29fc6bd16d87a7b114",
+      "username": "TheOnlyKhofo",
+      "verified": false,
+      "category": "overall",
+      "leaderboardPnl": 634.704061,
+      "volumeShares": 35456.38767,
+      "sourceRank": 4678,
+      "winRate": 0.9641089108910891,
+      "resolvedMarkets": 808,
+      "wins": 779,
+      "losses": 29,
+      "earlyExitsCounted": 0,
+      "rank": 99
+    },
+    {
+      "wallet": "0x93b17079ed4bc37109135eb2bb4eca027f359623",
+      "username": "wbhk-trader1",
+      "verified": false,
+      "category": "overall",
+      "leaderboardPnl": 632.1416859999997,
+      "volumeShares": 31038.101846000005,
+      "sourceRank": 4694,
+      "winRate": 0.9375866851595007,
+      "resolvedMarkets": 1442,
+      "wins": 1352,
+      "losses": 90,
+      "earlyExitsCounted": 0,
+      "rank": 100
+    }
+  ],
+  "monthly": [
+    {
+      "wallet": "0xa19cbababc312f9df185e49d7004c249ed1ade6b",
+      "username": "Tokor",
+      "verified": false,
+      "category": "overall",
+      "leaderboardPnl": 729326.7820725257,
+      "volumeShares": 5681560.935447001,
+      "sourceRank": 24,
+      "winRate": 0.9107142857142857,
+      "resolvedMarkets": 56,
+      "wins": 51,
+      "losses": 5,
+      "earlyExitsCounted": 0,
+      "rank": 1
+    },
+    {
+      "wallet": "0x38169304184f4e1a86cf4e7ea91e5e7cc0b150b4",
+      "username": "haveanedge.xyz",
+      "verified": false,
+      "category": "overall",
+      "leaderboardPnl": 201746,
+      "volumeShares": 0,
+      "sourceRank": 162,
+      "winRate": 0.9984326018808778,
+      "resolvedMarkets": 638,
+      "wins": 637,
+      "losses": 1,
+      "earlyExitsCounted": 0,
+      "rank": 2
+    },
+    {
+      "wallet": "0x549840cf3dc15cea65c1296264f361007d7e126f",
+      "username": "45hfgh56uj5j7o",
+      "verified": false,
+      "category": "overall",
+      "leaderboardPnl": 98413.70846200002,
+      "volumeShares": 4922365.570502998,
+      "sourceRank": 253,
+      "winRate": 0.9036144578313253,
+      "resolvedMarkets": 83,
+      "wins": 75,
+      "losses": 8,
+      "earlyExitsCounted": 0,
+      "rank": 3
+    },
+    {
+      "wallet": "0x292f242d62653d674ffbb5a0782f035069067fc2",
+      "username": "jackpeter888",
+      "verified": false,
+      "category": "overall",
+      "leaderboardPnl": 75532.38774100016,
+      "volumeShares": 7667027.931166997,
+      "sourceRank": 324,
+      "winRate": 1,
+      "resolvedMarkets": 13,
+      "wins": 13,
+      "losses": 0,
+      "earlyExitsCounted": 0,
+      "rank": 4
+    },
+    {
+      "wallet": "0x02b4401ae7ead14477e944f79e9db07ce9ab7092",
+      "username": "alohaa",
+      "verified": false,
+      "category": "overall",
+      "leaderboardPnl": 55316.272469999865,
+      "volumeShares": 19576245.716666,
+      "sourceRank": 416,
+      "winRate": 0.9545454545454546,
+      "resolvedMarkets": 22,
+      "wins": 21,
+      "losses": 1,
+      "earlyExitsCounted": 0,
+      "rank": 5
+    },
+    {
+      "wallet": "0x751a2b86cab503496efd325c8344e10159349ea1",
+      "username": "Sharky6999",
+      "verified": false,
+      "category": "overall",
+      "leaderboardPnl": 34259.04769592564,
+      "volumeShares": 4855813.359278993,
+      "sourceRank": 627,
+      "winRate": 1,
+      "resolvedMarkets": 375,
+      "wins": 375,
+      "losses": 0,
+      "earlyExitsCounted": 0,
+      "rank": 6
+    },
+    {
+      "wallet": "0xf0e9c339e5006231de664d025eee0ec172221a15",
+      "username": "0xF0e9c339E5006231dE664d025eEe0Ec172221a15-1781996078048",
+      "verified": false,
+      "category": "overall",
+      "leaderboardPnl": 32886.997406,
+      "volumeShares": 338788.6206830001,
+      "sourceRank": 654,
+      "winRate": 1,
+      "resolvedMarkets": 6,
+      "wins": 6,
+      "losses": 0,
+      "earlyExitsCounted": 0,
+      "rank": 7
+    },
+    {
+      "wallet": "0xdfa633fc711f49b6ede7d86a23a5322d1822779a",
+      "username": "testTopMis",
+      "verified": false,
+      "category": "overall",
+      "leaderboardPnl": 30619.020909003477,
+      "volumeShares": 479933.472637,
+      "sourceRank": 697,
+      "winRate": 1,
+      "resolvedMarkets": 7,
+      "wins": 7,
+      "losses": 0,
+      "earlyExitsCounted": 0,
+      "rank": 8
+    },
+    {
+      "wallet": "0x4402dc2e878849a51048636eab59750e9e2dc797",
+      "username": "loltyler1",
+      "verified": false,
+      "category": "overall",
+      "leaderboardPnl": 23356.096828000027,
+      "volumeShares": 1650692.8476149992,
+      "sourceRank": 865,
+      "winRate": 1,
+      "resolvedMarkets": 38,
+      "wins": 38,
+      "losses": 0,
+      "earlyExitsCounted": 0,
+      "rank": 9
+    },
+    {
+      "wallet": "0x6ab689f6f05ac71279e71f99f45ba3ef7d0e91b5",
+      "username": "moumoumou1",
+      "verified": false,
+      "category": "overall",
+      "leaderboardPnl": 20904.22899599997,
+      "volumeShares": 425927.05698200024,
+      "sourceRank": 954,
+      "winRate": 0.9553264604810997,
+      "resolvedMarkets": 291,
+      "wins": 278,
+      "losses": 13,
+      "earlyExitsCounted": 0,
+      "rank": 10
+    },
+    {
+      "wallet": "0xfc25f141ed27bb1787338d2c4e7f51e3a15e1f7f",
+      "username": "Malfunction.",
+      "verified": false,
+      "category": "overall",
+      "leaderboardPnl": 20094.203910259166,
+      "volumeShares": 22120764.441306997,
+      "sourceRank": 990,
+      "winRate": 0.9547325102880658,
+      "resolvedMarkets": 243,
+      "wins": 232,
+      "losses": 11,
+      "earlyExitsCounted": 0,
+      "rank": 11
+    },
+    {
+      "wallet": "0xa3c7578db2f51c3e2e69fc81c04feb36d7e7af62",
+      "username": "johnbuchanan69",
+      "verified": false,
+      "category": "overall",
+      "leaderboardPnl": 16806.829359941425,
+      "volumeShares": 1597928.983342,
+      "sourceRank": 1140,
+      "winRate": 0.9815668202764977,
+      "resolvedMarkets": 217,
+      "wins": 213,
+      "losses": 4,
+      "earlyExitsCounted": 0,
+      "rank": 12
+    },
+    {
+      "wallet": "0xe5d17badb17107aa1c5cdb0446e898776d74a9d7",
+      "username": "imthegoat.",
+      "verified": false,
+      "category": "overall",
+      "leaderboardPnl": 15642.927093999966,
+      "volumeShares": 1758031.1165219995,
+      "sourceRank": 1202,
+      "winRate": 0.9,
+      "resolvedMarkets": 10,
+      "wins": 9,
+      "losses": 1,
+      "earlyExitsCounted": 0,
+      "rank": 13
+    },
+    {
+      "wallet": "0x614f69a00220f1d7bf518e5a21841efe09bdfd37",
+      "username": "qqwe12",
+      "verified": false,
+      "category": "overall",
+      "leaderboardPnl": 15402.617658999945,
+      "volumeShares": 2248564.4588950006,
+      "sourceRank": 1218,
+      "winRate": 0.9444444444444444,
+      "resolvedMarkets": 36,
+      "wins": 34,
+      "losses": 2,
+      "earlyExitsCounted": 0,
+      "rank": 14
+    },
+    {
+      "wallet": "0xe8d78397160e13edc306a63b1d88c9c1f3dd1252",
+      "username": "coinlaundry",
+      "verified": false,
+      "category": "overall",
+      "leaderboardPnl": 15310.860659977498,
+      "volumeShares": 156165.402225,
+      "sourceRank": 1227,
+      "winRate": 1,
+      "resolvedMarkets": 42,
+      "wins": 42,
+      "losses": 0,
+      "earlyExitsCounted": 0,
+      "rank": 15
+    },
+    {
+      "wallet": "0xd67324576fed75365fb320cc4fe69df8e5564bce",
+      "username": "McBurn",
+      "verified": false,
+      "category": "overall",
+      "leaderboardPnl": 14623.716443178957,
+      "volumeShares": 748145.792701,
+      "sourceRank": 1275,
+      "winRate": 0.9545454545454546,
+      "resolvedMarkets": 22,
+      "wins": 21,
+      "losses": 1,
+      "earlyExitsCounted": 0,
+      "rank": 16
+    },
+    {
+      "wallet": "0xf6204b373f769058f2619141fd0fa978e2374a33",
+      "username": "amituofu",
+      "verified": false,
+      "category": "overall",
+      "leaderboardPnl": 14315.989756088493,
+      "volumeShares": 1678619.879723,
+      "sourceRank": 1288,
+      "winRate": 0.9565217391304348,
+      "resolvedMarkets": 23,
+      "wins": 22,
+      "losses": 1,
+      "earlyExitsCounted": 0,
+      "rank": 17
+    },
+    {
+      "wallet": "0x708b45c2703ed27508572a0f67a5e6a81155d54a",
+      "username": "zzzzzgg",
+      "verified": false,
+      "category": "overall",
+      "leaderboardPnl": 12675.858669458514,
+      "volumeShares": 81536.6054660001,
+      "sourceRank": 1427,
+      "winRate": 0.9591836734693877,
+      "resolvedMarkets": 49,
+      "wins": 47,
+      "losses": 2,
+      "earlyExitsCounted": 0,
+      "rank": 18
+    },
+    {
+      "wallet": "0xcd3675803ac7c8242a83fd6ecdfe3d2239ae0f01",
+      "username": "atredis",
+      "verified": false,
+      "category": "overall",
+      "leaderboardPnl": 12490.559573704079,
+      "volumeShares": 7073406.497215999,
+      "sourceRank": 1441,
+      "winRate": 0.9770114942528736,
+      "resolvedMarkets": 87,
+      "wins": 85,
+      "losses": 2,
+      "earlyExitsCounted": 0,
+      "rank": 19
+    },
+    {
+      "wallet": "0x671a326088dea34b79c51947e4a92c83545a2f1e",
+      "username": "GingerMcKenna",
+      "verified": false,
+      "category": "overall",
+      "leaderboardPnl": 11813.691790936973,
+      "volumeShares": 100998.42185700001,
+      "sourceRank": 1494,
+      "winRate": 1,
+      "resolvedMarkets": 10,
+      "wins": 10,
+      "losses": 0,
+      "earlyExitsCounted": 0,
+      "rank": 20
+    },
+    {
+      "wallet": "0xc4b5a673f69683a5e58730755ed51a49ed59171e",
+      "username": "paravos4u",
+      "verified": false,
+      "category": "overall",
+      "leaderboardPnl": 11446.666023713013,
+      "volumeShares": 519295.4052139997,
+      "sourceRank": 1531,
+      "winRate": 0.9787985865724381,
+      "resolvedMarkets": 283,
+      "wins": 277,
+      "losses": 6,
+      "earlyExitsCounted": 0,
+      "rank": 21
+    },
+    {
+      "wallet": "0x352e00f4fd8086897b29bb93e935e0044a46222a",
+      "username": "ewes",
+      "verified": false,
+      "category": "overall",
+      "leaderboardPnl": 11134.644357999998,
+      "volumeShares": 278329.164308,
+      "sourceRank": 1559,
+      "winRate": 1,
+      "resolvedMarkets": 5,
+      "wins": 5,
+      "losses": 0,
+      "earlyExitsCounted": 0,
+      "rank": 22
+    },
+    {
+      "wallet": "0xd1dc8c80d1a86450bba357c7a047062702c1cc46",
+      "username": "x317",
+      "verified": false,
+      "category": "overall",
+      "leaderboardPnl": 11055.790472999994,
+      "volumeShares": 883648.8067190003,
+      "sourceRank": 1573,
+      "winRate": 0.9053627760252366,
+      "resolvedMarkets": 1268,
+      "wins": 1148,
+      "losses": 120,
+      "earlyExitsCounted": 0,
+      "rank": 23
+    },
+    {
+      "wallet": "0x73b18f50526851ac8e52f07ae0f3cc665bfdbd8b",
+      "username": "landighertz",
+      "verified": false,
+      "category": "overall",
+      "leaderboardPnl": 10692.237035727914,
+      "volumeShares": 9960578.452605002,
+      "sourceRank": 1616,
+      "winRate": 0.9777777777777777,
+      "resolvedMarkets": 90,
+      "wins": 88,
+      "losses": 2,
+      "earlyExitsCounted": 0,
+      "rank": 24
+    },
+    {
+      "wallet": "0xd24e8ac9d6aafba0227504846afcba634866bde1",
+      "username": "kuraaaaac",
+      "verified": false,
+      "category": "overall",
+      "leaderboardPnl": 9972.920393,
+      "volumeShares": 259868.560372,
+      "sourceRank": 1686,
+      "winRate": 1,
+      "resolvedMarkets": 5,
+      "wins": 5,
+      "losses": 0,
+      "earlyExitsCounted": 0,
+      "rank": 25
+    },
+    {
+      "wallet": "0x9f0f47361e16b4fcc66df69ff68b803c29ca53b3",
+      "username": "poligluk",
+      "verified": false,
+      "category": "overall",
+      "leaderboardPnl": 9781.204553000001,
+      "volumeShares": 264260.66452500003,
+      "sourceRank": 1718,
+      "winRate": 1,
+      "resolvedMarkets": 5,
+      "wins": 5,
+      "losses": 0,
+      "earlyExitsCounted": 0,
+      "rank": 26
+    },
+    {
+      "wallet": "0x5cb7aa719f16a72a4775724736bcf5662adcd2a6",
+      "username": "gurband",
+      "verified": false,
+      "category": "overall",
+      "leaderboardPnl": 9653.091776,
+      "volumeShares": 264938.291772,
+      "sourceRank": 1735,
+      "winRate": 1,
+      "resolvedMarkets": 5,
+      "wins": 5,
+      "losses": 0,
+      "earlyExitsCounted": 0,
+      "rank": 27
+    },
+    {
+      "wallet": "0xc7681a3b05052fdb3ec737bf6a6cfe175e1efdbf",
+      "username": "tallgrandson",
+      "verified": false,
+      "category": "overall",
+      "leaderboardPnl": 9419.311994,
+      "volumeShares": 1268811.2214670023,
+      "sourceRank": 1763,
+      "winRate": 0.976837416481069,
+      "resolvedMarkets": 4490,
+      "wins": 4386,
+      "losses": 104,
+      "earlyExitsCounted": 0,
+      "rank": 28
+    },
+    {
+      "wallet": "0x40e7b626444c235a46aa11a974c713d5d031506e",
+      "username": "1298371928",
+      "verified": false,
+      "category": "overall",
+      "leaderboardPnl": 8911.561038,
+      "volumeShares": 20376.99978,
+      "sourceRank": 1847,
+      "winRate": 1,
+      "resolvedMarkets": 7,
+      "wins": 7,
+      "losses": 0,
+      "earlyExitsCounted": 0,
+      "rank": 29
+    },
+    {
+      "wallet": "0x31fed1eb28687d3ec173f44c417be1a9addfad2d",
+      "username": "thisis-",
+      "verified": false,
+      "category": "overall",
+      "leaderboardPnl": 8445.448738270501,
+      "volumeShares": 538640.7939770003,
+      "sourceRank": 1916,
+      "winRate": 0.9847094801223242,
+      "resolvedMarkets": 327,
+      "wins": 322,
+      "losses": 5,
+      "earlyExitsCounted": 0,
+      "rank": 30
+    },
+    {
+      "wallet": "0xef8b33debdc96e360cbe5e723456b17386891e95",
+      "username": "usgartioll",
+      "verified": false,
+      "category": "overall",
+      "leaderboardPnl": 8365.801043015004,
+      "volumeShares": 33360.59383000032,
+      "sourceRank": 1931,
+      "winRate": 0.9695489801781098,
+      "resolvedMarkets": 3481,
+      "wins": 3375,
+      "losses": 106,
+      "earlyExitsCounted": 0,
+      "rank": 31
+    },
+    {
+      "wallet": "0x66c1a6fe836ff555ca32848646acedbbe93bfa3f",
+      "username": "QuantDeLaFugazi",
+      "verified": false,
+      "category": "overall",
+      "leaderboardPnl": 8226.652042102003,
+      "volumeShares": 62557.96441100001,
+      "sourceRank": 1960,
+      "winRate": 0.9,
+      "resolvedMarkets": 10,
+      "wins": 9,
+      "losses": 1,
+      "earlyExitsCounted": 0,
+      "rank": 32
+    },
+    {
+      "wallet": "0xb3ba8a8b66f068b81fa809ee24f23578bf35f84e",
+      "username": "0xb3ba8a8b66f068b81fa809ee24f23578bf35f84e",
+      "verified": false,
+      "category": "overall",
+      "leaderboardPnl": 7986.945496994003,
+      "volumeShares": 216492.29000000015,
+      "sourceRank": 2004,
+      "winRate": 1,
+      "resolvedMarkets": 665,
+      "wins": 665,
+      "losses": 0,
+      "earlyExitsCounted": 0,
+      "rank": 33
+    },
+    {
+      "wallet": "0xd5a90e3586d8be2b5b2cbf8a1700b5a1c6a0bfb9",
+      "username": "0xd5a90E3586D8be2B5b2cbf8A1700B5A1c6A0bFB9-1766185150185",
+      "verified": false,
+      "category": "overall",
+      "leaderboardPnl": 7726.681203999979,
+      "volumeShares": 164850.23141700003,
+      "sourceRank": 2048,
+      "winRate": 0.925,
+      "resolvedMarkets": 40,
+      "wins": 37,
+      "losses": 3,
+      "earlyExitsCounted": 0,
+      "rank": 34
+    },
+    {
+      "wallet": "0xb7543630695ee399d2da7cf26e39d26066685aed",
+      "username": "Paveliks",
+      "verified": false,
+      "category": "overall",
+      "leaderboardPnl": 7665.9148838309975,
+      "volumeShares": 320198.585127,
+      "sourceRank": 2065,
+      "winRate": 0.9375,
+      "resolvedMarkets": 16,
+      "wins": 15,
+      "losses": 1,
+      "earlyExitsCounted": 0,
+      "rank": 35
+    },
+    {
+      "wallet": "0x834074be3d8ce6ebca809f5df0d5b016a025b29b",
+      "username": "0x8340...b29B",
+      "verified": false,
+      "category": "overall",
+      "leaderboardPnl": 7640.750854903001,
+      "volumeShares": 798650.767466999,
+      "sourceRank": 2068,
+      "winRate": 0.9168421052631579,
+      "resolvedMarkets": 1900,
+      "wins": 1742,
+      "losses": 158,
+      "earlyExitsCounted": 0,
+      "rank": 36
+    },
+    {
+      "wallet": "0xa5e9072668d0acda2455869f4244ddbb9edd74c6",
+      "username": "chairh4ter",
+      "verified": false,
+      "category": "overall",
+      "leaderboardPnl": 7519.270476663483,
+      "volumeShares": 1352549.4788399995,
+      "sourceRank": 2094,
+      "winRate": 0.9190483793709086,
+      "resolvedMarkets": 6263,
+      "wins": 5756,
+      "losses": 507,
+      "earlyExitsCounted": 0,
+      "rank": 37
+    },
+    {
+      "wallet": "0x3884acd922095fc579938f2c6d1569decc38416d",
+      "username": "Chepell-plus",
+      "verified": false,
+      "category": "overall",
+      "leaderboardPnl": 7454.491376000051,
+      "volumeShares": 2657332.901600997,
+      "sourceRank": 2105,
+      "winRate": 0.9873462214411248,
+      "resolvedMarkets": 5690,
+      "wins": 5618,
+      "losses": 72,
+      "earlyExitsCounted": 0,
+      "rank": 38
+    },
+    {
+      "wallet": "0xe557e4a25d385bf03395153a32faa989f5999597",
+      "username": "bajacaligold",
+      "verified": false,
+      "category": "overall",
+      "leaderboardPnl": 7396.487539999725,
+      "volumeShares": 7374829.290000001,
+      "sourceRank": 2116,
+      "winRate": 1,
+      "resolvedMarkets": 71,
+      "wins": 71,
+      "losses": 0,
+      "earlyExitsCounted": 0,
+      "rank": 39
+    },
+    {
+      "wallet": "0x40740e29fcc17615be8e585fcf2c9b7c9a2942b0",
+      "username": "kaligpossaz",
+      "verified": false,
+      "category": "overall",
+      "leaderboardPnl": 7338.587658240005,
+      "volumeShares": 30746.050173000258,
+      "sourceRank": 2130,
+      "winRate": 0.9707773232028054,
+      "resolvedMarkets": 3422,
+      "wins": 3322,
+      "losses": 100,
+      "earlyExitsCounted": 0,
+      "rank": 40
+    },
+    {
+      "wallet": "0x8970b56535153baadee991ca25a178ac085636b5",
+      "username": "averagerandomman",
+      "verified": false,
+      "category": "overall",
+      "leaderboardPnl": 7336.097317410039,
+      "volumeShares": 1682002.7284020048,
+      "sourceRank": 2131,
+      "winRate": 0.9325068870523416,
+      "resolvedMarkets": 726,
+      "wins": 677,
+      "losses": 49,
+      "earlyExitsCounted": 0,
+      "rank": 41
+    },
+    {
+      "wallet": "0x503742d8024edeb8a7e22ceebd9bcbf29be788e7",
+      "username": "0x503742d8024edeb8a7e22ceebd9bcbf29be788e7",
+      "verified": false,
+      "category": "overall",
+      "leaderboardPnl": 7285.273010000027,
+      "volumeShares": 1055687.120640008,
+      "sourceRank": 2141,
+      "winRate": 0.917062477164779,
+      "resolvedMarkets": 2737,
+      "wins": 2510,
+      "losses": 227,
+      "earlyExitsCounted": 0,
+      "rank": 42
+    },
+    {
+      "wallet": "0x5a5887e0e3ddccdc9b20043290afa5137adc1069",
+      "username": "fgolaqkgd",
+      "verified": false,
+      "category": "overall",
+      "leaderboardPnl": 7217.376839000004,
+      "volumeShares": 30711.943517000214,
+      "sourceRank": 2161,
+      "winRate": 0.9680325486777099,
+      "resolvedMarkets": 3441,
+      "wins": 3331,
+      "losses": 110,
+      "earlyExitsCounted": 0,
+      "rank": 43
+    },
+    {
+      "wallet": "0xdda944ef0465cabd83a3f4e7924f4c83eb9d35c9",
+      "username": "0xDDA944Ef0465CAbd83A3f4e7924f4C83Eb9D35C9-1762264321212",
+      "verified": false,
+      "category": "overall",
+      "leaderboardPnl": 7208.054598555002,
+      "volumeShares": 202769.005352,
+      "sourceRank": 2163,
+      "winRate": 0.9130434782608695,
+      "resolvedMarkets": 23,
+      "wins": 21,
+      "losses": 2,
+      "earlyExitsCounted": 0,
+      "rank": 44
+    },
+    {
+      "wallet": "0xb2cbf3389906f0cadb8d727bc166cfcc818b2bad",
+      "username": "0xb2cbf3389906f0cadb8d727bc166cfcc818b2bad",
+      "verified": false,
+      "category": "overall",
+      "leaderboardPnl": 7194.069935599019,
+      "volumeShares": 1966499.750732,
+      "sourceRank": 2167,
+      "winRate": 0.918918918918919,
+      "resolvedMarkets": 37,
+      "wins": 34,
+      "losses": 3,
+      "earlyExitsCounted": 0,
+      "rank": 45
+    },
+    {
+      "wallet": "0xadc1df72951c02bc37da9d8d27d4f2f3c782c19b",
+      "username": "pressff",
+      "verified": false,
+      "category": "overall",
+      "leaderboardPnl": 7053.3829299999825,
+      "volumeShares": 651886.7379999998,
+      "sourceRank": 2200,
+      "winRate": 1,
+      "resolvedMarkets": 102,
+      "wins": 102,
+      "losses": 0,
+      "earlyExitsCounted": 0,
+      "rank": 46
+    },
+    {
+      "wallet": "0x0997f4b1f822423c65907c57963fe7191e1ec9f6",
+      "username": "0x0997f4B1f822423c65907C57963Fe7191e1ec9f6-1774334426166",
+      "verified": false,
+      "category": "overall",
+      "leaderboardPnl": 6759.149975000078,
+      "volumeShares": 2071163.5209999976,
+      "sourceRank": 2260,
+      "winRate": 0.999096657633243,
+      "resolvedMarkets": 3321,
+      "wins": 3318,
+      "losses": 3,
+      "earlyExitsCounted": 0,
+      "rank": 47
+    },
+    {
+      "wallet": "0x1295269296e51cd28a3db85fa6728c0e352b5cfd",
+      "username": "FlyingPlaty",
+      "verified": false,
+      "category": "overall",
+      "leaderboardPnl": 6757.602146750076,
+      "volumeShares": 1283158.0460469997,
+      "sourceRank": 2261,
+      "winRate": 1,
+      "resolvedMarkets": 10,
+      "wins": 10,
+      "losses": 0,
+      "earlyExitsCounted": 0,
+      "rank": 48
+    },
+    {
+      "wallet": "0x5c14eb6a6d5083c003daa8241ed559d2dc82cc49",
+      "username": "forinnerpsandr1x11222",
+      "verified": false,
+      "category": "overall",
+      "leaderboardPnl": 6179.468970101036,
+      "volumeShares": 17394.410001,
+      "sourceRank": 2401,
+      "winRate": 1,
+      "resolvedMarkets": 5,
+      "wins": 5,
+      "losses": 0,
+      "earlyExitsCounted": 0,
+      "rank": 49
+    },
+    {
+      "wallet": "0x092796f364b8228c3d12a9518c55df9faf83409a",
+      "username": "vrginafff",
+      "verified": false,
+      "category": "overall",
+      "leaderboardPnl": 6155.094905000002,
+      "volumeShares": 225796.354864,
+      "sourceRank": 2408,
+      "winRate": 1,
+      "resolvedMarkets": 5,
+      "wins": 5,
+      "losses": 0,
+      "earlyExitsCounted": 0,
+      "rank": 50
+    },
+    {
+      "wallet": "0x64aebe85ee115962b5bd4be9ac788e9eb5942bb4",
+      "username": "gamdompromo",
+      "verified": false,
+      "category": "overall",
+      "leaderboardPnl": 6054.737312000001,
+      "volumeShares": 222320.537273,
+      "sourceRank": 2436,
+      "winRate": 1,
+      "resolvedMarkets": 5,
+      "wins": 5,
+      "losses": 0,
+      "earlyExitsCounted": 0,
+      "rank": 51
+    },
+    {
+      "wallet": "0xace0fa969c2ebd7f3ea9119c830fcb53f2f683db",
+      "username": "vrloschet",
+      "verified": false,
+      "category": "overall",
+      "leaderboardPnl": 5964.163249999998,
+      "volumeShares": 210145.542253,
+      "sourceRank": 2465,
+      "winRate": 0.9,
+      "resolvedMarkets": 10,
+      "wins": 9,
+      "losses": 1,
+      "earlyExitsCounted": 0,
+      "rank": 52
+    },
+    {
+      "wallet": "0xa01a2e97cb9016932a1ae0e66610d58620163139",
+      "username": "jarakiddan",
+      "verified": false,
+      "category": "overall",
+      "leaderboardPnl": 5894.820934000006,
+      "volumeShares": 27327.82235500025,
+      "sourceRank": 2488,
+      "winRate": 0.9652567975830816,
+      "resolvedMarkets": 3310,
+      "wins": 3195,
+      "losses": 115,
+      "earlyExitsCounted": 0,
+      "rank": 53
+    },
+    {
+      "wallet": "0x6ffb4354cbe6e0f9989e3b55564ec5fb8646a834",
+      "username": "AgricultureSecretary",
+      "verified": false,
+      "category": "overall",
+      "leaderboardPnl": 5772.149474995909,
+      "volumeShares": 1324695.7803429998,
+      "sourceRank": 2526,
+      "winRate": 1,
+      "resolvedMarkets": 12,
+      "wins": 12,
+      "losses": 0,
+      "earlyExitsCounted": 0,
+      "rank": 54
+    },
+    {
+      "wallet": "0x2037bb7a0773499b3afc9b4a4c18ff8fb715473d",
+      "username": "AnonymousPerson",
+      "verified": false,
+      "category": "overall",
+      "leaderboardPnl": 5589.165743000092,
+      "volumeShares": 4789314.224518001,
+      "sourceRank": 2580,
+      "winRate": 1,
+      "resolvedMarkets": 118,
+      "wins": 118,
+      "losses": 0,
+      "earlyExitsCounted": 0,
+      "rank": 55
+    },
+    {
+      "wallet": "0x207707798937471f248a6a4cf2211078c6eb2f4b",
+      "username": "jeybancecrrr",
+      "verified": false,
+      "category": "overall",
+      "leaderboardPnl": 5128.431743999998,
+      "volumeShares": 177954.411715,
+      "sourceRank": 2741,
+      "winRate": 1,
+      "resolvedMarkets": 5,
+      "wins": 5,
+      "losses": 0,
+      "earlyExitsCounted": 0,
+      "rank": 56
+    },
+    {
+      "wallet": "0xb520013cfe573c3750138cfd5cc56c9d8a74e61e",
+      "username": "Santosbp",
+      "verified": false,
+      "category": "overall",
+      "leaderboardPnl": 4998.237846975002,
+      "volumeShares": 34745.003085000004,
+      "sourceRank": 2791,
+      "winRate": 1,
+      "resolvedMarkets": 11,
+      "wins": 11,
+      "losses": 0,
+      "earlyExitsCounted": 0,
+      "rank": 57
+    },
+    {
+      "wallet": "0x9abcef74bd261c587d57983c535e24e15375decf",
+      "username": "duneprod1",
+      "verified": false,
+      "category": "overall",
+      "leaderboardPnl": 4840.971209999962,
+      "volumeShares": 853956.7,
+      "sourceRank": 2840,
+      "winRate": 1,
+      "resolvedMarkets": 11,
+      "wins": 11,
+      "losses": 0,
+      "earlyExitsCounted": 0,
+      "rank": 58
+    },
+    {
+      "wallet": "0x6e1f1ae16526018ae72f3be7b2f609b1c01c650e",
+      "username": "0x6e1f1ae16526018ae72f3be7b2f609b1c01c650e",
+      "verified": false,
+      "category": "overall",
+      "leaderboardPnl": 4774.002788999999,
+      "volumeShares": 8404.746108,
+      "sourceRank": 2875,
+      "winRate": 1,
+      "resolvedMarkets": 6,
+      "wins": 6,
+      "losses": 0,
+      "earlyExitsCounted": 0,
+      "rank": 59
+    },
+    {
+      "wallet": "0x8e777ef6a33550aad76fd6d0b2808860c79025f8",
+      "username": "0x8E777EF6A33550aAD76Fd6D0b2808860C79025f8-1780227985955",
+      "verified": false,
+      "category": "overall",
+      "leaderboardPnl": 4681.271069,
+      "volumeShares": 414868.07654200005,
+      "sourceRank": 2900,
+      "winRate": 0.9935064935064936,
+      "resolvedMarkets": 616,
+      "wins": 612,
+      "losses": 4,
+      "earlyExitsCounted": 0,
+      "rank": 60
+    },
+    {
+      "wallet": "0x7bdea0e808fbe3ecdff4a32c4b3ef87f144c6c83",
+      "username": "lllucifan",
+      "verified": false,
+      "category": "overall",
+      "leaderboardPnl": 4680.021485000001,
+      "volumeShares": 137906.56145500002,
+      "sourceRank": 2901,
+      "winRate": 1,
+      "resolvedMarkets": 5,
+      "wins": 5,
+      "losses": 0,
+      "earlyExitsCounted": 0,
+      "rank": 61
+    },
+    {
+      "wallet": "0x2eaa693ca8a7bf512f98958db6379855d0a17d1a",
+      "username": "zvon3",
+      "verified": false,
+      "category": "overall",
+      "leaderboardPnl": 4618.828790000014,
+      "volumeShares": 4548875.249999998,
+      "sourceRank": 2921,
+      "winRate": 1,
+      "resolvedMarkets": 42,
+      "wins": 42,
+      "losses": 0,
+      "earlyExitsCounted": 0,
+      "rank": 62
+    },
+    {
+      "wallet": "0xf8be436ebfa38bd1b6ce285fcfd7c1491e76ce90",
+      "username": "0xf8be436EBFA38bd1B6CE285fcfd7c1491e76CE90-1780254602511",
+      "verified": false,
+      "category": "overall",
+      "leaderboardPnl": 4597.300871999999,
+      "volumeShares": 437694.89998999995,
+      "sourceRank": 2933,
+      "winRate": 0.9922360248447205,
+      "resolvedMarkets": 644,
+      "wins": 639,
+      "losses": 5,
+      "earlyExitsCounted": 0,
+      "rank": 63
+    },
+    {
+      "wallet": "0xd13ee003049cc96a26fc6e463cc4a10075b76f62",
+      "username": "ognissanti404",
+      "verified": false,
+      "category": "overall",
+      "leaderboardPnl": 4489.115454836476,
+      "volumeShares": 381065.36369899986,
+      "sourceRank": 2985,
+      "winRate": 0.9324324324324325,
+      "resolvedMarkets": 74,
+      "wins": 69,
+      "losses": 5,
+      "earlyExitsCounted": 0,
+      "rank": 64
+    },
+    {
+      "wallet": "0x4638702f203aaabc57fe2b9676c5cd9a2a686b0a",
+      "username": "ezMerge",
+      "verified": false,
+      "category": "overall",
+      "leaderboardPnl": 4391.9356659998875,
+      "volumeShares": 3815516.9405599954,
+      "sourceRank": 3046,
+      "winRate": 0.978328173374613,
+      "resolvedMarkets": 323,
+      "wins": 316,
+      "losses": 7,
+      "earlyExitsCounted": 0,
+      "rank": 65
+    },
+    {
+      "wallet": "0x9362e18c995819dc8e628018568d480aec7cfdb7",
+      "username": "TCS1",
+      "verified": false,
+      "category": "overall",
+      "leaderboardPnl": 4307.894952016,
+      "volumeShares": 26198.186182999998,
+      "sourceRank": 3100,
+      "winRate": 1,
+      "resolvedMarkets": 5,
+      "wins": 5,
+      "losses": 0,
+      "earlyExitsCounted": 0,
+      "rank": 66
+    },
+    {
+      "wallet": "0x0b8e8595a5cd50f9c7f1b38a7891cc234f6cbb87",
+      "username": "cozggrin",
+      "verified": false,
+      "category": "overall",
+      "leaderboardPnl": 4290.557257,
+      "volumeShares": 139229.281409,
+      "sourceRank": 3112,
+      "winRate": 1,
+      "resolvedMarkets": 5,
+      "wins": 5,
+      "losses": 0,
+      "earlyExitsCounted": 0,
+      "rank": 67
+    },
+    {
+      "wallet": "0x5f486fdf01685dc2fd8880d0d1fc3495858aba84",
+      "username": "owlgorithm-beta",
+      "verified": false,
+      "category": "overall",
+      "leaderboardPnl": 4224.065755000096,
+      "volumeShares": 3595130.0602660053,
+      "sourceRank": 3144,
+      "winRate": 0.9952696310312205,
+      "resolvedMarkets": 1057,
+      "wins": 1052,
+      "losses": 5,
+      "earlyExitsCounted": 0,
+      "rank": 68
+    },
+    {
+      "wallet": "0xfeb053dbf56399c1a4f7759bfe3c87b5d12a3d4f",
+      "username": "Querulous-Flatboat-Pork",
+      "verified": false,
+      "category": "overall",
+      "leaderboardPnl": 4054.7028509999964,
+      "volumeShares": 245113.35853400003,
+      "sourceRank": 3240,
+      "winRate": 0.9666666666666667,
+      "resolvedMarkets": 30,
+      "wins": 29,
+      "losses": 1,
+      "earlyExitsCounted": 0,
+      "rank": 69
+    },
+    {
+      "wallet": "0xc51847e7e9793b9f4adfbd4756bdee19c6dbce0b",
+      "username": "mrgawllui",
+      "verified": false,
+      "category": "overall",
+      "leaderboardPnl": 4035.461860750012,
+      "volumeShares": 22365.974212000157,
+      "sourceRank": 3249,
+      "winRate": 0.9677633765370555,
+      "resolvedMarkets": 3009,
+      "wins": 2912,
+      "losses": 97,
+      "earlyExitsCounted": 0,
+      "rank": 70
+    },
+    {
+      "wallet": "0xc556f8595d90c9a3d19c96c0db3b531f79a32ba2",
+      "username": "duneprd2",
+      "verified": false,
+      "category": "overall",
+      "leaderboardPnl": 4035.3956400000034,
+      "volumeShares": 525922.9499999998,
+      "sourceRank": 3251,
+      "winRate": 1,
+      "resolvedMarkets": 10,
+      "wins": 10,
+      "losses": 0,
+      "earlyExitsCounted": 0,
+      "rank": 71
+    },
+    {
+      "wallet": "0x615c1fd67aeea850bf5b798265c34b72bfae678e",
+      "username": "akserbbg",
+      "verified": false,
+      "category": "overall",
+      "leaderboardPnl": 3837.711468999999,
+      "volumeShares": 127482.311418,
+      "sourceRank": 3365,
+      "winRate": 1,
+      "resolvedMarkets": 5,
+      "wins": 5,
+      "losses": 0,
+      "earlyExitsCounted": 0,
+      "rank": 72
+    },
+    {
+      "wallet": "0x9055a9e36aa73274e3a92dc2dbb081bb4d9e756a",
+      "username": "okalright",
+      "verified": false,
+      "category": "overall",
+      "leaderboardPnl": 3822.473077104014,
+      "volumeShares": 1144335.37717,
+      "sourceRank": 3377,
+      "winRate": 0.9402985074626866,
+      "resolvedMarkets": 67,
+      "wins": 63,
+      "losses": 4,
+      "earlyExitsCounted": 0,
+      "rank": 73
+    },
+    {
+      "wallet": "0x523cc04e94afde6349c51339dbd4e302bb959663",
+      "username": "TuotuoGood",
+      "verified": false,
+      "category": "overall",
+      "leaderboardPnl": 3790.212650000019,
+      "volumeShares": 430402.089412,
+      "sourceRank": 3389,
+      "winRate": 1,
+      "resolvedMarkets": 26,
+      "wins": 26,
+      "losses": 0,
+      "earlyExitsCounted": 0,
+      "rank": 74
+    },
+    {
+      "wallet": "0xbad222430c8f76d1fe295790b69aa37dd4a7a7af",
+      "username": "posissula",
+      "verified": false,
+      "category": "overall",
+      "leaderboardPnl": 3752.0438910000003,
+      "volumeShares": 126420.183833,
+      "sourceRank": 3416,
+      "winRate": 1,
+      "resolvedMarkets": 5,
+      "wins": 5,
+      "losses": 0,
+      "earlyExitsCounted": 0,
+      "rank": 75
+    },
+    {
+      "wallet": "0x4bf9f374ab755e84efad49a19e48ec23d70485d4",
+      "username": "forever-young-soul",
+      "verified": false,
+      "category": "overall",
+      "leaderboardPnl": 3746.691376082445,
+      "volumeShares": 339557.4678680001,
+      "sourceRank": 3423,
+      "winRate": 0.9949238578680203,
+      "resolvedMarkets": 197,
+      "wins": 196,
+      "losses": 1,
+      "earlyExitsCounted": 0,
+      "rank": 76
+    },
+    {
+      "wallet": "0xa8ecc7462fdb0a56c41008b2e3a7ecfcafc14d49",
+      "username": "promoterr",
+      "verified": false,
+      "category": "overall",
+      "leaderboardPnl": 3696.979644999998,
+      "volumeShares": 75361.20753400002,
+      "sourceRank": 3452,
+      "winRate": 0.9523809523809523,
+      "resolvedMarkets": 21,
+      "wins": 20,
+      "losses": 1,
+      "earlyExitsCounted": 0,
+      "rank": 77
+    },
+    {
+      "wallet": "0x543b6b3d6b86c630e06a0cad3260b294a3806c81",
+      "username": "Xander-XX",
+      "verified": false,
+      "category": "overall",
+      "leaderboardPnl": 3666.4732259998063,
+      "volumeShares": 3654150.647356999,
+      "sourceRank": 3473,
+      "winRate": 1,
+      "resolvedMarkets": 399,
+      "wins": 399,
+      "losses": 0,
+      "earlyExitsCounted": 0,
+      "rank": 78
+    },
+    {
+      "wallet": "0x071641292ee6fac7bc752e05a1a536f7654c522b",
+      "username": "0x071641292ee6fac7bc752e05a1a536f7654c522b",
+      "verified": false,
+      "category": "overall",
+      "leaderboardPnl": 3649.579999999999,
+      "volumeShares": 155868,
+      "sourceRank": 3479,
+      "winRate": 0.953125,
+      "resolvedMarkets": 64,
+      "wins": 61,
+      "losses": 3,
+      "earlyExitsCounted": 0,
+      "rank": 79
+    },
+    {
+      "wallet": "0x00fa0d9b993f8065dd6259900cc0677edf409260",
+      "username": "0x00fa0d9b993f8065dd6259900cc0677edf409260",
+      "verified": false,
+      "category": "overall",
+      "leaderboardPnl": 3634.102988000001,
+      "volumeShares": 2707.3702419999995,
+      "sourceRank": 3488,
+      "winRate": 0.9428571428571428,
+      "resolvedMarkets": 35,
+      "wins": 33,
+      "losses": 2,
+      "earlyExitsCounted": 0,
+      "rank": 80
+    },
+    {
+      "wallet": "0x48335c01c0899a18ced19f7495a19c7fe166c16a",
+      "username": "0x48335c01c0899a18ced19f7495a19c7fe166c16a",
+      "verified": false,
+      "category": "overall",
+      "leaderboardPnl": 3627.2099999999973,
+      "volumeShares": 157656,
+      "sourceRank": 3493,
+      "winRate": 1,
+      "resolvedMarkets": 40,
+      "wins": 40,
+      "losses": 0,
+      "earlyExitsCounted": 0,
+      "rank": 81
+    },
+    {
+      "wallet": "0x55b636e5639b4de5e0c79f09a1f005d6bee109e2",
+      "username": "WeDownBad",
+      "verified": false,
+      "category": "overall",
+      "leaderboardPnl": 3563.3061210000033,
+      "volumeShares": 186480.39740500003,
+      "sourceRank": 3534,
+      "winRate": 1,
+      "resolvedMarkets": 6,
+      "wins": 6,
+      "losses": 0,
+      "earlyExitsCounted": 0,
+      "rank": 82
+    },
+    {
+      "wallet": "0x85861c00462cc3033b558347cdaa2fe1fd66bedf",
+      "username": "bollutrrel",
+      "verified": false,
+      "category": "overall",
+      "leaderboardPnl": 3552.585544,
+      "volumeShares": 122884.225466,
+      "sourceRank": 3543,
+      "winRate": 1,
+      "resolvedMarkets": 5,
+      "wins": 5,
+      "losses": 0,
+      "earlyExitsCounted": 0,
+      "rank": 83
+    },
+    {
+      "wallet": "0x3889446f46d208432d301910e374ed6afa883063",
+      "username": "pevacicssdalo",
+      "verified": false,
+      "category": "overall",
+      "leaderboardPnl": 3523.347119000006,
+      "volumeShares": 15261.396913000033,
+      "sourceRank": 3561,
+      "winRate": 0.9784735812133072,
+      "resolvedMarkets": 1533,
+      "wins": 1500,
+      "losses": 33,
+      "earlyExitsCounted": 0,
+      "rank": 84
+    },
+    {
+      "wallet": "0x5e04e12c3376a6a68f8cdffc8b972df3bd9e08a2",
+      "username": "avonking",
+      "verified": false,
+      "category": "overall",
+      "leaderboardPnl": 3497.9375349999755,
+      "volumeShares": 3487156.24,
+      "sourceRank": 3575,
+      "winRate": 1,
+      "resolvedMarkets": 52,
+      "wins": 52,
+      "losses": 0,
+      "earlyExitsCounted": 0,
+      "rank": 85
+    },
+    {
+      "wallet": "0x4e402b16e4f76c97ffb9b60b2df7e6a787a64ec3",
+      "username": "daylemicke",
+      "verified": false,
+      "category": "overall",
+      "leaderboardPnl": 3485.3500986849986,
+      "volumeShares": 166800,
+      "sourceRank": 3582,
+      "winRate": 0.9655172413793104,
+      "resolvedMarkets": 58,
+      "wins": 56,
+      "losses": 2,
+      "earlyExitsCounted": 0,
+      "rank": 86
+    },
+    {
+      "wallet": "0xd2d7b600763aac780bbbf44f25a17f5860a482e2",
+      "username": "punyapple",
+      "verified": false,
+      "category": "overall",
+      "leaderboardPnl": 3440.5223999999034,
+      "volumeShares": 3435937.12,
+      "sourceRank": 3607,
+      "winRate": 1,
+      "resolvedMarkets": 401,
+      "wins": 401,
+      "losses": 0,
+      "earlyExitsCounted": 0,
+      "rank": 87
+    },
+    {
+      "wallet": "0x780f770d8530778a992c5a718d3b838875897ebf",
+      "username": "rtgdfbert",
+      "verified": false,
+      "category": "overall",
+      "leaderboardPnl": 3364.29224237,
+      "volumeShares": 24902.060407,
+      "sourceRank": 3665,
+      "winRate": 1,
+      "resolvedMarkets": 8,
+      "wins": 8,
+      "losses": 0,
+      "earlyExitsCounted": 0,
+      "rank": 88
+    },
+    {
+      "wallet": "0xcf58f1b115c40de6c0ac3a5fbbbc41019ec4cd3a",
+      "username": "eww1a",
+      "verified": false,
+      "category": "overall",
+      "leaderboardPnl": 3357.6654230000004,
+      "volumeShares": 50255.101268,
+      "sourceRank": 3672,
+      "winRate": 1,
+      "resolvedMarkets": 6,
+      "wins": 6,
+      "losses": 0,
+      "earlyExitsCounted": 0,
+      "rank": 89
+    },
+    {
+      "wallet": "0x2ea73b38318efe771a7df81095b2eb5b6b541be7",
+      "username": "AsJayviJayvi",
+      "verified": false,
+      "category": "overall",
+      "leaderboardPnl": 3329.0136299999995,
+      "volumeShares": 375224.0215640001,
+      "sourceRank": 3697,
+      "winRate": 0.9800476474091722,
+      "resolvedMarkets": 3358,
+      "wins": 3291,
+      "losses": 67,
+      "earlyExitsCounted": 0,
+      "rank": 90
+    },
+    {
+      "wallet": "0x1283d6da1eeaa2bfee2e897593232da8351c032d",
+      "username": "Alexanderz9",
+      "verified": false,
+      "category": "overall",
+      "leaderboardPnl": 3313.1669029999985,
+      "volumeShares": 269904.80010299996,
+      "sourceRank": 3710,
+      "winRate": 0.9589442815249267,
+      "resolvedMarkets": 341,
+      "wins": 327,
+      "losses": 14,
+      "earlyExitsCounted": 0,
+      "rank": 91
+    },
+    {
+      "wallet": "0x9977760c6bd6f824cac834d1a36ee99478d63020",
+      "username": "meropi",
+      "verified": false,
+      "category": "overall",
+      "leaderboardPnl": 3305.9234049744628,
+      "volumeShares": 1494742.2608340008,
+      "sourceRank": 3717,
+      "winRate": 1,
+      "resolvedMarkets": 49,
+      "wins": 49,
+      "losses": 0,
+      "earlyExitsCounted": 0,
+      "rank": 92
+    },
+    {
+      "wallet": "0x5a45565906b8478fe456a0d313ce8839b3e7f628",
+      "username": "FFIE.",
+      "verified": false,
+      "category": "overall",
+      "leaderboardPnl": 3278.4584021489973,
+      "volumeShares": 120382.68430199995,
+      "sourceRank": 3740,
+      "winRate": 1,
+      "resolvedMarkets": 6,
+      "wins": 6,
+      "losses": 0,
+      "earlyExitsCounted": 0,
+      "rank": 93
+    },
+    {
+      "wallet": "0x9566554c4fa142b53061a16197e837957ab96f25",
+      "username": "0x9566554c4Fa142B53061a16197E837957AB96F25-1780219499664",
+      "verified": false,
+      "category": "overall",
+      "leaderboardPnl": 3190.8660239999995,
+      "volumeShares": 393152.01720900007,
+      "sourceRank": 3798,
+      "winRate": 0.9948186528497409,
+      "resolvedMarkets": 579,
+      "wins": 576,
+      "losses": 3,
+      "earlyExitsCounted": 0,
+      "rank": 94
+    },
+    {
+      "wallet": "0xe8d0e6f73b49ef07078562db4b12974eef365542",
+      "username": "0xe8d0E6f73B49Ef07078562dB4b12974EEf365542-1722338495689",
+      "verified": false,
+      "category": "overall",
+      "leaderboardPnl": 3092.472788334522,
+      "volumeShares": 530778.4239579997,
+      "sourceRank": 3889,
+      "winRate": 0.9976377952755906,
+      "resolvedMarkets": 1270,
+      "wins": 1267,
+      "losses": 3,
+      "earlyExitsCounted": 0,
+      "rank": 95
+    },
+    {
+      "wallet": "0x044f334595a7fd42c143e11c8ec47f23c8d1d1f1",
+      "username": "gghff",
+      "verified": false,
+      "category": "overall",
+      "leaderboardPnl": 3089.949713868497,
+      "volumeShares": 91102.526351,
+      "sourceRank": 3893,
+      "winRate": 0.9516129032258065,
+      "resolvedMarkets": 62,
+      "wins": 59,
+      "losses": 3,
+      "earlyExitsCounted": 0,
+      "rank": 96
+    },
+    {
+      "wallet": "0xf11a22f84672147a395bf117fbf113b6399d70b6",
+      "username": "septiariangel25",
+      "verified": false,
+      "category": "overall",
+      "leaderboardPnl": 3055.810333567001,
+      "volumeShares": 86796,
+      "sourceRank": 3912,
+      "winRate": 0.9454545454545454,
+      "resolvedMarkets": 55,
+      "wins": 52,
+      "losses": 3,
+      "earlyExitsCounted": 0,
+      "rank": 97
+    },
+    {
+      "wallet": "0x2bc7e939bf48259488c991b095977d1f3beee411",
+      "username": "jtradegbr",
+      "verified": false,
+      "category": "overall",
+      "leaderboardPnl": 3043.3476522024976,
+      "volumeShares": 194714.28974999988,
+      "sourceRank": 3920,
+      "winRate": 1,
+      "resolvedMarkets": 5,
+      "wins": 5,
+      "losses": 0,
+      "earlyExitsCounted": 0,
+      "rank": 98
+    },
+    {
+      "wallet": "0xa29991ac869ef1929ad792798804a82c0c0fbf98",
+      "username": "guzseweslzopp",
+      "verified": false,
+      "category": "overall",
+      "leaderboardPnl": 3024.9175190000124,
+      "volumeShares": 24915.6173870002,
+      "sourceRank": 3938,
+      "winRate": 0.9633058984910837,
+      "resolvedMarkets": 2916,
+      "wins": 2809,
+      "losses": 107,
+      "earlyExitsCounted": 0,
+      "rank": 99
+    },
+    {
+      "wallet": "0x18753761c7d4e481ede322ea2d420d9884c7a782",
+      "username": "mmmi",
+      "verified": false,
+      "category": "overall",
+      "leaderboardPnl": 3013.556520000006,
+      "volumeShares": 345104.3900000001,
+      "sourceRank": 3946,
+      "winRate": 1,
+      "resolvedMarkets": 12,
+      "wins": 12,
+      "losses": 0,
+      "earlyExitsCounted": 0,
+      "rank": 100
+    }
+  ]
+}
