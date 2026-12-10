@@ -75,7 +75,7 @@ jobs:
             status.auditedWallets === status.discoveredWallets &&
             Number.isInteger(status.sourceCandidateCount) &&
             status.sourceCandidateCount >= status.discoveredWallets &&
-            status.discoveredWallets === Math.min(2000, status.sourceCandidateCount) &&
+            status.discoveredWallets === status.sourceCandidateCount &&
             status.earlyExitsIncluded === false && rules(status.qualification) &&
             qualification.generatedAt === status.generatedAt;
           if (currentReady && boardsReady) {
