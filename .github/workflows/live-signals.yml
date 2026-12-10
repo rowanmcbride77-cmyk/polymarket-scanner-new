@@ -4,10 +4,13 @@ on:
   workflow_dispatch:
   schedule:
     - cron: "*/15 * * * *"
+  workflow_run:
+    workflows: ["Settlement Qualification"]
+    types: [completed]
+    branches: [main]
   push:
     branches: [main]
     paths:
-      - ".github/workflows/live-signals.yml"
       - "scanner/consensus-run.js"
       - "scanner/consensus-history.js"
       - "scanner/trade-gate.js"
@@ -30,6 +33,7 @@ concurrency:
 
 jobs:
   build-live-signals:
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
     runs-on: ubuntu-latest
     timeout-minutes: 45
     steps:
