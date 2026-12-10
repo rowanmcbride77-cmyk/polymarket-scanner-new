@@ -260,7 +260,11 @@ export function buildConsensusSignals(auditBatch, marketFacts, {
       sameSideConsensus: true,
       marketPrice,
       marketPriceSource: marketPrice === null ? "unavailable" : "gamma_outcome_price_snapshot",
-      marketPriceObservedAt: marketPrice === null ? null : new Date(nowSeconds * 1000).toISOString(),
+      // Use the timestamp of the actual Gamma market-price response. The
+      // wallet scan can take several minutes, so nowSeconds (the scan start)
+      // is not a valid observation time for a freshly fetched market snapshot.
+      marketPriceObservedAt: marketPrice === null ? null :
+        (market.priceObservedAt ?? new Date(nowSeconds * 1000).toISOString()),
       marketTitle: market.title,
       marketSlug: market.slug,
       eventId: market.eventId,
