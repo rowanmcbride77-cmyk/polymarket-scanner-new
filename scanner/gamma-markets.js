@@ -16,6 +16,7 @@ export async function fetchGammaMarkets(conditionIds, {
   fetchImpl = globalThis.fetch,
   baseUrl = DEFAULT_BASE_URL,
   batchSize = 100,
+  maxUrlLength = 3500,
   maxRetries = 4,
   sleep = (ms) => new Promise((resolveSleep) => setTimeout(resolveSleep, ms)),
 } = {}) {
@@ -24,14 +25,15 @@ export async function fetchGammaMarkets(conditionIds, {
   if (!Number.isInteger(batchSize) || batchSize < 1 || batchSize > 100) {
     throw new RangeError("Gamma batchSize must be 1..100");
   }
+  if (!Number.isInteger(maxUrlLength) || maxUrlLength < 512) {
+    throw new RangeError("Gamma maxUrlLength must be at least 512");
+  }
   const ids = [...new Set(conditionIds.map((id) => String(id).toLowerCase()))];
   const markets = new Map();
 
-  async function fetchBatches(values, parameter) {
-    for (let i = 0; i < values.length; i += batchSize) {
-      const batch = values.slice(i, i + batchSize);
-      const url = new URL("/markets", baseUrl);
-      for (const value of batch) url.searchParams.append(parameter, value);
+  function buildUrl(batch, parameter) {
+    const url = new URL("/markets", baseUrl);
+    for (const value of batch) url.searchParams.append(parameter, value);
     url.searchParams.set("limit", String(batch.length));
     url.searchParams.set("include_tag", "true");
     // ID lookups must include inactive and closed markets. Gamma's default
@@ -40,6 +42,21 @@ export async function fetchGammaMarkets(conditionIds, {
       url.searchParams.set("active", "any");
       url.searchParams.set("closed", "any");
     }
+    return url;
+  }
+
+  async function fetchBatch(batch, parameter) {
+    if (!batch.length) return;
+    const url = buildUrl(batch, parameter);
+    // Some Gamma gateways reject long query strings with HTTP 414 even when
+    // the item count is below the documented batch cap. Split before sending.
+    if (url.toString().length > maxUrlLength && batch.length > 1) {
+      const midpoint = Math.ceil(batch.length / 2);
+      await fetchBatch(batch.slice(0, midpoint), parameter);
+      await fetchBatch(batch.slice(midpoint), parameter);
+      return;
+    }
+
     let response;
     for (let attempt = 0; ; attempt += 1) {
       try {
@@ -48,6 +65,12 @@ export async function fetchGammaMarkets(conditionIds, {
         if (attempt >= maxRetries) throw error;
         await sleep(Math.min(15000, 500 * (2 ** attempt)));
         continue;
+      }
+      if (response.status === 414 && batch.length > 1) {
+        const midpoint = Math.ceil(batch.length / 2);
+        await fetchBatch(batch.slice(0, midpoint), parameter);
+        await fetchBatch(batch.slice(midpoint), parameter);
+        return;
       }
       if ((response.status === 429 || response.status === 503 || response.status >= 500) &&
           attempt < maxRetries) {
@@ -64,10 +87,10 @@ export async function fetchGammaMarkets(conditionIds, {
     // older than five minutes, so using the scan start time made every signal
     // stale after a long but successful wallet scan.
     const priceObservedAt = new Date().toISOString();
-      for (const market of body) {
-        const conditionId = market?.conditionId ?? market?.condition_id;
-        if (typeof conditionId !== "string") throw new Error("Gamma market is missing conditionId");
-        markets.set(conditionId.toLowerCase(), {
+    for (const market of body) {
+      const conditionId = market?.conditionId ?? market?.condition_id;
+      if (typeof conditionId !== "string") throw new Error("Gamma market is missing conditionId");
+      markets.set(conditionId.toLowerCase(), {
         conditionId: conditionId.toLowerCase(),
         title: market.question ?? market.title ?? "",
         slug: market.slug ?? "",
@@ -90,9 +113,23 @@ export async function fetchGammaMarkets(conditionIds, {
         outcomes: market.outcomes ?? [],
         outcomePrices: market.outcomePrices ?? market.outcome_prices ?? [],
         priceObservedAt,
-        });
+      });
+    }
+  }
+
+  async function fetchBatches(values, parameter) {
+    let batch = [];
+    for (const value of values) {
+      const candidate = [...batch, value];
+      if (batch.length > 0 &&
+          (candidate.length > batchSize || buildUrl(candidate, parameter).toString().length > maxUrlLength)) {
+        await fetchBatch(batch, parameter);
+        batch = [value];
+      } else {
+        batch = candidate;
       }
     }
+    if (batch.length) await fetchBatch(batch, parameter);
   }
 
   await fetchBatches(ids, "condition_ids");
