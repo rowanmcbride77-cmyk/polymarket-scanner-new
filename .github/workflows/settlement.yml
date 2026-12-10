@@ -157,7 +157,8 @@ jobs:
           for index in "${!paths[@]}"; do
             path="${paths[$index]}"
             if [[ -f "$path" ]]; then
-              cp --parents "$path" "$snapshot_dir"
+              mkdir -p "$snapshot_dir/$(dirname "$path")"
+              cp "$path" "$snapshot_dir/$path"
               printf 'present\\n' > "$snapshot_dir/$index.state"
             else
               printf 'deleted\\n' > "$snapshot_dir/$index.state"
@@ -171,15 +172,20 @@ jobs:
             for index in "${!paths[@]}"; do
               path="${paths[$index]}"
               if [[ "$(cat "$snapshot_dir/$index.state")" == "present" ]]; then
+                mkdir -p "$(dirname "$path")"
                 cp "$snapshot_dir/$path" "$path"
               else
                 rm -f "$path"
               fi
             done
 
-            # The output files may be newly created (not present in origin/main).
-            # Stage the clean working tree after restoring only this run's snapshots.
-            git add -A
+            # Never publish a "successful" qualification without all four artifacts.
+            test -s site/data/qualification.json
+            test -s site/data/qualified-week.json
+            test -s site/data/qualified-month.json
+            test -s site/data/qualification-status.json
+            # Force-add newly created qualification artifacts as well as the status update.
+            git add -f -A -- "${paths[@]}"
             if git diff --cached --quiet; then
               echo "Qualification outputs already match main."
               exit 0
