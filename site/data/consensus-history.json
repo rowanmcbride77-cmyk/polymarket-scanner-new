@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-10T22:42:56.000Z",
+  "generatedAt": "2026-12-10T23:19:41.000Z",
   "methodology": {
     "identity": "conditionId + outcome tokenId; each distinct market-side opportunity counted once",
     "entry": "First observed Gamma outcomePrices snapshot at first successful scanner observation",
@@ -11,24 +11,24 @@
   },
   "summary": {
     "totalSignals": 1191,
-    "tracking": 41,
-    "resolved": 1150,
-    "wins": 884,
+    "tracking": 38,
+    "resolved": 1153,
+    "wins": 887,
     "losses": 266,
-    "winRate": 0.768695652173913,
-    "pendingVerification": 41
+    "winRate": 0.769297484822203,
+    "pendingVerification": 38
   },
   "backtest": {
     "status": "measured",
-    "eligibleSignals": 1150,
-    "resolvedWins": 884,
+    "eligibleSignals": 1153,
+    "resolvedWins": 887,
     "resolvedLosses": 266,
-    "observedWinRate": 0.768695652173913,
-    "averageMarketImpliedProbability": 0.7685013043478289,
-    "observedMinusImpliedPercentagePoints": 0.019434782608414025,
-    "marketBrierScore": 0.11334099282608673,
-    "marketLogLoss": 0.3300413432650097,
-    "majorityPriceAccuracy": 0.82,
+    "observedWinRate": 0.769297484822203,
+    "averageMarketImpliedProbability": 0.769098005203819,
+    "observedMinusImpliedPercentagePoints": 0.019947961838397334,
+    "marketBrierScore": 0.11304611274934931,
+    "marketLogLoss": 0.32918825491930614,
+    "majorityPriceAccuracy": 0.8204683434518647,
     "calibrationBins": [
       {
         "lower": 0,
@@ -61,9 +61,9 @@
       {
         "lower": 0.8,
         "upper": 1,
-        "signals": 618,
-        "averageImpliedProbability": 0.9745372168284848,
-        "observedWinRate": 0.9805825242718447
+        "signals": 621,
+        "averageImpliedProbability": 0.9746497584541121,
+        "observedWinRate": 0.9806763285024155
       }
     ],
     "categoryBreakdown": [
@@ -79,35 +79,35 @@
       },
       {
         "group": "esports",
-        "signals": 428,
-        "wins": 368,
+        "signals": 429,
+        "wins": 369,
         "losses": 60,
-        "observedWinRate": 0.8598130841121495,
-        "averageMarketImpliedProbability": 0.8743060747663599,
-        "observedMinusImpliedPercentagePoints": -1.4492990654210391,
-        "marketBrierScore": 0.06106366121495295
+        "observedWinRate": 0.8601398601398601,
+        "averageMarketImpliedProbability": 0.8745967365967412,
+        "observedMinusImpliedPercentagePoints": -1.4456876456881096,
+        "marketBrierScore": 0.06092132400932369
       },
       {
         "group": "crypto",
-        "signals": 263,
-        "wins": 236,
+        "signals": 265,
+        "wins": 238,
         "losses": 27,
-        "observedWinRate": 0.8973384030418251,
-        "averageMarketImpliedProbability": 0.8793973384030429,
-        "observedMinusImpliedPercentagePoints": 1.79410646387822,
-        "marketBrierScore": 0.04825139068441064
+        "observedWinRate": 0.8981132075471698,
+        "averageMarketImpliedProbability": 0.8802867924528311,
+        "observedMinusImpliedPercentagePoints": 1.7826415094338688,
+        "marketBrierScore": 0.047887324528301876
       }
     ],
     "priceRangeBreakdown": [
       {
         "group": "99%+",
-        "signals": 425,
-        "wins": 425,
+        "signals": 428,
+        "wins": 428,
         "losses": 0,
         "observedWinRate": 1,
-        "averageMarketImpliedProbability": 0.9986941176470653,
-        "observedMinusImpliedPercentagePoints": 0.13058823529347174,
-        "marketBrierScore": 0.000005142352941176404
+        "averageMarketImpliedProbability": 0.9986880841121558,
+        "observedMinusImpliedPercentagePoints": 0.1311915887844184,
+        "marketBrierScore": 0.000005167640186915826
       },
       {
         "group": "50–79.9%",
@@ -268,16 +268,16 @@
       "firstSeenAt": "2026-12-10T22:42:56.000Z",
       "lastSeenAt": "2026-12-10T22:42:56.000Z",
       "firstObservedPrice": 0.9995,
-      "latestObservedPrice": 0.9995,
+      "latestObservedPrice": 1,
       "firstObservedTraderCount": 4,
       "latestObservedTraderCount": 4,
       "firstObservedMarkedValueUsd": 787.5958,
       "latestObservedMarkedValueUsd": 787.5958,
       "observations": 1,
-      "status": "tracking",
-      "result": null,
-      "resolvedAt": null,
-      "resolutionVerificationStatus": "pending_official_confirmation",
+      "status": "resolved",
+      "result": "win",
+      "resolvedAt": "2026-12-10T23:19:41.000Z",
+      "resolutionVerificationStatus": "verified",
       "priceSource": "Gamma outcomePrices snapshot; indicative, not executable",
       "firstExecutionAttempt": {
         "status": "unavailable",
@@ -291,7 +291,26 @@
         "usableForSimulation": false
       },
       "firstObservedExecution": null,
-      "firstExecutableObservedAt": null
+      "firstExecutableObservedAt": null,
+      "resolutionEvidence": {
+        "verified": true,
+        "verificationLevel": "polymarket_official_metadata",
+        "verificationMethod": "Gamma market is closed, reports an explicit resolved/settled lifecycle state, and exposes a single binary payout winner",
+        "source": "Polymarket Gamma Markets API",
+        "resolutionStatus": "resolved",
+        "umaResolutionStatus": null,
+        "resolutionMechanism": "oracle",
+        "resolutionSource": "https://data.chain.link/streams/btc-usd-twap-60s-streams",
+        "resolvedBy": "0x0A0a0A0A8B00C51b7D810501b03F230028C04a87",
+        "marketClosedAt": "2026-12-10T22:45:26.805Z",
+        "confirmedAt": "2026-12-10T23:19:41.000Z",
+        "winningTokenId": "754171839573938675631977309602589893268465143269253281194311643987236093953",
+        "winningOutcome": "Down",
+        "outcomePayouts": [
+          0,
+          1
+        ]
+      }
     },
     {
       "signalId": "0x017dc076e8fae59f0b78629e0c1c26d43f000000000000000000000000000000:674497072788519630684323347311760321554343726926236009396960919205567266817",
@@ -305,16 +324,16 @@
       "firstSeenAt": "2026-12-10T22:42:56.000Z",
       "lastSeenAt": "2026-12-10T22:42:56.000Z",
       "firstObservedPrice": 0.995,
-      "latestObservedPrice": 0.995,
+      "latestObservedPrice": 1,
       "firstObservedTraderCount": 3,
       "latestObservedTraderCount": 3,
       "firstObservedMarkedValueUsd": 293.525,
       "latestObservedMarkedValueUsd": 293.525,
       "observations": 1,
-      "status": "tracking",
-      "result": null,
-      "resolvedAt": null,
-      "resolutionVerificationStatus": "pending_official_confirmation",
+      "status": "resolved",
+      "result": "win",
+      "resolvedAt": "2026-12-10T23:19:41.000Z",
+      "resolutionVerificationStatus": "verified",
       "priceSource": "Gamma outcomePrices snapshot; indicative, not executable",
       "firstExecutionAttempt": {
         "status": "unavailable",
@@ -328,7 +347,26 @@
         "usableForSimulation": false
       },
       "firstObservedExecution": null,
-      "firstExecutableObservedAt": null
+      "firstExecutableObservedAt": null,
+      "resolutionEvidence": {
+        "verified": true,
+        "verificationLevel": "polymarket_official_metadata",
+        "verificationMethod": "Gamma market is closed, reports an explicit resolved/settled lifecycle state, and exposes a single binary payout winner",
+        "source": "Polymarket Gamma Markets API",
+        "resolutionStatus": "resolved",
+        "umaResolutionStatus": null,
+        "resolutionMechanism": "oracle",
+        "resolutionSource": "https://data.chain.link/streams/btc-usd-twap-60s-streams",
+        "resolvedBy": "0x0A0a0A0A8B00C51b7D810501b03F230028C04a87",
+        "marketClosedAt": "2026-12-10T22:45:23.151Z",
+        "confirmedAt": "2026-12-10T23:19:41.000Z",
+        "winningTokenId": "674497072788519630684323347311760321554343726926236009396960919205567266817",
+        "winningOutcome": "Down",
+        "outcomePayouts": [
+          0,
+          1
+        ]
+      }
     },
     {
       "signalId": "0x0173ecfdde8cc457eaa391d10f8e9325b3000000000000000000000000000000:657135917474366870084899584870289348221628199829052432040825566203033419776",
@@ -416,7 +454,7 @@
       "firstSeenAt": "2026-12-10T22:06:06.000Z",
       "lastSeenAt": "2026-12-10T22:12:45.000Z",
       "firstObservedPrice": 0.994,
-      "latestObservedPrice": 0.9955,
+      "latestObservedPrice": 0.998,
       "firstObservedTraderCount": 5,
       "latestObservedTraderCount": 5,
       "firstObservedMarkedValueUsd": 5005.0613,
@@ -461,14 +499,14 @@
       "category": "crypto",
       "endDate": "2026-12-11T05:00:00.000Z",
       "firstSeenAt": "2026-12-10T22:06:06.000Z",
-      "lastSeenAt": "2026-12-10T22:12:45.000Z",
+      "lastSeenAt": "2026-12-10T23:19:41.000Z",
       "firstObservedPrice": 0.991,
       "latestObservedPrice": 0.9975,
       "firstObservedTraderCount": 5,
-      "latestObservedTraderCount": 5,
+      "latestObservedTraderCount": 2,
       "firstObservedMarkedValueUsd": 2819.0414,
-      "latestObservedMarkedValueUsd": 2814.8477999999996,
-      "observations": 2,
+      "latestObservedMarkedValueUsd": 2321.641331996386,
+      "observations": 3,
       "status": "tracking",
       "result": null,
       "resolvedAt": null,
@@ -547,7 +585,7 @@
       "firstSeenAt": "2026-12-10T22:06:06.000Z",
       "lastSeenAt": "2026-12-10T22:12:45.000Z",
       "firstObservedPrice": 0.989,
-      "latestObservedPrice": 0.9915,
+      "latestObservedPrice": 0.991,
       "firstObservedTraderCount": 3,
       "latestObservedTraderCount": 3,
       "firstObservedMarkedValueUsd": 8114.1275000000005,
@@ -631,16 +669,16 @@
       "firstSeenAt": "2026-12-10T22:06:06.000Z",
       "lastSeenAt": "2026-12-10T22:42:56.000Z",
       "firstObservedPrice": 0.999,
-      "latestObservedPrice": 0.999,
+      "latestObservedPrice": 1,
       "firstObservedTraderCount": 3,
       "latestObservedTraderCount": 2,
       "firstObservedMarkedValueUsd": 672.6666,
       "latestObservedMarkedValueUsd": 599.4,
       "observations": 3,
-      "status": "tracking",
-      "result": null,
-      "resolvedAt": null,
-      "resolutionVerificationStatus": "pending_official_confirmation",
+      "status": "resolved",
+      "result": "win",
+      "resolvedAt": "2026-12-10T23:19:41.000Z",
+      "resolutionVerificationStatus": "verified",
       "priceSource": "Gamma outcomePrices snapshot; indicative, not executable",
       "firstExecutionAttempt": {
         "status": "unavailable",
@@ -654,7 +692,26 @@
         "usableForSimulation": false
       },
       "firstObservedExecution": null,
-      "firstExecutableObservedAt": null
+      "firstExecutableObservedAt": null,
+      "resolutionEvidence": {
+        "verified": true,
+        "verificationLevel": "polymarket_official_metadata",
+        "verificationMethod": "Gamma market is closed, reports an explicit resolved/settled lifecycle state, and exposes a single binary payout winner",
+        "source": "Polymarket Gamma Markets API",
+        "resolutionStatus": "resolved",
+        "umaResolutionStatus": null,
+        "resolutionMechanism": "oracle",
+        "resolutionSource": "https://vlr.gg",
+        "resolvedBy": "0x0A0a0A0A8B00C51b7D810501b03F230028C04a87",
+        "marketClosedAt": "2026-12-10T23:05:25.995Z",
+        "confirmedAt": "2026-12-10T23:19:41.000Z",
+        "winningTokenId": "513045709288685658786256572379733082446138875331737270762179956817845551105",
+        "winningOutcome": "G2 Esports",
+        "outcomePayouts": [
+          0,
+          1
+        ]
+      }
     },
     {
       "signalId": "0x015046e66ba18684325444deb2197e370e000000000000000000000000000000:594149948132408845329486263759091966340288648521619357183060756441734316033",
@@ -668,7 +725,7 @@
       "firstSeenAt": "2026-12-10T22:06:06.000Z",
       "lastSeenAt": "2026-12-10T22:12:45.000Z",
       "firstObservedPrice": 0.981,
-      "latestObservedPrice": 0.9855,
+      "latestObservedPrice": 0.9915,
       "firstObservedTraderCount": 3,
       "latestObservedTraderCount": 3,
       "firstObservedMarkedValueUsd": 619.7198999999999,
@@ -974,7 +1031,7 @@
       "firstSeenAt": "2026-12-10T22:06:06.000Z",
       "lastSeenAt": "2026-12-10T22:12:45.000Z",
       "firstObservedPrice": 0.967,
-      "latestObservedPrice": 0.966,
+      "latestObservedPrice": 0.9535,
       "firstObservedTraderCount": 2,
       "latestObservedTraderCount": 2,
       "firstObservedMarkedValueUsd": 948.9512,
@@ -1011,7 +1068,7 @@
       "firstSeenAt": "2026-12-10T22:06:06.000Z",
       "lastSeenAt": "2026-12-10T22:12:45.000Z",
       "firstObservedPrice": 0.645,
-      "latestObservedPrice": 0.675,
+      "latestObservedPrice": 0.71,
       "firstObservedTraderCount": 2,
       "latestObservedTraderCount": 2,
       "firstObservedMarkedValueUsd": 871.8912,
@@ -1048,7 +1105,7 @@
       "firstSeenAt": "2026-12-10T22:06:06.000Z",
       "lastSeenAt": "2026-12-10T22:12:45.000Z",
       "firstObservedPrice": 0.61,
-      "latestObservedPrice": 0.71,
+      "latestObservedPrice": 0.9995,
       "firstObservedTraderCount": 2,
       "latestObservedTraderCount": 2,
       "firstObservedMarkedValueUsd": 842.8114999999999,
@@ -1085,7 +1142,7 @@
       "firstSeenAt": "2026-12-10T22:06:06.000Z",
       "lastSeenAt": "2026-12-10T22:12:45.000Z",
       "firstObservedPrice": 0.9795,
-      "latestObservedPrice": 0.9825,
+      "latestObservedPrice": 0.9795,
       "firstObservedTraderCount": 2,
       "latestObservedTraderCount": 2,
       "firstObservedMarkedValueUsd": 814.7615,
@@ -1132,7 +1189,7 @@
       "firstSeenAt": "2026-12-10T22:06:06.000Z",
       "lastSeenAt": "2026-12-10T22:12:45.000Z",
       "firstObservedPrice": 0.53,
-      "latestObservedPrice": 0.53,
+      "latestObservedPrice": 0.505,
       "firstObservedTraderCount": 2,
       "latestObservedTraderCount": 2,
       "firstObservedMarkedValueUsd": 583.3869000000001,
