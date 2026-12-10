@@ -183,6 +183,10 @@ test("builds consensus from existing current holdings even when the entry was ol
   assert.equal(result.signals.length,1);
   assert.equal(result.signals[0].qualifiedWalletCount,3);
   assert.equal(result.signals[0].totalUsd,54);
+  assert.equal(result.signals[0].wallets[0].positionSnapshotOnly,true);
+  assert.equal(result.signals[0].wallets[0].lastBuyAt,0);
+  assert.equal(result.signals[0].wallets[0].buyCount,0);
+  assert.equal(result.signals[0].wallets[0].retainedCostUsd,null);
 });
 
 test("uses current position value, not historical entry cost, for the per-trader minimum", () => {
