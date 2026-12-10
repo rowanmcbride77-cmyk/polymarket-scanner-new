@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-10T22:40:27.000Z",
+  "generatedAt": "2026-12-10T22:42:11.000Z",
   "validation": {
     "passed": true,
     "complete": true,
@@ -22,7 +22,7 @@
     "discoveredCandidateCount": 20000,
     "auditUniverseComplete": true
   },
-  "marketsWithRecentQualifiedBuys": 127,
+  "marketsWithRecentQualifiedBuys": 126,
   "signalCount": 5,
   "tradeGate": {
     "policyVersion": 2,
@@ -49,11 +49,11 @@
     "basis": "Provisional sample of successfully audited 90%+ qualified traders; positions must be currently held, same-side, worth at least $10 at current value per trader, and every scanned wallet snapshot must be complete."
   },
   "exclusions": {
-    "recent_buys_fully_or_over_sold": 12,
-    "recent_buy_not_currently_held": 402,
-    "net_buy_exceeds_current_holding": 6,
-    "wallet_below_minimum_usd": 20,
-    "outside_24h_resolution_window": 103,
+    "recent_buys_fully_or_over_sold": 11,
+    "recent_buy_not_currently_held": 401,
+    "net_buy_exceeds_current_holding": 5,
+    "wallet_below_minimum_usd": 22,
+    "outside_24h_resolution_window": 102,
     "excluded_or_unclassified_category": 10,
     "insufficient_qualified_wallets": 9
   },
@@ -63,11 +63,167 @@
     "positionAndActivitySnapshotsComplete": true,
     "untruncatedPositionSnapshots": true,
     "activityWindowMinutes": 60,
-    "uniqueConditions": 3713,
-    "marketMetadataReturned": 3701,
+    "uniqueConditions": 3693,
+    "marketMetadataReturned": 3681,
     "failedWallets": 0
   },
   "signals": [
+    {
+      "conditionId": "0x01aad89c429e5e3ccc56ba3003416ee825000000000000000000000000000000",
+      "tokenId": "754171839573938675631977309602589893268465143269253281194311643987236093953",
+      "outcome": "Down",
+      "sameSideConsensus": true,
+      "marketPrice": 0.9995,
+      "marketPriceSource": "gamma_outcome_price_snapshot",
+      "marketPriceObservedAt": "2026-12-10T22:43:03.423Z",
+      "marketTitle": "Bitcoin Up or Down - December 10, 5:30PM-5:45PM ET",
+      "marketSlug": "btc-updown-15m-1796941800",
+      "eventId": "1536636",
+      "eventSlug": "btc-updown-15m-1796941800",
+      "category": "crypto",
+      "endDate": "2026-12-10T22:45:00.000Z",
+      "minutesToResolution": 3,
+      "qualifiedWalletCount": 4,
+      "totalUsd": 589.029900746696,
+      "wallets": [
+        {
+          "wallet": "0x338ebc8ae35233389f517a0c0a99e163c5b6733f",
+          "username": "Kirby1",
+          "usdSize": 393.79110074669586,
+          "currentValueUsd": 393.79110074669586,
+          "retainedCostUsd": 389.337755537912,
+          "grossBuyUsd": 396.4896000000001,
+          "grossSellUsd": 7.1973,
+          "netShares": 395.77,
+          "buyCount": 21,
+          "sellCount": 2,
+          "lastBuyAt": 1796942530,
+          "lastSellAt": 1796942466,
+          "positionSnapshotOnly": false,
+          "currentSize": 401.77
+        },
+        {
+          "wallet": "0xe6f7e1ab26e502bc52477d63521668e58d81adf9",
+          "username": "erluxbc",
+          "usdSize": 74.625,
+          "currentValueUsd": 74.625,
+          "retainedCostUsd": 74.25,
+          "grossBuyUsd": 74.25,
+          "grossSellUsd": 0,
+          "netShares": 75,
+          "buyCount": 4,
+          "sellCount": 0,
+          "lastBuyAt": 1796942530,
+          "lastSellAt": 0,
+          "positionSnapshotOnly": false,
+          "currentSize": 75
+        },
+        {
+          "wallet": "0x74445c301194c3b9f5bd0e43a7ba1e36262b2a4c",
+          "username": "htitm",
+          "usdSize": 60.3069,
+          "currentValueUsd": 60.3069,
+          "retainedCostUsd": 58.30197,
+          "grossBuyUsd": 58.30197,
+          "grossSellUsd": 0,
+          "netShares": 60.61,
+          "buyCount": 1,
+          "sellCount": 0,
+          "lastBuyAt": 1796942368,
+          "lastSellAt": 0,
+          "positionSnapshotOnly": false,
+          "currentSize": 60.61
+        },
+        {
+          "wallet": "0xb096a963389c0299508747cffad5f6e95f15ee78",
+          "username": "bbman1",
+          "usdSize": 60.3069,
+          "currentValueUsd": 60.3069,
+          "retainedCostUsd": 58.30197,
+          "grossBuyUsd": 58.30197,
+          "grossSellUsd": 0,
+          "netShares": 60.61,
+          "buyCount": 1,
+          "sellCount": 0,
+          "lastBuyAt": 1796942376,
+          "lastSellAt": 0,
+          "positionSnapshotOnly": false,
+          "currentSize": 60.61
+        }
+      ],
+      "feeRateBps": 1000,
+      "executionQuality": {
+        "modelVersion": 3,
+        "status": "unavailable",
+        "reason": "CLOB returned no valid asks; entry liquidity cannot be verified",
+        "observedAt": "2026-12-10T22:43:05.089Z",
+        "bookDiagnostics": {
+          "rawBidLevelCount": 123,
+          "rawAskLevelCount": 0,
+          "validBidLevelCount": 123,
+          "validAskLevelCount": 0
+        },
+        "targetUsd": 100,
+        "bestBid": null,
+        "bestAsk": null,
+        "spreadPct": null,
+        "askDepthUsd": 0,
+        "bidDepthUsd": 0,
+        "buy": {
+          "complete": false,
+          "filledUsd": 0,
+          "vwap": null,
+          "slippagePct": null
+        },
+        "sell": {
+          "complete": false,
+          "proceeds": 0,
+          "vwap": null,
+          "slippagePct": null
+        }
+      },
+      "expectedValue": {
+        "status": "calibrated_gross_only",
+        "method": "same-category historical consensus outcomes; triangular price-distance weighting; 90% Wilson lower bound",
+        "source": "consensus-history.json resolved outcomes recorded before resolution",
+        "category": "crypto",
+        "referencePrice": 0.9995,
+        "probability": 0.9986703777899906,
+        "conservativeProbability": 0.9895947529572807,
+        "sampleCount": 217,
+        "effectiveSampleCount": 205.32,
+        "wins": 215,
+        "losses": 2,
+        "executionPrice": null,
+        "feeRateBps": 1000,
+        "estimatedFeePerShare": null,
+        "grossEdgePct": null,
+        "edgePct": null,
+        "netExpectedValuePerShare": null,
+        "note": "Gross research calibration only. A valid executable buy VWAP and token-specific CLOB fee rate are both required for net edge."
+      },
+      "tradeGate": {
+        "decision": "research_only",
+        "eligible": false,
+        "rejectReasons": [],
+        "reviewReasons": [
+          "Order-book evidence is unavailable; execution quality has not been established.",
+          "A validated net expected-value estimate from historical consensus outcomes is unavailable; market price alone is not an edge estimate."
+        ],
+        "largestTraderShare": 0.6685417841225011,
+        "checkedAt": "2026-12-10T22:43:05.721Z",
+        "policy": {
+          "maxEvidenceAgeMs": 300000,
+          "maxTraderConcentration": 0.75,
+          "minimumTraders": 2,
+          "requiresExecutionPass": true,
+          "requiresIndependentPositiveExpectedValue": true,
+          "staleOrInvalidEvidenceIsRejected": true,
+          "excessiveConcentrationIsRejected": true,
+          "missingOrCautionaryEvidenceIsResearchOnly": true
+        }
+      }
+    },
     {
       "conditionId": "0x01139c495973dd3c7f5c5b6c5950b58d08000000000000000000000000000000",
       "tokenId": "486961592740719448164288289083004758976169382493741966674197041382567182337",
@@ -75,14 +231,14 @@
       "sameSideConsensus": true,
       "marketPrice": 0.9995,
       "marketPriceSource": "gamma_outcome_price_snapshot",
-      "marketPriceObservedAt": "2026-12-10T22:41:23.225Z",
+      "marketPriceObservedAt": "2026-12-10T22:43:01.024Z",
       "marketTitle": "Valorant: LOUD vs Sentinels (BO3) - Red Bull Home Ground Group Sage",
       "marketSlug": "val-loud-sen-2026-12-10",
       "eventId": "1536397",
       "eventSlug": "val-loud-sen-2026-12-10",
       "category": "esports",
       "endDate": "2026-12-11T00:00:00.000Z",
-      "minutesToResolution": 80,
+      "minutesToResolution": 78,
       "qualifiedWalletCount": 3,
       "totalUsd": 1034.202615,
       "wallets": [
@@ -140,7 +296,7 @@
         "modelVersion": 3,
         "status": "unavailable",
         "reason": "CLOB returned no valid asks; entry liquidity cannot be verified",
-        "observedAt": "2026-12-10T22:41:28.047Z",
+        "observedAt": "2026-12-10T22:43:05.233Z",
         "bookDiagnostics": {
           "rawBidLevelCount": 68,
           "rawAskLevelCount": 0,
@@ -195,147 +351,7 @@
           "A validated net expected-value estimate from historical consensus outcomes is unavailable; market price alone is not an edge estimate."
         ],
         "largestTraderShare": 0.46790434773750794,
-        "checkedAt": "2026-12-10T22:41:28.651Z",
-        "policy": {
-          "maxEvidenceAgeMs": 300000,
-          "maxTraderConcentration": 0.75,
-          "minimumTraders": 2,
-          "requiresExecutionPass": true,
-          "requiresIndependentPositiveExpectedValue": true,
-          "staleOrInvalidEvidenceIsRejected": true,
-          "excessiveConcentrationIsRejected": true,
-          "missingOrCautionaryEvidenceIsResearchOnly": true
-        }
-      }
-    },
-    {
-      "conditionId": "0x01aad89c429e5e3ccc56ba3003416ee825000000000000000000000000000000",
-      "tokenId": "754171839573938675631977309602589893268465143269253281194311643987236093953",
-      "outcome": "Down",
-      "sameSideConsensus": true,
-      "marketPrice": 0.995,
-      "marketPriceSource": "gamma_outcome_price_snapshot",
-      "marketPriceObservedAt": "2026-12-10T22:41:26.313Z",
-      "marketTitle": "Bitcoin Up or Down - December 10, 5:30PM-5:45PM ET",
-      "marketSlug": "btc-updown-15m-1796941800",
-      "eventId": "1536636",
-      "eventSlug": "btc-updown-15m-1796941800",
-      "category": "crypto",
-      "endDate": "2026-12-10T22:45:00.000Z",
-      "minutesToResolution": 5,
-      "qualifiedWalletCount": 3,
-      "totalUsd": 156.4338,
-      "wallets": [
-        {
-          "wallet": "0x74445c301194c3b9f5bd0e43a7ba1e36262b2a4c",
-          "username": "htitm",
-          "usdSize": 60.3069,
-          "currentValueUsd": 60.3069,
-          "retainedCostUsd": 58.30197,
-          "grossBuyUsd": 58.30197,
-          "grossSellUsd": 0,
-          "netShares": 60.61,
-          "buyCount": 1,
-          "sellCount": 0,
-          "lastBuyAt": 1796942368,
-          "lastSellAt": 0,
-          "positionSnapshotOnly": false,
-          "currentSize": 60.61
-        },
-        {
-          "wallet": "0xb096a963389c0299508747cffad5f6e95f15ee78",
-          "username": "bbman1",
-          "usdSize": 60.3069,
-          "currentValueUsd": 60.3069,
-          "retainedCostUsd": 58.30197,
-          "grossBuyUsd": 58.30197,
-          "grossSellUsd": 0,
-          "netShares": 60.61,
-          "buyCount": 1,
-          "sellCount": 0,
-          "lastBuyAt": 1796942376,
-          "lastSellAt": 0,
-          "positionSnapshotOnly": false,
-          "currentSize": 60.61
-        },
-        {
-          "wallet": "0x338ebc8ae35233389f517a0c0a99e163c5b6733f",
-          "username": "Kirby1",
-          "usdSize": 35.82,
-          "currentValueUsd": 35.82,
-          "retainedCostUsd": 33.12,
-          "grossBuyUsd": 33.12,
-          "grossSellUsd": 0,
-          "netShares": 36,
-          "buyCount": 7,
-          "sellCount": 0,
-          "lastBuyAt": 1796942389,
-          "lastSellAt": 0,
-          "positionSnapshotOnly": false,
-          "currentSize": 36
-        }
-      ],
-      "feeRateBps": 1000,
-      "executionQuality": {
-        "modelVersion": 3,
-        "status": "unavailable",
-        "reason": "CLOB returned no valid asks; entry liquidity cannot be verified",
-        "observedAt": "2026-12-10T22:41:28.175Z",
-        "bookDiagnostics": {
-          "rawBidLevelCount": 99,
-          "rawAskLevelCount": 0,
-          "validBidLevelCount": 99,
-          "validAskLevelCount": 0
-        },
-        "targetUsd": 100,
-        "bestBid": null,
-        "bestAsk": null,
-        "spreadPct": null,
-        "askDepthUsd": 0,
-        "bidDepthUsd": 0,
-        "buy": {
-          "complete": false,
-          "filledUsd": 0,
-          "vwap": null,
-          "slippagePct": null
-        },
-        "sell": {
-          "complete": false,
-          "proceeds": 0,
-          "vwap": null,
-          "slippagePct": null
-        }
-      },
-      "expectedValue": {
-        "status": "calibrated_gross_only",
-        "method": "same-category historical consensus outcomes; triangular price-distance weighting; 90% Wilson lower bound",
-        "source": "consensus-history.json resolved outcomes recorded before resolution",
-        "category": "crypto",
-        "referencePrice": 0.995,
-        "probability": 0.9983709360986547,
-        "conservativeProbability": 0.9891269881156126,
-        "sampleCount": 217,
-        "effectiveSampleCount": 206.71,
-        "wins": 215,
-        "losses": 2,
-        "executionPrice": null,
-        "feeRateBps": 1000,
-        "estimatedFeePerShare": null,
-        "grossEdgePct": null,
-        "edgePct": null,
-        "netExpectedValuePerShare": null,
-        "note": "Gross research calibration only. A valid executable buy VWAP and token-specific CLOB fee rate are both required for net edge."
-      },
-      "tradeGate": {
-        "decision": "research_only",
-        "eligible": false,
-        "rejectReasons": [],
-        "reviewReasons": [
-          "Order-book evidence is unavailable; execution quality has not been established.",
-          "A validated net expected-value estimate from historical consensus outcomes is unavailable; market price alone is not an edge estimate."
-        ],
-        "largestTraderShare": 0.3855106760815118,
-        "checkedAt": "2026-12-10T22:41:28.651Z",
+        "checkedAt": "2026-12-10T22:43:05.721Z",
         "policy": {
           "maxEvidenceAgeMs": 300000,
           "maxTraderConcentration": 0.75,
@@ -355,14 +371,14 @@
       "sameSideConsensus": true,
       "marketPrice": 0.9995,
       "marketPriceSource": "gamma_outcome_price_snapshot",
-      "marketPriceObservedAt": "2026-12-10T22:41:23.965Z",
+      "marketPriceObservedAt": "2026-12-10T22:43:01.694Z",
       "marketTitle": "Valorant: Team Envy vs Fnatic - Map 1 Winner",
       "marketSlug": "val-nv2-fnc1-2026-12-10-game1",
       "eventId": "1536399",
       "eventSlug": "val-nv2-fnc1-2026-12-10",
       "category": "esports",
       "endDate": "2026-12-11T03:00:00.000Z",
-      "minutesToResolution": 260,
+      "minutesToResolution": 258,
       "qualifiedWalletCount": 2,
       "totalUsd": 4414.0718,
       "wallets": [
@@ -404,7 +420,7 @@
         "modelVersion": 3,
         "status": "unavailable",
         "reason": "CLOB returned no valid asks; entry liquidity cannot be verified",
-        "observedAt": "2026-12-10T22:41:28.338Z",
+        "observedAt": "2026-12-10T22:43:05.397Z",
         "bookDiagnostics": {
           "rawBidLevelCount": 51,
           "rawAskLevelCount": 0,
@@ -459,7 +475,7 @@
           "A validated net expected-value estimate from historical consensus outcomes is unavailable; market price alone is not an edge estimate."
         ],
         "largestTraderShare": 0.7397628874093076,
-        "checkedAt": "2026-12-10T22:41:28.651Z",
+        "checkedAt": "2026-12-10T22:43:05.721Z",
         "policy": {
           "maxEvidenceAgeMs": 300000,
           "maxTraderConcentration": 0.75,
@@ -479,14 +495,14 @@
       "sameSideConsensus": true,
       "marketPrice": 0.9995,
       "marketPriceSource": "gamma_outcome_price_snapshot",
-      "marketPriceObservedAt": "2026-12-10T22:41:23.965Z",
+      "marketPriceObservedAt": "2026-12-10T22:43:01.694Z",
       "marketTitle": "Dota 2: Amaru Gaming vs old blood - Game 2 Winner",
       "marketSlug": "dota2-amaru-oldblo-2026-12-10-game2",
       "eventId": "1536463",
       "eventSlug": "dota2-amaru-oldblo-2026-12-10",
       "category": "esports",
       "endDate": "2026-12-11T01:20:00.000Z",
-      "minutesToResolution": 160,
+      "minutesToResolution": 158,
       "qualifiedWalletCount": 2,
       "totalUsd": 1384.8372,
       "wallets": [
@@ -528,7 +544,7 @@
         "modelVersion": 3,
         "status": "unavailable",
         "reason": "CLOB returned no valid asks; entry liquidity cannot be verified",
-        "observedAt": "2026-12-10T22:41:28.484Z",
+        "observedAt": "2026-12-10T22:43:05.555Z",
         "bookDiagnostics": {
           "rawBidLevelCount": 80,
           "rawAskLevelCount": 0,
@@ -583,7 +599,7 @@
           "A validated net expected-value estimate from historical consensus outcomes is unavailable; market price alone is not an edge estimate."
         ],
         "largestTraderShare": 0.7253542149214363,
-        "checkedAt": "2026-12-10T22:41:28.651Z",
+        "checkedAt": "2026-12-10T22:43:05.721Z",
         "policy": {
           "maxEvidenceAgeMs": 300000,
           "maxTraderConcentration": 0.75,
@@ -603,14 +619,14 @@
       "sameSideConsensus": true,
       "marketPrice": 0.999,
       "marketPriceSource": "gamma_outcome_price_snapshot",
-      "marketPriceObservedAt": "2026-12-10T22:41:23.225Z",
+      "marketPriceObservedAt": "2026-12-10T22:43:01.024Z",
       "marketTitle": "Valorant: YFP Gaming vs G2 Esports - Map 2 Winner",
       "marketSlug": "val-yfp-g21-2026-12-10-game2",
       "eventId": "1536396",
       "eventSlug": "val-yfp-g21-2026-12-10",
       "category": "esports",
       "endDate": "2026-12-11T00:00:00.000Z",
-      "minutesToResolution": 80,
+      "minutesToResolution": 78,
       "qualifiedWalletCount": 2,
       "totalUsd": 599.4,
       "wallets": [
@@ -652,7 +668,7 @@
         "modelVersion": 3,
         "status": "unavailable",
         "reason": "CLOB returned no valid asks; entry liquidity cannot be verified",
-        "observedAt": "2026-12-10T22:41:28.646Z",
+        "observedAt": "2026-12-10T22:43:05.717Z",
         "bookDiagnostics": {
           "rawBidLevelCount": 63,
           "rawAskLevelCount": 0,
@@ -709,7 +725,7 @@
           "A validated net expected-value estimate from historical consensus outcomes is unavailable; market price alone is not an edge estimate."
         ],
         "largestTraderShare": 0.8333333333333334,
-        "checkedAt": "2026-12-10T22:41:28.651Z",
+        "checkedAt": "2026-12-10T22:43:05.721Z",
         "policy": {
           "maxEvidenceAgeMs": 300000,
           "maxTraderConcentration": 0.75,
@@ -724,6 +740,39 @@
     }
   ],
   "exitAlerts": [
+    {
+      "trader": "Kirby1",
+      "conditionId": "0x01aad89c429e5e3ccc56ba3003416ee825000000000000000000000000000000",
+      "tokenId": "754171839573938675631977309602589893268465143269253281194311643987236093953",
+      "marketTitle": "Bitcoin Up or Down - December 10, 5:30PM-5:45PM ET",
+      "timestamp": 1796942466,
+      "usdSize": 4.95,
+      "size": 5,
+      "price": 0.99,
+      "status": "sale_observed_still_holding"
+    },
+    {
+      "trader": "Kirby1",
+      "conditionId": "0x01aad89c429e5e3ccc56ba3003416ee825000000000000000000000000000000",
+      "tokenId": "754171839573938675631977309602589893268465143269253281194311643987236093953",
+      "marketTitle": "Bitcoin Up or Down - December 10, 5:30PM-5:45PM ET",
+      "timestamp": 1796942463,
+      "usdSize": 2.2473,
+      "size": 2.27,
+      "price": 0.99,
+      "status": "sale_observed_still_holding"
+    },
+    {
+      "trader": "BeginnersLuck2",
+      "conditionId": "0xae515ea2b1b95486007cff8aa4afbd5f677e2760dd8752c1068d9cc55afb6d58",
+      "tokenId": "93122438536925935188880566476461688212958683487744885859121531683628531023751",
+      "marketTitle": "Alexandre de Moraes out as Brazil Supreme Court Justice?",
+      "timestamp": 1796942433,
+      "usdSize": 1.519,
+      "size": 1.55,
+      "price": 0.98,
+      "status": "not_currently_held"
+    },
     {
       "trader": "Sharky6999",
       "conditionId": "0x016f4d942b23be08dcc389dccb2e3e9872000000000000000000000000000000",
@@ -1262,64 +1311,9 @@
       "size": 18,
       "price": 0.95,
       "status": "not_currently_held"
-    },
-    {
-      "trader": "Kirby1",
-      "conditionId": "0x01d459502140708cda062df40e76ffd874000000000000000000000000000000",
-      "tokenId": "827500842038696157653911241288463792520671064446359643428380024234005495808",
-      "marketTitle": "Bitcoin Up or Down - December 10, 4:30PM-4:45PM ET",
-      "timestamp": 1796938916,
-      "usdSize": 4.65,
-      "size": 5,
-      "price": 0.93,
-      "status": "not_currently_held"
-    },
-    {
-      "trader": "Kirby1",
-      "conditionId": "0x01d459502140708cda062df40e76ffd874000000000000000000000000000000",
-      "tokenId": "827500842038696157653911241288463792520671064446359643428380024234005495808",
-      "marketTitle": "Bitcoin Up or Down - December 10, 4:30PM-4:45PM ET",
-      "timestamp": 1796938892,
-      "usdSize": 5.58,
-      "size": 6,
-      "price": 0.93,
-      "status": "not_currently_held"
-    },
-    {
-      "trader": "Kirby1",
-      "conditionId": "0x01d459502140708cda062df40e76ffd874000000000000000000000000000000",
-      "tokenId": "827500842038696157653911241288463792520671064446359643428380024234005495808",
-      "marketTitle": "Bitcoin Up or Down - December 10, 4:30PM-4:45PM ET",
-      "timestamp": 1796938881,
-      "usdSize": 8.37,
-      "size": 9,
-      "price": 0.93,
-      "status": "not_currently_held"
-    },
-    {
-      "trader": "Kirby1",
-      "conditionId": "0x01d459502140708cda062df40e76ffd874000000000000000000000000000000",
-      "tokenId": "827500842038696157653911241288463792520671064446359643428380024234005495808",
-      "marketTitle": "Bitcoin Up or Down - December 10, 4:30PM-4:45PM ET",
-      "timestamp": 1796938869,
-      "usdSize": 6.51,
-      "size": 7,
-      "price": 0.93,
-      "status": "not_currently_held"
-    },
-    {
-      "trader": "Unfeared",
-      "conditionId": "0x44a4ad3474902ef56f979de4afc15620ebd6a3400694b802e65c65b0d3eafd62",
-      "tokenId": "103417831825692242513121733845392130927118006528767767571093154186889906430987",
-      "marketTitle": "Will Bayer 04 Leverkusen vs. Beşiktaş JK end in a draw?",
-      "timestamp": 1796938832,
-      "usdSize": 52.45197,
-      "size": 54.13,
-      "price": 0.969,
-      "status": "not_currently_held"
     }
   ],
-  "exitAlertCount": 54,
+  "exitAlertCount": 52,
   "combos": {
     "validation": {
       "passed": true,
