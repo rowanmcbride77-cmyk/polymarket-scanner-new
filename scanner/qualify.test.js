@@ -120,3 +120,23 @@ test("settlement-evidence checkpoints resume only for the exact same source snap
   }, 1000, snapshot), false);
   assert.equal(isReusableCheckpoint({ ...base, auditLimit: 20000 }, 1000, snapshot), false);
 });
+
+
+test("expands a partial checkpoint to a larger audit limit for the same leaderboard snapshot", () => {
+  const snapshot = "2026-12-08T10:10:52.890Z";
+  const partial = {
+    schemaVersion: 7,
+    auditUniverseGeneratedAt: snapshot,
+    candidateCount: 2000,
+    auditLimit: 2000,
+    nowSeconds: 1796724675,
+    nextOffset: 2000,
+    results: Array.from({ length: 2000 }, (_, index) => ({
+      wallet: "0x" + index.toString(16).padStart(40, "0"),
+      complete: true,
+    })),
+  };
+  assert.equal(isReusableCheckpoint(partial, 20000, snapshot), true);
+  assert.equal(isReusableCheckpoint(partial, 20000, "different-snapshot"), false);
+  assert.equal(isReusableCheckpoint({ ...partial, auditLimit: 20000 }, 20000, snapshot), false);
+});
