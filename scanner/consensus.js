@@ -75,6 +75,7 @@ export function buildConsensusSignals(auditBatch, marketFacts, {
       conditionId: position.conditionId, tokenId: position.tokenId,
       timestamp: nowSeconds,
       size: position.currentSize,
+      positionSnapshotOnly: true,
       usdSize: Number.isFinite(position.currentValue) && position.currentValue > 0
         ? position.currentValue
         : Number.isFinite(position.initialValue) && position.initialValue > 0 ? position.initialValue
@@ -114,12 +115,17 @@ export function buildConsensusSignals(auditBatch, marketFacts, {
       const totals = tradesByToken.get(key) ?? {
         conditionId, tokenId, buyShares: 0, buyUsd: 0, buyCount: 0,
         sellShares: 0, sellUsd: 0, sellCount: 0, lastBuyAt: 0, lastSellAt: 0,
+        positionSnapshotOnly: false,
       };
       if (side === "BUY") {
         totals.buyShares += trade.size;
         totals.buyUsd += trade.usdSize;
-        totals.buyCount += 1;
-        totals.lastBuyAt = Math.max(totals.lastBuyAt, trade.timestamp);
+        if (trade.positionSnapshotOnly === true) {
+          totals.positionSnapshotOnly = true;
+        } else {
+          totals.buyCount += 1;
+          totals.lastBuyAt = Math.max(totals.lastBuyAt, trade.timestamp);
+        }
       } else {
         totals.sellShares += trade.size;
         totals.sellUsd += trade.usdSize;
@@ -167,14 +173,15 @@ export function buildConsensusSignals(auditBatch, marketFacts, {
         username: audit.username ?? null,
         usdSize: currentValueUsd,
         currentValueUsd,
-        retainedCostUsd,
-        grossBuyUsd: totals.buyUsd,
-        grossSellUsd: totals.sellUsd,
+        retainedCostUsd: totals.positionSnapshotOnly ? null : retainedCostUsd,
+        grossBuyUsd: totals.positionSnapshotOnly ? null : totals.buyUsd,
+        grossSellUsd: totals.positionSnapshotOnly ? null : totals.sellUsd,
         netShares,
-        buyCount: totals.buyCount,
-        sellCount: totals.sellCount,
-        lastBuyAt: totals.lastBuyAt,
-        lastSellAt: totals.lastSellAt,
+        buyCount: totals.positionSnapshotOnly ? 0 : totals.buyCount,
+        sellCount: totals.positionSnapshotOnly ? 0 : totals.sellCount,
+        lastBuyAt: totals.positionSnapshotOnly ? 0 : totals.lastBuyAt,
+        lastSellAt: totals.positionSnapshotOnly ? 0 : totals.lastSellAt,
+        positionSnapshotOnly: totals.positionSnapshotOnly,
         currentSize,
       });
       tokens.set(totals.tokenId, walletBuys);
