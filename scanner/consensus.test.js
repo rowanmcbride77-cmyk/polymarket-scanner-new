@@ -218,3 +218,17 @@ test("fails closed when a held position has no usable current market value", () 
   assert.equal(result.signals.length,0);
   assert.equal(result.exclusions.missing_current_position_value,2);
 });
+
+
+test("timestamps market prices from the Gamma response rather than the wallet scan start", () => {
+  const observedAt = "2026-12-09T18:30:00.000Z";
+  const results = [audit("wallet-1"), audit("wallet-2")];
+  const result = buildConsensusSignals(
+    { complete: true, results },
+    new Map([[condition, market({ priceObservedAt: observedAt, outcomePrices: ["0.62", "0.38"] })]]),
+    { nowSeconds: now },
+  );
+  assert.equal(result.signals.length, 1);
+  assert.equal(result.signals[0].marketPrice, 0.62);
+  assert.equal(result.signals[0].marketPriceObservedAt, observedAt);
+});
