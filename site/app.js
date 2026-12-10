@@ -196,9 +196,9 @@ function renderConsensus(data){
     ? row.reliability.winRate+" win rate · reliability "+row.reliability.score.toFixed(1)+"/100 · "+row.reliability.resolvedMarkets+" resolved ("+row.reliability.wins+"–"+row.reliability.losses+")"
     : "qualification history unavailable";
    const entry=row.averageEntry===null?"entry cost unavailable":"retained average entry "+(row.averageEntry*100).toFixed(2)+"¢";
-   const timing=row.lastBuyAt? "latest buy "+new Date(row.lastBuyAt*1000).toLocaleString():"latest buy time unavailable";
+   const timing=row.positionSnapshotOnly?"original buy time unavailable from current-holdings snapshot":row.lastBuyAt? "latest buy "+new Date(row.lastBuyAt*1000).toLocaleString():"latest buy time unavailable";
    const position=row.currentValueUsd===null?"current value unavailable":money(row.currentValueUsd)+" current value";
-   const activity=row.buyCount===null||row.sellCount===null?"buy/sell counts unavailable":row.buyCount+" buys / "+row.sellCount+" sells";
+   const activity=row.positionSnapshotOnly?"current-holdings snapshot; recent trade counts unavailable":row.buyCount===null||row.sellCount===null?"buy/sell counts unavailable":row.buyCount+" buys / "+row.sellCount+" sells";
    traders.append(node("span",row.label+" · "+history+" · "+position+" · "+entry+" · "+row.netSharesLabel+" · "+activity+" · "+timing));
   });
   addReportSection("Trader-by-trader evidence",traders);
