@@ -51,7 +51,7 @@ function consensusStrengthTier(score){return score>=80?"Strong signal structure"
 function renderConsensus(data){
  latestConsensus=data;
  const target=$("#consensus-markets");if(!target)return;
- const signals=Array.isArray(data.signals)?data.signals:[];
+ const signals=(Array.isArray(data.signals)?data.signals:[]).filter(s=>data.thresholds?.requireRecentBuy===true&&(Array.isArray(s.wallets)?s.wallets:[]).length>=2&&s.wallets.every(t=>t.positionSnapshotOnly!==true&&Number(t.buyCount)>0&&Number(t.lastBuyAt)>0));
  const category=$("#consensus-category")?.value||"all";
  const minTraders=Number($("#consensus-min-traders")?.value||2);
  const sort=$("#consensus-sort")?.value||"traders";
@@ -69,7 +69,7 @@ function renderConsensus(data){
   const qualityCounts=signals.reduce((counts,s)=>{const key=s.executionQuality?.status||"unavailable";counts[key]=(counts[key]||0)+1;return counts;},{pass:0,caution:0,fail:0,unavailable:0});
   const gateCounts=signals.reduce((counts,s)=>{const key=s.tradeGate?.decision||"rejected";counts[key]=(counts[key]||0)+1;return counts;},{approved:0,research_only:0,rejected:0});
   const tierCounts=signals.reduce((counts,s)=>{const key=consensusQualityTier(s);counts[key]=(counts[key]||0)+1;return counts;},{strong:0,good:0,watchlist:0});
-  for(const [value,label] of [[signals.length,"Verified consensus signals"],[tierCounts.strong,"Strong consensus"],[tierCounts.good,"Good consensus"],[tierCounts.watchlist,"Watchlist"],[Number(data.walletsChecked||0).toLocaleString(),"Qualified traders checked"],[Number(data.marketsWithRecentQualifiedBuys||0).toLocaleString(),"Markets with qualified holdings"],[qualityCounts.pass,"Execution pass"],[qualityCounts.caution,"Execution caution"],[qualityCounts.fail+qualityCounts.unavailable,"Fail / unavailable"],[gateCounts.approved,"Trade gate approved"],[gateCounts.research_only,"Research only"],[gateCounts.rejected,"Trade gate rejected"]]){
+  for(const [value,label] of [[signals.length,"Verified consensus signals"],[tierCounts.strong,"Strong consensus"],[tierCounts.good,"Good consensus"],[tierCounts.watchlist,"Watchlist"],[Number(data.walletsChecked||0).toLocaleString(),"Qualified traders checked"],[Number(data.marketsWithRecentQualifiedBuys||0).toLocaleString(),"Markets with verified recent buys"],[qualityCounts.pass,"Execution pass"],[qualityCounts.caution,"Execution caution"],[qualityCounts.fail+qualityCounts.unavailable,"Fail / unavailable"],[gateCounts.approved,"Trade gate approved"],[gateCounts.research_only,"Research only"],[gateCounts.rejected,"Trade gate rejected"]]){
    const item=node("div","");item.className="summary-item";item.append(node("strong",value),node("span",label));summary.append(item);
   }
  }
