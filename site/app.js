@@ -94,7 +94,7 @@ function renderConsensus(data){
   const signalStatus=node("span",copyReady?"COPY CHECK: PASS — MEETS SCANNER RULES":"COPY CHECK: NOT READY");signalStatus.className="signal-gate-status "+(copyReady?"gate-approved":"gate-research_only");card.append(signalStatus);
   const executionNote=signal.executionQuality?.status==="pass"?"Execution check: PASS":signal.executionQuality?.status==="fail"?"Execution check: FAIL — liquidity/slippage limits not met":"Execution check: NOT VERIFIED — order book unavailable";
   const evNote=signal.expectedValue?.status==="validated"?"Estimated net edge: "+(edge>=0?"+":"")+edge.toFixed(2)+" percentage points": "Net expected value: NOT VERIFIED";
-  const evidenceNote=node("small",executionNote+" · "+evNote);evidenceNote.className="signal-gate-reason";card.append(evidenceNote);
+  const copyEvidenceNote=node("small",executionNote+" · "+evNote);copyEvidenceNote.className="signal-gate-reason";card.append(copyEvidenceNote);
   const primaryGateReason=[...(gate.rejectReasons||[]),...(gate.reviewReasons||[])][0];
   if(primaryGateReason){const explanation=node("small","Why this is not copy-ready: "+primaryGateReason);explanation.className="signal-gate-reason";card.append(explanation);}
   const detail=node("p",String(signal.outcome||"Same-side")+" · "+String(signal.category||"").toUpperCase()+" · "+money(signal.totalUsd)+" current marked value");
