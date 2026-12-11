@@ -43,57 +43,77 @@ jobs:
       - uses: actions/setup-node@v7
         with:
           node-version: 24
-      - name: Gate consensus on all discovered candidate audit attempts and verified boards
+      - name: Select the latest complete qualification snapshot
         id: gate
         run: |
           node --input-type=module <<'NODE'
           import { readFileSync } from "node:fs";
-          const status = JSON.parse(readFileSync("site/data/qualification-status.json", "utf8"));
-          const ready = status.state === "success" && status.validation?.passed === true &&
-            status.validation?.complete === true &&
-            Number.isInteger(status.sourceCandidateCount) && status.sourceCandidateCount >= status.discoveredWallets &&
-            status.discoveredWallets === status.sourceCandidateCount &&
-            status.auditedWallets === status.discoveredWallets && status.discoveredWallets > 0 &&
-            status.earlyExitsIncluded === false;
-          console.log("ready=" + ready);
+          const read = path => JSON.parse(readFileSync(path, "utf8"));
+          const live = read("site/data/qualification-status.json");
+          const qualification = read("site/data/qualification.json");
+          const week = read("site/data/qualified-week.json");
+          const month = read("site/data/qualified-month.json");
+          const q = qualification.validation ?? {};
+          const rules = x => x?.minimumWinRate === 0.9 && x?.minimumResolvedMarkets === 5 &&
+            x?.lookbackDays === 60 && x?.earlyExitsCounted === false &&
+            x?.settlementIntegrityRequired === false;
+          const artifactReady = qualification.schemaVersion === 1 && q.passed === true &&
+            qualification.auditUniverse?.complete === true &&
+            q.auditedWallets === q.discoveredWallets && q.discoveredWallets > 0 &&
+            Number.isInteger(q.fullyAuditedWallets) && Number.isInteger(q.failedWalletAudits) &&
+            q.fullyAuditedWallets + q.failedWalletAudits === q.auditedWallets &&
+            qualification.auditSummary?.earlyExitsIncluded === false &&
+            rules(qualification.qualification) && Array.isArray(qualification.qualifiedWallets) &&
+            qualification.qualifiedWallets.length === q.qualifiedWallets;
+          const boardReady = (b, period) => b.period === period &&
+            b.generatedAt === qualification.generatedAt && b.validation?.passed === true &&
+            b.validation?.complete === true && rules(b.qualification) &&
+            Array.isArray(b.traders) && b.count === b.traders.length;
+          if (!artifactReady || !boardReady(week, "week") || !boardReady(month, "month")) {
+            throw new Error("No complete, matching 20,000-candidate qualification snapshot and weekly/monthly boards are available.");
+          }
+          const officialReady = live.state === "success" && live.validation?.passed === true &&
+            live.validation?.complete === true && live.generatedAt === qualification.generatedAt &&
+            live.auditedWallets === q.auditedWallets;
+          const mode = officialReady ? "official" : "provisional";
+          console.log("Selected " + mode + " refresh from qualification snapshot " + qualification.generatedAt +
+            "; " + qualification.qualifiedWallets.length + " qualified traders; " +
+            q.failedWalletAudits + " incomplete wallet histories excluded.");
+          console.log("mode=" + mode);
           NODE
-          if grep -q "ready=true" <<< "$(node --input-type=module -e 'import {readFileSync} from "node:fs";const s=JSON.parse(readFileSync("site/data/qualification-status.json","utf8"));console.log("ready="+(s.state==="success"&&s.validation?.passed===true&&s.validation?.complete===true&&Number.isInteger(s.sourceCandidateCount)&&s.sourceCandidateCount>=s.discoveredWallets&&s.discoveredWallets===s.sourceCandidateCount&&s.auditedWallets===s.discoveredWallets&&s.discoveredWallets>0&&s.earlyExitsIncluded===false))')"; then
-            echo "ready=true" >> "$GITHUB_OUTPUT"
-          else
-            echo "ready=false" >> "$GITHUB_OUTPUT"
-            echo "Skipping consensus: the selected top-ranked candidate audit pass is not complete yet."
-          fi
+          MODE="$(node --input-type=module -e 'import{readFileSync}from"node:fs";const l=JSON.parse(readFileSync("site/data/qualification-status.json","utf8"));const q=JSON.parse(readFileSync("site/data/qualification.json","utf8"));console.log(l.state==="success"&&l.validation?.passed===true&&l.validation?.complete===true&&l.generatedAt===q.generatedAt?"official":"provisional")')"
+          echo "mode=$MODE" >> "$GITHUB_OUTPUT"
       - name: Check scanner and dashboard syntax
-        if: steps.gate.outputs.ready == 'true'
+        if: steps.gate.outputs.mode != ''
         run: npm run check
       - name: Run scanner unit tests
         if: steps.gate.outputs.ready == 'true'
         run: npm test
-      - name: Require fresh 60-day settlement-qualified Top 100 data
-        if: steps.gate.outputs.ready == 'true'
+      - name: Require matching settlement-qualified Top 100 data
+        if: steps.gate.outputs.ready != 'false'
         run: |
           node --input-type=module <<'NODE'
           import { readFileSync } from "node:fs";
-          const read = (path) => JSON.parse(readFileSync(path, "utf8"));
-          const status = read("site/data/qualification-status.json");
+          const read = path => JSON.parse(readFileSync(path, "utf8"));
+          const qualification = read("site/data/qualification.json");
           const week = read("site/data/qualified-week.json");
           const month = read("site/data/qualified-month.json");
-          const rules = (q) => q?.minimumWinRate === 0.9 &&
-            q?.minimumResolvedMarkets === 5 &&
-            q?.lookbackDays === 60 &&
-            q?.earlyExitsCounted === false &&
-            q?.settlementIntegrityRequired === false;
-          if (status.state !== "success" || status.validation?.passed !== true ||
-              status.validation?.complete !== true ||
-              !Number.isInteger(status.sourceCandidateCount) ||
-              status.sourceCandidateCount < status.discoveredWallets ||
-              status.discoveredWallets !== status.sourceCandidateCount ||
-              status.auditedWallets !== status.discoveredWallets ||
-              status.earlyExitsIncluded !== false || !rules(status.qualification)) {
-            throw new Error("A complete 60-day settlement audit of the selected top-ranked candidates is required before consensus.");
+          const q = qualification.validation ?? {};
+          const rules = x => x?.minimumWinRate === 0.9 &&
+            x?.minimumResolvedMarkets === 5 && x?.lookbackDays === 60 &&
+            x?.earlyExitsCounted === false && x?.settlementIntegrityRequired === false;
+          if (qualification.schemaVersion !== 1 || q.passed !== true ||
+              qualification.auditUniverse?.complete !== true ||
+              q.auditedWallets !== q.discoveredWallets || q.discoveredWallets <= 0 ||
+              q.fullyAuditedWallets + q.failedWalletAudits !== q.auditedWallets ||
+              qualification.auditSummary?.earlyExitsIncluded !== false ||
+              !rules(qualification.qualification) ||
+              !Array.isArray(qualification.qualifiedWallets) ||
+              qualification.qualifiedWallets.length !== q.qualifiedWallets) {
+            throw new Error("A complete 20,000-candidate qualification attempt with explicit incomplete-wallet exclusions is required.");
           }
           for (const [period, board] of [["week", week], ["month", month]]) {
-            if (board.period !== period || board.generatedAt !== status.generatedAt ||
+            if (board.period !== period || board.generatedAt !== qualification.generatedAt ||
                 board.validation?.passed !== true || board.validation?.complete !== true ||
                 !rules(board.qualification) || !Array.isArray(board.traders) ||
                 board.count !== board.traders.length) {
@@ -104,28 +124,39 @@ jobs:
                   !Number.isFinite(row.winRate) || row.winRate < 0.9 ||
                   !Number.isInteger(row.resolvedMarkets) || row.resolvedMarkets < 5 ||
                   !Number.isInteger(row.wins) || !Number.isInteger(row.losses) ||
-                  row.wins + row.losses !== row.resolvedMarkets || !Number.isInteger(row.earlyExitsCounted) ||
+                  row.wins + row.losses !== row.resolvedMarkets ||
+                  !Number.isInteger(row.earlyExitsCounted) ||
                   Math.abs(row.winRate - row.wins / row.resolvedMarkets) > 1e-9) {
                 throw new Error(period + " board contains an unqualified trader.");
               }
             }
           }
-          console.log("Fresh weekly/monthly boards validated from the complete selected top-ranked candidate audit; early exits are excluded from the settled-market win-rate denominator.");
+          console.log("Matching 60-day qualification artifact and weekly/monthly boards validated.");
           NODE
       - name: Scan recent activity and current holdings for same-side consensus
         if: steps.gate.outputs.ready == 'true'
-        run: npm run consensus
+        run: |
+          if [ "${{ steps.gate.outputs.mode }}" = "provisional" ]; then
+            echo "Refreshing live consensus from the last complete qualification snapshot while the next audit continues."
+            npm run consensus:provisional
+          else
+            npm run consensus
+          fi
         env:
           SCANNER_CONCURRENCY: 16
           NODE_OPTIONS: --max-old-space-size=4096
       - name: Validate completed consensus snapshot
-        if: steps.gate.outputs.ready == 'true'
+        if: steps.gate.outputs.ready != 'false'
+        env:
+          CONSENSUS_MODE: ${{ steps.gate.outputs.mode }}
         run: |
           node --input-type=module <<'NODE'
           import { readFileSync } from "node:fs";
-          const consensus = JSON.parse(readFileSync("site/data/consensus.json", "utf8"));
-          const status = JSON.parse(readFileSync("site/data/consensus-status.json", "utf8"));
-          const history = JSON.parse(readFileSync("site/data/consensus-history.json", "utf8"));
+          const provisional = process.env.CONSENSUS_MODE === "provisional";
+          const prefix = provisional ? "provisional-consensus" : "consensus";
+          const consensus = JSON.parse(readFileSync("site/data/" + prefix + ".json", "utf8"));
+          const status = JSON.parse(readFileSync("site/data/" + prefix + "-status.json", "utf8"));
+          const history = JSON.parse(readFileSync("site/data/" + prefix + "-history.json", "utf8"));
           const verifiedHistoryRows = (history.signals ?? []).filter(row =>
             row.status === "resolved" && row.resolutionEvidence?.verified === true &&
             (row.result === "win" || row.result === "loss"));
@@ -180,7 +211,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add site/data/consensus.json site/data/consensus-status.json site/data/consensus-history.json
+          git add site/data/consensus.json site/data/consensus-status.json site/data/consensus-history.json site/data/provisional-consensus.json site/data/provisional-consensus-status.json site/data/provisional-consensus-history.json
           if git diff --cached --quiet; then
             echo "Consensus data is unchanged."
           else
