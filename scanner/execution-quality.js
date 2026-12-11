@@ -144,7 +144,7 @@ async function fetchOrderBooksBatch(signals, { fetchImpl = globalThis.fetch } = 
   const response = await fetchImpl("https://clob.polymarket.com/books", {
     method: "POST",
     headers: { accept: "application/json", "content-type": "application/json" },
-    body: JSON.stringify({ params: signals.map(signal => ({ token_id: String(signal.tokenId) })) }),
+    body: JSON.stringify(signals.map(signal => ({ token_id: String(signal.tokenId) }))),
   });
   if (!response.ok) throw new Error("CLOB batch order books returned HTTP " + response.status);
   const body = await response.json();
