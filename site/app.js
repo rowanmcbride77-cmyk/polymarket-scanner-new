@@ -356,7 +356,7 @@ async function loadConsensus(){
    }
   });
   renderReliability(qualification);
-  let selected=null,lastError=null;
+  const candidates=[];let lastError=null;
   for(const prefix of ["provisional-consensus","consensus"]){
    try{
     const [status,data]=await Promise.all([json("./data/"+prefix+"-status.json"),json("./data/"+prefix+".json")]);
@@ -375,16 +375,30 @@ async function loadConsensus(){
      data.walletsChecked===qualification.qualifiedWallets.length&&
      data.signals.every(signal=>{const q=signal.executionQuality,g=signal.tradeGate;return q&&["pass","caution","fail","unavailable"].includes(q.status)&&g&&["approved","research_only","rejected"].includes(g.decision)&&typeof g.eligible==="boolean";});
     if(!valid)throw new Error(prefix+" failed cross-file validation.");
-    selected={status,data,isProvisional};break;
+    candidates.push({status,data,isProvisional});
    }catch(e){lastError=e;}
   }
-  if(!selected){
+  if(!candidates.length){
    if(!Number.isInteger(qv.auditedWallets)||qv.auditedWallets!==qv.discoveredWallets||
       !Number.isInteger(qv.failedWalletAudits)||!Number.isInteger(qv.fullyAuditedWallets)||
       qv.fullyAuditedWallets+qv.failedWalletAudits!==qv.auditedWallets){
     throw new Error("The 20,000-candidate qualification audit is incomplete or inconsistent. Incomplete wallet histories are excluded; a matching validated consensus snapshot is required.");
    }
    throw lastError||new Error("No complete consensus snapshot is available.");
+  }
+  // Keep the broader provisional sample visible, and merge in newer official signals.
+  const selected=candidates.find(candidate=>candidate.isProvisional)||candidates[0];
+  const official=candidates.find(candidate=>!candidate.isProvisional);
+  if(official){
+   const merged=new Map(selected.data.signals.map(signal=>[String(signal.conditionId),signal]));
+   for(const signal of official.data.signals){
+    const key=String(signal.conditionId);
+    const prior=merged.get(key);
+    if(!prior||Date.parse(official.status.completedAt||official.status.generatedAt)>=Date.parse(selected.status.completedAt||selected.status.generatedAt))merged.set(key,signal);
+   }
+   selected.data.signals=[...merged.values()];
+   selected.data.signalCount=selected.data.signals.length;
+   selected.data.mergedOfficialScanAt=official.status.completedAt||official.status.generatedAt;
   }
   // Older published snapshots predate the required same-share exit-liquidity check.
   // Keep their consensus visible for research, but fail closed until a v2 book snapshot arrives.
