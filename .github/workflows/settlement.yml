@@ -85,9 +85,11 @@ jobs:
           # A later targeted retry can revisit failures without blocking first-time audits.
           SCANNER_RETRY_INCOMPLETE: 0
           SCANNER_DIAGNOSTIC_LIMIT: 0
-          SCANNER_AUDIT_CHUNK_SIZE: 100
-          # 2 x 100-wallet chunks per durable checkpoint; limits lost work if a run is interrupted.
-          SCANNER_CHECKPOINT_EVERY_CHUNKS: 2
+          # Publish visible, durable progress every 25 wallets instead of waiting
+          # for a 200-wallet block to finish; this keeps the dashboard moving and
+          # limits lost work if the runner or API stalls.
+          SCANNER_AUDIT_CHUNK_SIZE: 25
+          SCANNER_CHECKPOINT_EVERY_CHUNKS: 1
           SCANNER_PERSIST_CHECKPOINTS: 1
           NODE_OPTIONS: --max-old-space-size=6144 --expose-gc
       - name: Validate settlement-qualified dashboard data
