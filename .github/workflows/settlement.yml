@@ -79,11 +79,11 @@ jobs:
           # Audit the entire validated Top 20,000 leaderboard universe.
           SCANNER_AUDIT_LIMIT: 20000
           SCANNER_API_INTERVAL_MS: 50
-          SCANNER_POSITION_MAX_PAGES: 10
-          SCANNER_RETRY_POSITION_MAX_PAGES: 20
+          SCANNER_POSITION_MAX_PAGES: 50
+          SCANNER_RETRY_POSITION_MAX_PAGES: 100
           # Finish the full selected 2K candidate pass first; incomplete wallets remain excluded.
           # A later targeted retry can revisit failures without blocking first-time audits.
-          SCANNER_RETRY_INCOMPLETE: 0
+          SCANNER_RETRY_INCOMPLETE: 1
           SCANNER_DIAGNOSTIC_LIMIT: 0
           # Publish visible, durable progress every 25 wallets instead of waiting
           # for a 200-wallet block to finish; this keeps the dashboard moving and
