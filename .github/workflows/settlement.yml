@@ -27,7 +27,7 @@ permissions:
 
 concurrency:
   group: polymarket-settlement-throughput
-  cancel-in-progress: true
+  cancel-in-progress: false
 
 jobs:
   qualify-and-publish:
