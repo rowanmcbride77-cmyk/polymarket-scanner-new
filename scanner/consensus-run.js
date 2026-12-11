@@ -198,9 +198,9 @@ export async function runConsensus({ nowSeconds = Math.floor(Date.now() / 1000),
       catch (officialError) { if (officialError?.code !== "ENOENT") throw officialError; }
     }
   }
-  const windowMinutes = 60;
+  const windowMinutes = 24 * 60;
   const startSeconds = nowSeconds - windowMinutes * 60;
-  process.stdout.write(`Live copy-signal scan: ${wallets.length} 90%+ qualified traders; requiring verified same-side BUY activity in the last 60 minutes; current holdings only confirm the position remains open. Recent sells are tracked for exit alerts.\n`);
+  process.stdout.write(`Live copy-signal scan: ${wallets.length} 90%+ qualified traders; requiring verified same-side BUY activity in the last 24 hours; current holdings only confirm the position remains open. Recent sells are tracked for exit alerts.\n`);
 
   const generatedAt = new Date(nowSeconds * 1000).toISOString();
   const qualificationBasis = {
