@@ -15,6 +15,7 @@ on:
       - "scanner/wallet-positions.js"
       - "scanner/resolutions.js"
       - "scanner/data-api.js"
+      - "site/app.js"
   workflow_run:
     workflows: ["Fetch Polymarket Top 20,000"]
     types: [completed]
