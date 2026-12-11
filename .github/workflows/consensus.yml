@@ -83,6 +83,7 @@ jobs:
           NODE
           MODE="$(node --input-type=module -e 'import{readFileSync}from"node:fs";const l=JSON.parse(readFileSync("site/data/qualification-status.json","utf8"));const q=JSON.parse(readFileSync("site/data/qualification.json","utf8"));console.log(l.state==="success"&&l.validation?.passed===true&&l.validation?.complete===true&&l.generatedAt===q.generatedAt?"official":"provisional")')"
           echo "mode=$MODE" >> "$GITHUB_OUTPUT"
+          echo "ready=true" >> "$GITHUB_OUTPUT"
       - name: Check scanner and dashboard syntax
         if: steps.gate.outputs.mode != ''
         run: npm run check
