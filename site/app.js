@@ -88,13 +88,15 @@ function renderConsensus(data){
   const quickStatus=node("span", "Execution: "+String(signal.executionQuality?.status||"unavailable").toUpperCase());
   quickStatus.className="signal-quick-status execution-"+String(signal.executionQuality?.status||"unavailable");
   card.append(quickStatus);
-  const gate=signal.tradeGate||{decision:"research_only",rejectReasons:[],reviewReasons:["No separate execution assessment was published."]};
-  const signalStatus=node("span","CONSENSUS SIGNAL: MATCH");signalStatus.className="signal-gate-status gate-research_only";card.append(signalStatus);
-  const executionNote=signal.executionQuality?.status==="pass"?"Execution check: PASS":signal.executionQuality?.status==="fail"?"Execution check: FAILED — review liquidity and slippage": "Execution check: NOT VERIFIED — review the order book before acting";
-  const evNote=signal.expectedValue?.status==="validated"?"Historical net-EV estimate: "+(Number(signal.expectedValue.edgePct)>=0?"+":"")+Number(signal.expectedValue.edgePct).toFixed(2)+" percentage points": "Historical net-EV: not independently validated";
+  const gate=signal.tradeGate||{decision:"research_only",eligible:false,rejectReasons:[],reviewReasons:["No complete copy-check evidence was published."]};
+  const edge=Number(signal.expectedValue?.edgePct);
+  const copyReady=gate.eligible===true&&signal.executionQuality?.status==="pass"&&signal.expectedValue?.status==="validated"&&Number.isFinite(edge)&&edge>0;
+  const signalStatus=node("span",copyReady?"COPY CHECK: PASS — MEETS SCANNER RULES":"COPY CHECK: NOT READY");signalStatus.className="signal-gate-status "+(copyReady?"gate-approved":"gate-research_only");card.append(signalStatus);
+  const executionNote=signal.executionQuality?.status==="pass"?"Execution check: PASS":signal.executionQuality?.status==="fail"?"Execution check: FAIL — liquidity/slippage limits not met":"Execution check: NOT VERIFIED — order book unavailable";
+  const evNote=signal.expectedValue?.status==="validated"?"Estimated net edge: "+(edge>=0?"+":"")+edge.toFixed(2)+" percentage points": "Net expected value: NOT VERIFIED";
   const evidenceNote=node("small",executionNote+" · "+evNote);evidenceNote.className="signal-gate-reason";card.append(evidenceNote);
   const primaryGateReason=[...(gate.rejectReasons||[]),...(gate.reviewReasons||[])][0];
-  if(primaryGateReason){const explanation=node("small","Risk / evidence note: "+primaryGateReason);explanation.className="signal-gate-reason";card.append(explanation);}
+  if(primaryGateReason){const explanation=node("small","Why this is not copy-ready: "+primaryGateReason);explanation.className="signal-gate-reason";card.append(explanation);}
   const detail=node("p",String(signal.outcome||"Same-side")+" · "+String(signal.category||"").toUpperCase()+" · "+money(signal.totalUsd)+" current marked value");
   card.append(detail);
   const report=node("details","");report.className="signal-evidence-report";
