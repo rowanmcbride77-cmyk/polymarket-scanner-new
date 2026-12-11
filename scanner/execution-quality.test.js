@@ -130,3 +130,32 @@ test("includes the token fee in effective entry slippage and can fail an expensi
   assert.ok(result.buy.slippagePct > result.buy.grossSlippagePct);
   assert.equal(result.status, "fail");
 });
+
+
+test("uses the documented CLOB batch-books array payload and maps books by asset_id", async () => {
+  const calls = [];
+  const signals = [{ tokenId: "token-a" }, { tokenId: "token-b" }];
+  const fetchImpl = async (input, init = {}) => {
+    const url = input instanceof URL ? input : new URL(input);
+    calls.push({ path: url.pathname, method: init.method ?? "GET", body: init.body });
+    if (url.pathname === "/books") return {
+      ok: true,
+      json: async () => [
+        { asset_id: "token-a", bids: [{ price: "0.495", size: "1000" }], asks: [{ price: "0.505", size: "1000" }] },
+        { asset_id: "token-b", bids: [{ price: "0.495", size: "1000" }], asks: [{ price: "0.505", size: "1000" }] },
+      ],
+    };
+    if (url.pathname === "/fee-rate") return { ok: true, json: async () => ({ base_fee: 0 }) };
+    throw new Error("Unexpected endpoint " + url.pathname);
+  };
+  await attachExecutionQuality(signals, { fetchImpl });
+  const batch = calls.find(call => call.path === "/books");
+  assert.ok(batch);
+  assert.equal(batch.method, "POST");
+  assert.deepEqual(JSON.parse(batch.body), [{ token_id: "token-a" }, { token_id: "token-b" }]);
+  assert.equal(calls.filter(call => call.path === "/book").length, 0);
+  assert.equal(signals[0].executionQuality.source, "clob_batch_orderbook");
+  assert.equal(signals[1].executionQuality.source, "clob_batch_orderbook");
+  assert.equal(signals[0].executionQuality.status, "pass");
+  assert.equal(signals[1].executionQuality.status, "pass");
+});
