@@ -69,7 +69,7 @@ function renderConsensus(data){
   const qualityCounts=signals.reduce((counts,s)=>{const key=s.executionQuality?.status||"unavailable";counts[key]=(counts[key]||0)+1;return counts;},{pass:0,caution:0,fail:0,unavailable:0});
   const gateCounts=signals.reduce((counts,s)=>{const key=s.tradeGate?.decision||"rejected";counts[key]=(counts[key]||0)+1;return counts;},{approved:0,research_only:0,rejected:0});
   const tierCounts=signals.reduce((counts,s)=>{const key=consensusQualityTier(s);counts[key]=(counts[key]||0)+1;return counts;},{strong:0,good:0,watchlist:0});
-  for(const [value,label] of [[signals.length,"Verified consensus signals"],[tierCounts.strong,"Strong consensus"],[tierCounts.good,"Good consensus"],[tierCounts.watchlist,"Watchlist"],[Number(data.walletsChecked||0).toLocaleString(),"Qualified traders checked"],[Number(data.marketsWithRecentQualifiedBuys||0).toLocaleString(),"Markets with verified recent buys"],[qualityCounts.pass,"Execution pass"],[qualityCounts.caution,"Execution caution"],[qualityCounts.fail+qualityCounts.unavailable,"Fail / unavailable"],[gateCounts.approved,"Trade gate approved"],[gateCounts.research_only,"Research only"],[gateCounts.rejected,"Trade gate rejected"]]){
+  for(const [value,label] of [[signals.length,"Verified consensus signals"],[tierCounts.strong,"Strong consensus"],[tierCounts.good,"Good consensus"],[tierCounts.watchlist,"Watchlist"],[Number(data.walletsChecked||0).toLocaleString(),"Qualified traders checked"],[Number(data.marketsWithRecentQualifiedBuys||0).toLocaleString(),"Markets with verified recent buys"],[qualityCounts.pass,"Execution pass"],[qualityCounts.caution,"Execution caution"],[qualityCounts.fail+qualityCounts.unavailable,"Fail / unavailable"],[qualityCounts.pass,"Execution checks passed"],[qualityCounts.unavailable,"Execution not verified"],[qualityCounts.fail,"Execution checks failed"]]){
    const item=node("div","");item.className="summary-item";item.append(node("strong",value),node("span",label));summary.append(item);
   }
  }
@@ -88,11 +88,13 @@ function renderConsensus(data){
   const quickStatus=node("span", "Execution: "+String(signal.executionQuality?.status||"unavailable").toUpperCase());
   quickStatus.className="signal-quick-status execution-"+String(signal.executionQuality?.status||"unavailable");
   card.append(quickStatus);
-  const gate=signal.tradeGate||{decision:"rejected",rejectReasons:["No pre-trade gate result was published."],reviewReasons:[]};
-  const gateLabel=gate.decision==="approved"?"TRADE GATE: APPROVED":gate.decision==="research_only"?"TRADE GATE: RESEARCH ONLY":"TRADE GATE: REJECTED";
-  const gateStatus=node("span",gateLabel);gateStatus.className="signal-gate-status gate-"+gate.decision;card.append(gateStatus);
+  const gate=signal.tradeGate||{decision:"research_only",rejectReasons:[],reviewReasons:["No separate execution assessment was published."]};
+  const signalStatus=node("span","CONSENSUS SIGNAL: MATCH");signalStatus.className="signal-gate-status gate-research_only";card.append(signalStatus);
+  const executionNote=signal.executionQuality?.status==="pass"?"Execution check: PASS":signal.executionQuality?.status==="fail"?"Execution check: FAILED — review liquidity and slippage": "Execution check: NOT VERIFIED — review the order book before acting";
+  const evNote=signal.expectedValue?.status==="validated"?"Historical net-EV estimate: "+(Number(signal.expectedValue.edgePct)>=0?"+":"")+Number(signal.expectedValue.edgePct).toFixed(2)+" percentage points": "Historical net-EV: not independently validated";
+  const evidenceNote=node("small",executionNote+" · "+evNote);evidenceNote.className="signal-gate-reason";card.append(evidenceNote);
   const primaryGateReason=[...(gate.rejectReasons||[]),...(gate.reviewReasons||[])][0];
-  if(primaryGateReason){const explanation=node("small","Why: "+primaryGateReason);explanation.className="signal-gate-reason";card.append(explanation);}
+  if(primaryGateReason){const explanation=node("small","Risk / evidence note: "+primaryGateReason);explanation.className="signal-gate-reason";card.append(explanation);}
   const detail=node("p",String(signal.outcome||"Same-side")+" · "+String(signal.category||"").toUpperCase()+" · "+money(signal.totalUsd)+" current marked value");
   card.append(detail);
   const report=node("details","");report.className="signal-evidence-report";
