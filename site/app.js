@@ -91,12 +91,21 @@ function renderConsensus(data){
   const gate=signal.tradeGate||{decision:"research_only",eligible:false,rejectReasons:[],reviewReasons:["No complete copy-check evidence was published."]};
   const edge=Number(signal.expectedValue?.edgePct);
   const copyReady=gate.eligible===true&&signal.executionQuality?.status==="pass"&&signal.expectedValue?.status==="validated"&&Number.isFinite(edge)&&edge>0;
-  const signalStatus=node("span",copyReady?"COPY CHECK: PASS — MEETS SCANNER RULES":"COPY CHECK: NOT READY");signalStatus.className="signal-gate-status "+(copyReady?"gate-approved":"gate-research_only");card.append(signalStatus);
-  const executionNote=signal.executionQuality?.status==="pass"?"Execution check: PASS":signal.executionQuality?.status==="fail"?"Execution check: FAIL — liquidity/slippage limits not met":"Execution check: NOT VERIFIED — order book unavailable";
-  const evNote=signal.expectedValue?.status==="validated"?"Estimated net edge: "+(edge>=0?"+":"")+edge.toFixed(2)+" percentage points": "Net expected value: NOT VERIFIED";
+  const decision=gate.decision||"research_only";
+  const statusText=copyReady?"COPY CHECKS PASSED":decision==="rejected"?"CONSENSUS FOUND — FAILS COPY CHECKS":"CONSENSUS FOUND — CHECKS INCOMPLETE";
+  const signalStatus=node("span",statusText);signalStatus.className="signal-gate-status "+(copyReady?"gate-approved":decision==="rejected"?"gate-rejected":"gate-research_only");card.append(signalStatus);
+  const executionNote=signal.executionQuality?.status==="pass"?"Entry/exit liquidity: PASSED":signal.executionQuality?.status==="fail"?"Entry/exit liquidity: FAILED":signal.executionQuality?.status==="caution"?"Entry/exit liquidity: CAUTION":"Entry/exit liquidity: NOT VERIFIED";
+  const evNote=signal.expectedValue?.status==="validated"&&Number.isFinite(edge)?"Net expected edge: "+(edge>=0?"+":"")+edge.toFixed(2)+" percentage points": "Net expected value: NOT VERIFIED";
   const copyEvidenceNote=node("small",executionNote+" · "+evNote);copyEvidenceNote.className="signal-gate-reason";card.append(copyEvidenceNote);
-  const primaryGateReason=[...(gate.rejectReasons||[]),...(gate.reviewReasons||[])][0];
-  if(primaryGateReason){const explanation=node("small","Why this is not copy-ready: "+primaryGateReason);explanation.className="signal-gate-reason";card.append(explanation);}
+  const blockers=[...(gate.rejectReasons||[]).map(reason=>"Fails copy criteria: "+reason),...(gate.reviewReasons||[]).map(reason=>"Still needs verification: "+reason)];
+  if(signal.executionQuality?.status==="unavailable"&&!blockers.some(reason=>/order book|execution/i.test(reason)))blockers.push("Still needs verification: live order-book data is unavailable.");
+  if(signal.executionQuality?.status==="fail"&&!blockers.some(reason=>/liquidity|slippage|spread|depth/i.test(reason)))blockers.push("Fails copy criteria: the modeled entry/exit liquidity limits were not met.");
+  if(signal.expectedValue?.status!=="validated"&&!blockers.some(reason=>/expected value|edge|calibrat/i.test(reason)))blockers.push("Still needs verification: no fee-adjusted historical net expected value is available.");
+  if(signal.expectedValue?.status==="validated"&&Number.isFinite(edge)&&edge<=0&&!blockers.some(reason=>/expected value|edge/i.test(reason)))blockers.push("Fails copy criteria: estimated net edge is not positive.");
+  if(Number.isFinite(Number(gate.largestTraderShare))&&Number(gate.largestTraderShare)>0.75&&!blockers.some(reason=>/concentrat/i.test(reason)))blockers.push("Fails copy criteria: one trader represents more than 75% of the group's position value.");
+  const uniqueBlockers=[...new Set(blockers)];
+  if(uniqueBlockers.length){const why=node("div","");why.className="signal-gate-reason-list";why.append(node("strong","WHAT IS BLOCKING A COPY:"));uniqueBlockers.forEach(reason=>why.append(node("span","• "+reason)));card.append(why);}
+  else if(copyReady){const ready=node("small","All configured consensus, timing, market-price, liquidity, concentration, and net-value checks passed at the latest snapshot. This is not a guarantee of a fill or profit.");ready.className="signal-gate-reason";card.append(ready);}
   const detail=node("p",String(signal.outcome||"Same-side")+" · "+String(signal.category||"").toUpperCase()+" · "+money(signal.totalUsd)+" current marked value");
   card.append(detail);
   const report=node("details","");report.className="signal-evidence-report";
