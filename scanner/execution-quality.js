@@ -139,24 +139,70 @@ export async function fetchFeeRateBps(tokenId, { fetchImpl = globalThis.fetch, s
   return feeRateBps;
 }
 
+async function fetchOrderBooksBatch(signals, { fetchImpl = globalThis.fetch } = {}) {
+  if (!signals.length) return new Map();
+  const response = await fetchImpl("https://clob.polymarket.com/books", {
+    method: "POST",
+    headers: { accept: "application/json", "content-type": "application/json" },
+    body: JSON.stringify({ params: signals.map(signal => ({ token_id: String(signal.tokenId) })) }),
+  });
+  if (!response.ok) throw new Error("CLOB batch order books returned HTTP " + response.status);
+  const body = await response.json();
+  if (!Array.isArray(body)) throw new Error("CLOB batch order books returned an invalid response");
+  const books = new Map();
+  for (const book of body) {
+    const assetId = String(book?.asset_id ?? book?.market ?? "");
+    if (assetId) books.set(assetId, book);
+  }
+  return books;
+}
+
+async function fetchOrderBookWithRetry(tokenId, { fetchImpl = globalThis.fetch, attempts = 3 } = {}) {
+  let lastError;
+  for (let attempt = 0; attempt < attempts; attempt++) {
+    try {
+      const book = await fetchOrderBook(tokenId, { fetchImpl });
+      if (Array.isArray(book?.bids) && Array.isArray(book?.asks) &&
+          (book.bids.length > 0 || book.asks.length > 0)) return book;
+      // An empty snapshot can be a brief publication race; retry before
+      // treating it as a genuinely one-sided or empty book.
+      lastError = new Error("CLOB returned an empty order-book snapshot");
+    } catch (error) { lastError = error; }
+    if (attempt + 1 < attempts) await new Promise(resolve => setTimeout(resolve, 250 * (attempt + 1)));
+  }
+  throw lastError ?? new Error("CLOB order book unavailable after retries");
+}
+
 export async function attachExecutionQuality(signals, { fetchImpl = globalThis.fetch,
   concurrency = 4, analyze = analyzeOrderBook } = {}) {
+  if (!Array.isArray(signals) || signals.length === 0) return signals;
+  let batchBooks = new Map();
+  let batchError = null;
+  try {
+    batchBooks = await fetchOrderBooksBatch(signals, { fetchImpl });
+  } catch (error) {
+    batchError = String(error?.message || error);
+  }
   let next = 0;
   const workers = Array.from({ length: Math.max(1, Math.min(concurrency, signals.length)) }, async () => {
     while (next < signals.length) {
       const index = next++;
       const signal = signals[index];
       const [bookResult, feeResult] = await Promise.allSettled([
-        fetchOrderBook(signal.tokenId, { fetchImpl }),
+        batchBooks.has(String(signal.tokenId))
+          ? Promise.resolve(batchBooks.get(String(signal.tokenId)))
+          : fetchOrderBookWithRetry(signal.tokenId, { fetchImpl }),
         fetchFeeRateBps(signal.tokenId, { fetchImpl }),
       ]);
       if (feeResult.status === "fulfilled") signal.feeRateBps = feeResult.value;
       else signal.feeRateError = String(feeResult.reason?.message || feeResult.reason);
       if (bookResult.status === "fulfilled") {
         signal.executionQuality = analyze(bookResult.value, { feeRateBps: feeResult.status === "fulfilled" ? feeResult.value : null });
+        signal.executionQuality.source = batchBooks.has(String(signal.tokenId)) ? "clob_batch_orderbook" : "clob_single_orderbook_retry";
       } else {
-        signal.executionQuality = { modelVersion: 3, status: "unavailable", reason: String(bookResult.reason?.message || bookResult.reason),
-          observedAt: new Date().toISOString(), targetUsd: DEFAULTS.targetUsd };
+        signal.executionQuality = { modelVersion: 3, status: "unavailable",
+          reason: String(bookResult.reason?.message || bookResult.reason),
+          batchFallbackReason: batchError, observedAt: new Date().toISOString(), targetUsd: DEFAULTS.targetUsd };
       }
     }
   });
