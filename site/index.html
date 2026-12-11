@@ -8,7 +8,7 @@
 <meta http-equiv="Expires" content="0">
 <meta name="theme-color" content="#101827">
 <title>Polymarket Consensus Scanner</title>
-<link rel="stylesheet" href="./styles.css?v=20261208-consensus-tiers-2">
+<link rel="stylesheet" href="./styles.css?v=20261211-copy-check-1">
 </head>
 <body>
 <main class="shell">
@@ -52,8 +52,8 @@
 <article class="wide">
 <div class="section-kicker">LIVE SAME-SIDE OPPORTUNITIES</div>
 <h2>Consensus markets</h2>
-<p>Markets require at least 2 qualified traders with verified BUY trades on the same outcome within the last 60 minutes, at least $10 in retained current position value per trader, and complete wallet/activity snapshots. Only open sports, esports, and crypto markets resolving within 24 hours qualify. Consensus strength is classified separately from trade approval: Strong means 5+ traders with no trader above 50% of combined position value; Good means 3+ traders with no trader above 75%; otherwise Watchlist. Every card separately shows the execution check and trade-gate decision. A Strong or Good consensus is not automatically a good trade: only TRADE GATE: APPROVED is eligible, and there are currently no approved trades. Dollar amounts are retained current marked position value, not guaranteed returns. Holdings without timestamped recent buys are never shown as live consensus.</p>
-<div class="pretrade-note"><strong>Before copying:</strong> Recheck the live market price, bid/ask spread, available liquidity, market rules, and whether the traders still hold the position. Consensus is a research signal, not a guarantee or an instruction to trade.</div>
+<p>Markets require at least 2 qualified traders with verified BUY trades on the same outcome in the last 24 hours, at least $10 in retained current position value per trader, and complete wallet/activity snapshots. Only open sports, esports, and crypto markets resolving within 24 hours qualify. Each card clearly separates consensus from the copy check. COPY CHECK: PASS appears only when the scanner confirms the consensus rules, execution passes, and independently validated net expected value is positive. If no signal passes, the scanner will say so rather than falsely telling you to copy a trade. Dollar amounts are current marked position value, not guaranteed returns. Holdings without timestamped recent buys are never shown as live consensus.</p>
+<div class="pretrade-note"><strong>Before copying:</strong> Only consider a signal marked COPY CHECK: PASS, then recheck the live market price, spread, liquidity, market rules, and whether the traders still hold the position. A pass is a screening result, not a guarantee of profit.</div>
 <div id="consensus-status" class="feed-note">Checking latest verified consensus scan…</div>
 <div id="consensus-summary" class="consensus-summary" aria-live="polite"></div>
 <div class="filters" aria-label="Consensus market filters">
@@ -76,7 +76,7 @@
 </section>
 <footer>Independent scanner · Public Polymarket data · Past results do not guarantee future performance</footer>
 </main>
-<script type="module" src="./app.js?v=20261211-live-consensus-refresh"></script>
+<script type="module" src="./app.js?v=20261211-copy-check-1"></script>
 </body>
 <!-- Redeploy verified settlement qualification data, 2026-12-06 -->
 </html>
