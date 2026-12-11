@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-11T05:27:46.000Z",
+  "generatedAt": "2026-12-11T05:48:27.000Z",
   "validation": {
     "passed": true,
     "complete": true,
@@ -22,7 +22,7 @@
     "discoveredCandidateCount": 20000,
     "auditUniverseComplete": true
   },
-  "marketsWithRecentQualifiedBuys": 381,
+  "marketsWithRecentQualifiedBuys": 367,
   "signalCount": 3,
   "tradeGate": {
     "policyVersion": 2,
@@ -49,14 +49,15 @@
     "basis": "Provisional sample of successfully audited 90%+ qualified traders; positions must be currently held, same-side, worth at least $10 at current value per trader, and every scanned wallet snapshot must be complete."
   },
   "exclusions": {
-    "net_buy_exceeds_current_holding": 92,
-    "recent_buy_not_currently_held": 12885,
-    "recent_buys_fully_or_over_sold": 234,
-    "wallet_below_minimum_usd": 79,
-    "outside_24h_resolution_window": 207,
+    "recent_buy_not_currently_held": 12911,
+    "net_buy_exceeds_current_holding": 87,
+    "recent_buys_fully_or_over_sold": 232,
+    "wallet_below_minimum_usd": 71,
+    "outside_24h_resolution_window": 182,
     "mixed_outcomes_in_market": 3,
-    "excluded_or_unclassified_category": 142,
-    "insufficient_qualified_wallets": 26
+    "excluded_or_unclassified_category": 146,
+    "market_not_open": 4,
+    "insufficient_qualified_wallets": 29
   },
   "scanDiagnostics": {
     "qualifiedWallets": 373,
@@ -64,8 +65,8 @@
     "positionAndActivitySnapshotsComplete": true,
     "untruncatedPositionSnapshots": true,
     "activityWindowMinutes": 1440,
-    "uniqueConditions": 3982,
-    "marketMetadataReturned": 3970,
+    "uniqueConditions": 3979,
+    "marketMetadataReturned": 3967,
     "failedWallets": 0
   },
   "signals": [
@@ -76,14 +77,14 @@
       "sameSideConsensus": true,
       "marketPrice": 0.9995,
       "marketPriceSource": "gamma_outcome_price_snapshot",
-      "marketPriceObservedAt": "2026-12-11T05:28:40.393Z",
+      "marketPriceObservedAt": "2026-12-11T05:50:34.051Z",
       "marketTitle": "Valorant: T1 vs G2 Esports (BO3) - Red Bull Home Ground Group Brimstone",
       "marketSlug": "val-t1-g21-2026-12-10",
       "eventId": "1536401",
       "eventSlug": "val-t1-g21-2026-12-10",
       "category": "esports",
       "endDate": "2026-12-11T06:10:00.000Z",
-      "minutesToResolution": 42,
+      "minutesToResolution": 22,
       "qualifiedWalletCount": 4,
       "totalUsd": 4697.65,
       "wallets": [
@@ -157,11 +158,11 @@
         "modelVersion": 3,
         "status": "unavailable",
         "reason": "CLOB returned no valid asks; entry liquidity cannot be verified",
-        "observedAt": "2026-12-11T05:28:46.725Z",
+        "observedAt": "2026-12-11T05:50:43.895Z",
         "bookDiagnostics": {
-          "rawBidLevelCount": 62,
+          "rawBidLevelCount": 63,
           "rawAskLevelCount": 0,
-          "validBidLevelCount": 62,
+          "validBidLevelCount": 63,
           "validAskLevelCount": 0
         },
         "targetUsd": 100,
@@ -213,7 +214,7 @@
           "A validated net expected-value estimate from historical consensus outcomes is unavailable; market price alone is not an edge estimate."
         ],
         "largestTraderShare": 0.5319148936170213,
-        "checkedAt": "2026-12-11T05:28:47.025Z",
+        "checkedAt": "2026-12-11T05:50:44.241Z",
         "policy": {
           "maxEvidenceAgeMs": 300000,
           "maxTraderConcentration": 0.75,
@@ -233,22 +234,22 @@
       "sameSideConsensus": true,
       "marketPrice": 0.9815,
       "marketPriceSource": "gamma_outcome_price_snapshot",
-      "marketPriceObservedAt": "2026-12-11T05:28:37.090Z",
+      "marketPriceObservedAt": "2026-12-11T05:50:28.975Z",
       "marketTitle": "Will the price of Bitcoin be above $42,000 on December 11?",
       "marketSlug": "bitcoin-above-42k-on-december-11-2026",
       "eventId": "1506984",
       "eventSlug": "bitcoin-above-on-december-11-2026",
       "category": "crypto",
       "endDate": "2026-12-11T17:00:00.000Z",
-      "minutesToResolution": 692,
+      "minutesToResolution": 672,
       "qualifiedWalletCount": 2,
-      "totalUsd": 3093.83895711845,
+      "totalUsd": 3098.5672098777727,
       "wallets": [
         {
           "wallet": "0xa3c7578db2f51c3e2e69fc81c04feb36d7e7af62",
           "username": "johnbuchanan69",
-          "usdSize": 2428.2211,
-          "currentValueUsd": 2428.2211,
+          "usdSize": 2431.9321,
+          "currentValueUsd": 2431.9321,
           "retainedCostUsd": 2446.44121,
           "grossBuyUsd": 2446.44121,
           "grossSellUsd": 0,
@@ -263,8 +264,8 @@
         {
           "wallet": "0x8970b56535153baadee991ca25a178ac085636b5",
           "username": "averagerandomman",
-          "usdSize": 665.6178571184497,
-          "currentValueUsd": 665.6178571184497,
+          "usdSize": 666.6351098777728,
+          "currentValueUsd": 666.6351098777728,
           "retainedCostUsd": 653.985328,
           "grossBuyUsd": 653.985328,
           "grossSellUsd": 0,
@@ -283,44 +284,44 @@
         "status": "pass",
         "feeRateBps": 1000,
         "reason": "Spread, entry and exit depth, and buy/sell slippage pass configured limits",
-        "observedAt": "2026-12-11T05:28:46.855Z",
+        "observedAt": "2026-12-11T05:50:43.995Z",
         "targetUsd": 100,
-        "bestBid": 0.974,
+        "bestBid": 0.975,
         "bestAsk": 0.988,
-        "mid": 0.981,
-        "spreadPct": 1.42711518858308,
-        "askDepthUsd": 34571.77113000001,
-        "bidDepthUsd": 30151.406569999996,
+        "mid": 0.9815,
+        "spreadPct": 1.3245033112582791,
+        "askDepthUsd": 30153.80168,
+        "bidDepthUsd": 49069.371179999995,
         "bookDiagnostics": {
-          "rawBidLevelCount": 62,
-          "rawAskLevelCount": 11,
-          "validBidLevelCount": 62,
-          "validAskLevelCount": 11
+          "rawBidLevelCount": 73,
+          "rawAskLevelCount": 10,
+          "validBidLevelCount": 73,
+          "validAskLevelCount": 10
         },
         "buy": {
           "complete": true,
           "filledUsd": 100,
-          "shares": 101.12032355915066,
-          "vwap": 0.9889208863290936,
-          "grossSlippagePct": 0.8074297990921103,
+          "shares": 101.21457489878543,
+          "vwap": 0.988,
+          "grossSlippagePct": 0.6622516556291339,
           "feeRateBps": 1000,
-          "feePerShare": 0.001095636691117355,
-          "feeUsd": 0.11079113670906415,
-          "totalCostUsd": 100.11079113670907,
-          "effectiveVwap": 0.9900165230202109,
-          "slippagePct": 0.9191154964537148
+          "feePerShare": 0.001185600000000001,
+          "feeUsd": 0.1200000000000001,
+          "totalCostUsd": 100.12,
+          "effectiveVwap": 0.9891856,
+          "slippagePct": 0.7830463576158898
         },
         "sell": {
           "complete": true,
-          "filledShares": 101.12032355915066,
-          "proceeds": 98.49119514661274,
-          "vwap": 0.974,
+          "filledShares": 101.21457489878543,
+          "proceeds": 98.6842105263158,
+          "vwap": 0.975,
           "feeRateBps": 1000,
-          "feePerShare": 0.0025324000000000024,
-          "feeUsd": 0.2560771073811934,
-          "netProceedsUsd": 98.23511803923155,
-          "effectiveVwap": 0.9714676,
-          "slippagePct": 0.9717023445463808
+          "feePerShare": 0.002437500000000002,
+          "feeUsd": 0.2467105263157897,
+          "netProceedsUsd": 98.4375,
+          "effectiveVwap": 0.9725625,
+          "slippagePct": 0.9105960264900705
         },
         "limits": {
           "maxSpreadPct": 3,
@@ -337,18 +338,18 @@
         "source": "consensus-history.json resolved outcomes recorded before resolution",
         "category": "crypto",
         "referencePrice": 0.9815,
-        "probability": 0.997417654808959,
-        "conservativeProbability": 0.9877734105391063,
-        "sampleCount": 220,
-        "effectiveSampleCount": 213.25,
-        "wins": 218,
+        "probability": 0.9974295756176886,
+        "conservativeProbability": 0.987829801565289,
+        "sampleCount": 221,
+        "effectiveSampleCount": 214.25,
+        "wins": 219,
         "losses": 2,
-        "executionPrice": 0.9889208863290936,
+        "executionPrice": 0.988,
         "feeRateBps": 1000,
-        "estimatedFeePerShare": 0.001095636691117355,
-        "grossEdgePct": -0.11474757899873067,
-        "edgePct": -0.22431124811046615,
-        "netExpectedValuePerShare": -0.0022431124811046615,
+        "estimatedFeePerShare": 0.001185600000000001,
+        "grossEdgePct": -0.01701984347109997,
+        "edgePct": -0.13557984347110008,
+        "netExpectedValuePerShare": -0.0013557984347110008,
         "note": "Conservative historical calibration less executable buy VWAP and the current token-specific CLOB taker fee rate; excludes unmodeled external costs."
       },
       "tradeGate": {
@@ -359,8 +360,8 @@
           "Historical consensus calibration estimates non-positive net expected value."
         ],
         "reviewReasons": [],
-        "largestTraderShare": 0.7848569798415121,
-        "checkedAt": "2026-12-11T05:28:47.025Z",
+        "largestTraderShare": 0.7848569791377644,
+        "checkedAt": "2026-12-11T05:50:44.241Z",
         "policy": {
           "maxEvidenceAgeMs": 300000,
           "maxTraderConcentration": 0.75,
@@ -380,14 +381,14 @@
       "sameSideConsensus": true,
       "marketPrice": 0.9995,
       "marketPriceSource": "gamma_outcome_price_snapshot",
-      "marketPriceObservedAt": "2026-12-11T05:28:40.702Z",
+      "marketPriceObservedAt": "2026-12-11T05:50:34.446Z",
       "marketTitle": "Valorant: T1 vs G2 Esports - Map 1 Winner",
       "marketSlug": "val-t1-g21-2026-12-10-game1",
       "eventId": "1536401",
       "eventSlug": "val-t1-g21-2026-12-10",
       "category": "esports",
       "endDate": "2026-12-11T06:10:00.000Z",
-      "minutesToResolution": 42,
+      "minutesToResolution": 22,
       "qualifiedWalletCount": 2,
       "totalUsd": 2986.7458000000006,
       "wallets": [
@@ -429,11 +430,11 @@
         "modelVersion": 3,
         "status": "unavailable",
         "reason": "CLOB returned no valid asks; entry liquidity cannot be verified",
-        "observedAt": "2026-12-11T05:28:47.019Z",
+        "observedAt": "2026-12-11T05:50:44.238Z",
         "bookDiagnostics": {
-          "rawBidLevelCount": 66,
+          "rawBidLevelCount": 65,
           "rawAskLevelCount": 0,
-          "validBidLevelCount": 66,
+          "validBidLevelCount": 65,
           "validAskLevelCount": 0
         },
         "targetUsd": 100,
@@ -485,7 +486,7 @@
           "A validated net expected-value estimate from historical consensus outcomes is unavailable; market price alone is not an edge estimate."
         ],
         "largestTraderShare": 0.5354322420073377,
-        "checkedAt": "2026-12-11T05:28:47.025Z",
+        "checkedAt": "2026-12-11T05:50:44.241Z",
         "policy": {
           "maxEvidenceAgeMs": 300000,
           "maxTraderConcentration": 0.75,
@@ -500,6 +501,512 @@
     }
   ],
   "exitAlerts": [
+    {
+      "trader": "carlonzo",
+      "conditionId": "0x01aa7284068ec860786f85da29f2df6008000000000000000000000000000000",
+      "tokenId": "753467208082697067518642729723099001354006038190754275712591842981883936768",
+      "marketTitle": "Bitcoin Up or Down - December 11, 12:45AM-12:50AM ET",
+      "timestamp": 1796968093,
+      "usdSize": 4.65216,
+      "size": 7.06,
+      "price": 0.67,
+      "status": "not_currently_held"
+    },
+    {
+      "trader": "fibs",
+      "conditionId": "0x01aa7284068ec860786f85da29f2df6008000000000000000000000000000000",
+      "tokenId": "753467208082697067518642729723099001354006038190754275712591842981883936768",
+      "marketTitle": "Bitcoin Up or Down - December 11, 12:45AM-12:50AM ET",
+      "timestamp": 1796968090,
+      "usdSize": 5.85386,
+      "size": 8.49,
+      "price": 0.7,
+      "status": "sale_observed_still_holding"
+    },
+    {
+      "trader": "Kirby1",
+      "conditionId": "0x01aa7284068ec860786f85da29f2df6008000000000000000000000000000000",
+      "tokenId": "753467208082697067518642729723099001354006038190754275712591842981883936768",
+      "marketTitle": "Bitcoin Up or Down - December 11, 12:45AM-12:50AM ET",
+      "timestamp": 1796968078,
+      "usdSize": 1.005,
+      "size": 1.34,
+      "price": 0.75,
+      "status": "not_currently_held"
+    },
+    {
+      "trader": "Kirby1",
+      "conditionId": "0x01aa7284068ec860786f85da29f2df6008000000000000000000000000000000",
+      "tokenId": "753467208082697067518642729723099001354006038190754275712591842981883936768",
+      "marketTitle": "Bitcoin Up or Down - December 11, 12:45AM-12:50AM ET",
+      "timestamp": 1796968078,
+      "usdSize": 6.49,
+      "size": 8.653334,
+      "price": 0.7499999422,
+      "status": "not_currently_held"
+    },
+    {
+      "trader": "ognissanti404",
+      "conditionId": "0x01c217c6615a2f96ecd43b7a195f17ff2f2c6c62eab209e2afb20c476a96217e",
+      "tokenId": "105792491669858420819789875584825829711015335957256828702745855923108907153499",
+      "marketTitle": "Will Elon Musk post 360-379 tweets from December 4 to December 11, 2026?",
+      "timestamp": 1796967979,
+      "usdSize": 102.5975,
+      "size": 265.82,
+      "price": 0.3883413588,
+      "status": "not_currently_held"
+    },
+    {
+      "trader": "Unfeared",
+      "conditionId": "0x1475b3de8098cb5d7c2ba889465cde091e32bbbdafa80b75896ab9635a1ab235",
+      "tokenId": "44676747433311568946569187178000190619448368232216788940458704594303107169666",
+      "marketTitle": "Jazz vs. Lakers",
+      "timestamp": 1796967933,
+      "usdSize": 78.32,
+      "size": 80,
+      "price": 0.979,
+      "status": "sale_observed_still_holding"
+    },
+    {
+      "trader": "Unfeared",
+      "conditionId": "0x1475b3de8098cb5d7c2ba889465cde091e32bbbdafa80b75896ab9635a1ab235",
+      "tokenId": "73899010857652808137913143545644801780417497407586070827331539509028769852799",
+      "marketTitle": "Jazz vs. Lakers",
+      "timestamp": 1796967879,
+      "usdSize": 67.44,
+      "size": 80,
+      "price": 0.843,
+      "status": "not_currently_held"
+    },
+    {
+      "trader": "Unfeared",
+      "conditionId": "0x1475b3de8098cb5d7c2ba889465cde091e32bbbdafa80b75896ab9635a1ab235",
+      "tokenId": "73899010857652808137913143545644801780417497407586070827331539509028769852799",
+      "marketTitle": "Jazz vs. Lakers",
+      "timestamp": 1796967868,
+      "usdSize": 33.74775,
+      "size": 39.75,
+      "price": 0.849,
+      "status": "not_currently_held"
+    },
+    {
+      "trader": "Unfeared",
+      "conditionId": "0x1475b3de8098cb5d7c2ba889465cde091e32bbbdafa80b75896ab9635a1ab235",
+      "tokenId": "73899010857652808137913143545644801780417497407586070827331539509028769852799",
+      "marketTitle": "Jazz vs. Lakers",
+      "timestamp": 1796967862,
+      "usdSize": 68,
+      "size": 80,
+      "price": 0.85,
+      "status": "not_currently_held"
+    },
+    {
+      "trader": "jackpeter888",
+      "conditionId": "0x1475b3de8098cb5d7c2ba889465cde091e32bbbdafa80b75896ab9635a1ab235",
+      "tokenId": "73899010857652808137913143545644801780417497407586070827331539509028769852799",
+      "marketTitle": "Jazz vs. Lakers",
+      "timestamp": 1796967856,
+      "usdSize": 5043.86328,
+      "size": 5977.11,
+      "price": 0.8502301597,
+      "status": "not_currently_held"
+    },
+    {
+      "trader": "jtradegbr",
+      "conditionId": "0x67b739d9bc9aced690c8dd6019df99740d090508d8f6697ff7056a7b5658b09d",
+      "tokenId": "6334135251871512944297842549879487423565702310616721032484073749796077716559",
+      "marketTitle": "Will Utah Utes win the 2027 CFP National Championship?",
+      "timestamp": 1796967850,
+      "usdSize": 114.41718,
+      "size": 120.06,
+      "price": 0.953,
+      "status": "sale_observed_still_holding"
+    },
+    {
+      "trader": "jackpeter888",
+      "conditionId": "0x1475b3de8098cb5d7c2ba889465cde091e32bbbdafa80b75896ab9635a1ab235",
+      "tokenId": "73899010857652808137913143545644801780417497407586070827331539509028769852799",
+      "marketTitle": "Jazz vs. Lakers",
+      "timestamp": 1796967844,
+      "usdSize": 4219.54709,
+      "size": 5000,
+      "price": 0.850274796,
+      "status": "not_currently_held"
+    },
+    {
+      "trader": "jackpeter888",
+      "conditionId": "0x1475b3de8098cb5d7c2ba889465cde091e32bbbdafa80b75896ab9635a1ab235",
+      "tokenId": "73899010857652808137913143545644801780417497407586070827331539509028769852799",
+      "marketTitle": "Jazz vs. Lakers",
+      "timestamp": 1796967837,
+      "usdSize": 769.43598,
+      "size": 901,
+      "price": 0.86,
+      "status": "not_currently_held"
+    },
+    {
+      "trader": "Unfeared",
+      "conditionId": "0x1475b3de8098cb5d7c2ba889465cde091e32bbbdafa80b75896ab9635a1ab235",
+      "tokenId": "73899010857652808137913143545644801780417497407586070827331539509028769852799",
+      "marketTitle": "Jazz vs. Lakers",
+      "timestamp": 1796967769,
+      "usdSize": 75.12,
+      "size": 80,
+      "price": 0.939,
+      "status": "not_currently_held"
+    },
+    {
+      "trader": "Kirby1",
+      "conditionId": "0x0118f31f9f2365abd2887346ab643f4db4000000000000000000000000000000",
+      "tokenId": "496395155017780320419778086836618200538440140615955213052007714361779945473",
+      "marketTitle": "Bitcoin Up or Down - December 11, 12:30AM-12:45AM ET",
+      "timestamp": 1796967765,
+      "usdSize": 4.95,
+      "size": 5,
+      "price": 0.99,
+      "status": "not_currently_held"
+    },
+    {
+      "trader": "Unfeared",
+      "conditionId": "0x0bbe79a986a3f84ea82ebe714159fcfaa488f80df878599e2cd9297ea57ee60f",
+      "tokenId": "109592678904810057002493483716660995296395997473352977641574408716547799045975",
+      "marketTitle": "Will the Fed decrease interest rates by 25 bps after the January 2027 meeting?",
+      "timestamp": 1796967765,
+      "usdSize": 39.64,
+      "size": 40,
+      "price": 0.991,
+      "status": "not_currently_held"
+    },
+    {
+      "trader": "Unfeared",
+      "conditionId": "0x1475b3de8098cb5d7c2ba889465cde091e32bbbdafa80b75896ab9635a1ab235",
+      "tokenId": "73899010857652808137913143545644801780417497407586070827331539509028769852799",
+      "marketTitle": "Jazz vs. Lakers",
+      "timestamp": 1796967745,
+      "usdSize": 76.72,
+      "size": 80,
+      "price": 0.959,
+      "status": "not_currently_held"
+    },
+    {
+      "trader": "Unfeared",
+      "conditionId": "0x1475b3de8098cb5d7c2ba889465cde091e32bbbdafa80b75896ab9635a1ab235",
+      "tokenId": "73899010857652808137913143545644801780417497407586070827331539509028769852799",
+      "marketTitle": "Jazz vs. Lakers",
+      "timestamp": 1796967727,
+      "usdSize": 74.32,
+      "size": 80,
+      "price": 0.929,
+      "status": "not_currently_held"
+    },
+    {
+      "trader": "Unfeared",
+      "conditionId": "0x1475b3de8098cb5d7c2ba889465cde091e32bbbdafa80b75896ab9635a1ab235",
+      "tokenId": "73899010857652808137913143545644801780417497407586070827331539509028769852799",
+      "marketTitle": "Jazz vs. Lakers",
+      "timestamp": 1796967696,
+      "usdSize": 76.72,
+      "size": 80,
+      "price": 0.959,
+      "status": "not_currently_held"
+    },
+    {
+      "trader": "Unfeared",
+      "conditionId": "0x1475b3de8098cb5d7c2ba889465cde091e32bbbdafa80b75896ab9635a1ab235",
+      "tokenId": "73899010857652808137913143545644801780417497407586070827331539509028769852799",
+      "marketTitle": "Jazz vs. Lakers",
+      "timestamp": 1796967571,
+      "usdSize": 79.12,
+      "size": 80,
+      "price": 0.989,
+      "status": "not_currently_held"
+    },
+    {
+      "trader": "nahava",
+      "conditionId": "0x0125bb39a911ae7a7b4c774a503858e7c0000000000000000000000000000000",
+      "tokenId": "518978371068927533986792432232242580530928939249138932580152482106775175168",
+      "marketTitle": "Bitcoin Up or Down - December 11, 12:35AM-12:40AM ET",
+      "timestamp": 1796967568,
+      "usdSize": 0.56021,
+      "size": 5.33,
+      "price": 0.11,
+      "status": "not_currently_held"
+    },
+    {
+      "trader": "carlonzo",
+      "conditionId": "0x0125bb39a911ae7a7b4c774a503858e7c0000000000000000000000000000000",
+      "tokenId": "518978371068927533986792432232242580530928939249138932580152482106775175169",
+      "marketTitle": "Bitcoin Up or Down - December 11, 12:35AM-12:40AM ET",
+      "timestamp": 1796967552,
+      "usdSize": 2.45036,
+      "size": 11.59,
+      "price": 0.22,
+      "status": "not_currently_held"
+    },
+    {
+      "trader": "nahava",
+      "conditionId": "0x0179f03f80e9a1091adfed7a2ac3ecc138000000000000000000000000000000",
+      "tokenId": "667759474597403406269482180788215745514214184452183311914646405571156115457",
+      "marketTitle": "Ethereum Up or Down - December 11, 12:35AM-12:40AM ET",
+      "timestamp": 1796967541,
+      "usdSize": 1.45411,
+      "size": 5.05,
+      "price": 0.29,
+      "status": "not_currently_held"
+    },
+    {
+      "trader": "Unfeared",
+      "conditionId": "0x1475b3de8098cb5d7c2ba889465cde091e32bbbdafa80b75896ab9635a1ab235",
+      "tokenId": "73899010857652808137913143545644801780417497407586070827331539509028769852799",
+      "marketTitle": "Jazz vs. Lakers",
+      "timestamp": 1796967523,
+      "usdSize": 79.76,
+      "size": 80,
+      "price": 0.997,
+      "status": "not_currently_held"
+    },
+    {
+      "trader": "Unfeared",
+      "conditionId": "0x1475b3de8098cb5d7c2ba889465cde091e32bbbdafa80b75896ab9635a1ab235",
+      "tokenId": "73899010857652808137913143545644801780417497407586070827331539509028769852799",
+      "marketTitle": "Jazz vs. Lakers",
+      "timestamp": 1796967495,
+      "usdSize": 79.12,
+      "size": 80,
+      "price": 0.989,
+      "status": "not_currently_held"
+    },
+    {
+      "trader": "Unfeared",
+      "conditionId": "0x1475b3de8098cb5d7c2ba889465cde091e32bbbdafa80b75896ab9635a1ab235",
+      "tokenId": "73899010857652808137913143545644801780417497407586070827331539509028769852799",
+      "marketTitle": "Jazz vs. Lakers",
+      "timestamp": 1796967463,
+      "usdSize": 79.52,
+      "size": 80,
+      "price": 0.994,
+      "status": "not_currently_held"
+    },
+    {
+      "trader": "Unfeared",
+      "conditionId": "0x1475b3de8098cb5d7c2ba889465cde091e32bbbdafa80b75896ab9635a1ab235",
+      "tokenId": "73899010857652808137913143545644801780417497407586070827331539509028769852799",
+      "marketTitle": "Jazz vs. Lakers",
+      "timestamp": 1796967457,
+      "usdSize": 79.52,
+      "size": 80,
+      "price": 0.994,
+      "status": "not_currently_held"
+    },
+    {
+      "trader": "Unfeared",
+      "conditionId": "0x1475b3de8098cb5d7c2ba889465cde091e32bbbdafa80b75896ab9635a1ab235",
+      "tokenId": "73899010857652808137913143545644801780417497407586070827331539509028769852799",
+      "marketTitle": "Jazz vs. Lakers",
+      "timestamp": 1796967454,
+      "usdSize": 79.52,
+      "size": 80,
+      "price": 0.994,
+      "status": "not_currently_held"
+    },
+    {
+      "trader": "Unfeared",
+      "conditionId": "0x1475b3de8098cb5d7c2ba889465cde091e32bbbdafa80b75896ab9635a1ab235",
+      "tokenId": "73899010857652808137913143545644801780417497407586070827331539509028769852799",
+      "marketTitle": "Jazz vs. Lakers",
+      "timestamp": 1796967453,
+      "usdSize": 79.52,
+      "size": 80,
+      "price": 0.994,
+      "status": "not_currently_held"
+    },
+    {
+      "trader": "Unfeared",
+      "conditionId": "0x1475b3de8098cb5d7c2ba889465cde091e32bbbdafa80b75896ab9635a1ab235",
+      "tokenId": "73899010857652808137913143545644801780417497407586070827331539509028769852799",
+      "marketTitle": "Jazz vs. Lakers",
+      "timestamp": 1796967447,
+      "usdSize": 24.64626,
+      "size": 24.82,
+      "price": 0.993,
+      "status": "not_currently_held"
+    },
+    {
+      "trader": "Unfeared",
+      "conditionId": "0x1475b3de8098cb5d7c2ba889465cde091e32bbbdafa80b75896ab9635a1ab235",
+      "tokenId": "73899010857652808137913143545644801780417497407586070827331539509028769852799",
+      "marketTitle": "Jazz vs. Lakers",
+      "timestamp": 1796967442,
+      "usdSize": 54.95928,
+      "size": 55.18,
+      "price": 0.996,
+      "status": "not_currently_held"
+    },
+    {
+      "trader": "Unfeared",
+      "conditionId": "0x1475b3de8098cb5d7c2ba889465cde091e32bbbdafa80b75896ab9635a1ab235",
+      "tokenId": "73899010857652808137913143545644801780417497407586070827331539509028769852799",
+      "marketTitle": "Jazz vs. Lakers",
+      "timestamp": 1796967315,
+      "usdSize": 43.05117,
+      "size": 43.53,
+      "price": 0.989,
+      "status": "not_currently_held"
+    },
+    {
+      "trader": "Unfeared",
+      "conditionId": "0x1475b3de8098cb5d7c2ba889465cde091e32bbbdafa80b75896ab9635a1ab235",
+      "tokenId": "73899010857652808137913143545644801780417497407586070827331539509028769852799",
+      "marketTitle": "Jazz vs. Lakers",
+      "timestamp": 1796967247,
+      "usdSize": 79.12,
+      "size": 80,
+      "price": 0.989,
+      "status": "not_currently_held"
+    },
+    {
+      "trader": "Unfeared",
+      "conditionId": "0x1475b3de8098cb5d7c2ba889465cde091e32bbbdafa80b75896ab9635a1ab235",
+      "tokenId": "73899010857652808137913143545644801780417497407586070827331539509028769852799",
+      "marketTitle": "Jazz vs. Lakers",
+      "timestamp": 1796967237,
+      "usdSize": 5.24835,
+      "size": 5.35,
+      "price": 0.981,
+      "status": "not_currently_held"
+    },
+    {
+      "trader": "Unfeared",
+      "conditionId": "0x1475b3de8098cb5d7c2ba889465cde091e32bbbdafa80b75896ab9635a1ab235",
+      "tokenId": "73899010857652808137913143545644801780417497407586070827331539509028769852799",
+      "marketTitle": "Jazz vs. Lakers",
+      "timestamp": 1796967228,
+      "usdSize": 78.64,
+      "size": 80,
+      "price": 0.983,
+      "status": "not_currently_held"
+    },
+    {
+      "trader": "Unfeared",
+      "conditionId": "0x1475b3de8098cb5d7c2ba889465cde091e32bbbdafa80b75896ab9635a1ab235",
+      "tokenId": "73899010857652808137913143545644801780417497407586070827331539509028769852799",
+      "marketTitle": "Jazz vs. Lakers",
+      "timestamp": 1796967187,
+      "usdSize": 68.72,
+      "size": 80,
+      "price": 0.859,
+      "status": "not_currently_held"
+    },
+    {
+      "trader": "Unfeared",
+      "conditionId": "0xb9fcde68b41f6fb2369ec356837c652eacec3c9c662728ab1916192e309bb10a",
+      "tokenId": "54526755073117707222837685563336614921350566361014054362491454113776831986394",
+      "marketTitle": "Timberwolves vs. Kings",
+      "timestamp": 1796967160,
+      "usdSize": 79.76,
+      "size": 80,
+      "price": 0.997,
+      "status": "not_currently_held"
+    },
+    {
+      "trader": "Trader #171",
+      "conditionId": "0x02750450816124c4c7646686c473176940000b00000000000000000000000500",
+      "tokenId": "1111376581151972473343759489285888745880610933692131760524218174497546568961",
+      "marketTitle": "Will the highest temperature in Singapore be 32°C on December 11?",
+      "timestamp": 1796967156,
+      "usdSize": 32.10754,
+      "size": 32.14,
+      "price": 0.999,
+      "status": "not_currently_held"
+    },
+    {
+      "trader": "Unfeared",
+      "conditionId": "0x1475b3de8098cb5d7c2ba889465cde091e32bbbdafa80b75896ab9635a1ab235",
+      "tokenId": "73899010857652808137913143545644801780417497407586070827331539509028769852799",
+      "marketTitle": "Jazz vs. Lakers",
+      "timestamp": 1796967129,
+      "usdSize": 41.69481,
+      "size": 57.99,
+      "price": 0.719,
+      "status": "not_currently_held"
+    },
+    {
+      "trader": "Unfeared",
+      "conditionId": "0x1475b3de8098cb5d7c2ba889465cde091e32bbbdafa80b75896ab9635a1ab235",
+      "tokenId": "73899010857652808137913143545644801780417497407586070827331539509028769852799",
+      "marketTitle": "Jazz vs. Lakers",
+      "timestamp": 1796967129,
+      "usdSize": 15.82,
+      "size": 22.002782,
+      "price": 0.7189999883,
+      "status": "not_currently_held"
+    },
+    {
+      "trader": "Unfeared",
+      "conditionId": "0xb9fcde68b41f6fb2369ec356837c652eacec3c9c662728ab1916192e309bb10a",
+      "tokenId": "54526755073117707222837685563336614921350566361014054362491454113776831986394",
+      "marketTitle": "Timberwolves vs. Kings",
+      "timestamp": 1796967100,
+      "usdSize": 78.72,
+      "size": 80,
+      "price": 0.984,
+      "status": "not_currently_held"
+    },
+    {
+      "trader": "Unfeared",
+      "conditionId": "0x1475b3de8098cb5d7c2ba889465cde091e32bbbdafa80b75896ab9635a1ab235",
+      "tokenId": "73899010857652808137913143545644801780417497407586070827331539509028769852799",
+      "marketTitle": "Jazz vs. Lakers",
+      "timestamp": 1796967100,
+      "usdSize": 59.92,
+      "size": 80,
+      "price": 0.749,
+      "status": "not_currently_held"
+    },
+    {
+      "trader": "Unfeared",
+      "conditionId": "0xb9fcde68b41f6fb2369ec356837c652eacec3c9c662728ab1916192e309bb10a",
+      "tokenId": "54526755073117707222837685563336614921350566361014054362491454113776831986394",
+      "marketTitle": "Timberwolves vs. Kings",
+      "timestamp": 1796967076,
+      "usdSize": 78.72,
+      "size": 80,
+      "price": 0.984,
+      "status": "not_currently_held"
+    },
+    {
+      "trader": "Unfeared",
+      "conditionId": "0xb9fcde68b41f6fb2369ec356837c652eacec3c9c662728ab1916192e309bb10a",
+      "tokenId": "54526755073117707222837685563336614921350566361014054362491454113776831986394",
+      "marketTitle": "Timberwolves vs. Kings",
+      "timestamp": 1796967031,
+      "usdSize": 78.32,
+      "size": 80,
+      "price": 0.979,
+      "status": "not_currently_held"
+    },
+    {
+      "trader": "Unfeared",
+      "conditionId": "0x1475b3de8098cb5d7c2ba889465cde091e32bbbdafa80b75896ab9635a1ab235",
+      "tokenId": "73899010857652808137913143545644801780417497407586070827331539509028769852799",
+      "marketTitle": "Jazz vs. Lakers",
+      "timestamp": 1796967025,
+      "usdSize": 58.32,
+      "size": 80,
+      "price": 0.729,
+      "status": "not_currently_held"
+    },
+    {
+      "trader": "Unfeared",
+      "conditionId": "0xb9fcde68b41f6fb2369ec356837c652eacec3c9c662728ab1916192e309bb10a",
+      "tokenId": "54526755073117707222837685563336614921350566361014054362491454113776831986394",
+      "marketTitle": "Timberwolves vs. Kings",
+      "timestamp": 1796966964,
+      "usdSize": 79.12,
+      "size": 80,
+      "price": 0.989,
+      "status": "not_currently_held"
+    },
     {
       "trader": "Unfeared",
       "conditionId": "0xb9fcde68b41f6fb2369ec356837c652eacec3c9c662728ab1916192e309bb10a",
@@ -520,7 +1027,7 @@
       "usdSize": 1.94569,
       "size": 6.32,
       "price": 0.31,
-      "status": "sale_observed_still_holding"
+      "status": "not_currently_held"
     },
     {
       "trader": "Unfeared",
@@ -553,7 +1060,7 @@
       "usdSize": 72.16,
       "size": 80,
       "price": 0.902,
-      "status": "sale_observed_still_holding"
+      "status": "not_currently_held"
     },
     {
       "trader": "Unfeared",
@@ -575,7 +1082,7 @@
       "usdSize": 79.31106,
       "size": 79.47,
       "price": 0.998,
-      "status": "sale_observed_still_holding"
+      "status": "not_currently_held"
     },
     {
       "trader": "Trader #177",
@@ -597,7 +1104,7 @@
       "usdSize": 9.80051,
       "size": 9.83,
       "price": 0.997,
-      "status": "sale_observed_still_holding"
+      "status": "not_currently_held"
     },
     {
       "trader": "Unfeared",
@@ -608,7 +1115,7 @@
       "usdSize": 69.95949,
       "size": 70.17,
       "price": 0.997,
-      "status": "sale_observed_still_holding"
+      "status": "not_currently_held"
     },
     {
       "trader": "Unfeared",
@@ -619,7 +1126,7 @@
       "usdSize": 21.59502,
       "size": 21.66,
       "price": 0.997,
-      "status": "sale_observed_still_holding"
+      "status": "not_currently_held"
     },
     {
       "trader": "Unfeared",
@@ -630,7 +1137,7 @@
       "usdSize": 77.19075,
       "size": 79.17,
       "price": 0.975,
-      "status": "sale_observed_still_holding"
+      "status": "not_currently_held"
     },
     {
       "trader": "Unfeared",
@@ -641,7 +1148,7 @@
       "usdSize": 0.8,
       "size": 0.820513,
       "price": 0.9749997867,
-      "status": "sale_observed_still_holding"
+      "status": "not_currently_held"
     },
     {
       "trader": "Unfeared",
@@ -652,7 +1159,7 @@
       "usdSize": 76.72,
       "size": 80,
       "price": 0.959,
-      "status": "sale_observed_still_holding"
+      "status": "not_currently_held"
     },
     {
       "trader": "Unfeared",
@@ -663,7 +1170,7 @@
       "usdSize": 63.14973,
       "size": 65.17,
       "price": 0.969,
-      "status": "sale_observed_still_holding"
+      "status": "not_currently_held"
     },
     {
       "trader": "Unfeared",
@@ -674,7 +1181,7 @@
       "usdSize": 14.37027,
       "size": 14.83,
       "price": 0.969,
-      "status": "sale_observed_still_holding"
+      "status": "not_currently_held"
     },
     {
       "trader": "Unfeared",
@@ -685,7 +1192,7 @@
       "usdSize": 62.32,
       "size": 80,
       "price": 0.779,
-      "status": "sale_observed_still_holding"
+      "status": "not_currently_held"
     },
     {
       "trader": "nahava",
@@ -762,7 +1269,7 @@
       "usdSize": 55.63657,
       "size": 56.83,
       "price": 0.979,
-      "status": "sale_observed_still_holding"
+      "status": "not_currently_held"
     },
     {
       "trader": "Unfeared",
@@ -773,7 +1280,7 @@
       "usdSize": 22.68837,
       "size": 23.175046,
       "price": 0.9789999985,
-      "status": "sale_observed_still_holding"
+      "status": "not_currently_held"
     },
     {
       "trader": "Kirby1",
@@ -817,7 +1324,7 @@
       "usdSize": 77.52,
       "size": 80,
       "price": 0.969,
-      "status": "sale_observed_still_holding"
+      "status": "not_currently_held"
     },
     {
       "trader": "Unfeared",
@@ -828,7 +1335,7 @@
       "usdSize": 38.70467,
       "size": 40.359406,
       "price": 0.9589999912,
-      "status": "sale_observed_still_holding"
+      "status": "not_currently_held"
     },
     {
       "trader": "Unfeared",
@@ -839,7 +1346,7 @@
       "usdSize": 36.21184,
       "size": 37.76,
       "price": 0.959,
-      "status": "sale_observed_still_holding"
+      "status": "not_currently_held"
     },
     {
       "trader": "Unfeared",
@@ -850,7 +1357,7 @@
       "usdSize": 1.8,
       "size": 1.876956,
       "price": 0.9589995716,
-      "status": "sale_observed_still_holding"
+      "status": "not_currently_held"
     },
     {
       "trader": "Unfeared",
@@ -861,7 +1368,7 @@
       "usdSize": 30.11652,
       "size": 31.08,
       "price": 0.969,
-      "status": "sale_observed_still_holding"
+      "status": "not_currently_held"
     },
     {
       "trader": "Unfeared",
@@ -872,7 +1379,7 @@
       "usdSize": 77.52,
       "size": 80,
       "price": 0.969,
-      "status": "sale_observed_still_holding"
+      "status": "not_currently_held"
     },
     {
       "trader": "Unfeared",
@@ -982,7 +1489,7 @@
       "usdSize": 76.4,
       "size": 80,
       "price": 0.955,
-      "status": "sale_observed_still_holding"
+      "status": "not_currently_held"
     },
     {
       "trader": "carlonzo",
@@ -1037,7 +1544,7 @@
       "usdSize": 48.10118,
       "size": 50.21,
       "price": 0.958,
-      "status": "sale_observed_still_holding"
+      "status": "not_currently_held"
     },
     {
       "trader": "Unfeared",
@@ -1048,7 +1555,7 @@
       "usdSize": 28.56861,
       "size": 29.79,
       "price": 0.959,
-      "status": "sale_observed_still_holding"
+      "status": "not_currently_held"
     },
     {
       "trader": "johnbuchanan69",
@@ -1092,7 +1599,7 @@
       "usdSize": 76.72,
       "size": 80,
       "price": 0.959,
-      "status": "sale_observed_still_holding"
+      "status": "not_currently_held"
     },
     {
       "trader": "Jinghaohan",
@@ -1114,7 +1621,7 @@
       "usdSize": 76.4,
       "size": 80,
       "price": 0.955,
-      "status": "sale_observed_still_holding"
+      "status": "not_currently_held"
     },
     {
       "trader": "Unfeared",
@@ -1125,7 +1632,7 @@
       "usdSize": 76.72,
       "size": 80,
       "price": 0.959,
-      "status": "sale_observed_still_holding"
+      "status": "not_currently_held"
     },
     {
       "trader": "bambelbooze",
@@ -1147,7 +1654,7 @@
       "usdSize": 78.24,
       "size": 80,
       "price": 0.978,
-      "status": "sale_observed_still_holding"
+      "status": "not_currently_held"
     },
     {
       "trader": "Tttyh",
@@ -1169,7 +1676,7 @@
       "usdSize": 799.18202,
       "size": 799.99,
       "price": 0.999,
-      "status": "sale_observed_still_holding"
+      "status": "not_currently_held"
     },
     {
       "trader": "Unfeared",
@@ -1356,7 +1863,7 @@
       "usdSize": 4.995,
       "size": 5,
       "price": 0.999,
-      "status": "sale_observed_still_holding"
+      "status": "not_currently_held"
     },
     {
       "trader": "lmcaimiku",
@@ -1499,7 +2006,7 @@
       "usdSize": 101.904,
       "size": 106.15,
       "price": 0.96,
-      "status": "sale_observed_still_holding"
+      "status": "not_currently_held"
     },
     {
       "trader": "Unfeared",
@@ -1532,7 +2039,7 @@
       "usdSize": 4.75,
       "size": 4.947917,
       "price": 0.9599999353,
-      "status": "sale_observed_still_holding"
+      "status": "not_currently_held"
     },
     {
       "trader": "Unfeared",
@@ -1576,7 +2083,7 @@
       "usdSize": 50,
       "size": 53.763441,
       "price": 0.9299999976,
-      "status": "sale_observed_still_holding"
+      "status": "not_currently_held"
     },
     {
       "trader": "Tttyh",
@@ -1950,7 +2457,7 @@
       "usdSize": 4.995,
       "size": 5,
       "price": 0.999,
-      "status": "sale_observed_still_holding"
+      "status": "not_currently_held"
     },
     {
       "trader": "Unfeared",
@@ -2005,7 +2512,7 @@
       "usdSize": 44.034,
       "size": 44.75,
       "price": 0.984,
-      "status": "not_currently_held"
+      "status": "sale_observed_still_holding"
     },
     {
       "trader": "Unfeared",
@@ -2192,512 +2699,6 @@
       "usdSize": 78.72,
       "size": 80,
       "price": 0.984,
-      "status": "not_currently_held"
-    },
-    {
-      "trader": "fastestclick",
-      "conditionId": "0x02764eb870b04eefc90810b0e4ff99fb7e000b00000000000000000000000700",
-      "tokenId": "1113656959523124261055202641873381049027591696462323792765199325082347898625",
-      "marketTitle": "Will the highest temperature in Wellington be 20°C on December 11?",
-      "timestamp": 1796958225,
-      "usdSize": 396.81882,
-      "size": 397.22,
-      "price": 0.999,
-      "status": "not_currently_held"
-    },
-    {
-      "trader": "Unfeared",
-      "conditionId": "0x01b00e8afb1bd6e2e684ff17abd9dfa889000000000000000000000000000000",
-      "tokenId": "763378303350594838649858014243017651964254845241197394567973309112215666689",
-      "marketTitle": "Trail Blazers vs. Mavericks",
-      "timestamp": 1796958220,
-      "usdSize": 78.96,
-      "size": 80,
-      "price": 0.987,
-      "status": "not_currently_held"
-    },
-    {
-      "trader": "jtradegbr",
-      "conditionId": "0x5db999fad322cea2914535aae5517060c3f80ad6d8c0231cde2124a434d16846",
-      "tokenId": "1910830010387565971650098373488592514702818137344973088263643820608151819241",
-      "marketTitle": "Will the U.S. invade Iran before 2027?",
-      "timestamp": 1796958217,
-      "usdSize": 924.64742,
-      "size": 949.33,
-      "price": 0.974,
-      "status": "sale_observed_still_holding"
-    },
-    {
-      "trader": "YuanX33",
-      "conditionId": "0x02f798afe8e5efa32ee792d9483c8829de000b00000000000000000000000300",
-      "tokenId": "1342090730129214508733541144309749824810371830665273885314205843287909073665",
-      "marketTitle": "Will the highest temperature in Tokyo be 11°C on December 11?",
-      "timestamp": 1796958192,
-      "usdSize": 39.96,
-      "size": 40,
-      "price": 0.999,
-      "status": "not_currently_held"
-    },
-    {
-      "trader": "Unfeared",
-      "conditionId": "0x01b00e8afb1bd6e2e684ff17abd9dfa889000000000000000000000000000000",
-      "tokenId": "763378303350594838649858014243017651964254845241197394567973309112215666689",
-      "marketTitle": "Trail Blazers vs. Mavericks",
-      "timestamp": 1796958192,
-      "usdSize": 79.12,
-      "size": 80,
-      "price": 0.989,
-      "status": "not_currently_held"
-    },
-    {
-      "trader": "Unfeared",
-      "conditionId": "0x01b00e8afb1bd6e2e684ff17abd9dfa889000000000000000000000000000000",
-      "tokenId": "763378303350594838649858014243017651964254845241197394567973309112215666689",
-      "marketTitle": "Trail Blazers vs. Mavericks",
-      "timestamp": 1796958166,
-      "usdSize": 79.36,
-      "size": 80,
-      "price": 0.992,
-      "status": "not_currently_held"
-    },
-    {
-      "trader": "bambelbooze",
-      "conditionId": "0x027b18fec97f3d9f67add68e46282a851c000b00000000000000000000000400",
-      "tokenId": "1122120397093164897975821769765327741495239397128397117723073022061499646977",
-      "marketTitle": "Will the highest temperature in Warsaw be 3°C on December 11?",
-      "timestamp": 1796958142,
-      "usdSize": 294.24546,
-      "size": 294.54,
-      "price": 0.999,
-      "status": "not_currently_held"
-    },
-    {
-      "trader": "bambelbooze",
-      "conditionId": "0x027b18fec97f3d9f67add68e46282a851c000b00000000000000000000000400",
-      "tokenId": "1122120397093164897975821769765327741495239397128397117723073022061499646977",
-      "marketTitle": "Will the highest temperature in Warsaw be 3°C on December 11?",
-      "timestamp": 1796958130,
-      "usdSize": 199.8,
-      "size": 200,
-      "price": 0.999,
-      "status": "not_currently_held"
-    },
-    {
-      "trader": "bambelbooze",
-      "conditionId": "0x027b18fec97f3d9f67add68e46282a851c000b00000000000000000000000400",
-      "tokenId": "1122120397093164897975821769765327741495239397128397117723073022061499646977",
-      "marketTitle": "Will the highest temperature in Warsaw be 3°C on December 11?",
-      "timestamp": 1796958129,
-      "usdSize": 4.995,
-      "size": 5,
-      "price": 0.999,
-      "status": "not_currently_held"
-    },
-    {
-      "trader": "bambelbooze",
-      "conditionId": "0x027b18fec97f3d9f67add68e46282a851c000b00000000000000000000000400",
-      "tokenId": "1122120397093164897975821769765327741495239397128397117723073022061499646977",
-      "marketTitle": "Will the highest temperature in Warsaw be 3°C on December 11?",
-      "timestamp": 1796958129,
-      "usdSize": 0.45954,
-      "size": 0.46,
-      "price": 0.999,
-      "status": "not_currently_held"
-    },
-    {
-      "trader": "bambelbooze",
-      "conditionId": "0x029123a936d38209f62e948547c1084310000b00000000000000000000000400",
-      "tokenId": "1161064644686396002703726902487546359495659392282698047769648823056071656449",
-      "marketTitle": "Will the highest temperature in Manila be 31°C on December 11?",
-      "timestamp": 1796958099,
-      "usdSize": 10.1897,
-      "size": 10.2,
-      "price": 0.999,
-      "status": "not_currently_held"
-    },
-    {
-      "trader": "Unfeared",
-      "conditionId": "0x21ad31a46bfaa51650766eff6dc69c866959e32d965ffb116020e37694b6317d",
-      "tokenId": "13565458761220145250977753098276900790902214604876327357986816739576288755859",
-      "marketTitle": "Will Marco Rubio win the 2028 Republican presidential nomination?",
-      "timestamp": 1796958040,
-      "usdSize": 2.95324,
-      "size": 14.62,
-      "price": 0.202,
-      "status": "not_currently_held"
-    },
-    {
-      "trader": "WhiteKnight17",
-      "conditionId": "0x0177c8a39edfdb92ded84ac66946c98b9c000000000000000000000000000000",
-      "tokenId": "663952409763990785960889692744123301193403313011145897631228509237899427840",
-      "marketTitle": "Will the price of Bitcoin be above $44,000 on December 11?",
-      "timestamp": 1796958036,
-      "usdSize": 9.02125,
-      "size": 10,
-      "price": 0.903,
-      "status": "sale_observed_still_holding"
-    },
-    {
-      "trader": "bambelbooze",
-      "conditionId": "0x023882b2eca5436522bb73e95a936ca8f6000b00000000000000000000000600",
-      "tokenId": "1004471183611398021766431369283619670195654705728210280069473277291112957441",
-      "marketTitle": "Will the lowest temperature in Jeddah be 22°C on December 11?",
-      "timestamp": 1796958021,
-      "usdSize": 43.71624,
-      "size": 43.76,
-      "price": 0.999,
-      "status": "not_currently_held"
-    },
-    {
-      "trader": "Unfeared",
-      "conditionId": "0x21ad31a46bfaa51650766eff6dc69c866959e32d965ffb116020e37694b6317d",
-      "tokenId": "13565458761220145250977753098276900790902214604876327357986816739576288755859",
-      "marketTitle": "Will Marco Rubio win the 2028 Republican presidential nomination?",
-      "timestamp": 1796958021,
-      "usdSize": 7.14482,
-      "size": 35.370397,
-      "price": 0.2019999945,
-      "status": "not_currently_held"
-    },
-    {
-      "trader": "Unfeared",
-      "conditionId": "0x01b00e8afb1bd6e2e684ff17abd9dfa889000000000000000000000000000000",
-      "tokenId": "763378303350594838649858014243017651964254845241197394567973309112215666689",
-      "marketTitle": "Trail Blazers vs. Mavericks",
-      "timestamp": 1796958007,
-      "usdSize": 79.52,
-      "size": 80,
-      "price": 0.994,
-      "status": "not_currently_held"
-    },
-    {
-      "trader": "YuanX33",
-      "conditionId": "0x0256994439a9a027ecace285111d9325bd000b00000000000000000000000400",
-      "tokenId": "1057632351277486704945687416525295303337031827123218356845815976946120524801",
-      "marketTitle": "Will the highest temperature in Busan be 10°C on December 11?",
-      "timestamp": 1796957991,
-      "usdSize": 0.0576,
-      "size": 0.06,
-      "price": 0.96,
-      "status": "not_currently_held"
-    },
-    {
-      "trader": "YuanX33",
-      "conditionId": "0x0256994439a9a027ecace285111d9325bd000b00000000000000000000000400",
-      "tokenId": "1057632351277486704945687416525295303337031827123218356845815976946120524801",
-      "marketTitle": "Will the highest temperature in Busan be 10°C on December 11?",
-      "timestamp": 1796957991,
-      "usdSize": 4.8,
-      "size": 5,
-      "price": 0.96,
-      "status": "not_currently_held"
-    },
-    {
-      "trader": "Unfeared",
-      "conditionId": "0x01b00e8afb1bd6e2e684ff17abd9dfa889000000000000000000000000000000",
-      "tokenId": "763378303350594838649858014243017651964254845241197394567973309112215666689",
-      "marketTitle": "Trail Blazers vs. Mavericks",
-      "timestamp": 1796957958,
-      "usdSize": 4.97,
-      "size": 5,
-      "price": 0.994,
-      "status": "not_currently_held"
-    },
-    {
-      "trader": "Unfeared",
-      "conditionId": "0x01b00e8afb1bd6e2e684ff17abd9dfa889000000000000000000000000000000",
-      "tokenId": "763378303350594838649858014243017651964254845241197394567973309112215666689",
-      "marketTitle": "Trail Blazers vs. Mavericks",
-      "timestamp": 1796957943,
-      "usdSize": 4.98988,
-      "size": 5.02,
-      "price": 0.994,
-      "status": "not_currently_held"
-    },
-    {
-      "trader": "YuanX33",
-      "conditionId": "0x0292ba3f66cc5e61effae8650e6f77f155000b00000000000000000000000500",
-      "tokenId": "1163870802747246113776118053329161618111548300878255595690303780152097637633",
-      "marketTitle": "Will the highest temperature in Seoul (Incheon) be 6°C on December 11?",
-      "timestamp": 1796957925,
-      "usdSize": 22.13488,
-      "size": 47.89,
-      "price": 0.4646899144,
-      "status": "not_currently_held"
-    },
-    {
-      "trader": "Unfeared",
-      "conditionId": "0x01b00e8afb1bd6e2e684ff17abd9dfa889000000000000000000000000000000",
-      "tokenId": "763378303350594838649858014243017651964254845241197394567973309112215666689",
-      "marketTitle": "Trail Blazers vs. Mavericks",
-      "timestamp": 1796957917,
-      "usdSize": 79.12,
-      "size": 80,
-      "price": 0.989,
-      "status": "not_currently_held"
-    },
-    {
-      "trader": "Unfeared",
-      "conditionId": "0x01b00e8afb1bd6e2e684ff17abd9dfa889000000000000000000000000000000",
-      "tokenId": "763378303350594838649858014243017651964254845241197394567973309112215666689",
-      "marketTitle": "Trail Blazers vs. Mavericks",
-      "timestamp": 1796957896,
-      "usdSize": 79.12,
-      "size": 80,
-      "price": 0.989,
-      "status": "not_currently_held"
-    },
-    {
-      "trader": "YuanX33",
-      "conditionId": "0x0256994439a9a027ecace285111d9325bd000b00000000000000000000000400",
-      "tokenId": "1057632351277486704945687416525295303337031827123218356845815976946120524801",
-      "marketTitle": "Will the highest temperature in Busan be 10°C on December 11?",
-      "timestamp": 1796957893,
-      "usdSize": 21.85592,
-      "size": 22.66,
-      "price": 0.9648543689,
-      "status": "not_currently_held"
-    },
-    {
-      "trader": "Kirby1",
-      "conditionId": "0x013790c78d3b2931f5f1c85045ce6872c5000000000000000000000000000000",
-      "tokenId": "550488668522772646218506712869162734058639423412504741108860829608800419841",
-      "marketTitle": "Bitcoin Up or Down - December 10, 9:45PM-10:00PM ET",
-      "timestamp": 1796957889,
-      "usdSize": 4.98,
-      "size": 5,
-      "price": 0.996,
-      "status": "not_currently_held"
-    },
-    {
-      "trader": "Kirby1",
-      "conditionId": "0x013790c78d3b2931f5f1c85045ce6872c5000000000000000000000000000000",
-      "tokenId": "550488668522772646218506712869162734058639423412504741108860829608800419841",
-      "marketTitle": "Bitcoin Up or Down - December 10, 9:45PM-10:00PM ET",
-      "timestamp": 1796957889,
-      "usdSize": 4.98,
-      "size": 5,
-      "price": 0.996,
-      "status": "not_currently_held"
-    },
-    {
-      "trader": "Unfeared",
-      "conditionId": "0x01b00e8afb1bd6e2e684ff17abd9dfa889000000000000000000000000000000",
-      "tokenId": "763378303350594838649858014243017651964254845241197394567973309112215666689",
-      "marketTitle": "Trail Blazers vs. Mavericks",
-      "timestamp": 1796957878,
-      "usdSize": 79.11,
-      "size": 79.989889,
-      "price": 0.9889999972,
-      "status": "not_currently_held"
-    },
-    {
-      "trader": "Unfeared",
-      "conditionId": "0x01b00e8afb1bd6e2e684ff17abd9dfa889000000000000000000000000000000",
-      "tokenId": "763378303350594838649858014243017651964254845241197394567973309112215666689",
-      "marketTitle": "Trail Blazers vs. Mavericks",
-      "timestamp": 1796957869,
-      "usdSize": 4.95,
-      "size": 5.005056,
-      "price": 0.9889999233,
-      "status": "not_currently_held"
-    },
-    {
-      "trader": "Unfeared",
-      "conditionId": "0x01b00e8afb1bd6e2e684ff17abd9dfa889000000000000000000000000000000",
-      "tokenId": "763378303350594838649858014243017651964254845241197394567973309112215666689",
-      "marketTitle": "Trail Blazers vs. Mavericks",
-      "timestamp": 1796957869,
-      "usdSize": 29.66,
-      "size": 29.989889,
-      "price": 0.9889999926,
-      "status": "not_currently_held"
-    },
-    {
-      "trader": "Unfeared",
-      "conditionId": "0x01b00e8afb1bd6e2e684ff17abd9dfa889000000000000000000000000000000",
-      "tokenId": "763378303350594838649858014243017651964254845241197394567973309112215666689",
-      "marketTitle": "Trail Blazers vs. Mavericks",
-      "timestamp": 1796957866,
-      "usdSize": 39.7,
-      "size": 40.141558,
-      "price": 0.9889999785,
-      "status": "not_currently_held"
-    },
-    {
-      "trader": "Kirby1",
-      "conditionId": "0x013790c78d3b2931f5f1c85045ce6872c5000000000000000000000000000000",
-      "tokenId": "550488668522772646218506712869162734058639423412504741108860829608800419841",
-      "marketTitle": "Bitcoin Up or Down - December 10, 9:45PM-10:00PM ET",
-      "timestamp": 1796957860,
-      "usdSize": 7.96,
-      "size": 8,
-      "price": 0.995,
-      "status": "not_currently_held"
-    },
-    {
-      "trader": "Kirby1",
-      "conditionId": "0x013790c78d3b2931f5f1c85045ce6872c5000000000000000000000000000000",
-      "tokenId": "550488668522772646218506712869162734058639423412504741108860829608800419841",
-      "marketTitle": "Bitcoin Up or Down - December 10, 9:45PM-10:00PM ET",
-      "timestamp": 1796957854,
-      "usdSize": 11.928,
-      "size": 12,
-      "price": 0.994,
-      "status": "not_currently_held"
-    },
-    {
-      "trader": "YuanX33",
-      "conditionId": "0x0292ba3f66cc5e61effae8650e6f77f155000b00000000000000000000000500",
-      "tokenId": "1163870802747246113776118053329161618111548300878255595690303780152097637633",
-      "marketTitle": "Will the highest temperature in Seoul (Incheon) be 6°C on December 11?",
-      "timestamp": 1796957850,
-      "usdSize": 11.6842,
-      "size": 24.86,
-      "price": 0.47,
-      "status": "not_currently_held"
-    },
-    {
-      "trader": "Kirby1",
-      "conditionId": "0x013790c78d3b2931f5f1c85045ce6872c5000000000000000000000000000000",
-      "tokenId": "550488668522772646218506712869162734058639423412504741108860829608800419841",
-      "marketTitle": "Bitcoin Up or Down - December 10, 9:45PM-10:00PM ET",
-      "timestamp": 1796957836,
-      "usdSize": 4.975,
-      "size": 5,
-      "price": 0.995,
-      "status": "not_currently_held"
-    },
-    {
-      "trader": "Kirby1",
-      "conditionId": "0x013790c78d3b2931f5f1c85045ce6872c5000000000000000000000000000000",
-      "tokenId": "550488668522772646218506712869162734058639423412504741108860829608800419841",
-      "marketTitle": "Bitcoin Up or Down - December 10, 9:45PM-10:00PM ET",
-      "timestamp": 1796957826,
-      "usdSize": 5.976,
-      "size": 6,
-      "price": 0.996,
-      "status": "not_currently_held"
-    },
-    {
-      "trader": "Kirby1",
-      "conditionId": "0x013790c78d3b2931f5f1c85045ce6872c5000000000000000000000000000000",
-      "tokenId": "550488668522772646218506712869162734058639423412504741108860829608800419841",
-      "marketTitle": "Bitcoin Up or Down - December 10, 9:45PM-10:00PM ET",
-      "timestamp": 1796957805,
-      "usdSize": 5.946,
-      "size": 6,
-      "price": 0.991,
-      "status": "not_currently_held"
-    },
-    {
-      "trader": "Unfeared",
-      "conditionId": "0x01b00e8afb1bd6e2e684ff17abd9dfa889000000000000000000000000000000",
-      "tokenId": "763378303350594838649858014243017651964254845241197394567973309112215666689",
-      "marketTitle": "Trail Blazers vs. Mavericks",
-      "timestamp": 1796957805,
-      "usdSize": 78.4,
-      "size": 80,
-      "price": 0.98,
-      "status": "not_currently_held"
-    },
-    {
-      "trader": "Unfeared",
-      "conditionId": "0x01b00e8afb1bd6e2e684ff17abd9dfa889000000000000000000000000000000",
-      "tokenId": "763378303350594838649858014243017651964254845241197394567973309112215666689",
-      "marketTitle": "Trail Blazers vs. Mavericks",
-      "timestamp": 1796957802,
-      "usdSize": 6.4974,
-      "size": 6.63,
-      "price": 0.98,
-      "status": "not_currently_held"
-    },
-    {
-      "trader": "Unfeared",
-      "conditionId": "0x01b00e8afb1bd6e2e684ff17abd9dfa889000000000000000000000000000000",
-      "tokenId": "763378303350594838649858014243017651964254845241197394567973309112215666689",
-      "marketTitle": "Trail Blazers vs. Mavericks",
-      "timestamp": 1796957799,
-      "usdSize": 10,
-      "size": 10.214505,
-      "price": 0.9789999613,
-      "status": "not_currently_held"
-    },
-    {
-      "trader": "Unfeared",
-      "conditionId": "0x01b00e8afb1bd6e2e684ff17abd9dfa889000000000000000000000000000000",
-      "tokenId": "763378303350594838649858014243017651964254845241197394567973309112215666689",
-      "marketTitle": "Trail Blazers vs. Mavericks",
-      "timestamp": 1796957797,
-      "usdSize": 20,
-      "size": 20.42901,
-      "price": 0.9789999613,
-      "status": "not_currently_held"
-    },
-    {
-      "trader": "Unfeared",
-      "conditionId": "0x01b00e8afb1bd6e2e684ff17abd9dfa889000000000000000000000000000000",
-      "tokenId": "763378303350594838649858014243017651964254845241197394567973309112215666689",
-      "marketTitle": "Trail Blazers vs. Mavericks",
-      "timestamp": 1796957793,
-      "usdSize": 19.58,
-      "size": 20,
-      "price": 0.979,
-      "status": "not_currently_held"
-    },
-    {
-      "trader": "Unfeared",
-      "conditionId": "0x01b00e8afb1bd6e2e684ff17abd9dfa889000000000000000000000000000000",
-      "tokenId": "763378303350594838649858014243017651964254845241197394567973309112215666689",
-      "marketTitle": "Trail Blazers vs. Mavericks",
-      "timestamp": 1796957793,
-      "usdSize": 22.24288,
-      "size": 22.72,
-      "price": 0.979,
-      "status": "not_currently_held"
-    },
-    {
-      "trader": "Kirby1",
-      "conditionId": "0x013790c78d3b2931f5f1c85045ce6872c5000000000000000000000000000000",
-      "tokenId": "550488668522772646218506712869162734058639423412504741108860829608800419841",
-      "marketTitle": "Bitcoin Up or Down - December 10, 9:45PM-10:00PM ET",
-      "timestamp": 1796957770,
-      "usdSize": 5.88,
-      "size": 6,
-      "price": 0.98,
-      "status": "not_currently_held"
-    },
-    {
-      "trader": "Unfeared",
-      "conditionId": "0x01b00e8afb1bd6e2e684ff17abd9dfa889000000000000000000000000000000",
-      "tokenId": "763378303350594838649858014243017651964254845241197394567973309112215666689",
-      "marketTitle": "Trail Blazers vs. Mavericks",
-      "timestamp": 1796957761,
-      "usdSize": 16.91712,
-      "size": 17.28,
-      "price": 0.979,
-      "status": "not_currently_held"
-    },
-    {
-      "trader": "Unfeared",
-      "conditionId": "0x01b00e8afb1bd6e2e684ff17abd9dfa889000000000000000000000000000000",
-      "tokenId": "763378303350594838649858014243017651964254845241197394567973309112215666689",
-      "marketTitle": "Trail Blazers vs. Mavericks",
-      "timestamp": 1796957761,
-      "usdSize": 19.58,
-      "size": 20,
-      "price": 0.979,
-      "status": "not_currently_held"
-    },
-    {
-      "trader": "Unfeared",
-      "conditionId": "0x01b00e8afb1bd6e2e684ff17abd9dfa889000000000000000000000000000000",
-      "tokenId": "763378303350594838649858014243017651964254845241197394567973309112215666689",
-      "marketTitle": "Trail Blazers vs. Mavericks",
-      "timestamp": 1796957751,
-      "usdSize": 66.63074,
-      "size": 68.06,
-      "price": 0.979,
       "status": "not_currently_held"
     }
   ],
