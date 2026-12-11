@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-11T04:40:20.000Z",
+  "generatedAt": "2026-12-11T04:56:47.000Z",
   "validation": {
     "passed": true,
     "complete": true,
@@ -22,14 +22,14 @@
     "discoveredCandidateCount": 20000,
     "auditUniverseComplete": true
   },
-  "marketsWithRecentQualifiedBuys": 397,
-  "signalCount": 12,
+  "marketsWithRecentQualifiedBuys": 393,
+  "signalCount": 13,
   "tradeGate": {
     "policyVersion": 2,
     "counts": {
       "approved": 0,
       "research_only": 9,
-      "rejected": 3
+      "rejected": 4
     },
     "approvedSignalsOnly": false,
     "note": "All signals remain visible for auditability; only tradeGate.decision=approved is eligible. Validated positive net EV from historical consensus calibration is required for approval."
@@ -49,15 +49,14 @@
     "basis": "Provisional sample of successfully audited 90%+ qualified traders; positions must be currently held, same-side, worth at least $10 at current value per trader, and every scanned wallet snapshot must be complete."
   },
   "exclusions": {
-    "net_buy_exceeds_current_holding": 89,
-    "recent_buy_not_currently_held": 12955,
-    "recent_buys_fully_or_over_sold": 242,
-    "wallet_below_minimum_usd": 90,
-    "outside_24h_resolution_window": 218,
-    "insufficient_qualified_wallets": 21,
+    "net_buy_exceeds_current_holding": 91,
+    "recent_buy_not_currently_held": 12953,
+    "recent_buys_fully_or_over_sold": 243,
+    "wallet_below_minimum_usd": 84,
+    "outside_24h_resolution_window": 209,
+    "insufficient_qualified_wallets": 27,
     "mixed_outcomes_in_market": 3,
-    "excluded_or_unclassified_category": 141,
-    "market_not_open": 2
+    "excluded_or_unclassified_category": 141
   },
   "scanDiagnostics": {
     "qualifiedWallets": 373,
@@ -65,8 +64,8 @@
     "positionAndActivitySnapshotsComplete": true,
     "untruncatedPositionSnapshots": true,
     "activityWindowMinutes": 1440,
-    "uniqueConditions": 4023,
-    "marketMetadataReturned": 4010,
+    "uniqueConditions": 4012,
+    "marketMetadataReturned": 3999,
     "failedWallets": 0
   },
   "signals": [
@@ -77,14 +76,14 @@
       "sameSideConsensus": true,
       "marketPrice": 0.9995,
       "marketPriceSource": "gamma_outcome_price_snapshot",
-      "marketPriceObservedAt": "2026-12-11T04:42:05.790Z",
+      "marketPriceObservedAt": "2026-12-11T04:57:29.124Z",
       "marketTitle": "Will Bitcoin dip to $45,000 on December 10?",
       "marketSlug": "will-bitcoin-dip-to-45k-on-december-10-2026",
       "eventId": "1537907",
       "eventSlug": "what-price-will-bitcoin-hit-on-december-10-2026",
       "category": "crypto",
       "endDate": "2026-12-11T05:00:00.000Z",
-      "minutesToResolution": 20,
+      "minutesToResolution": 3,
       "qualifiedWalletCount": 6,
       "totalUsd": 14300.9667,
       "wallets": [
@@ -190,11 +189,11 @@
         "modelVersion": 3,
         "status": "unavailable",
         "reason": "CLOB returned no valid asks; entry liquidity cannot be verified",
-        "observedAt": "2026-12-11T04:42:23.089Z",
+        "observedAt": "2026-12-11T04:57:44.001Z",
         "bookDiagnostics": {
-          "rawBidLevelCount": 33,
+          "rawBidLevelCount": 27,
           "rawAskLevelCount": 0,
-          "validBidLevelCount": 33,
+          "validBidLevelCount": 27,
           "validAskLevelCount": 0
         },
         "targetUsd": 100,
@@ -215,7 +214,7 @@
           "vwap": null,
           "slippagePct": null
         },
-        "source": "clob_single_orderbook_retry"
+        "source": "clob_batch_orderbook"
       },
       "expectedValue": {
         "status": "calibrated_gross_only",
@@ -248,7 +247,7 @@
           "A validated net expected-value estimate from historical consensus outcomes is unavailable; market price alone is not an edge estimate."
         ],
         "largestTraderShare": 0.8514689779677621,
-        "checkedAt": "2026-12-11T04:42:24.831Z",
+        "checkedAt": "2026-12-11T04:57:45.949Z",
         "policy": {
           "maxEvidenceAgeMs": 300000,
           "maxTraderConcentration": 0.75,
@@ -268,14 +267,14 @@
       "sameSideConsensus": true,
       "marketPrice": 0.9995,
       "marketPriceSource": "gamma_outcome_price_snapshot",
-      "marketPriceObservedAt": "2026-12-11T04:42:05.790Z",
+      "marketPriceObservedAt": "2026-12-11T04:57:29.124Z",
       "marketTitle": "Will Bitcoin dip to $43,000 on December 10?",
       "marketSlug": "will-bitcoin-dip-to-43k-on-december-10-2026",
       "eventId": "1537907",
       "eventSlug": "what-price-will-bitcoin-hit-on-december-10-2026",
       "category": "crypto",
       "endDate": "2026-12-11T05:00:00.000Z",
-      "minutesToResolution": 20,
+      "minutesToResolution": 3,
       "qualifiedWalletCount": 5,
       "totalUsd": 11135.659300000001,
       "wallets": [
@@ -365,11 +364,11 @@
         "modelVersion": 3,
         "status": "unavailable",
         "reason": "CLOB returned no valid asks; entry liquidity cannot be verified",
-        "observedAt": "2026-12-11T04:42:23.228Z",
+        "observedAt": "2026-12-11T04:57:44.163Z",
         "bookDiagnostics": {
-          "rawBidLevelCount": 31,
+          "rawBidLevelCount": 24,
           "rawAskLevelCount": 0,
-          "validBidLevelCount": 31,
+          "validBidLevelCount": 24,
           "validAskLevelCount": 0
         },
         "targetUsd": 100,
@@ -390,7 +389,7 @@
           "vwap": null,
           "slippagePct": null
         },
-        "source": "clob_single_orderbook_retry"
+        "source": "clob_batch_orderbook"
       },
       "expectedValue": {
         "status": "calibrated_gross_only",
@@ -421,7 +420,7 @@
           "A validated net expected-value estimate from historical consensus outcomes is unavailable; market price alone is not an edge estimate."
         ],
         "largestTraderShare": 0.5085677235114403,
-        "checkedAt": "2026-12-11T04:42:24.831Z",
+        "checkedAt": "2026-12-11T04:57:45.949Z",
         "policy": {
           "maxEvidenceAgeMs": 300000,
           "maxTraderConcentration": 0.75,
@@ -441,14 +440,14 @@
       "sameSideConsensus": true,
       "marketPrice": 0.9995,
       "marketPriceSource": "gamma_outcome_price_snapshot",
-      "marketPriceObservedAt": "2026-12-11T04:42:05.188Z",
+      "marketPriceObservedAt": "2026-12-11T04:57:28.644Z",
       "marketTitle": "Will Bitcoin reach $51,000 on December 10?",
       "marketSlug": "will-bitcoin-reach-51k-on-december-10-2026",
       "eventId": "1537907",
       "eventSlug": "what-price-will-bitcoin-hit-on-december-10-2026",
       "category": "crypto",
       "endDate": "2026-12-11T05:00:00.000Z",
-      "minutesToResolution": 20,
+      "minutesToResolution": 3,
       "qualifiedWalletCount": 5,
       "totalUsd": 5003.5468,
       "wallets": [
@@ -538,11 +537,11 @@
         "modelVersion": 3,
         "status": "unavailable",
         "reason": "CLOB returned no valid asks; entry liquidity cannot be verified",
-        "observedAt": "2026-12-11T04:42:23.375Z",
+        "observedAt": "2026-12-11T04:57:44.321Z",
         "bookDiagnostics": {
-          "rawBidLevelCount": 39,
+          "rawBidLevelCount": 33,
           "rawAskLevelCount": 0,
-          "validBidLevelCount": 39,
+          "validBidLevelCount": 33,
           "validAskLevelCount": 0
         },
         "targetUsd": 100,
@@ -563,7 +562,7 @@
           "vwap": null,
           "slippagePct": null
         },
-        "source": "clob_single_orderbook_retry"
+        "source": "clob_batch_orderbook"
       },
       "expectedValue": {
         "status": "calibrated_gross_only",
@@ -594,7 +593,182 @@
           "A validated net expected-value estimate from historical consensus outcomes is unavailable; market price alone is not an edge estimate."
         ],
         "largestTraderShare": 0.6345102637992713,
-        "checkedAt": "2026-12-11T04:42:24.831Z",
+        "checkedAt": "2026-12-11T04:57:45.949Z",
+        "policy": {
+          "maxEvidenceAgeMs": 300000,
+          "maxTraderConcentration": 0.75,
+          "minimumTraders": 2,
+          "requiresExecutionPass": true,
+          "requiresIndependentPositiveExpectedValue": true,
+          "staleOrInvalidEvidenceIsRejected": true,
+          "excessiveConcentrationIsRejected": true,
+          "missingOrCautionaryEvidenceIsResearchOnly": true
+        }
+      }
+    },
+    {
+      "conditionId": "0x01da434274d997b836484b6232518b9de6000000000000000000000000000000",
+      "tokenId": "837949717372407431688179677032067098512681255890676759498694212614520569857",
+      "outcome": "No",
+      "sameSideConsensus": true,
+      "marketPrice": 0.9995,
+      "marketPriceSource": "gamma_outcome_price_snapshot",
+      "marketPriceObservedAt": "2026-12-11T04:57:28.644Z",
+      "marketTitle": "Will Bitcoin dip to $46,000 on December 10?",
+      "marketSlug": "will-bitcoin-dip-to-46k-on-december-10-2026",
+      "eventId": "1537907",
+      "eventSlug": "what-price-will-bitcoin-hit-on-december-10-2026",
+      "category": "crypto",
+      "endDate": "2026-12-11T05:00:00.000Z",
+      "minutesToResolution": 3,
+      "qualifiedWalletCount": 5,
+      "totalUsd": 4794.1816,
+      "wallets": [
+        {
+          "wallet": "0xaad03b403c831d0a8b484abe59ac25188b49f61d",
+          "username": "gangwarharshit",
+          "usdSize": 3606.3159,
+          "currentValueUsd": 3606.3159,
+          "retainedCostUsd": 3594.665760000001,
+          "grossBuyUsd": 3594.665760000001,
+          "grossSellUsd": 0,
+          "netShares": 3608.12,
+          "buyCount": 35,
+          "sellCount": 0,
+          "lastBuyAt": 1796964457,
+          "lastSellAt": 0,
+          "positionSnapshotOnly": false,
+          "currentSize": 3608.12
+        },
+        {
+          "wallet": "0xa19cbababc312f9df185e49d7004c249ed1ade6b",
+          "username": "Tokor",
+          "usdSize": 709.645,
+          "currentValueUsd": 709.645,
+          "retainedCostUsd": 427.09999999999997,
+          "grossBuyUsd": 427.09999999999997,
+          "grossSellUsd": 0,
+          "netShares": 710,
+          "buyCount": 2,
+          "sellCount": 0,
+          "lastBuyAt": 1796943882,
+          "lastSellAt": 0,
+          "positionSnapshotOnly": false,
+          "currentSize": 710
+        },
+        {
+          "wallet": "0x834074be3d8ce6ebca809f5df0d5b016a025b29b",
+          "username": "0x8340...b29B",
+          "usdSize": 169.915,
+          "currentValueUsd": 169.915,
+          "retainedCostUsd": 153.153,
+          "grossBuyUsd": 153.153,
+          "grossSellUsd": 0,
+          "netShares": 170,
+          "buyCount": 1,
+          "sellCount": 0,
+          "lastBuyAt": 1796961601,
+          "lastSellAt": 0,
+          "positionSnapshotOnly": false,
+          "currentSize": 170
+        },
+        {
+          "wallet": "0x7db26f764623b0df0bafeb70aa287a368b5b1b3b",
+          "username": "0x7dB26f764623B0dF0Bafeb70Aa287A368b5b1b3B-1759926835930",
+          "usdSize": 158.3807,
+          "currentValueUsd": 158.3807,
+          "retainedCostUsd": 158.17547000000002,
+          "grossBuyUsd": 158.17547000000002,
+          "grossSellUsd": 0,
+          "netShares": 158.46,
+          "buyCount": 6,
+          "sellCount": 0,
+          "lastBuyAt": 1796964745,
+          "lastSellAt": 0,
+          "positionSnapshotOnly": false,
+          "currentSize": 158.46
+        },
+        {
+          "wallet": "0x21c52a310ce110d58270e2d5a9676c217a5e3533",
+          "username": "Rin2x",
+          "usdSize": 149.925,
+          "currentValueUsd": 149.925,
+          "retainedCostUsd": 141.66946,
+          "grossBuyUsd": 141.66946,
+          "grossSellUsd": 0,
+          "netShares": 150,
+          "buyCount": 3,
+          "sellCount": 0,
+          "lastBuyAt": 1796963031,
+          "lastSellAt": 0,
+          "positionSnapshotOnly": false,
+          "currentSize": 150
+        }
+      ],
+      "feeRateBps": 1000,
+      "executionQuality": {
+        "modelVersion": 3,
+        "status": "unavailable",
+        "reason": "CLOB returned no valid asks; entry liquidity cannot be verified",
+        "observedAt": "2026-12-11T04:57:44.483Z",
+        "bookDiagnostics": {
+          "rawBidLevelCount": 14,
+          "rawAskLevelCount": 0,
+          "validBidLevelCount": 14,
+          "validAskLevelCount": 0
+        },
+        "targetUsd": 100,
+        "bestBid": null,
+        "bestAsk": null,
+        "spreadPct": null,
+        "askDepthUsd": 0,
+        "bidDepthUsd": 0,
+        "buy": {
+          "complete": false,
+          "filledUsd": 0,
+          "vwap": null,
+          "slippagePct": null
+        },
+        "sell": {
+          "complete": false,
+          "proceeds": 0,
+          "vwap": null,
+          "slippagePct": null
+        },
+        "source": "clob_batch_orderbook"
+      },
+      "expectedValue": {
+        "status": "calibrated_gross_only",
+        "method": "same-category historical consensus outcomes; triangular price-distance weighting; 90% Wilson lower bound",
+        "source": "consensus-history.json resolved outcomes recorded before resolution",
+        "category": "crypto",
+        "referencePrice": 0.9995,
+        "probability": 0.9986907567426028,
+        "conservativeProbability": 0.9897450897859553,
+        "sampleCount": 220,
+        "effectiveSampleCount": 208.31,
+        "wins": 218,
+        "losses": 2,
+        "executionPrice": null,
+        "feeRateBps": 1000,
+        "estimatedFeePerShare": null,
+        "grossEdgePct": null,
+        "edgePct": null,
+        "netExpectedValuePerShare": null,
+        "note": "Gross research calibration only. A valid executable buy VWAP and token-specific CLOB fee rate are both required for net edge."
+      },
+      "tradeGate": {
+        "decision": "rejected",
+        "eligible": false,
+        "rejectReasons": [
+          "One trader represents more than 75% of the consensus position value; excessive concentration is rejected."
+        ],
+        "reviewReasons": [
+          "Order-book evidence is unavailable; execution quality has not been established.",
+          "A validated net expected-value estimate from historical consensus outcomes is unavailable; market price alone is not an edge estimate."
+        ],
+        "largestTraderShare": 0.7522276377682481,
+        "checkedAt": "2026-12-11T04:57:45.949Z",
         "policy": {
           "maxEvidenceAgeMs": 300000,
           "maxTraderConcentration": 0.75,
@@ -614,16 +788,16 @@
       "sameSideConsensus": true,
       "marketPrice": 0.9995,
       "marketPriceSource": "gamma_outcome_price_snapshot",
-      "marketPriceObservedAt": "2026-12-11T04:42:05.188Z",
+      "marketPriceObservedAt": "2026-12-11T04:57:28.644Z",
       "marketTitle": "Will Bitcoin dip to $44,000 on December 10?",
       "marketSlug": "will-bitcoin-dip-to-44k-on-december-10-2026",
       "eventId": "1537907",
       "eventSlug": "what-price-will-bitcoin-hit-on-december-10-2026",
       "category": "crypto",
       "endDate": "2026-12-11T05:00:00.000Z",
-      "minutesToResolution": 20,
+      "minutesToResolution": 3,
       "qualifiedWalletCount": 4,
-      "totalUsd": 8943.0592,
+      "totalUsd": 8143.469100000001,
       "wallets": [
         {
           "wallet": "0x5a45565906b8478fe456a0d313ce8839b3e7f628",
@@ -644,18 +818,18 @@
         {
           "wallet": "0xaad03b403c831d0a8b484abe59ac25188b49f61d",
           "username": "gangwarharshit",
-          "usdSize": 2798.593,
-          "currentValueUsd": 2798.593,
-          "retainedCostUsd": 2771.99307,
+          "usdSize": 1999.0029,
+          "currentValueUsd": 1999.0029,
+          "retainedCostUsd": 1980.00297,
           "grossBuyUsd": 2771.99307,
-          "grossSellUsd": 0,
-          "netShares": 2799.993,
+          "grossSellUsd": 799.18202,
+          "netShares": 2000.003,
           "buyCount": 4,
-          "sellCount": 0,
+          "sellCount": 1,
           "lastBuyAt": 1796958324,
-          "lastSellAt": 0,
+          "lastSellAt": 1796964349,
           "positionSnapshotOnly": false,
-          "currentSize": 2799.993
+          "currentSize": 2000.003
         },
         {
           "wallet": "0xa3c7578db2f51c3e2e69fc81c04feb36d7e7af62",
@@ -695,11 +869,11 @@
         "modelVersion": 3,
         "status": "unavailable",
         "reason": "CLOB returned no valid asks; entry liquidity cannot be verified",
-        "observedAt": "2026-12-11T04:42:23.543Z",
+        "observedAt": "2026-12-11T04:57:44.639Z",
         "bookDiagnostics": {
-          "rawBidLevelCount": 28,
+          "rawBidLevelCount": 23,
           "rawAskLevelCount": 0,
-          "validBidLevelCount": 28,
+          "validBidLevelCount": 23,
           "validAskLevelCount": 0
         },
         "targetUsd": 100,
@@ -720,7 +894,7 @@
           "vwap": null,
           "slippagePct": null
         },
-        "source": "clob_single_orderbook_retry"
+        "source": "clob_batch_orderbook"
       },
       "expectedValue": {
         "status": "calibrated_gross_only",
@@ -750,8 +924,8 @@
           "Order-book evidence is unavailable; execution quality has not been established.",
           "A validated net expected-value estimate from historical consensus outcomes is unavailable; market price alone is not an edge estimate."
         ],
-        "largestTraderShare": 0.48444638496857995,
-        "checkedAt": "2026-12-11T04:42:24.831Z",
+        "largestTraderShare": 0.5320131564077525,
+        "checkedAt": "2026-12-11T04:57:45.949Z",
         "policy": {
           "maxEvidenceAgeMs": 300000,
           "maxTraderConcentration": 0.75,
@@ -771,14 +945,14 @@
       "sameSideConsensus": true,
       "marketPrice": 0.9995,
       "marketPriceSource": "gamma_outcome_price_snapshot",
-      "marketPriceObservedAt": "2026-12-11T04:42:05.188Z",
+      "marketPriceObservedAt": "2026-12-11T04:57:28.644Z",
       "marketTitle": "Will Bitcoin reach $52,000 on December 10?",
       "marketSlug": "will-bitcoin-reach-52k-on-december-10-2026",
       "eventId": "1537907",
       "eventSlug": "what-price-will-bitcoin-hit-on-december-10-2026",
       "category": "crypto",
       "endDate": "2026-12-11T05:00:00.000Z",
-      "minutesToResolution": 20,
+      "minutesToResolution": 3,
       "qualifiedWalletCount": 4,
       "totalUsd": 6620.356000000002,
       "wallets": [
@@ -852,11 +1026,11 @@
         "modelVersion": 3,
         "status": "unavailable",
         "reason": "CLOB returned no valid asks; entry liquidity cannot be verified",
-        "observedAt": "2026-12-11T04:42:23.702Z",
+        "observedAt": "2026-12-11T04:57:44.800Z",
         "bookDiagnostics": {
-          "rawBidLevelCount": 31,
+          "rawBidLevelCount": 25,
           "rawAskLevelCount": 0,
-          "validBidLevelCount": 31,
+          "validBidLevelCount": 25,
           "validAskLevelCount": 0
         },
         "targetUsd": 100,
@@ -877,7 +1051,7 @@
           "vwap": null,
           "slippagePct": null
         },
-        "source": "clob_single_orderbook_retry"
+        "source": "clob_batch_orderbook"
       },
       "expectedValue": {
         "status": "calibrated_gross_only",
@@ -908,7 +1082,7 @@
           "A validated net expected-value estimate from historical consensus outcomes is unavailable; market price alone is not an edge estimate."
         ],
         "largestTraderShare": 0.3942513514378984,
-        "checkedAt": "2026-12-11T04:42:24.831Z",
+        "checkedAt": "2026-12-11T04:57:45.949Z",
         "policy": {
           "maxEvidenceAgeMs": 300000,
           "maxTraderConcentration": 0.75,
@@ -928,14 +1102,14 @@
       "sameSideConsensus": true,
       "marketPrice": 0.9995,
       "marketPriceSource": "gamma_outcome_price_snapshot",
-      "marketPriceObservedAt": "2026-12-11T04:42:16.392Z",
+      "marketPriceObservedAt": "2026-12-11T04:57:38.386Z",
       "marketTitle": "Valorant: T1 vs G2 Esports (BO3) - Red Bull Home Ground Group Brimstone",
       "marketSlug": "val-t1-g21-2026-12-10",
       "eventId": "1536401",
       "eventSlug": "val-t1-g21-2026-12-10",
       "category": "esports",
       "endDate": "2026-12-11T06:10:00.000Z",
-      "minutesToResolution": 90,
+      "minutesToResolution": 73,
       "qualifiedWalletCount": 4,
       "totalUsd": 4697.65,
       "wallets": [
@@ -1009,11 +1183,11 @@
         "modelVersion": 3,
         "status": "unavailable",
         "reason": "CLOB returned no valid asks; entry liquidity cannot be verified",
-        "observedAt": "2026-12-11T04:42:23.857Z",
+        "observedAt": "2026-12-11T04:57:44.964Z",
         "bookDiagnostics": {
-          "rawBidLevelCount": 43,
+          "rawBidLevelCount": 62,
           "rawAskLevelCount": 0,
-          "validBidLevelCount": 43,
+          "validBidLevelCount": 62,
           "validAskLevelCount": 0
         },
         "targetUsd": 100,
@@ -1034,7 +1208,7 @@
           "vwap": null,
           "slippagePct": null
         },
-        "source": "clob_single_orderbook_retry"
+        "source": "clob_batch_orderbook"
       },
       "expectedValue": {
         "status": "calibrated_gross_only",
@@ -1065,185 +1239,7 @@
           "A validated net expected-value estimate from historical consensus outcomes is unavailable; market price alone is not an edge estimate."
         ],
         "largestTraderShare": 0.5319148936170213,
-        "checkedAt": "2026-12-11T04:42:24.831Z",
-        "policy": {
-          "maxEvidenceAgeMs": 300000,
-          "maxTraderConcentration": 0.75,
-          "minimumTraders": 2,
-          "requiresExecutionPass": true,
-          "requiresIndependentPositiveExpectedValue": true,
-          "staleOrInvalidEvidenceIsRejected": true,
-          "excessiveConcentrationIsRejected": true,
-          "missingOrCautionaryEvidenceIsResearchOnly": true
-        }
-      }
-    },
-    {
-      "conditionId": "0x01da434274d997b836484b6232518b9de6000000000000000000000000000000",
-      "tokenId": "837949717372407431688179677032067098512681255890676759498694212614520569857",
-      "outcome": "No",
-      "sameSideConsensus": true,
-      "marketPrice": 0.996,
-      "marketPriceSource": "gamma_outcome_price_snapshot",
-      "marketPriceObservedAt": "2026-12-11T04:42:05.188Z",
-      "marketTitle": "Will Bitcoin dip to $46,000 on December 10?",
-      "marketSlug": "will-bitcoin-dip-to-46k-on-december-10-2026",
-      "eventId": "1537907",
-      "eventSlug": "what-price-will-bitcoin-hit-on-december-10-2026",
-      "category": "crypto",
-      "endDate": "2026-12-11T05:00:00.000Z",
-      "minutesToResolution": 20,
-      "qualifiedWalletCount": 4,
-      "totalUsd": 3821.7216999999996,
-      "wallets": [
-        {
-          "wallet": "0xaad03b403c831d0a8b484abe59ac25188b49f61d",
-          "username": "gangwarharshit",
-          "usdSize": 2795.8416999999995,
-          "currentValueUsd": 2795.8416999999995,
-          "retainedCostUsd": 2795.50606,
-          "grossBuyUsd": 2795.50606,
-          "grossSellUsd": 0,
-          "netShares": 2807.0699999999997,
-          "buyCount": 28,
-          "sellCount": 0,
-          "lastBuyAt": 1796963962,
-          "lastSellAt": 0,
-          "positionSnapshotOnly": false,
-          "currentSize": 2807.07
-        },
-        {
-          "wallet": "0xa19cbababc312f9df185e49d7004c249ed1ade6b",
-          "username": "Tokor",
-          "usdSize": 707.16,
-          "currentValueUsd": 707.16,
-          "retainedCostUsd": 427.09999999999997,
-          "grossBuyUsd": 427.09999999999997,
-          "grossSellUsd": 0,
-          "netShares": 710,
-          "buyCount": 2,
-          "sellCount": 0,
-          "lastBuyAt": 1796943882,
-          "lastSellAt": 0,
-          "positionSnapshotOnly": false,
-          "currentSize": 710
-        },
-        {
-          "wallet": "0x834074be3d8ce6ebca809f5df0d5b016a025b29b",
-          "username": "0x8340...b29B",
-          "usdSize": 169.32,
-          "currentValueUsd": 169.32,
-          "retainedCostUsd": 153.153,
-          "grossBuyUsd": 153.153,
-          "grossSellUsd": 0,
-          "netShares": 170,
-          "buyCount": 1,
-          "sellCount": 0,
-          "lastBuyAt": 1796961601,
-          "lastSellAt": 0,
-          "positionSnapshotOnly": false,
-          "currentSize": 170
-        },
-        {
-          "wallet": "0x21c52a310ce110d58270e2d5a9676c217a5e3533",
-          "username": "Rin2x",
-          "usdSize": 149.4,
-          "currentValueUsd": 149.4,
-          "retainedCostUsd": 141.66946,
-          "grossBuyUsd": 141.66946,
-          "grossSellUsd": 0,
-          "netShares": 150,
-          "buyCount": 3,
-          "sellCount": 0,
-          "lastBuyAt": 1796963031,
-          "lastSellAt": 0,
-          "positionSnapshotOnly": false,
-          "currentSize": 150
-        }
-      ],
-      "feeRateBps": 1000,
-      "executionQuality": {
-        "modelVersion": 3,
-        "status": "pass",
-        "feeRateBps": 1000,
-        "reason": "Spread, entry and exit depth, and buy/sell slippage pass configured limits",
-        "observedAt": "2026-12-11T04:42:24.017Z",
-        "targetUsd": 100,
-        "bestBid": 0.995,
-        "bestAsk": 0.996,
-        "mid": 0.9955,
-        "spreadPct": 0.1004520341536917,
-        "askDepthUsd": 1915.97543,
-        "bidDepthUsd": 7430.068120000001,
-        "bookDiagnostics": {
-          "rawBidLevelCount": 25,
-          "rawAskLevelCount": 3,
-          "validBidLevelCount": 25,
-          "validAskLevelCount": 3
-        },
-        "buy": {
-          "complete": true,
-          "filledUsd": 100,
-          "shares": 100.33440320962887,
-          "vwap": 0.9966671131841967,
-          "grossSlippagePct": 0.1172388934401406,
-          "feeRateBps": 1000,
-          "feePerShare": 0.0003321778681276393,
-          "feeUsd": 0.03332886815803349,
-          "totalCostUsd": 100.03332886815804,
-          "effectiveVwap": 0.9969992910523243,
-          "slippagePct": 0.15060683599440178
-        },
-        "sell": {
-          "complete": true,
-          "filledShares": 100.33440320962887,
-          "proceeds": 99.78239679037111,
-          "vwap": 0.9944983335565922,
-          "feeRateBps": 1000,
-          "feePerShare": 0.0005471398109753252,
-          "feeUsd": 0.0548969464064384,
-          "netProceedsUsd": 99.72749984396467,
-          "effectiveVwap": 0.9939511937456168,
-          "slippagePct": 0.15558073876275744
-        },
-        "limits": {
-          "maxSpreadPct": 3,
-          "maxBuySlippagePct": 1.5,
-          "maxSellSlippagePct": 1.5,
-          "minAskDepthUsd": 100,
-          "minBidDepthUsd": 100
-        },
-        "source": "clob_single_orderbook_retry"
-      },
-      "expectedValue": {
-        "status": "validated",
-        "method": "same-category historical consensus outcomes; triangular price-distance weighting; 90% Wilson lower bound",
-        "source": "consensus-history.json resolved outcomes recorded before resolution",
-        "category": "crypto",
-        "referencePrice": 0.996,
-        "probability": 0.9984626280423554,
-        "conservativeProbability": 0.9893873053886533,
-        "sampleCount": 220,
-        "effectiveSampleCount": 209.38,
-        "wins": 218,
-        "losses": 2,
-        "executionPrice": 0.9966671131841967,
-        "feeRateBps": 1000,
-        "estimatedFeePerShare": 0.0003321778681276393,
-        "grossEdgePct": -0.727980779554338,
-        "edgePct": -0.761198566367102,
-        "netExpectedValuePerShare": -0.00761198566367102,
-        "note": "Conservative historical calibration less executable buy VWAP and the current token-specific CLOB taker fee rate; excludes unmodeled external costs."
-      },
-      "tradeGate": {
-        "decision": "rejected",
-        "eligible": false,
-        "rejectReasons": [
-          "Historical consensus calibration estimates non-positive net expected value."
-        ],
-        "reviewReasons": [],
-        "largestTraderShare": 0.7315660112037985,
-        "checkedAt": "2026-12-11T04:42:24.831Z",
+        "checkedAt": "2026-12-11T04:57:45.949Z",
         "policy": {
           "maxEvidenceAgeMs": 300000,
           "maxTraderConcentration": 0.75,
@@ -1263,14 +1259,14 @@
       "sameSideConsensus": true,
       "marketPrice": 0.9995,
       "marketPriceSource": "gamma_outcome_price_snapshot",
-      "marketPriceObservedAt": "2026-12-11T04:42:05.188Z",
+      "marketPriceObservedAt": "2026-12-11T04:57:28.644Z",
       "marketTitle": "Will Bitcoin reach $50,000 on December 10?",
       "marketSlug": "will-bitcoin-reach-50k-on-december-10-2026",
       "eventId": "1537907",
       "eventSlug": "what-price-will-bitcoin-hit-on-december-10-2026",
       "category": "crypto",
       "endDate": "2026-12-11T05:00:00.000Z",
-      "minutesToResolution": 20,
+      "minutesToResolution": 3,
       "qualifiedWalletCount": 4,
       "totalUsd": 701.0092000000001,
       "wallets": [
@@ -1344,11 +1340,11 @@
         "modelVersion": 3,
         "status": "unavailable",
         "reason": "CLOB returned no valid asks; entry liquidity cannot be verified",
-        "observedAt": "2026-12-11T04:42:24.179Z",
+        "observedAt": "2026-12-11T04:57:45.120Z",
         "bookDiagnostics": {
-          "rawBidLevelCount": 24,
+          "rawBidLevelCount": 20,
           "rawAskLevelCount": 0,
-          "validBidLevelCount": 24,
+          "validBidLevelCount": 20,
           "validAskLevelCount": 0
         },
         "targetUsd": 100,
@@ -1369,7 +1365,7 @@
           "vwap": null,
           "slippagePct": null
         },
-        "source": "clob_single_orderbook_retry"
+        "source": "clob_batch_orderbook"
       },
       "expectedValue": {
         "status": "calibrated_gross_only",
@@ -1400,7 +1396,7 @@
           "A validated net expected-value estimate from historical consensus outcomes is unavailable; market price alone is not an edge estimate."
         ],
         "largestTraderShare": 0.5259495881081161,
-        "checkedAt": "2026-12-11T04:42:24.831Z",
+        "checkedAt": "2026-12-11T04:57:45.949Z",
         "policy": {
           "maxEvidenceAgeMs": 300000,
           "maxTraderConcentration": 0.75,
@@ -1420,14 +1416,14 @@
       "sameSideConsensus": true,
       "marketPrice": 0.9995,
       "marketPriceSource": "gamma_outcome_price_snapshot",
-      "marketPriceObservedAt": "2026-12-11T04:42:16.865Z",
+      "marketPriceObservedAt": "2026-12-11T04:57:38.771Z",
       "marketTitle": "Will Bitcoin reach $49,000 on December 10?",
       "marketSlug": "will-bitcoin-reach-49k-on-december-10-2026",
       "eventId": "1537907",
       "eventSlug": "what-price-will-bitcoin-hit-on-december-10-2026",
       "category": "crypto",
       "endDate": "2026-12-11T05:00:00.000Z",
-      "minutesToResolution": 20,
+      "minutesToResolution": 3,
       "qualifiedWalletCount": 3,
       "totalUsd": 726.3965000000001,
       "wallets": [
@@ -1485,11 +1481,11 @@
         "modelVersion": 3,
         "status": "unavailable",
         "reason": "CLOB returned no valid asks; entry liquidity cannot be verified",
-        "observedAt": "2026-12-11T04:42:24.342Z",
+        "observedAt": "2026-12-11T04:57:45.284Z",
         "bookDiagnostics": {
-          "rawBidLevelCount": 21,
+          "rawBidLevelCount": 16,
           "rawAskLevelCount": 0,
-          "validBidLevelCount": 21,
+          "validBidLevelCount": 16,
           "validAskLevelCount": 0
         },
         "targetUsd": 100,
@@ -1510,7 +1506,7 @@
           "vwap": null,
           "slippagePct": null
         },
-        "source": "clob_single_orderbook_retry"
+        "source": "clob_batch_orderbook"
       },
       "expectedValue": {
         "status": "calibrated_gross_only",
@@ -1541,7 +1537,7 @@
           "A validated net expected-value estimate from historical consensus outcomes is unavailable; market price alone is not an edge estimate."
         ],
         "largestTraderShare": 0.6577137968038117,
-        "checkedAt": "2026-12-11T04:42:24.831Z",
+        "checkedAt": "2026-12-11T04:57:45.949Z",
         "policy": {
           "maxEvidenceAgeMs": 300000,
           "maxTraderConcentration": 0.75,
@@ -1561,14 +1557,14 @@
       "sameSideConsensus": true,
       "marketPrice": 0.9995,
       "marketPriceSource": "gamma_outcome_price_snapshot",
-      "marketPriceObservedAt": "2026-12-11T04:42:12.891Z",
+      "marketPriceObservedAt": "2026-12-11T04:57:35.242Z",
       "marketTitle": "Will Bitcoin dip to $41,000 on December 10?",
       "marketSlug": "will-bitcoin-dip-to-41k-on-december-10-2026",
       "eventId": "1537907",
       "eventSlug": "what-price-will-bitcoin-hit-on-december-10-2026",
       "category": "crypto",
       "endDate": "2026-12-11T05:00:00.000Z",
-      "minutesToResolution": 20,
+      "minutesToResolution": 3,
       "qualifiedWalletCount": 2,
       "totalUsd": 4251.6965,
       "wallets": [
@@ -1610,11 +1606,11 @@
         "modelVersion": 3,
         "status": "unavailable",
         "reason": "CLOB returned no valid asks; entry liquidity cannot be verified",
-        "observedAt": "2026-12-11T04:42:24.498Z",
+        "observedAt": "2026-12-11T04:57:45.441Z",
         "bookDiagnostics": {
-          "rawBidLevelCount": 29,
+          "rawBidLevelCount": 23,
           "rawAskLevelCount": 0,
-          "validBidLevelCount": 29,
+          "validBidLevelCount": 23,
           "validAskLevelCount": 0
         },
         "targetUsd": 100,
@@ -1635,7 +1631,7 @@
           "vwap": null,
           "slippagePct": null
         },
-        "source": "clob_single_orderbook_retry"
+        "source": "clob_batch_orderbook"
       },
       "expectedValue": {
         "status": "calibrated_gross_only",
@@ -1666,7 +1662,7 @@
           "A validated net expected-value estimate from historical consensus outcomes is unavailable; market price alone is not an edge estimate."
         ],
         "largestTraderShare": 0.5950748836376256,
-        "checkedAt": "2026-12-11T04:42:24.831Z",
+        "checkedAt": "2026-12-11T04:57:45.949Z",
         "policy": {
           "maxEvidenceAgeMs": 300000,
           "maxTraderConcentration": 0.75,
@@ -1684,24 +1680,24 @@
       "tokenId": "580394502741855390035129391998442384998739901791692215785914014895571992576",
       "outcome": "Yes",
       "sameSideConsensus": true,
-      "marketPrice": 0.982,
+      "marketPrice": 0.9795,
       "marketPriceSource": "gamma_outcome_price_snapshot",
-      "marketPriceObservedAt": "2026-12-11T04:42:12.891Z",
+      "marketPriceObservedAt": "2026-12-11T04:57:35.242Z",
       "marketTitle": "Will the price of Bitcoin be above $42,000 on December 11?",
       "marketSlug": "bitcoin-above-42k-on-december-11-2026",
       "eventId": "1506984",
       "eventSlug": "bitcoin-above-on-december-11-2026",
       "category": "crypto",
       "endDate": "2026-12-11T17:00:00.000Z",
-      "minutesToResolution": 740,
+      "minutesToResolution": 723,
       "qualifiedWalletCount": 2,
-      "totalUsd": 3095.415041371557,
+      "totalUsd": 3091.025890162029,
       "wallets": [
         {
           "wallet": "0xa3c7578db2f51c3e2e69fc81c04feb36d7e7af62",
           "username": "johnbuchanan69",
-          "usdSize": 2429.4581,
-          "currentValueUsd": 2429.4581,
+          "usdSize": 2425.7471,
+          "currentValueUsd": 2425.7471,
           "retainedCostUsd": 2446.44121,
           "grossBuyUsd": 2446.44121,
           "grossSellUsd": 0,
@@ -1716,8 +1712,8 @@
         {
           "wallet": "0x8970b56535153baadee991ca25a178ac085636b5",
           "username": "averagerandomman",
-          "usdSize": 665.9569413715574,
-          "currentValueUsd": 665.9569413715574,
+          "usdSize": 665.2787901620289,
+          "currentValueUsd": 665.2787901620289,
           "retainedCostUsd": 653.985328,
           "grossBuyUsd": 653.985328,
           "grossSellUsd": 0,
@@ -1736,44 +1732,44 @@
         "status": "pass",
         "feeRateBps": 1000,
         "reason": "Spread, entry and exit depth, and buy/sell slippage pass configured limits",
-        "observedAt": "2026-12-11T04:42:24.654Z",
+        "observedAt": "2026-12-11T04:57:45.600Z",
         "targetUsd": 100,
-        "bestBid": 0.975,
-        "bestAsk": 0.989,
-        "mid": 0.982,
-        "spreadPct": 1.4256619144602865,
-        "askDepthUsd": 32735.556600000004,
-        "bidDepthUsd": 29817.419329999997,
+        "bestBid": 0.974,
+        "bestAsk": 0.988,
+        "mid": 0.981,
+        "spreadPct": 1.42711518858308,
+        "askDepthUsd": 32717.97383000001,
+        "bidDepthUsd": 29888.087120000004,
         "bookDiagnostics": {
-          "rawBidLevelCount": 61,
-          "rawAskLevelCount": 9,
-          "validBidLevelCount": 61,
-          "validAskLevelCount": 9
+          "rawBidLevelCount": 62,
+          "rawAskLevelCount": 11,
+          "validBidLevelCount": 62,
+          "validAskLevelCount": 11
         },
         "buy": {
           "complete": true,
           "filledUsd": 100,
-          "shares": 101.11223458038423,
-          "vwap": 0.989,
-          "grossSlippagePct": 0.7128309572301432,
+          "shares": 101.12537917087968,
+          "vwap": 0.9888714467119274,
+          "grossSlippagePct": 0.8023900827652813,
           "feeRateBps": 1000,
-          "feePerShare": 0.001087900000000001,
-          "feeUsd": 0.1100000000000001,
-          "totalCostUsd": 100.11,
-          "effectiveVwap": 0.9900879,
-          "slippagePct": 0.8236150712830995
+          "feePerShare": 0.0011004708589787136,
+          "feeUsd": 0.11128553288072607,
+          "totalCostUsd": 100.11128553288073,
+          "effectiveVwap": 0.9899719175709061,
+          "slippagePct": 0.9145685597253921
         },
         "sell": {
           "complete": true,
-          "filledShares": 101.11223458038423,
-          "proceeds": 98.58442871587462,
-          "vwap": 0.975,
+          "filledShares": 101.12537917087968,
+          "proceeds": 98.4961193124368,
+          "vwap": 0.974,
           "feeRateBps": 1000,
-          "feePerShare": 0.002437500000000002,
-          "feeUsd": 0.24646107178968676,
-          "netProceedsUsd": 98.33796764408494,
-          "effectiveVwap": 0.9725625000000001,
-          "slippagePct": 0.9610488798370547
+          "feePerShare": 0.0025324000000000024,
+          "feeUsd": 0.25608991021233596,
+          "netProceedsUsd": 98.24002940222447,
+          "effectiveVwap": 0.9714675999999999,
+          "slippagePct": 0.9717023445463923
         },
         "limits": {
           "maxSpreadPct": 3,
@@ -1782,26 +1778,26 @@
           "minAskDepthUsd": 100,
           "minBidDepthUsd": 100
         },
-        "source": "clob_single_orderbook_retry"
+        "source": "clob_batch_orderbook"
       },
       "expectedValue": {
         "status": "validated",
         "method": "same-category historical consensus outcomes; triangular price-distance weighting; 90% Wilson lower bound",
         "source": "consensus-history.json resolved outcomes recorded before resolution",
         "category": "crypto",
-        "referencePrice": 0.982,
-        "probability": 0.9974563634768879,
-        "conservativeProbability": 0.987833209641297,
+        "referencePrice": 0.9795,
+        "probability": 0.9972599833831252,
+        "conservativeProbability": 0.9875302763877386,
         "sampleCount": 220,
-        "effectiveSampleCount": 213.16,
+        "effectiveSampleCount": 213.64,
         "wins": 218,
         "losses": 2,
-        "executionPrice": 0.989,
+        "executionPrice": 0.9888714467119274,
         "feeRateBps": 1000,
-        "estimatedFeePerShare": 0.001087900000000001,
-        "grossEdgePct": -0.11667903587030404,
-        "edgePct": -0.22546903587030415,
-        "netExpectedValuePerShare": -0.0022546903587030414,
+        "estimatedFeePerShare": 0.0011004708589787136,
+        "grossEdgePct": -0.13411703241887896,
+        "edgePct": -0.24416411831675033,
+        "netExpectedValuePerShare": -0.0024416411831675033,
         "note": "Conservative historical calibration less executable buy VWAP and the current token-specific CLOB taker fee rate; excludes unmodeled external costs."
       },
       "tradeGate": {
@@ -1812,8 +1808,8 @@
           "Historical consensus calibration estimates non-positive net expected value."
         ],
         "reviewReasons": [],
-        "largestTraderShare": 0.7848569796066908,
-        "checkedAt": "2026-12-11T04:42:24.831Z",
+        "largestTraderShare": 0.784770877436049,
+        "checkedAt": "2026-12-11T04:57:45.949Z",
         "policy": {
           "maxEvidenceAgeMs": 300000,
           "maxTraderConcentration": 0.75,
@@ -1833,14 +1829,14 @@
       "sameSideConsensus": true,
       "marketPrice": 0.9995,
       "marketPriceSource": "gamma_outcome_price_snapshot",
-      "marketPriceObservedAt": "2026-12-11T04:42:16.692Z",
+      "marketPriceObservedAt": "2026-12-11T04:57:38.501Z",
       "marketTitle": "Valorant: T1 vs G2 Esports - Map 1 Winner",
       "marketSlug": "val-t1-g21-2026-12-10-game1",
       "eventId": "1536401",
       "eventSlug": "val-t1-g21-2026-12-10",
       "category": "esports",
       "endDate": "2026-12-11T06:10:00.000Z",
-      "minutesToResolution": 90,
+      "minutesToResolution": 73,
       "qualifiedWalletCount": 2,
       "totalUsd": 2936.7908,
       "wallets": [
@@ -1882,11 +1878,11 @@
         "modelVersion": 3,
         "status": "unavailable",
         "reason": "CLOB returned no valid asks; entry liquidity cannot be verified",
-        "observedAt": "2026-12-11T04:42:24.823Z",
+        "observedAt": "2026-12-11T04:57:45.759Z",
         "bookDiagnostics": {
-          "rawBidLevelCount": 47,
+          "rawBidLevelCount": 67,
           "rawAskLevelCount": 0,
-          "validBidLevelCount": 47,
+          "validBidLevelCount": 67,
           "validAskLevelCount": 0
         },
         "targetUsd": 100,
@@ -1907,7 +1903,7 @@
           "vwap": null,
           "slippagePct": null
         },
-        "source": "clob_single_orderbook_retry"
+        "source": "clob_batch_orderbook"
       },
       "expectedValue": {
         "status": "calibrated_gross_only",
@@ -1938,7 +1934,134 @@
           "A validated net expected-value estimate from historical consensus outcomes is unavailable; market price alone is not an edge estimate."
         ],
         "largestTraderShare": 0.5445399788095222,
-        "checkedAt": "2026-12-11T04:42:24.831Z",
+        "checkedAt": "2026-12-11T04:57:45.949Z",
+        "policy": {
+          "maxEvidenceAgeMs": 300000,
+          "maxTraderConcentration": 0.75,
+          "minimumTraders": 2,
+          "requiresExecutionPass": true,
+          "requiresIndependentPositiveExpectedValue": true,
+          "staleOrInvalidEvidenceIsRejected": true,
+          "excessiveConcentrationIsRejected": true,
+          "missingOrCautionaryEvidenceIsResearchOnly": true
+        }
+      }
+    },
+    {
+      "conditionId": "0x012ab32327baac1dae92fdd8d13fb98a81000000000000000000000000000000",
+      "tokenId": "527756785682139308055442107584446176179911039461985687003754628299102355457",
+      "outcome": "Down",
+      "sameSideConsensus": true,
+      "marketPrice": 0.9995,
+      "marketPriceSource": "gamma_outcome_price_snapshot",
+      "marketPriceObservedAt": "2026-12-11T04:57:40.177Z",
+      "marketTitle": "Bitcoin Up or Down - December 10, 8:00PM-12:00AM ET",
+      "marketSlug": "btc-updown-4h-1796950800",
+      "eventId": "1537169",
+      "eventSlug": "btc-updown-4h-1796950800",
+      "category": "crypto",
+      "endDate": "2026-12-11T05:00:00.000Z",
+      "minutesToResolution": 3,
+      "qualifiedWalletCount": 2,
+      "totalUsd": 1296.7712,
+      "wallets": [
+        {
+          "wallet": "0x5a6f813e8eb300cf563bd1a3d36f9765b93c0e13",
+          "username": "awrg",
+          "usdSize": 1234.3725,
+          "currentValueUsd": 1234.3725,
+          "retainedCostUsd": 1233.75512,
+          "grossBuyUsd": 1233.75512,
+          "grossSellUsd": 0,
+          "netShares": 1234.99,
+          "buyCount": 2,
+          "sellCount": 0,
+          "lastBuyAt": 1796964783,
+          "lastSellAt": 0,
+          "positionSnapshotOnly": false,
+          "currentSize": 1234.99
+        },
+        {
+          "wallet": "0x8dc8d8c6bb4f5707e8b3b344659fac4368b61975",
+          "username": "OAsur",
+          "usdSize": 62.3987,
+          "currentValueUsd": 62.3987,
+          "retainedCostUsd": 62.30638,
+          "grossBuyUsd": 62.30638,
+          "grossSellUsd": 0,
+          "netShares": 62.43,
+          "buyCount": 1,
+          "sellCount": 0,
+          "lastBuyAt": 1796964264,
+          "lastSellAt": 0,
+          "positionSnapshotOnly": false,
+          "currentSize": 62.43
+        }
+      ],
+      "feeRateBps": 1000,
+      "executionQuality": {
+        "modelVersion": 3,
+        "status": "unavailable",
+        "reason": "CLOB returned no valid asks; entry liquidity cannot be verified",
+        "observedAt": "2026-12-11T04:57:45.935Z",
+        "bookDiagnostics": {
+          "rawBidLevelCount": 31,
+          "rawAskLevelCount": 0,
+          "validBidLevelCount": 31,
+          "validAskLevelCount": 0
+        },
+        "targetUsd": 100,
+        "bestBid": null,
+        "bestAsk": null,
+        "spreadPct": null,
+        "askDepthUsd": 0,
+        "bidDepthUsd": 0,
+        "buy": {
+          "complete": false,
+          "filledUsd": 0,
+          "vwap": null,
+          "slippagePct": null
+        },
+        "sell": {
+          "complete": false,
+          "proceeds": 0,
+          "vwap": null,
+          "slippagePct": null
+        },
+        "source": "clob_batch_orderbook"
+      },
+      "expectedValue": {
+        "status": "calibrated_gross_only",
+        "method": "same-category historical consensus outcomes; triangular price-distance weighting; 90% Wilson lower bound",
+        "source": "consensus-history.json resolved outcomes recorded before resolution",
+        "category": "crypto",
+        "referencePrice": 0.9995,
+        "probability": 0.9986907567426028,
+        "conservativeProbability": 0.9897450897859553,
+        "sampleCount": 220,
+        "effectiveSampleCount": 208.31,
+        "wins": 218,
+        "losses": 2,
+        "executionPrice": null,
+        "feeRateBps": 1000,
+        "estimatedFeePerShare": null,
+        "grossEdgePct": null,
+        "edgePct": null,
+        "netExpectedValuePerShare": null,
+        "note": "Gross research calibration only. A valid executable buy VWAP and token-specific CLOB fee rate are both required for net edge."
+      },
+      "tradeGate": {
+        "decision": "rejected",
+        "eligible": false,
+        "rejectReasons": [
+          "One trader represents more than 75% of the consensus position value; excessive concentration is rejected."
+        ],
+        "reviewReasons": [
+          "Order-book evidence is unavailable; execution quality has not been established.",
+          "A validated net expected-value estimate from historical consensus outcomes is unavailable; market price alone is not an edge estimate."
+        ],
+        "largestTraderShare": 0.9518814884229385,
+        "checkedAt": "2026-12-11T04:57:45.949Z",
         "policy": {
           "maxEvidenceAgeMs": 300000,
           "maxTraderConcentration": 0.75,
@@ -1953,6 +2076,116 @@
     }
   ],
   "exitAlerts": [
+    {
+      "trader": "Jinghaohan",
+      "conditionId": "0x01f99282b68397ec1ffa3230b9eb3b295f000000000000000000000000000000",
+      "tokenId": "893268946693753726090155964162906925465015170642742742664435421240151244800",
+      "marketTitle": "Bitcoin Up or Down - December 10, 11:00PM-12:00AM ET",
+      "timestamp": 1796964952,
+      "usdSize": 193.57429,
+      "size": 214.35,
+      "price": 0.9039440168,
+      "status": "not_currently_held"
+    },
+    {
+      "trader": "Unfeared",
+      "conditionId": "0x1475b3de8098cb5d7c2ba889465cde091e32bbbdafa80b75896ab9635a1ab235",
+      "tokenId": "73899010857652808137913143545644801780417497407586070827331539509028769852799",
+      "marketTitle": "Jazz vs. Lakers",
+      "timestamp": 1796964940,
+      "usdSize": 76.4,
+      "size": 80,
+      "price": 0.955,
+      "status": "not_currently_held"
+    },
+    {
+      "trader": "Unfeared",
+      "conditionId": "0x1475b3de8098cb5d7c2ba889465cde091e32bbbdafa80b75896ab9635a1ab235",
+      "tokenId": "73899010857652808137913143545644801780417497407586070827331539509028769852799",
+      "marketTitle": "Jazz vs. Lakers",
+      "timestamp": 1796964916,
+      "usdSize": 76.72,
+      "size": 80,
+      "price": 0.959,
+      "status": "not_currently_held"
+    },
+    {
+      "trader": "bambelbooze",
+      "conditionId": "0x0240ccfc663e0e0792db6a22705048f949000b00000000000000000000000400",
+      "tokenId": "1019118670241036386318413142942293178005951193365528560551674305710657635328",
+      "marketTitle": "Will the highest temperature in New York City be between 48-49°F on December 10?",
+      "timestamp": 1796964844,
+      "usdSize": 99.36054,
+      "size": 99.46,
+      "price": 0.999,
+      "status": "not_currently_held"
+    },
+    {
+      "trader": "Unfeared",
+      "conditionId": "0x1475b3de8098cb5d7c2ba889465cde091e32bbbdafa80b75896ab9635a1ab235",
+      "tokenId": "73899010857652808137913143545644801780417497407586070827331539509028769852799",
+      "marketTitle": "Jazz vs. Lakers",
+      "timestamp": 1796964775,
+      "usdSize": 78.24,
+      "size": 80,
+      "price": 0.978,
+      "status": "not_currently_held"
+    },
+    {
+      "trader": "Tttyh",
+      "conditionId": "0x01da434274d997b836484b6232518b9de6000000000000000000000000000000",
+      "tokenId": "837949717372407431688179677032067098512681255890676759498694212614520569857",
+      "marketTitle": "Will Bitcoin dip to $46,000 on December 10?",
+      "timestamp": 1796964730,
+      "usdSize": 20.72905,
+      "size": 20.75,
+      "price": 0.999,
+      "status": "not_currently_held"
+    },
+    {
+      "trader": "gangwarharshit",
+      "conditionId": "0x01b0c0587ef9b4eed41518242ab5b38102000000000000000000000000000000",
+      "tokenId": "764605453130224684813349471823693187214960432273092735043190104132111302657",
+      "marketTitle": "Will Bitcoin dip to $44,000 on December 10?",
+      "timestamp": 1796964349,
+      "usdSize": 799.18202,
+      "size": 799.99,
+      "price": 0.999,
+      "status": "sale_observed_still_holding"
+    },
+    {
+      "trader": "Unfeared",
+      "conditionId": "0x67f3f8d0a0ecdfc008c99650284a4674388a8c3029b0eb7ca0abd65dde8d996f",
+      "tokenId": "37090128566507509913630589460372620352013766554886380785463533062224343545231",
+      "marketTitle": "Will Nicolás Maduro be the leader of Venezuela end of 2026?",
+      "timestamp": 1796964076,
+      "usdSize": 48.25,
+      "size": 50,
+      "price": 0.965,
+      "status": "not_currently_held"
+    },
+    {
+      "trader": "gotonetry33",
+      "conditionId": "0x022f42f2ec658462878fd85b97994b1c56008000000000000000000000000000",
+      "tokenId": "988129573672561026055501070327478518806376092841703380290392354005503180800",
+      "marketTitle": "Will Elvira Nabiullina be the next Governor of the Bank of Russia?",
+      "timestamp": 1796964069,
+      "usdSize": 21.042,
+      "size": 25.05,
+      "price": 0.84,
+      "status": "not_currently_held"
+    },
+    {
+      "trader": "gotonetry33",
+      "conditionId": "0x022f42f2ec658462878fd85b97994b1c56008000000000000000000000000000",
+      "tokenId": "988129573672561026055501070327478518806376092841703380290392354005503180800",
+      "marketTitle": "Will Elvira Nabiullina be the next Governor of the Bank of Russia?",
+      "timestamp": 1796964060,
+      "usdSize": 45.3153,
+      "size": 53.946786,
+      "price": 0.8399999956,
+      "status": "not_currently_held"
+    },
     {
       "trader": "nahava",
       "conditionId": "0x01c9ad6892d6d030119d8d3d27716c568d000000000000000000000000000000",
@@ -3084,7 +3317,7 @@
       "usdSize": 9.02125,
       "size": 10,
       "price": 0.903,
-      "status": "not_currently_held"
+      "status": "sale_observed_still_holding"
     },
     {
       "trader": "bambelbooze",
@@ -4041,116 +4274,6 @@
       "usdSize": 6.66937,
       "size": 8.9,
       "price": 0.7512359551,
-      "status": "not_currently_held"
-    },
-    {
-      "trader": "Trader #264",
-      "conditionId": "0x01b0ce221961e16c423cc81640bf27ef1c000000000000000000000000000000",
-      "tokenId": "764700611042960587482000718089942366816966887667079732079549505545600761856",
-      "marketTitle": "Solana Up or Down - December 10, 8:30PM-8:35PM ET",
-      "timestamp": 1796952885,
-      "usdSize": 2.52107,
-      "size": 8.89,
-      "price": 0.285624297,
-      "status": "not_currently_held"
-    },
-    {
-      "trader": "YuanX33",
-      "conditionId": "0x0292ba3f66cc5e61effae8650e6f77f155000b00000000000000000000000400",
-      "tokenId": "1163870802747246113776118053329161618111548300878255595690303780152097637377",
-      "marketTitle": "Will the highest temperature in Seoul (Incheon) be 5°C on December 11?",
-      "timestamp": 1796952880,
-      "usdSize": 159.51033,
-      "size": 159.67,
-      "price": 0.999,
-      "status": "not_currently_held"
-    },
-    {
-      "trader": "YuanX33",
-      "conditionId": "0x0292ba3f66cc5e61effae8650e6f77f155000b00000000000000000000000400",
-      "tokenId": "1163870802747246113776118053329161618111548300878255595690303780152097637377",
-      "marketTitle": "Will the highest temperature in Seoul (Incheon) be 5°C on December 11?",
-      "timestamp": 1796952880,
-      "usdSize": 88.05186,
-      "size": 88.14,
-      "price": 0.999,
-      "status": "not_currently_held"
-    },
-    {
-      "trader": "Unfeared",
-      "conditionId": "0x3b0107a80edd066fe987784d7ab5963c177888433efbec10689951c17320606c",
-      "tokenId": "69471008782374192790909758203453762302247599306255707151301915677252063291760",
-      "marketTitle": "Will Satoshi move any Bitcoin in 2026?",
-      "timestamp": 1796952849,
-      "usdSize": 38.18016,
-      "size": 38.88,
-      "price": 0.982,
-      "status": "not_currently_held"
-    },
-    {
-      "trader": "fibs",
-      "conditionId": "0x013889a8f2534ff2a16797fa2cd94a1745000000000000000000000000000000",
-      "tokenId": "552206378251253573853354330676445286593178599972065770282881362179265658880",
-      "marketTitle": "Bitcoin Up or Down - December 10, 8:30PM-8:35PM ET",
-      "timestamp": 1796952760,
-      "usdSize": 4.8951,
-      "size": 5,
-      "price": 0.98,
-      "status": "not_currently_held"
-    },
-    {
-      "trader": "Unfeared",
-      "conditionId": "0xe5452abb2ff3d4a8b7c867d46c3dcc577f46c5de67e105b8062189d2d7186718",
-      "tokenId": "56700973662201434601100837432812513130261736688561775112734939251238504188637",
-      "marketTitle": "Cavaliers vs. Heat",
-      "timestamp": 1796952639,
-      "usdSize": 41.85,
-      "size": 45,
-      "price": 0.93,
-      "status": "not_currently_held"
-    },
-    {
-      "trader": "Unfeared",
-      "conditionId": "0x0149e6e70a847eb6dd5ea891a05b8c8f3d000000000000000000000000000000",
-      "tokenId": "582886314827158575033042292094146550552370522307007185936133905131585404928",
-      "marketTitle": "Pistons vs. 76ers",
-      "timestamp": 1796952633,
-      "usdSize": 76.72,
-      "size": 80,
-      "price": 0.959,
-      "status": "not_currently_held"
-    },
-    {
-      "trader": "Kirby1",
-      "conditionId": "0x01bc16f0644a887f225a18476de04d3860000000000000000000000000000000",
-      "tokenId": "784638416130322493666265918908419475643435478374830361929505406506388946945",
-      "marketTitle": "Bitcoin Up or Down - December 10, 8:15PM-8:30PM ET",
-      "timestamp": 1796952486,
-      "usdSize": 38.8,
-      "size": 40,
-      "price": 0.97,
-      "status": "not_currently_held"
-    },
-    {
-      "trader": "Kirby1",
-      "conditionId": "0x01bc16f0644a887f225a18476de04d3860000000000000000000000000000000",
-      "tokenId": "784638416130322493666265918908419475643435478374830361929505406506388946945",
-      "marketTitle": "Bitcoin Up or Down - December 10, 8:15PM-8:30PM ET",
-      "timestamp": 1796952486,
-      "usdSize": 4.85,
-      "size": 5,
-      "price": 0.97,
-      "status": "not_currently_held"
-    },
-    {
-      "trader": "Kirby1",
-      "conditionId": "0x01bc16f0644a887f225a18476de04d3860000000000000000000000000000000",
-      "tokenId": "784638416130322493666265918908419475643435478374830361929505406506388946945",
-      "marketTitle": "Bitcoin Up or Down - December 10, 8:15PM-8:30PM ET",
-      "timestamp": 1796952486,
-      "usdSize": 2.91,
-      "size": 3,
-      "price": 0.97,
       "status": "not_currently_held"
     }
   ],
