@@ -112,8 +112,8 @@ function renderConsensus(data){
   const resolutionLabel=resolutionMinutes>=60?Math.floor(resolutionMinutes/60)+"h "+(resolutionMinutes%60)+"m":resolutionMinutes+"m";
   const detail=node("p",String(signal.outcome||"Same-side")+" · "+String(signal.category||"").toUpperCase()+" · "+money(signal.totalUsd)+" current marked value");
   card.append(detail);
-  const timing=node("small","QUALIFIED TRADERS BOUGHT WITHIN THE LAST 24H · RESOLVES IN "+resolutionLabel);
-  timing.className="signal-gate-reason";card.append(timing);
+  const timingSummary=node("small","QUALIFIED TRADERS BOUGHT WITHIN THE LAST 24H · RESOLVES IN "+resolutionLabel);
+  timingSummary.className="signal-gate-reason";card.append(timingSummary);
   const report=node("details","");report.className="signal-evidence-report";
   const reportSummary=node("summary","Open full evidence report");report.append(reportSummary);
   const reportBody=node("div","");reportBody.className="signal-evidence-body";
