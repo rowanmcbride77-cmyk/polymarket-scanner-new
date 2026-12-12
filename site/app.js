@@ -93,7 +93,7 @@ function renderConsensus(data){
   const copyReady=gate.eligible===true&&signal.executionQuality?.status==="pass"&&signal.expectedValue?.status==="validated"&&Number.isFinite(edge)&&edge>0;
   const decision=gate.decision||"research_only";
   const statusText="LIVE CONSENSUS — "+String(signal.outcome||"SAME SIDE").toUpperCase();
-  const signalStatus=node("span",statusText);signalStatus.className="signal-gate-status gate-approved";card.append(signalStatus);
+  const signalStatus=node("span",statusText);signalStatus.className="signal-gate-status consensus-found";card.append(signalStatus);
   const executionDecision=node("small",copyReady?"Execution checks: PASSED":decision==="rejected"?"Execution checks: FAILED — consensus remains visible":"Execution checks: INCOMPLETE — consensus remains visible");
   executionDecision.className="signal-gate-reason";card.append(executionDecision);
   const executionNote=signal.executionQuality?.status==="pass"?"Entry/exit liquidity: PASSED":signal.executionQuality?.status==="fail"?"Entry/exit liquidity: FAILED":signal.executionQuality?.status==="caution"?"Entry/exit liquidity: CAUTION":"Entry/exit liquidity: NOT VERIFIED";
