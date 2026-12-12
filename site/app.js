@@ -92,8 +92,10 @@ function renderConsensus(data){
   const edge=Number(signal.expectedValue?.edgePct);
   const copyReady=gate.eligible===true&&signal.executionQuality?.status==="pass"&&signal.expectedValue?.status==="validated"&&Number.isFinite(edge)&&edge>0;
   const decision=gate.decision||"research_only";
-  const statusText=copyReady?"COPY CHECKS PASSED":decision==="rejected"?"CONSENSUS FOUND — FAILS COPY CHECKS":"CONSENSUS FOUND — CHECKS INCOMPLETE";
-  const signalStatus=node("span",statusText);signalStatus.className="signal-gate-status "+(copyReady?"gate-approved":decision==="rejected"?"gate-rejected":"gate-research_only");card.append(signalStatus);
+  const statusText="LIVE CONSENSUS — "+String(signal.outcome||"SAME SIDE").toUpperCase();
+  const signalStatus=node("span",statusText);signalStatus.className="signal-gate-status gate-approved";card.append(signalStatus);
+  const executionDecision=node("small",copyReady?"Execution checks: PASSED":decision==="rejected"?"Execution checks: FAILED — consensus remains visible":"Execution checks: INCOMPLETE — consensus remains visible");
+  executionDecision.className="signal-gate-reason";card.append(executionDecision);
   const executionNote=signal.executionQuality?.status==="pass"?"Entry/exit liquidity: PASSED":signal.executionQuality?.status==="fail"?"Entry/exit liquidity: FAILED":signal.executionQuality?.status==="caution"?"Entry/exit liquidity: CAUTION":"Entry/exit liquidity: NOT VERIFIED";
   const evNote=signal.expectedValue?.status==="validated"&&Number.isFinite(edge)?"Net expected edge: "+(edge>=0?"+":"")+edge.toFixed(2)+" percentage points": "Net expected value: NOT VERIFIED";
   const copyEvidenceNote=node("small",executionNote+" · "+evNote);copyEvidenceNote.className="signal-gate-reason";card.append(copyEvidenceNote);
@@ -106,8 +108,12 @@ function renderConsensus(data){
   const uniqueBlockers=[...new Set(blockers)];
   if(uniqueBlockers.length){const why=node("div","");why.className="signal-gate-reason-list";why.append(node("strong","WHAT IS BLOCKING A COPY:"));uniqueBlockers.forEach(reason=>why.append(node("span","• "+reason)));card.append(why);}
   else if(copyReady){const ready=node("small","All configured consensus, timing, market-price, liquidity, concentration, and net-value checks passed at the latest snapshot. This is not a guarantee of a fill or profit.");ready.className="signal-gate-reason";card.append(ready);}
+  const resolutionMinutes=Math.max(0,Number(signal.minutesToResolution)||0);
+  const resolutionLabel=resolutionMinutes>=60?Math.floor(resolutionMinutes/60)+"h "+(resolutionMinutes%60)+"m":resolutionMinutes+"m";
   const detail=node("p",String(signal.outcome||"Same-side")+" · "+String(signal.category||"").toUpperCase()+" · "+money(signal.totalUsd)+" current marked value");
   card.append(detail);
+  const timing=node("small","QUALIFIED TRADERS BOUGHT WITHIN THE LAST 24H · RESOLVES IN "+resolutionLabel);
+  timing.className="signal-gate-reason";card.append(timing);
   const report=node("details","");report.className="signal-evidence-report";
   const reportSummary=node("summary","Open full evidence report");report.append(reportSummary);
   const reportBody=node("div","");reportBody.className="signal-evidence-body";
