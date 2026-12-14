@@ -159,3 +159,31 @@ test("uses the documented CLOB batch-books array payload and maps books by asset
   assert.equal(signals[0].executionQuality.status, "pass");
   assert.equal(signals[1].executionQuality.status, "pass");
 });
+
+
+test("retries a one-sided batch book through the single-token endpoint before declaring asks unavailable", async () => {
+  const calls = [];
+  const signals = [{ tokenId: "token-one-sided" }];
+  const fetchImpl = async (input, init = {}) => {
+    const url = input instanceof URL ? input : new URL(input);
+    calls.push(url.pathname);
+    if (url.pathname === "/books") return {
+      ok: true,
+      json: async () => [{ asset_id: "token-one-sided",
+        bids: [{ price: "0.495", size: "1000" }], asks: [] }],
+    };
+    if (url.pathname === "/book") return {
+      ok: true,
+      json: async () => ({
+        bids: [{ price: "0.495", size: "1000" }],
+        asks: [{ price: "0.505", size: "1000" }],
+      }),
+    };
+    if (url.pathname === "/fee-rate") return { ok: true, json: async () => ({ base_fee: 0 }) };
+    throw new Error("Unexpected endpoint " + url.pathname);
+  };
+  await attachExecutionQuality(signals, { fetchImpl });
+  assert.ok(calls.includes("/book"));
+  assert.equal(signals[0].executionQuality.status, "pass");
+  assert.equal(signals[0].executionQuality.source, "clob_single_orderbook_retry");
+});
