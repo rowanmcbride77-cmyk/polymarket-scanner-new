@@ -159,17 +159,21 @@ async function fetchOrderBooksBatch(signals, { fetchImpl = globalThis.fetch } = 
 
 async function fetchOrderBookWithRetry(tokenId, { fetchImpl = globalThis.fetch, attempts = 3 } = {}) {
   let lastError;
+  let lastPartialBook = null;
   for (let attempt = 0; attempt < attempts; attempt++) {
     try {
       const book = await fetchOrderBook(tokenId, { fetchImpl });
       if (Array.isArray(book?.bids) && Array.isArray(book?.asks) &&
-          (book.bids.length > 0 || book.asks.length > 0)) return book;
-      // An empty snapshot can be a brief publication race; retry before
-      // treating it as a genuinely one-sided or empty book.
-      lastError = new Error("CLOB returned an empty order-book snapshot");
+          book.bids.length > 0 && book.asks.length > 0) return book;
+      // A batch snapshot may be transiently one-sided. Retry the single-token
+      // endpoint; retain the last partial book only so the analyzer can report
+      // the missing side honestly if the book remains one-sided.
+      if (Array.isArray(book?.bids) && Array.isArray(book?.asks)) lastPartialBook = book;
+      lastError = new Error("CLOB returned an incomplete two-sided order-book snapshot");
     } catch (error) { lastError = error; }
     if (attempt + 1 < attempts) await new Promise(resolve => setTimeout(resolve, 250 * (attempt + 1)));
   }
+  if (lastPartialBook) return lastPartialBook;
   throw lastError ?? new Error("CLOB order book unavailable after retries");
 }
 
@@ -188,9 +192,12 @@ export async function attachExecutionQuality(signals, { fetchImpl = globalThis.f
     while (next < signals.length) {
       const index = next++;
       const signal = signals[index];
+      const batchBook = batchBooks.get(String(signal.tokenId));
+      const batchBookIsTwoSided = Array.isArray(batchBook?.bids) && batchBook.bids.length > 0 &&
+        Array.isArray(batchBook?.asks) && batchBook.asks.length > 0;
       const [bookResult, feeResult] = await Promise.allSettled([
-        batchBooks.has(String(signal.tokenId))
-          ? Promise.resolve(batchBooks.get(String(signal.tokenId)))
+        batchBookIsTwoSided
+          ? Promise.resolve(batchBook)
           : fetchOrderBookWithRetry(signal.tokenId, { fetchImpl }),
         fetchFeeRateBps(signal.tokenId, { fetchImpl }),
       ]);
@@ -198,7 +205,7 @@ export async function attachExecutionQuality(signals, { fetchImpl = globalThis.f
       else signal.feeRateError = String(feeResult.reason?.message || feeResult.reason);
       if (bookResult.status === "fulfilled") {
         signal.executionQuality = analyze(bookResult.value, { feeRateBps: feeResult.status === "fulfilled" ? feeResult.value : null });
-        signal.executionQuality.source = batchBooks.has(String(signal.tokenId)) ? "clob_batch_orderbook" : "clob_single_orderbook_retry";
+        signal.executionQuality.source = batchBookIsTwoSided ? "clob_batch_orderbook" : "clob_single_orderbook_retry";
       } else {
         signal.executionQuality = { modelVersion: 3, status: "unavailable",
           reason: String(bookResult.reason?.message || bookResult.reason),
