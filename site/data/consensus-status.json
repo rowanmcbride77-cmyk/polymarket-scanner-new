@@ -1,42 +1,42 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-14T00:00:27.000Z",
-  "completedAt": "2026-12-14T00:01:46.951Z",
+  "generatedAt": "2026-12-14T09:12:40.000Z",
+  "completedAt": "2026-12-14T09:13:51.667Z",
   "validation": {
     "passed": true
   },
   "state": "success",
   "provisional": false,
-  "qualificationGeneratedAt": "2026-12-13T03:11:01.000Z",
+  "qualificationGeneratedAt": "2026-12-13T18:30:26.000Z",
   "auditUniverseGeneratedAt": "2026-12-13T03:10:33.934Z",
   "message": "Complete same-side signals only; recent sells are netted against buys and partial wallet snapshots block publication. Every signal is evaluated by a fail-closed pre-trade gate; signals remain visible for auditability, and approval requires fresh passing execution evidence plus positive net expected value from historical consensus calibration.",
   "discoveredWallets": 20000,
   "sourceCandidateCount": 20000,
   "auditUniverseComplete": true,
   "auditedWallets": 20000,
-  "fullyAuditedWallets": 19920,
-  "failedWalletAudits": 80,
-  "qualifiedWallets": 485,
+  "fullyAuditedWallets": 19919,
+  "failedWalletAudits": 81,
+  "qualifiedWallets": 502,
   "weeklyCount": 100,
   "monthlyCount": 100,
-  "consensusWalletsChecked": 485,
+  "consensusWalletsChecked": 502,
   "consensusWalletAuditFailures": 0,
-  "consensusCount": 31,
+  "consensusCount": 11,
   "tradeGateCounts": {
-    "approved": 0,
-    "research_only": 5,
-    "rejected": 26
+    "approved": 1,
+    "research_only": 1,
+    "rejected": 9
   },
   "exitAlertCount": 200,
   "history": {
-    "totalSignals": 1310,
-    "tracking": 52,
-    "resolved": 1258,
-    "wins": 992,
+    "totalSignals": 1316,
+    "tracking": 34,
+    "resolved": 1282,
+    "wins": 1016,
     "losses": 266,
-    "winRate": 0.7885532591414944,
-    "unresolvedMarketsPolled": 28,
-    "metadataReturnedForHistory": 28,
-    "pendingVerification": 52
+    "winRate": 0.7925117004680188,
+    "unresolvedMarketsPolled": 27,
+    "metadataReturnedForHistory": 27,
+    "pendingVerification": 34
   }
 }
