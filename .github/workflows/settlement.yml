@@ -71,14 +71,14 @@ jobs:
       - name: Qualify candidates using 60-day closed-market results
         run: npm run qualify
         env:
-          SCANNER_CONCURRENCY: 32
+          SCANNER_CONCURRENCY: 64
           # Process a bounded batch, then let Continue Settlement Batches dispatch the next run.
           # This prevents a single Actions job from running for many hours; checkpoints
           # preserve completed wallets, so every batch resumes without repeating them.
           SCANNER_RUN_WALLET_LIMIT: 5000
           # Audit the entire validated Top 20,000 leaderboard universe.
           SCANNER_AUDIT_LIMIT: 20000
-          SCANNER_API_INTERVAL_MS: 55
+          SCANNER_API_INTERVAL_MS: 20
           SCANNER_POSITION_MAX_PAGES: 50
           SCANNER_RETRY_POSITION_MAX_PAGES: 100
           # Finish the full selected 5K candidate pass first; incomplete wallets remain excluded.
