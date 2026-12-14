@@ -1,6 +1,6 @@
 name: Settlement Qualification
-# Throughput tuning: keep the 20 req/s per-route safety ceiling while using enough workers to hide request latency.
-# Process 2,000 wallets per Actions run; checkpoint every 200 completed wallets.
+# Throughput tuning: keep the adaptive per-route pacing; back off automatically on 429/503 while using enough workers to hide request latency.
+# Process 5,000 wallets per Actions run; checkpoint every 200 completed wallets.
 
 on:
   workflow_dispatch:
@@ -75,13 +75,13 @@ jobs:
           # Process a bounded batch, then let Continue Settlement Batches dispatch the next run.
           # This prevents a single Actions job from running for many hours; checkpoints
           # preserve completed wallets, so every batch resumes without repeating them.
-          SCANNER_RUN_WALLET_LIMIT: 2000
+          SCANNER_RUN_WALLET_LIMIT: 5000
           # Audit the entire validated Top 20,000 leaderboard universe.
           SCANNER_AUDIT_LIMIT: 20000
-          SCANNER_API_INTERVAL_MS: 50
+          SCANNER_API_INTERVAL_MS: 35
           SCANNER_POSITION_MAX_PAGES: 50
           SCANNER_RETRY_POSITION_MAX_PAGES: 100
-          # Finish the full selected 2K candidate pass first; incomplete wallets remain excluded.
+          # Finish the full selected 5K candidate pass first; incomplete wallets remain excluded.
           # Retry incomplete wallets only after the full 20K first-pass audit is complete.
           SCANNER_RETRY_INCOMPLETE: 0
           SCANNER_DIAGNOSTIC_LIMIT: 0
