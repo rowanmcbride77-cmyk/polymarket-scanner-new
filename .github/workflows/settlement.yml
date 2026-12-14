@@ -85,11 +85,11 @@ jobs:
           # Retry incomplete wallets only after the full 20K first-pass audit is complete.
           SCANNER_RETRY_INCOMPLETE: 0
           SCANNER_DIAGNOSTIC_LIMIT: 0
-          # Publish visible, durable progress every 25 wallets instead of waiting
-          # for a 200-wallet block to finish; this keeps the dashboard moving and
-          # limits lost work if the runner or API stalls.
+          # Keep each in-memory audit chunk small, but avoid a Git commit/push
+          # after every 25 wallets. Publish one durable checkpoint per 100 wallets.
+          # This cuts checkpoint commits by 75% while limiting restart rework.
           SCANNER_AUDIT_CHUNK_SIZE: 25
-          SCANNER_CHECKPOINT_EVERY_CHUNKS: 1
+          SCANNER_CHECKPOINT_EVERY_CHUNKS: 4
           SCANNER_PERSIST_CHECKPOINTS: 1
           NODE_OPTIONS: --max-old-space-size=6144 --expose-gc
       - name: Validate settlement-qualified dashboard data
