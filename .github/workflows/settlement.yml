@@ -78,7 +78,7 @@ jobs:
           SCANNER_RUN_WALLET_LIMIT: 5000
           # Audit the entire validated Top 20,000 leaderboard universe.
           SCANNER_AUDIT_LIMIT: 20000
-          SCANNER_API_INTERVAL_MS: 20
+          SCANNER_API_INTERVAL_MS: 50
           SCANNER_POSITION_MAX_PAGES: 50
           SCANNER_RETRY_POSITION_MAX_PAGES: 100
           # Finish the full selected 5K candidate pass first; incomplete wallets remain excluded.
