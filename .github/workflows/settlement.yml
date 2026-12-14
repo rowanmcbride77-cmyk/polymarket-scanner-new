@@ -1,6 +1,6 @@
 name: Settlement Qualification
-# Throughput tuning: respect the documented 20 req/s per-route ceiling with adaptive 429/5xx backoff.
-# Checkpoint in 500-wallet blocks rather than publishing a Git commit after every 100 wallets.
+# Throughput tuning: keep the 20 req/s per-route safety ceiling while using enough workers to hide request latency.
+# Process 2,000 wallets per Actions run; checkpoint every 200 completed wallets.
 
 on:
   workflow_dispatch:
@@ -71,11 +71,11 @@ jobs:
       - name: Qualify candidates using 60-day closed-market results
         run: npm run qualify
         env:
-          SCANNER_CONCURRENCY: 32
+          SCANNER_CONCURRENCY: 64
           # Process a bounded batch, then let Continue Settlement Batches dispatch the next run.
           # This prevents a single Actions job from running for many hours; checkpoints
           # preserve completed wallets, so every batch resumes without repeating them.
-          SCANNER_RUN_WALLET_LIMIT: 500
+          SCANNER_RUN_WALLET_LIMIT: 2000
           # Audit the entire validated Top 20,000 leaderboard universe.
           SCANNER_AUDIT_LIMIT: 20000
           SCANNER_API_INTERVAL_MS: 50
@@ -85,10 +85,9 @@ jobs:
           # Retry incomplete wallets only after the full 20K first-pass audit is complete.
           SCANNER_RETRY_INCOMPLETE: 0
           SCANNER_DIAGNOSTIC_LIMIT: 0
-          # Keep each in-memory audit chunk small, but avoid a Git commit/push
-          # after every 25 wallets. Publish one durable checkpoint per 100 wallets.
+          # Use 50-wallet memory-bounded chunks and publish one durable checkpoint per 200 wallets.
           # This cuts checkpoint commits by 75% while limiting restart rework.
-          SCANNER_AUDIT_CHUNK_SIZE: 25
+          SCANNER_AUDIT_CHUNK_SIZE: 50
           SCANNER_CHECKPOINT_EVERY_CHUNKS: 4
           SCANNER_PERSIST_CHECKPOINTS: 1
           NODE_OPTIONS: --max-old-space-size=6144 --expose-gc
