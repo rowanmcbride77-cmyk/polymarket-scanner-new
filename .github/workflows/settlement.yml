@@ -72,10 +72,10 @@ jobs:
         run: npm run qualify
         env:
           SCANNER_CONCURRENCY: 32
-          # Finish the entire validated Top 20,000 universe in this run.
-          # Existing checkpoints are resumed, so the 4,000 already attempted
-          # are preserved and only the remaining candidates are processed.
-          SCANNER_RUN_WALLET_LIMIT: 20000
+          # Process a bounded batch, then let Continue Settlement Batches dispatch the next run.
+          # This prevents a single Actions job from running for many hours; checkpoints
+          # preserve completed wallets, so every batch resumes without repeating them.
+          SCANNER_RUN_WALLET_LIMIT: 500
           # Audit the entire validated Top 20,000 leaderboard universe.
           SCANNER_AUDIT_LIMIT: 20000
           SCANNER_API_INTERVAL_MS: 50
