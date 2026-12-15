@@ -61,12 +61,12 @@ test("automatically rejects stale market-price evidence", () => {
   assert.match(result.rejectReasons.join(" "), /Market-price evidence is stale/);
 });
 
-test("automatically rejects excessive single-trader concentration", () => {
+test("automatically rejects single-trader concentration above 90 percent", () => {
   const result = evaluateTradeGate(signal({
-    wallets: [{ currentValueUsd: 900 }, { currentValueUsd: 100 }, { currentValueUsd: 50 }],
+    wallets: [{ currentValueUsd: 950 }, { currentValueUsd: 30 }, { currentValueUsd: 20 }],
   }), { nowMs });
   assert.equal(result.decision, "rejected");
-  assert.match(result.rejectReasons.join(" "), /excessive concentration is rejected/);
+  assert.match(result.rejectReasons.join(" "), /more than 90%/);
 });
 
 test("keeps genuinely missing evidence research-only, not falsely rejected", () => {
