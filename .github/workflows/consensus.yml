@@ -134,6 +134,7 @@ jobs:
           }
           console.log("Matching 60-day qualification artifact and weekly/monthly boards validated.");
           NODE
+      # Activity stays limited to the last 24 hours. Upcoming sports markets may resolve within 7 days; other categories remain limited to 24 hours.
       - name: Scan recent activity and current holdings for same-side consensus
         if: steps.gate.outputs.ready == 'true'
         run: |
