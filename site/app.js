@@ -70,7 +70,7 @@ function renderConsensus(data){
   const qualityCounts=signals.reduce((counts,s)=>{const key=s.executionQuality?.status||"unavailable";counts[key]=(counts[key]||0)+1;return counts;},{pass:0,caution:0,fail:0,unavailable:0});
   const gateCounts=signals.reduce((counts,s)=>{const key=s.tradeGate?.decision||"rejected";counts[key]=(counts[key]||0)+1;return counts;},{approved:0,research_only:0,rejected:0});
   const tierCounts=signals.reduce((counts,s)=>{const key=consensusQualityTier(s);counts[key]=(counts[key]||0)+1;return counts;},{strong:0,good:0,watchlist:0});
-  for(const [value,label] of [[signals.length,"Same-side consensus candidates"],[gateCounts.approved,"Copy checks passed"],[gateCounts.research_only,"Need verification"],[gateCounts.rejected,"Failed copy checks"],[tierCounts.strong,"Strong consensus"],[tierCounts.good,"Good consensus"],[tierCounts.watchlist,"Watchlist"],[Number(data.walletsChecked||0).toLocaleString(),"Qualified traders checked"],[Number(data.marketsWithRecentQualifiedBuys||0).toLocaleString(),"Markets with verified recent buys"],[qualityCounts.pass,"Execution pass"],[qualityCounts.caution,"Execution caution"],[qualityCounts.fail+qualityCounts.unavailable,"Fail / unavailable"]]){
+  for(const [value,label] of [[gateCounts.approved,"Copy-ready trades"],[signals.length,"Consensus markets found"],[signals.filter(s=>s.category==="sports").length,"Sports markets"],[Number(data.walletsChecked||0).toLocaleString(),"Qualified traders checked"]]){
    const item=node("div","");item.className="summary-item";item.append(node("strong",value),node("span",label));summary.append(item);
   }
  }
@@ -95,7 +95,7 @@ function renderConsensus(data){
   const decision=gate.decision||"research_only";
   const statusText="LIVE CONSENSUS — "+String(signal.outcome||"SAME SIDE").toUpperCase();
   const signalStatus=node("span",statusText);signalStatus.className="signal-gate-status consensus-found";card.append(signalStatus);
-  const copyStatus=node("span",copyReady?"COPY CHECK: PASS":decision==="rejected"?"NOT COPYABLE — CHECKS FAILED":"NEEDS VERIFICATION");
+  const copyStatus=node("span",copyReady?"COPY READY":decision==="rejected"?"DO NOT COPY — CHECKS FAILED":"CHECK FIRST — NEEDS VERIFICATION");
   copyStatus.className="signal-gate-status "+(copyReady?"copy-ready":decision==="rejected"?"copy-rejected":"copy-review");card.append(copyStatus);
   const executionDecision=node("small",copyReady?"All required copy checks passed at the latest snapshot.":decision==="rejected"?"Consensus found, but at least one hard copy check failed.":"Consensus found; missing evidence must be verified before copying.");
   executionDecision.className="signal-gate-reason";card.append(executionDecision);
