@@ -61,12 +61,13 @@ test("automatically rejects stale market-price evidence", () => {
   assert.match(result.rejectReasons.join(" "), /Market-price evidence is stale/);
 });
 
-test("automatically rejects single-trader concentration above 90 percent", () => {
+test("warns on single-trader concentration above 90 percent without rejecting by itself", () => {
   const result = evaluateTradeGate(signal({
     wallets: [{ currentValueUsd: 950 }, { currentValueUsd: 30 }, { currentValueUsd: 20 }],
   }), { nowMs });
-  assert.equal(result.decision, "rejected");
-  assert.match(result.rejectReasons.join(" "), /more than 90%/);
+  assert.equal(result.decision, "research_only");
+  assert.match(result.reviewReasons.join(" "), /Concentration warning/);
+  assert.equal(result.rejectReasons.length, 0);
 });
 
 test("keeps genuinely missing evidence research-only, not falsely rejected", () => {
@@ -89,12 +90,12 @@ test("only approves positive EV when separately sourced and all checks pass", ()
 });
 
 test("rejects zero, negative, and positive-but-too-thin independently estimated EV", () => {
-  for (const edgePct of [0, -1.2, 0.99]) {
+  for (const edgePct of [0, -1.2, 0.49]) {
     const result = evaluateTradeGate(signal({
       expectedValue: { status: "validated", source: "historical-consensus-calibration-v1", edgePct },
     }), { nowMs });
     assert.equal(result.decision, "rejected");
-    assert.match(result.rejectReasons.join(" "), edgePct <= 0 ? /non-positive/ : /below the 1.0/);
+    assert.match(result.rejectReasons.join(" "), edgePct <= 0 ? /non-positive/ : /below the 0.5/);
   }
 });
 
