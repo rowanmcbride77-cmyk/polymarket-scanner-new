@@ -20,12 +20,25 @@ function tagText(tag) {
 function marketCategory(market) {
   const category = String(market.category ?? "").toLowerCase();
   const tags = (market.tags ?? []).map(tagText);
-  const all = [category, market.title ?? "", ...tags].join(" ");
+  const all = [category, market.title ?? "", ...tags].join(" ").toLowerCase();
+  // Keep the user's explicit exclusions, but do not silently discard every
+  // non-sports/non-crypto market. Polymarket categories evolve frequently.
   if (/politic|election|government|congress|senate|president|white house/.test(all)) return null;
+  if (/\b(business|corporate|company earnings)\b/.test(all)) return null;
+  if (/\b(weather|temperature|high temp|low temp)\b/.test(all)) return null;
   if (/esport/.test(all)) return "esports";
   if (/crypto|bitcoin|ethereum|solana/.test(all)) return "crypto";
-  if (/sport|nba|nfl|mlb|nhl|soccer|football|basketball|baseball|hockey/.test(all)) return "sports";
-  return null;
+  if (/sport|nba|nfl|mlb|nhl|soccer|football|basketball|baseball|hockey|\bplayer prop\b|\bpoints\b|\brebounds\b|\bassists\b|\btouchdowns\b|\breceiving yards\b|\brushing yards\b|\bpassing yards\b|\bstrikeouts\b|\bshots on goal\b/.test(all)) return "sports";
+  return "other";
+}
+
+function marketType(market, category) {
+  if (category !== "sports") return "general";
+  const all = [market.title ?? "", ...(market.tags ?? []).map(tagText)].join(" ").toLowerCase();
+  if (/\b(player prop|points|rebounds|assists|three pointers|3 pointers|touchdowns|receiving yards|rushing yards|passing yards|strikeouts|hits|home runs|goals|shots on goal|saves|tackles|fantasy points)\b/.test(all)) {
+    return "player_prop";
+  }
+  return "game_or_team";
 }
 
 function count(exclusions, key) {
@@ -277,6 +290,7 @@ export function buildConsensusSignals(auditBatch, marketFacts, {
       eventId: market.eventId,
       eventSlug: market.eventSlug,
       category,
+      marketType: marketType(market, category),
       endDate: new Date(endDateMs).toISOString(),
       minutesToResolution: Math.round(secondsToResolution / 60),
       qualifiedWalletCount: wallets.length,
