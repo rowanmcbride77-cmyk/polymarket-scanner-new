@@ -53,12 +53,13 @@ function renderConsensus(data){
  const target=$("#consensus-markets");if(!target)return;
  const signals=(Array.isArray(data.signals)?data.signals:[]).filter(s=>data.thresholds?.requireRecentBuy===true&&(Array.isArray(s.wallets)?s.wallets:[]).length>=2&&s.wallets.every(t=>t.positionSnapshotOnly!==true&&Number(t.buyCount)>0&&Number(t.lastBuyAt)>0));
  const category=$("#consensus-category")?.value||"all";
+ const marketType=$("#consensus-market-type")?.value||"all";
  const minTraders=Number($("#consensus-min-traders")?.value||2);
  const sort=$("#consensus-sort")?.value||"traders";
  const executionFilter=$("#execution-filter")?.value||"all";
  const tierFilter=$("#consensus-tier")?.value||"all";
  const search=String($("#consensus-search")?.value||"").trim().toLowerCase();
- const filtered=signals.filter(s=>(category==="all"||s.category===category)&&Number(s.qualifiedWalletCount)>=minTraders&&
+ const filtered=signals.filter(s=>(category==="all"||s.category===category)&&(marketType==="all"||s.marketType===marketType)&&Number(s.qualifiedWalletCount)>=minTraders&&
   (tierFilter==="all"||consensusQualityTier(s)===tierFilter)&&
   (!search||[s.marketTitle,s.outcome,s.category,s.eventSlug,s.marketSlug].some(v=>String(v||"").toLowerCase().includes(search)))&&
   (executionFilter==="all"||(executionFilter==="pass"&&s.executionQuality?.status==="pass")||(executionFilter==="pass-caution"&&["pass","caution"].includes(s.executionQuality?.status))||(executionFilter==="measured"&&["pass","caution","fail"].includes(s.executionQuality?.status))));
@@ -479,7 +480,7 @@ async function start(){
   const target=$("#leaderboard");if(target){target.className="empty";target.textContent="Waiting for a complete, verified Top 100 scan.";}
  }
 }
-for(const selector of ["#consensus-category","#consensus-min-traders","#consensus-sort","#execution-filter","#consensus-tier","#consensus-search"]){
+for(const selector of ["#consensus-category","#consensus-market-type","#consensus-min-traders","#consensus-sort","#execution-filter","#consensus-tier","#consensus-search"]){
  $(selector)?.addEventListener("change",()=>{if(latestConsensus)renderConsensus(latestConsensus);});
 }
 $("#consensus-refresh")?.addEventListener("click",async()=>{
