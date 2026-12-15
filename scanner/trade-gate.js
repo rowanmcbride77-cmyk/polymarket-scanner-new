@@ -2,7 +2,7 @@ const DEFAULTS = {
   maxEvidenceAgeMs: 5 * 60 * 1000,
   maxTraderConcentration: 0.90,
   minimumTraders: 2,
-  minimumNetEdgePct: 1.0,
+  minimumNetEdgePct: 0.5,
 };
 
 function validPrice(value) {
@@ -86,8 +86,8 @@ export function evaluateTradeGate(signal, {
   if (values.length !== wallets.length || totalValue <= 0) {
     reviewReasons.push("Trader position values are incomplete or invalid; concentration cannot be assessed.");
   } else if (largestShare > maxTraderConcentration) {
-    rejectReasons.push("One trader represents more than " + (maxTraderConcentration * 100) +
-      "% of the consensus position value; excessive concentration is rejected.");
+    reviewReasons.push("Concentration warning: one trader represents more than " + (maxTraderConcentration * 100) +
+      "% of the consensus position value. Check whether the other traders independently support the signal.");
   }
 
   const ev = signal?.expectedValue;
@@ -99,7 +99,7 @@ export function evaluateTradeGate(signal, {
   } else if (ev.edgePct < minimumNetEdgePct) {
     rejectReasons.push(ev.edgePct <= 0
       ? "Historical consensus calibration estimates non-positive net expected value."
-      : "Net expected edge is below the 1.0 percentage-point minimum after modeled execution costs.");
+      : "Net expected edge is below the 0.5 percentage-point minimum after modeled execution costs.");
   }
 
   const decision = rejectReasons.length ? "rejected" : reviewReasons.length ? "research_only" : "approved";
@@ -118,7 +118,8 @@ export function evaluateTradeGate(signal, {
       requiresExecutionPass: true,
       requiresIndependentPositiveExpectedValue: true,
       staleOrInvalidEvidenceIsRejected: true,
-      excessiveConcentrationIsRejected: true,
+      excessiveConcentrationIsRejected: false,
+      concentrationAboveThresholdIsWarning: true,
       missingOrCautionaryEvidenceIsResearchOnly: true,
     },
   };
