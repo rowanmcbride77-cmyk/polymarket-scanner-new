@@ -99,7 +99,7 @@ test("uses Gamma sports metadata and recognizes abbreviated player props", () =>
   assert.equal(result.categoryDiagnostics.signal_emitted.sports, 1);
 });
 
-test("includes sports markets resolving within seven days while keeping recent-buy window at 24 hours", () => {
+test("includes all eligible markets resolving within seven days and uses the configured recent-buy window", () => {
   const results = [audit("sports-window-one"), audit("sports-window-two")];
   const upcomingProp = market({
     title: "Jalen Hurts passing yards over 245.5",
@@ -110,14 +110,14 @@ test("includes sports markets resolving within seven days while keeping recent-b
   const result = buildConsensusSignals(
     { complete: true, results },
     new Map([[condition, upcomingProp]]),
-    { nowSeconds: now, windowMinutes: 1440, sportsMaxResolutionHours: 168 },
+    { nowSeconds: now, windowMinutes: 2880, maxResolutionHours: 168, sportsMaxResolutionHours: 168 },
   );
   assert.equal(result.signals.length, 1);
   assert.equal(result.signals[0].marketType, "player_prop");
   assert.equal(result.signals[0].resolutionWindowHours, 168);
   assert.equal(result.marketTypeDiagnostics.metadata_found.player_prop, 1);
   assert.equal(result.marketTypeDiagnostics.signal_emitted.player_prop, 1);
-  assert.equal(result.thresholds.windowMinutes, 60 * 24);
+  assert.equal(result.thresholds.windowMinutes, 60 * 48);
 });
 
 test("reports category-specific resolution-window exclusions", () => {
@@ -153,11 +153,11 @@ test("rejects duplicate wallet audit rows instead of double-counting one trader"
   );
 });
 
-test("only qualified wallets with at least ten dollars count", () => {
+test("only qualified wallets with at least five dollars count", () => {
   const results = [
     ...Array.from({length:1},(_,i)=>audit(`wallet-${i}`)),
     audit("unqualified","yes-token",100,false),
-    audit("small-position","yes-token",9),
+    audit("small-position","yes-token",4),
   ];
   const result = buildConsensusSignals({complete:true,results},new Map([[condition,market()]]),{nowSeconds:now});
   assert.equal(result.signals.length,0);
@@ -177,7 +177,7 @@ test("requires open market, allowed category and resolution within 24 hours", ()
 
 test("ignores stale or future-invalid buy records and rejects incomplete audit batches", () => {
   const results = Array.from({length:8},(_,i)=>audit(`wallet-${i}`));
-  for (const row of results) row.recentBuys[0].timestamp = now - 61*60;
+  for (const row of results) row.recentBuys[0].timestamp = now - 49*60*60;
   const result = buildConsensusSignals({complete:true,results},new Map([[condition,market()]]),{nowSeconds:now});
   assert.equal(result.signals.length,0);
   assert.throws(() => buildConsensusSignals({complete:false,results},new Map()),/complete wallet audit batch/);
@@ -293,7 +293,7 @@ test("uses current position value, not historical entry cost, for the per-trader
   const results = Array.from({length:2},(_,i)=>({
     wallet:`holder-${i}`, complete:true, qualification:{qualified:true},
     recentBuys:[],
-    currentPositions:[{conditionId:condition,tokenId:"yes-token",currentSize:25,currentValue:8,initialValue:40}],
+    currentPositions:[{conditionId:condition,tokenId:"yes-token",currentSize:25,currentValue:4,initialValue:40}],
   }));
   const result=buildConsensusSignals({complete:true,results},new Map([[condition,market()]]),{nowSeconds:now,requireRecentBuy:false});
   assert.equal(result.signals.length,0);
@@ -305,7 +305,7 @@ test("uses current marked value, not retained buy cost, for the minimum and disp
   const results = Array.from({length:2},(_,i)=>({
     wallet:`marked-${i}`, complete:true, qualification:{qualified:true},
     recentBuys:[{conditionId:condition,tokenId:"yes-token",timestamp:now-60,size:20,usdSize:40}],
-    currentPositions:[{conditionId:condition,tokenId:"yes-token",currentSize:20,currentValue:7,initialValue:40}],
+    currentPositions:[{conditionId:condition,tokenId:"yes-token",currentSize:20,currentValue:4,initialValue:40}],
   }));
   const result=buildConsensusSignals({complete:true,results},new Map([[condition,market()]]),{nowSeconds:now});
   assert.equal(result.signals.length,0);
