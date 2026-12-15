@@ -34,6 +34,46 @@ test("creates a signal from two qualified wallets buying the same outcome", () =
   assert.equal(result.signals[0].totalUsd,24);
 });
 
+test("includes player props and non-sports Polymarket categories while retaining explicit exclusions", () => {
+  const results = [audit("prop-wallet-1"), audit("prop-wallet-2")];
+  const playerProp = market({
+    title: "LeBron James points over 24.5",
+    category: "Sports",
+    tags: ["NBA", "Player Props"],
+  });
+  const propResult = buildConsensusSignals(
+    { complete: true, results },
+    new Map([[condition, playerProp]]),
+    { nowSeconds: now },
+  );
+  assert.equal(propResult.signals.length, 1);
+  assert.equal(propResult.signals[0].category, "sports");
+  assert.equal(propResult.signals[0].marketType, "player_prop");
+
+  const entertainment = market({ category: "Entertainment", tags: ["Awards"] });
+  const otherResult = buildConsensusSignals(
+    { complete: true, results },
+    new Map([[condition, entertainment]]),
+    { nowSeconds: now },
+  );
+  assert.equal(otherResult.signals.length, 1);
+  assert.equal(otherResult.signals[0].category, "other");
+  assert.equal(otherResult.signals[0].marketType, "general");
+
+  for (const excluded of [
+    market({ category: "Politics", tags: ["Election"] }),
+    market({ category: "Weather", title: "Will the temperature exceed 90 degrees?" }),
+    market({ category: "Business", title: "Will company earnings beat estimates?" }),
+  ]) {
+    const result = buildConsensusSignals(
+      { complete: true, results },
+      new Map([[condition, excluded]]),
+      { nowSeconds: now },
+    );
+    assert.equal(result.signals.length, 0);
+  }
+});
+
 test("excludes a market if qualified wallets bought both outcomes", () => {
   const results = [
     ...Array.from({length:8},(_,i)=>audit(`wallet-${i}`)),
