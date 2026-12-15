@@ -55,6 +55,7 @@ test("leaderboard pagination continues until it collects unique wallets and dedu
       assert.equal(path, "/v2/leaderboard");
       assert.equal(params.category, "overall");
       assert.equal(params.time_period, "week");
+      assert.equal(params.limit, 1000);
       assert.equal(cursor, calls === 0 ? undefined : "page-2");
       return pages[calls++];
     },
@@ -91,7 +92,7 @@ test("combines four complete 20,000-row periods before deduplicating to 20,000 w
   assert.equal(new Set(result.map(x => x.wallet)).size, 20000);
 });
 
-test("keeps a bounded official snapshot when 400 pages contain repeated wallets", async () => {
+test("keeps a bounded official snapshot when 20 pages of 1,000 rows contain repeated wallets", async () => {
   const row = (index) => ({
     user_id: "0x" + index.toString(16).padStart(40, "0"),
     user_name: "Trader " + index, pnl: 1000 - index, rank: index + 1, volume: 10,
@@ -100,16 +101,17 @@ test("keeps a bounded official snapshot when 400 pages contain repeated wallets"
   const client = {
     async getPage(path, params, cursor) {
       assert.equal(params.time_period, "month");
+      assert.equal(params.limit, 1000);
       assert.equal(cursor, calls === 0 ? undefined : "cursor-" + calls);
       calls += 1;
       return {
-        rows: Array.from({ length: 50 }, (_, i) => row(i)),
+        rows: Array.from({ length: 1000 }, (_, i) => row(i)),
         hasMore: true,
         nextCursor: "cursor-" + calls,
       };
     },
   };
   const traders = await fetchTop20000("month", { client });
-  assert.equal(calls, 400);
+  assert.equal(calls, 20);
   assert.equal(traders.length, 50);
 });
