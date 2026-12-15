@@ -80,10 +80,10 @@ jobs:
           SCANNER_AUDIT_LIMIT: 20000
           SCANNER_API_INTERVAL_MS: 50
           SCANNER_POSITION_MAX_PAGES: 50
-          SCANNER_RETRY_POSITION_MAX_PAGES: 100
-          # Finish the full selected 5K candidate pass first; incomplete wallets remain excluded.
-          # Retry incomplete wallets only after the full 20K first-pass audit is complete.
-          SCANNER_RETRY_INCOMPLETE: 0
+          SCANNER_RETRY_POSITION_MAX_PAGES: 500
+          # After the full 20K first pass, retry incomplete wallet histories with expanded pagination.
+          # This recovers wallets whose position history exceeded the initial page cap.
+          SCANNER_RETRY_INCOMPLETE: 1
           SCANNER_DIAGNOSTIC_LIMIT: 0
           # Use 50-wallet memory-bounded chunks and publish one durable checkpoint per 200 wallets.
           # This cuts checkpoint commits by 75% while limiting restart rework.
