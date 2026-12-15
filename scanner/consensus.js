@@ -19,26 +19,41 @@ function tagText(tag) {
 
 function marketCategory(market) {
   const category = String(market.category ?? "").toLowerCase();
-  const tags = (market.tags ?? []).map(tagText);
-  const all = [category, market.title ?? "", ...tags].join(" ").toLowerCase();
-  // Keep the user's explicit exclusions, but do not silently discard every
-  // non-sports/non-crypto market. Polymarket categories evolve frequently.
+  const tags = [...(market.tags ?? []), ...(market.eventTags ?? [])].map(tagText);
+  const sportsMetadata = [
+    market.sportsMarketType, market.gameId, market.sport, market.league,
+  ].filter(value => value !== null && value !== undefined && String(value).trim() !== "").join(" ");
+  const all = [category, market.title ?? "", ...tags, sportsMetadata].join(" ").toLowerCase();
+  // Explicit user exclusions always win, even if metadata is malformed.
   if (/politic|election|government|congress|senate|president|white house/.test(all)) return null;
   if (/\b(business|corporate|company earnings)\b/.test(all)) return null;
   if (/\b(weather|temperature|high temp|low temp)\b/.test(all)) return null;
   if (/esport/.test(all)) return "esports";
   if (/crypto|bitcoin|ethereum|solana/.test(all)) return "crypto";
-  if (/sport|nba|nfl|mlb|nhl|soccer|football|basketball|baseball|hockey|\bplayer prop\b|\bpoints\b|\brebounds\b|\bassists\b|\btouchdowns\b|\breceiving yards\b|\brushing yards\b|\bpassing yards\b|\bstrikeouts\b|\bshots on goal\b/.test(all)) return "sports";
+  // Gamma's sports metadata is stronger than title heuristics: a game ID,
+  // sport/league field, or sports market type identifies a sports market even
+  // when the question is abbreviated (e.g. "Player A: Pass Yds").
+  if (sportsMetadata || /\b(sport|sports|nba|wnba|nfl|mlb|nhl|ncaa|ncaaf|ncaab|soccer|football|basketball|baseball|hockey|tennis|golf|mma|ufc|boxing|cricket|rugby|volleyball|formula 1|f1|nascar|pga|atp|wta|player prop|points|rebounds|assists|touchdowns|receiving yards|rushing yards|passing yards|strikeouts|shots on goal)\b/.test(all)) return "sports";
   return "other";
 }
 
 function marketType(market, category) {
   if (category !== "sports") return "general";
-  const all = [market.title ?? "", ...(market.tags ?? []).map(tagText)].join(" ").toLowerCase();
-  if (/\b(player prop|player props|points|rebounds|assists|three pointers|3 pointers|touchdowns|receiving yards|rushing yards|passing yards|strikeouts|hits|home runs|goals|shots on goal|saves|tackles|fantasy points|passing completions|passing attempts|interceptions|longest completion|longest reception|longest rush|made threes|blocks|steals|double double|triple double|anytime scorer|first basket|first touchdown|touchdown|score|to score|to record|over under)\b/.test(all)) {
+  const all = [
+    market.title ?? "", ...(market.tags ?? []).map(tagText),
+    ...(market.eventTags ?? []).map(tagText), market.sportsMarketType ?? "",
+  ].join(" ").toLowerCase();
+  if (/\b(player prop|player props|points|rebounds|assists|three pointers|3 pointers|3pm|touchdowns?|tds?|receiving yards|rec yards|rec yds|receptions|rushing yards|rush yards|rush yds|passing yards|pass yards|pass yds|strikeouts|hits|home runs|goals|shots on goal|saves|tackles|fantasy points|passing completions|pass completions|passing attempts|pass attempts|interceptions|int|longest completion|longest reception|longest rush|made threes|blocks|steals|double double|triple double|anytime scorer|first basket|first touchdown|score|to score|to record|over under)\b/.test(all) ||
+      /player.?prop/.test(String(market.sportsMarketType ?? "").toLowerCase())) {
     return "player_prop";
   }
   return "game_or_team";
+}
+
+function countCategory(diagnostics, stage, category) {
+  const key = category || "unclassified";
+  diagnostics[stage] ??= {};
+  diagnostics[stage][key] = (diagnostics[stage][key] ?? 0) + 1;
 }
 
 function count(exclusions, key) {
@@ -80,6 +95,7 @@ export function buildConsensusSignals(auditBatch, marketFacts, {
   const heldValueByWallet = new Map();
   const exclusions = {};
   const mixedCurrentHoldings = new Set();
+  const categoryDiagnostics = {};
 
   for (const audit of auditBatch.results) {
     const wallet = audit.wallet.toLowerCase();
@@ -228,37 +244,52 @@ export function buildConsensusSignals(auditBatch, marketFacts, {
 
   const signals = [];
   for (const [conditionId, tokenGroups] of byCondition) {
+    const market = marketFacts.get(conditionId);
+    if (!market) { count(exclusions, "missing_market_metadata"); continue; }
+    const category = marketCategory(market);
+    countCategory(categoryDiagnostics, "market_metadata_found", category);
     if (mixedCurrentHoldings.has(conditionId)) {
       count(exclusions, "mixed_current_holdings");
+      countCategory(categoryDiagnostics, "mixed_current_holdings", category);
       continue;
     }
     if (tokenGroups.size !== 1) {
       count(exclusions, "mixed_outcomes_in_market");
+      countCategory(categoryDiagnostics, "mixed_outcomes", category);
       continue;
     }
     const [tokenId, walletBuys] = [...tokenGroups.entries()][0];
-    const market = marketFacts.get(conditionId);
-    if (!market) { count(exclusions, "missing_market_metadata"); continue; }
     if (market.active !== true || market.enableOrderBook !== true || market.closed !== false) {
-      count(exclusions, "market_not_open"); continue;
+      count(exclusions, "market_not_open");
+      countCategory(categoryDiagnostics, "market_not_open", category);
+      continue;
     }
     const endDateMs = Date.parse(market.endDate ?? "");
-    if (!Number.isFinite(endDateMs)) { count(exclusions, "missing_market_end_date"); continue; }
+    if (!Number.isFinite(endDateMs)) {
+      count(exclusions, "missing_market_end_date");
+      countCategory(categoryDiagnostics, "missing_end_date", category);
+      continue;
+    }
     const secondsToResolution = Math.floor(endDateMs / 1000) - nowSeconds;
     if (secondsToResolution <= 0 || secondsToResolution > maxResolutionHours * 3600) {
-      count(exclusions, "outside_24h_resolution_window"); continue;
+      count(exclusions, "outside_24h_resolution_window");
+      countCategory(categoryDiagnostics, "outside_resolution_window", category);
+      continue;
     }
-    const category = marketCategory(market);
-    if (!category) { count(exclusions, "excluded_or_unclassified_category"); continue; }
+    if (!category) {
+      count(exclusions, "excluded_or_unclassified_category");
+      countCategory(categoryDiagnostics, "excluded_category", category);
+      continue;
+    }
 
     const tokenIds = parseArray(market.clobTokenIds).map(String);
     if (!tokenIds.length || !tokenIds.includes(tokenId)) {
-      count(exclusions, "token_not_in_market"); continue;
+      count(exclusions, "token_not_in_market"); countCategory(categoryDiagnostics, "token_not_in_market", category); continue;
     }
     const outcomes = parseArray(market.outcomes);
     const outcomeIndex = tokenIds.indexOf(tokenId);
     if (outcomeIndex < 0 || outcomes[outcomeIndex] === undefined) {
-      count(exclusions, "missing_token_outcome"); continue;
+      count(exclusions, "missing_token_outcome"); countCategory(categoryDiagnostics, "missing_token_outcome", category); continue;
     }
     const outcome = String(outcomes[outcomeIndex]);
     const outcomePrices = parseArray(market.outcomePrices);
@@ -271,8 +302,10 @@ export function buildConsensusSignals(auditBatch, marketFacts, {
       .sort((a, b) => b.usdSize - a.usdSize);
     if (wallets.length < minWallets) {
       count(exclusions, "insufficient_qualified_wallets");
+      countCategory(categoryDiagnostics, "insufficient_traders", category);
       continue;
     }
+    countCategory(categoryDiagnostics, "signal_emitted", category);
     signals.push({
       conditionId,
       tokenId,
@@ -322,6 +355,7 @@ export function buildConsensusSignals(auditBatch, marketFacts, {
     qualifiedWalletsConsidered: qualified.size,
     marketsWithRecentQualifiedBuys: byCondition.size,
     exclusions,
+    categoryDiagnostics,
     thresholds: { windowMinutes, maxResolutionHours, minWallets, minUsdPerWallet, valueBasis: "current_marked_position_value", requireCurrentHoldings: true, requireRecentBuy, netBuysAfterSells: true, shareInventoryReconciled: true, sameSideOnly: true, excludeDuplicateRepresentations: true },
     complete: true,
   };
