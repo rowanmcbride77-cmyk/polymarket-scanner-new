@@ -69,10 +69,12 @@ export function evaluateTradeGate(signal, {
   }
 
   const minutesToResolution = Number(signal?.minutesToResolution);
+  const resolutionWindowHours = Number.isFinite(Number(signal?.resolutionWindowHours))
+    ? Number(signal.resolutionWindowHours) : 24;
   if (!Number.isFinite(minutesToResolution)) {
     reviewReasons.push("Verified time to resolution is unavailable.");
-  } else if (minutesToResolution <= 0 || minutesToResolution > 24 * 60) {
-    rejectReasons.push("Market is outside the verified 24-hour resolution window.");
+  } else if (minutesToResolution <= 0 || minutesToResolution > resolutionWindowHours * 60) {
+    rejectReasons.push("Market is outside the verified " + resolutionWindowHours + "-hour resolution window.");
   }
 
   const values = wallets.map(row => Number(row?.currentValueUsd ?? row?.usdSize))
