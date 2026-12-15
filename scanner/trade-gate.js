@@ -2,6 +2,7 @@ const DEFAULTS = {
   maxEvidenceAgeMs: 5 * 60 * 1000,
   maxTraderConcentration: 0.90,
   minimumTraders: 2,
+  minimumNetEdgePct: 1.0,
 };
 
 function validPrice(value) {
@@ -25,6 +26,7 @@ export function evaluateTradeGate(signal, {
   maxEvidenceAgeMs = DEFAULTS.maxEvidenceAgeMs,
   maxTraderConcentration = DEFAULTS.maxTraderConcentration,
   minimumTraders = DEFAULTS.minimumTraders,
+  minimumNetEdgePct = DEFAULTS.minimumNetEdgePct,
 } = {}) {
   const rejectReasons = [];
   const reviewReasons = [];
@@ -94,8 +96,10 @@ export function evaluateTradeGate(signal, {
     Number.isFinite(ev.edgePct);
   if (!evValidated) {
     reviewReasons.push("A validated net expected-value estimate from historical consensus outcomes is unavailable; market price alone is not an edge estimate.");
-  } else if (ev.edgePct <= 0) {
-    rejectReasons.push("Historical consensus calibration estimates non-positive net expected value.");
+  } else if (ev.edgePct < minimumNetEdgePct) {
+    rejectReasons.push(ev.edgePct <= 0
+      ? "Historical consensus calibration estimates non-positive net expected value."
+      : "Net expected edge is below the 1.0 percentage-point minimum after modeled execution costs.");
   }
 
   const decision = rejectReasons.length ? "rejected" : reviewReasons.length ? "research_only" : "approved";
@@ -110,6 +114,7 @@ export function evaluateTradeGate(signal, {
       maxEvidenceAgeMs,
       maxTraderConcentration,
       minimumTraders,
+      minimumNetEdgePct,
       requiresExecutionPass: true,
       requiresIndependentPositiveExpectedValue: true,
       staleOrInvalidEvidenceIsRejected: true,
