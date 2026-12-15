@@ -74,6 +74,43 @@ test("includes player props and non-sports Polymarket categories while retaining
   }
 });
 
+
+test("uses Gamma sports metadata and recognizes abbreviated player props", () => {
+  const results = [audit("metadata-prop-one"), audit("metadata-prop-two")];
+  const propMarket = market({
+    title: "Jalen Hurts: Pass Yds over 245.5",
+    category: "",
+    tags: [],
+    sportsMarketType: "player",
+    gameId: "nfl-game-123",
+    sport: "nfl",
+  });
+  const result = buildConsensusSignals(
+    { complete: true, results },
+    new Map([[condition, propMarket]]),
+    { nowSeconds: now },
+  );
+  assert.equal(result.signals.length, 1);
+  assert.equal(result.signals[0].category, "sports");
+  assert.equal(result.signals[0].marketType, "player_prop");
+  assert.equal(result.categoryDiagnostics.market_metadata_found.sports, 1);
+  assert.equal(result.categoryDiagnostics.signal_emitted.sports, 1);
+});
+
+test("reports category-specific resolution-window exclusions", () => {
+  const results = [audit("late-one"), audit("late-two")];
+  const lateMarket = market({
+    endDate: new Date((now + 36 * 3600) * 1000).toISOString(),
+  });
+  const result = buildConsensusSignals(
+    { complete: true, results },
+    new Map([[condition, lateMarket]]),
+    { nowSeconds: now },
+  );
+  assert.equal(result.signals.length, 0);
+  assert.equal(result.categoryDiagnostics.outside_resolution_window.sports, 1);
+});
+
 test("excludes a market if qualified wallets bought both outcomes", () => {
   const results = [
     ...Array.from({length:8},(_,i)=>audit(`wallet-${i}`)),
