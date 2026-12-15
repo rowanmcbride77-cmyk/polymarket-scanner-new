@@ -100,7 +100,7 @@ function renderConsensus(data){
   const executionDecision=node("small",copyReady?"All required copy checks passed at the latest snapshot.":decision==="rejected"?"Consensus found, but at least one hard copy check failed.":"Consensus found; missing evidence must be verified before copying.");
   executionDecision.className="signal-gate-reason";card.append(executionDecision);
   const executionNote=signal.executionQuality?.status==="pass"?"Entry/exit liquidity: PASSED":signal.executionQuality?.status==="fail"?"Entry/exit liquidity: FAILED":signal.executionQuality?.status==="caution"?"Entry/exit liquidity: CAUTION":"Entry/exit liquidity: NOT VERIFIED";
-  const evNote=signal.expectedValue?.status==="validated"&&Number.isFinite(edge)?"Net expected edge: "+(edge>=0?"+":"")+edge.toFixed(2)+" percentage points": "Net expected value: NOT VERIFIED";
+  const evNote=signal.expectedValue?.status==="validated"&&Number.isFinite(edge)?"Net expected edge: "+(edge>=0?"+":"")+edge.toFixed(2)+" percentage points (1.0-point minimum to pass)": "Net expected value: NOT VERIFIED";
   const copyEvidenceNote=node("small",executionNote+" · "+evNote);copyEvidenceNote.className="signal-gate-reason";card.append(copyEvidenceNote);
   const blockers=[...(gate.rejectReasons||[]).map(reason=>"Fails copy criteria: "+reason),...(gate.reviewReasons||[]).map(reason=>"Still needs verification: "+reason)];
   if(signal.executionQuality?.status==="unavailable"&&!blockers.some(reason=>/order book|execution/i.test(reason)))blockers.push("Still needs verification: live order-book data is unavailable.");
