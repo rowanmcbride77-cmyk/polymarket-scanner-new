@@ -68,6 +68,7 @@ export function buildConsensusSignals(auditBatch, marketFacts, {
   nowSeconds = Math.floor(Date.now() / 1000),
   windowMinutes = 60,
   maxResolutionHours = 24,
+  sportsMaxResolutionHours = 168,
   minWallets = 2,
   minUsdPerWallet = 10,
   requireRecentBuy = true,
@@ -271,7 +272,8 @@ export function buildConsensusSignals(auditBatch, marketFacts, {
       continue;
     }
     const secondsToResolution = Math.floor(endDateMs / 1000) - nowSeconds;
-    if (secondsToResolution <= 0 || secondsToResolution > maxResolutionHours * 3600) {
+    const resolutionLimitHours = category === "sports" ? sportsMaxResolutionHours : maxResolutionHours;
+    if (secondsToResolution <= 0 || secondsToResolution > resolutionLimitHours * 3600) {
       count(exclusions, "outside_24h_resolution_window");
       countCategory(categoryDiagnostics, "outside_resolution_window", category);
       continue;
@@ -326,6 +328,7 @@ export function buildConsensusSignals(auditBatch, marketFacts, {
       marketType: marketType(market, category),
       endDate: new Date(endDateMs).toISOString(),
       minutesToResolution: Math.round(secondsToResolution / 60),
+      resolutionWindowHours: resolutionLimitHours,
       qualifiedWalletCount: wallets.length,
       totalUsd: wallets.reduce((sum, row) => sum + row.usdSize, 0),
       wallets,
@@ -356,7 +359,7 @@ export function buildConsensusSignals(auditBatch, marketFacts, {
     marketsWithRecentQualifiedBuys: byCondition.size,
     exclusions,
     categoryDiagnostics,
-    thresholds: { windowMinutes, maxResolutionHours, minWallets, minUsdPerWallet, valueBasis: "current_marked_position_value", requireCurrentHoldings: true, requireRecentBuy, netBuysAfterSells: true, shareInventoryReconciled: true, sameSideOnly: true, excludeDuplicateRepresentations: true },
+    thresholds: { windowMinutes, maxResolutionHours, sportsMaxResolutionHours, minWallets, minUsdPerWallet, valueBasis: "current_marked_position_value", requireCurrentHoldings: true, requireRecentBuy, netBuysAfterSells: true, shareInventoryReconciled: true, sameSideOnly: true, excludeDuplicateRepresentations: true },
     complete: true,
   };
 }
