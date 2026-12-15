@@ -110,7 +110,8 @@ function renderConsensus(data){
   else if(copyReady){const ready=node("small","All configured consensus, timing, market-price, liquidity, concentration, and net-value checks passed at the latest snapshot. This is not a guarantee of a fill or profit.");ready.className="signal-gate-reason";card.append(ready);}
   const resolutionMinutes=Math.max(0,Number(signal.minutesToResolution)||0);
   const resolutionLabel=resolutionMinutes>=60?Math.floor(resolutionMinutes/60)+"h "+(resolutionMinutes%60)+"m":resolutionMinutes+"m";
-  const detail=node("p",String(signal.outcome||"Same-side")+" · "+String(signal.category||"").toUpperCase()+" · "+money(signal.totalUsd)+" current marked value");
+  const typeLabel=signal.marketType==="player_prop"?"PLAYER PROP":signal.marketType==="game_or_team"?"GAME / TEAM": "GENERAL MARKET";
+  const detail=node("p",String(signal.outcome||"Same-side")+" · "+String(signal.category||"").toUpperCase()+" · "+typeLabel+" · "+money(signal.totalUsd)+" current marked value");
   card.append(detail);
   const timingSummary=node("small","QUALIFIED TRADERS BOUGHT WITHIN THE LAST 24H · RESOLVES IN "+resolutionLabel);
   timingSummary.className="signal-gate-reason";card.append(timingSummary);
