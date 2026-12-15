@@ -62,14 +62,15 @@ function renderConsensus(data){
   (tierFilter==="all"||consensusQualityTier(s)===tierFilter)&&
   (!search||[s.marketTitle,s.outcome,s.category,s.eventSlug,s.marketSlug].some(v=>String(v||"").toLowerCase().includes(search)))&&
   (executionFilter==="all"||(executionFilter==="pass"&&s.executionQuality?.status==="pass")||(executionFilter==="pass-caution"&&["pass","caution"].includes(s.executionQuality?.status))||(executionFilter==="measured"&&["pass","caution","fail"].includes(s.executionQuality?.status))));
- filtered.sort((a,b)=>sort==="strength"?(consensusStrength(b)?.score??-1)-(consensusStrength(a)?.score??-1):sort==="volume"?Number(b.totalUsd)-Number(a.totalUsd):sort==="soonest"?Number(a.minutesToResolution)-Number(b.minutesToResolution):Number(b.qualifiedWalletCount)-Number(a.qualifiedWalletCount)||Number(b.totalUsd)-Number(a.totalUsd));
+ const copyRank=s=>s.tradeGate?.decision==="approved"&&s.executionQuality?.status==="pass"&&s.expectedValue?.status==="validated"&&Number.isFinite(Number(s.expectedValue?.edgePct))&&Number(s.expectedValue.edgePct)>0?0:s.tradeGate?.decision==="research_only"?1:2;
+ filtered.sort((a,b)=>copyRank(a)-copyRank(b)||(sort==="strength"?(consensusStrength(b)?.score??-1)-(consensusStrength(a)?.score??-1):sort==="volume"?Number(b.totalUsd)-Number(a.totalUsd):sort==="soonest"?Number(a.minutesToResolution)-Number(b.minutesToResolution):Number(b.qualifiedWalletCount)-Number(a.qualifiedWalletCount)||Number(b.totalUsd)-Number(a.totalUsd)));
  const summary=$("#consensus-summary");
  if(summary){
   summary.replaceChildren();
   const qualityCounts=signals.reduce((counts,s)=>{const key=s.executionQuality?.status||"unavailable";counts[key]=(counts[key]||0)+1;return counts;},{pass:0,caution:0,fail:0,unavailable:0});
   const gateCounts=signals.reduce((counts,s)=>{const key=s.tradeGate?.decision||"rejected";counts[key]=(counts[key]||0)+1;return counts;},{approved:0,research_only:0,rejected:0});
   const tierCounts=signals.reduce((counts,s)=>{const key=consensusQualityTier(s);counts[key]=(counts[key]||0)+1;return counts;},{strong:0,good:0,watchlist:0});
-  for(const [value,label] of [[signals.length,"Verified consensus signals"],[tierCounts.strong,"Strong consensus"],[tierCounts.good,"Good consensus"],[tierCounts.watchlist,"Watchlist"],[Number(data.walletsChecked||0).toLocaleString(),"Qualified traders checked"],[Number(data.marketsWithRecentQualifiedBuys||0).toLocaleString(),"Markets with verified recent buys"],[qualityCounts.pass,"Execution pass"],[qualityCounts.caution,"Execution caution"],[qualityCounts.fail+qualityCounts.unavailable,"Fail / unavailable"],[qualityCounts.pass,"Execution checks passed"],[qualityCounts.unavailable,"Execution not verified"],[qualityCounts.fail,"Execution checks failed"]]){
+  for(const [value,label] of [[signals.length,"Same-side consensus candidates"],[gateCounts.approved,"Copy checks passed"],[gateCounts.research_only,"Need verification"],[gateCounts.rejected,"Failed copy checks"],[tierCounts.strong,"Strong consensus"],[tierCounts.good,"Good consensus"],[tierCounts.watchlist,"Watchlist"],[Number(data.walletsChecked||0).toLocaleString(),"Qualified traders checked"],[Number(data.marketsWithRecentQualifiedBuys||0).toLocaleString(),"Markets with verified recent buys"],[qualityCounts.pass,"Execution pass"],[qualityCounts.caution,"Execution caution"],[qualityCounts.fail+qualityCounts.unavailable,"Fail / unavailable"]]){
    const item=node("div","");item.className="summary-item";item.append(node("strong",value),node("span",label));summary.append(item);
   }
  }
@@ -94,7 +95,9 @@ function renderConsensus(data){
   const decision=gate.decision||"research_only";
   const statusText="LIVE CONSENSUS — "+String(signal.outcome||"SAME SIDE").toUpperCase();
   const signalStatus=node("span",statusText);signalStatus.className="signal-gate-status consensus-found";card.append(signalStatus);
-  const executionDecision=node("small",copyReady?"Execution checks: PASSED":decision==="rejected"?"Execution checks: FAILED — consensus remains visible":"Execution checks: INCOMPLETE — consensus remains visible");
+  const copyStatus=node("span",copyReady?"COPY CHECK: PASS":decision==="rejected"?"NOT COPYABLE — CHECKS FAILED":"NEEDS VERIFICATION");
+  copyStatus.className="signal-gate-status "+(copyReady?"copy-ready":decision==="rejected"?"copy-rejected":"copy-review");card.append(copyStatus);
+  const executionDecision=node("small",copyReady?"All required copy checks passed at the latest snapshot.":decision==="rejected"?"Consensus found, but at least one hard copy check failed.":"Consensus found; missing evidence must be verified before copying.");
   executionDecision.className="signal-gate-reason";card.append(executionDecision);
   const executionNote=signal.executionQuality?.status==="pass"?"Entry/exit liquidity: PASSED":signal.executionQuality?.status==="fail"?"Entry/exit liquidity: FAILED":signal.executionQuality?.status==="caution"?"Entry/exit liquidity: CAUTION":"Entry/exit liquidity: NOT VERIFIED";
   const evNote=signal.expectedValue?.status==="validated"&&Number.isFinite(edge)?"Net expected edge: "+(edge>=0?"+":"")+edge.toFixed(2)+" percentage points": "Net expected value: NOT VERIFIED";
