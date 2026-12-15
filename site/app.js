@@ -107,10 +107,10 @@ function renderConsensus(data){
   if(signal.executionQuality?.status==="fail"&&!blockers.some(reason=>/liquidity|slippage|spread|depth/i.test(reason)))blockers.push("Fails copy criteria: the modeled entry/exit liquidity limits were not met.");
   if(signal.expectedValue?.status!=="validated"&&!blockers.some(reason=>/expected value|edge|calibrat/i.test(reason)))blockers.push("Still needs verification: no fee-adjusted historical net expected value is available.");
   if(signal.expectedValue?.status==="validated"&&Number.isFinite(edge)&&edge<=0&&!blockers.some(reason=>/expected value|edge/i.test(reason)))blockers.push("Fails copy criteria: estimated net edge is not positive.");
-  if(Number.isFinite(Number(gate.largestTraderShare))&&Number(gate.largestTraderShare)>0.90&&!blockers.some(reason=>/concentrat/i.test(reason)))blockers.push("Fails copy criteria: one trader represents more than 90% of the group's position value.");
+  if(Number.isFinite(Number(gate.largestTraderShare))&&Number(gate.largestTraderShare)>0.90&&!blockers.some(reason=>/concentrat/i.test(reason)))blockers.push("Concentration warning: one trader represents more than 90% of the group's position value; review the other traders' independent support.");
   const uniqueBlockers=[...new Set(blockers)];
   if(uniqueBlockers.length){const why=node("div","");why.className="signal-gate-reason-list";why.append(node("strong","WHAT IS BLOCKING A COPY:"));uniqueBlockers.forEach(reason=>why.append(node("span","• "+reason)));card.append(why);}
-  else if(copyReady){const ready=node("small","All configured consensus, timing, market-price, liquidity, concentration, and net-value checks passed at the latest snapshot. This is not a guarantee of a fill or profit.");ready.className="signal-gate-reason";card.append(ready);}
+  else if(copyReady){const ready=node("small","Consensus, timing, market-price, liquidity, and positive net-value checks passed at the latest snapshot; concentration is displayed as a warning, not an automatic rejection. This is not a guarantee of a fill or profit.");ready.className="signal-gate-reason";card.append(ready);}
   const resolutionMinutes=Math.max(0,Number(signal.minutesToResolution)||0);
   const resolutionLabel=resolutionMinutes>=60?Math.floor(resolutionMinutes/60)+"h "+(resolutionMinutes%60)+"m":resolutionMinutes+"m";
   const typeLabel=signal.marketType==="player_prop"?"PLAYER PROP":signal.marketType==="game_or_team"?"GAME / TEAM": "GENERAL MARKET";
