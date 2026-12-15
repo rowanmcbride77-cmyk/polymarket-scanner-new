@@ -12,10 +12,10 @@ export async function fetchTop20000(period, { client = createDataApiClient() } =
   let cursor;
   const seenCursors = new Set();
   let pagesFetched = 0;
-  for (let pageNumber = 0; pageNumber < 400 && unique.size < 20000; pageNumber += 1) {
+  for (let pageNumber = 0; pageNumber < 20 && unique.size < 20000; pageNumber += 1) {
     pagesFetched += 1;
     const page = await client.getPage("/v2/leaderboard", {
-      category: "overall", time_period: period, sort_by: "PNL", limit: 50,
+      category: "overall", time_period: period, sort_by: "PNL", limit: 1000,
     }, cursor);
     for (const row of page.rows) {
       const wallet = String(row.user_id ?? row.proxy_wallet ?? row.proxyWallet ?? "").toLowerCase();
@@ -38,8 +38,8 @@ export async function fetchTop20000(period, { client = createDataApiClient() } =
     seenCursors.add(page.nextCursor);
     cursor = page.nextCursor;
   }
-  if (pagesFetched === 400 && unique.size < 20000) {
-    console.warn(`Leaderboard ${period} reached the 400-page safety cap with ${unique.size} unique wallets; keeping this bounded official snapshot rather than failing the entire refresh.`);
+  if (pagesFetched === 20 && unique.size < 20000) {
+    console.warn(`Leaderboard ${period} reached the 20-page safety cap (1,000 rows per page) with ${unique.size} unique wallets; keeping this bounded official snapshot rather than failing the entire refresh.`);
   }
   const traders = [...unique.values()].sort((a, b) =>
     a.appearances[0].rank - b.appearances[0].rank).slice(0, 20000);
@@ -91,7 +91,7 @@ export async function runTop20000() {
   const generatedAt = new Date().toISOString();
   await writeJson("data/audit-universe.json", {
     schemaVersion: 2, generatedAt, source: "Polymarket official overall PNL leaderboard v2",
-    selection: "daily, weekly, monthly, and all-time official overall PNL leaderboards; up to 20,000 unique wallets from the first 20,000 rows per period (400-page safety cap), deduplicated and ranked by best period rank then average rank",
+    selection: "daily, weekly, monthly, and all-time official overall PNL leaderboards; up to 20,000 unique wallets from the first 20,000 rows per period (20-page safety cap at 1,000 rows per page), deduplicated and ranked by best period rank then average rank",
     validation: { passed: true, complete: true, candidateCount: candidates.length, dailySourceCount: daily.length, weeklySourceCount: weekly.length, monthlySourceCount: monthly.length, allTimeSourceCount: allTime.length, uniqueWallets: true },
     candidates,
   });
