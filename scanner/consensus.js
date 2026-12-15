@@ -35,7 +35,7 @@ function marketCategory(market) {
 function marketType(market, category) {
   if (category !== "sports") return "general";
   const all = [market.title ?? "", ...(market.tags ?? []).map(tagText)].join(" ").toLowerCase();
-  if (/\b(player prop|player props|points|rebounds|assists|three pointers|3 pointers|touchdowns|receiving yards|rushing yards|passing yards|strikeouts|hits|home runs|goals|shots on goal|saves|tackles|fantasy points|passing completions|passing attempts|interceptions|longest reception|longest rush|made threes|blocks|steals|double double|triple double|anytime scorer|first basket|first touchdown|to score|to record|over under)\b/.test(all)) {
+  if (/\b(player prop|player props|points|rebounds|assists|three pointers|3 pointers|touchdowns|receiving yards|rushing yards|passing yards|strikeouts|hits|home runs|goals|shots on goal|saves|tackles|fantasy points|passing completions|passing attempts|interceptions|longest completion|longest reception|longest rush|made threes|blocks|steals|double double|triple double|anytime scorer|first basket|first touchdown|touchdown|score|to score|to record|over under)\b/.test(all)) {
     return "player_prop";
   }
   return "game_or_team";
