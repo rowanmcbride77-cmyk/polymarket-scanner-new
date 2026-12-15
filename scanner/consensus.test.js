@@ -97,10 +97,29 @@ test("uses Gamma sports metadata and recognizes abbreviated player props", () =>
   assert.equal(result.categoryDiagnostics.signal_emitted.sports, 1);
 });
 
+test("includes sports markets resolving within seven days while keeping recent-buy window at 24 hours", () => {
+  const results = [audit("sports-window-one"), audit("sports-window-two")];
+  const upcomingProp = market({
+    title: "Jalen Hurts passing yards over 245.5",
+    category: "Sports",
+    tags: ["NFL", "Player Props"],
+    endDate: new Date((now + 36 * 3600) * 1000).toISOString(),
+  });
+  const result = buildConsensusSignals(
+    { complete: true, results },
+    new Map([[condition, upcomingProp]]),
+    { nowSeconds: now, sportsMaxResolutionHours: 168 },
+  );
+  assert.equal(result.signals.length, 1);
+  assert.equal(result.signals[0].marketType, "player_prop");
+  assert.equal(result.signals[0].resolutionWindowHours, 168);
+  assert.equal(result.thresholds.windowMinutes, 60 * 24);
+});
+
 test("reports category-specific resolution-window exclusions", () => {
   const results = [audit("late-one"), audit("late-two")];
   const lateMarket = market({
-    endDate: new Date((now + 36 * 3600) * 1000).toISOString(),
+    endDate: new Date((now + 8 * 24 * 3600) * 1000).toISOString(),
   });
   const result = buildConsensusSignals(
     { complete: true, results },
@@ -143,7 +162,7 @@ test("only qualified wallets with at least ten dollars count", () => {
 
 test("requires open market, allowed category and resolution within 24 hours", () => {
   const results = Array.from({length:8},(_,i)=>audit(`wallet-${i}`));
-  const tooLate = market({endDate:new Date((now+25*3600)*1000).toISOString()});
+  const tooLate = market({endDate:new Date((now+8*24*3600)*1000).toISOString()});
   const political = market({category:"Politics",tags:["Election"]});
   const closed = market({closed:true});
   for (const m of [tooLate,political,closed]) {
