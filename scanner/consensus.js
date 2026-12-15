@@ -66,11 +66,11 @@ function normalizeTitle(value) {
 
 export function buildConsensusSignals(auditBatch, marketFacts, {
   nowSeconds = Math.floor(Date.now() / 1000),
-  windowMinutes = 60,
-  maxResolutionHours = 24,
+  windowMinutes = 48 * 60,
+  maxResolutionHours = 168,
   sportsMaxResolutionHours = 168,
   minWallets = 2,
-  minUsdPerWallet = 10,
+  minUsdPerWallet = 5,
   requireRecentBuy = true,
 } = {}) {
   if (auditBatch?.complete !== true || !Array.isArray(auditBatch.results)) {
@@ -278,7 +278,7 @@ export function buildConsensusSignals(auditBatch, marketFacts, {
       continue;
     }
     const secondsToResolution = Math.floor(endDateMs / 1000) - nowSeconds;
-    const resolutionLimitHours = category === "sports" ? sportsMaxResolutionHours : maxResolutionHours;
+    const resolutionLimitHours = Math.max(maxResolutionHours, sportsMaxResolutionHours);
     if (secondsToResolution <= 0 || secondsToResolution > resolutionLimitHours * 3600) {
       count(exclusions, "outside_24h_resolution_window");
       countCategory(categoryDiagnostics, "outside_resolution_window", category);
