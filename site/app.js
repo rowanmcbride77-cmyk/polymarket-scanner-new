@@ -116,7 +116,8 @@ function renderConsensus(data){
   const typeLabel=signal.marketType==="player_prop"?"PLAYER PROP":signal.marketType==="game_or_team"?"GAME / TEAM": "GENERAL MARKET";
   const detail=node("p",String(signal.outcome||"Same-side")+" · "+String(signal.category||"").toUpperCase()+" · "+typeLabel+" · "+money(signal.totalUsd)+" current marked value");
   card.append(detail);
-  const timingSummary=node("small","QUALIFIED TRADERS BOUGHT WITHIN THE LAST 24H · RESOLVES IN "+resolutionLabel);
+  const resolutionWindowLabel=signal.category==="sports"?"SPORTS RESOLUTION WINDOW: UP TO 7 DAYS":"RESOLUTION WINDOW: UP TO 24 HOURS";
+  const timingSummary=node("small","QUALIFIED TRADERS BOUGHT WITHIN THE LAST 24H · "+resolutionWindowLabel+" · RESOLVES IN "+resolutionLabel);
   timingSummary.className="signal-gate-reason";card.append(timingSummary);
   const report=node("details","");report.className="signal-evidence-report";
   const reportSummary=node("summary","Open full evidence report");report.append(reportSummary);
