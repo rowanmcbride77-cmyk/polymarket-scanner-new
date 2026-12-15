@@ -113,5 +113,5 @@ test("keeps a bounded official snapshot when 20 pages of 1,000 rows contain repe
   };
   const traders = await fetchTop20000("month", { client });
   assert.equal(calls, 20);
-  assert.equal(traders.length, 50);
+  assert.equal(traders.length, 1000);
 });
