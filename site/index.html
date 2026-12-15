@@ -23,10 +23,9 @@
 <p id="status-detail">The qualified trader leaderboard appears after a complete scan is validated.</p>
 <div class="meta"><span>Last successful scan</span><b id="last-scan">Not yet available</b></div>
 </section>
-<section class="live-performance wide" aria-live="polite"><div class="section-kicker">LIVE PERFORMANCE DASHBOARD</div><h2>Scanner health & measured performance</h2><p>Operational snapshot of the last published full scan, verified historical outcomes, and fee-adjusted forward simulation. Values refresh automatically; modeled results are not actual fills.</p><div id="live-performance-summary" class="consensus-summary"><div class="summary-item"><strong>Loading…</strong><span>Dashboard status</span></div></div><div id="live-performance-detail" class="feed-note">Loading the latest validated scan and performance records…</div></section><section class="boards">
 <article class="wide">
-<div class="section-kicker">LIVE SAME-SIDE OPPORTUNITIES</div>
-<h2>Consensus markets</h2>
+<div class="section-kicker">COPY OPPORTUNITIES</div>
+<h2>Trades multiple qualified traders agree on</h2>
 <p>Markets require at least 2 qualified traders with verified BUY trades on the same outcome in the last 24 hours, at least $10 in retained current position value per trader, and complete wallet/activity snapshots. Sports markets can resolve within 7 days; other eligible markets remain on the 24-hour window. Open crypto, esports, and other eligible markets must resolve within 24 hours; sports markets may resolve within 7 days so upcoming games and player props are not automatically filtered out. Each card clearly separates consensus from the copy check. COPY READY requires same-side consensus, passing execution, and at least 1.0 percentage point of validated net expected edge after modeled execution costs. If no signal passes, the scanner will say so rather than falsely telling you to copy a trade. Dollar amounts are current marked position value, not guaranteed returns. Holdings without timestamped recent buys are never shown as live consensus.</p>
 <div class="pretrade-note"><strong>Before copying:</strong> Consensus candidates remain visible for research, but fully verified COPY READY opportunities are sorted first. Only copy after rechecking live price, spread, liquidity, market rules, and trader holdings; a pass is not a guarantee of profit.</div>
 <div id="consensus-status" class="feed-note">Checking latest verified consensus scan…</div>
@@ -41,6 +40,8 @@
 </div>
 <div id="consensus-markets" class="empty">Loading consensus markets…</div>
 </article>
+<section class="live-performance wide" aria-live="polite"><div class="section-kicker">LIVE PERFORMANCE DASHBOARD</div><h2>Scanner health & measured performance</h2><p>Operational snapshot of the last published full scan, verified historical outcomes, and fee-adjusted forward simulation. Values refresh automatically; modeled results are not actual fills.</p><div id="live-performance-summary" class="consensus-summary"><div class="summary-item"><strong>Loading…</strong><span>Dashboard status</span></div></div><div id="live-performance-detail" class="feed-note">Loading the latest validated scan and performance records…</div></section><section class="boards">
+
 
 <article class="wide evidence-panel">
 <div class="section-kicker">EVIDENCE & VALIDATION</div>
