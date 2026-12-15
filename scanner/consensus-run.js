@@ -225,7 +225,7 @@ export async function runConsensus({ nowSeconds = Math.floor(Date.now() / 1000),
     qualificationBasis: { ...qualificationBasis, provisional, auditNote: provisional ? "Uses only wallets successfully audited in the latest 20,000-candidate qualification artifact; 990 incomplete wallet audits were excluded. This is not the complete official universe." : "Complete audited qualification universe." },
       marketsWithRecentQualifiedBuys: 0,
       signalCount: 0,
-      thresholds: { windowMinutes, maxResolutionHours: 24, minWallets: 2, minUsdPerWallet: 10, valueBasis: "current_marked_position_value", requireRecentBuy: true },
+      thresholds: { windowMinutes, maxResolutionHours: 24, sportsMaxResolutionHours: 168, minWallets: 2, minUsdPerWallet: 10, valueBasis: "current_marked_position_value", requireRecentBuy: true },
       exclusions: { no_settlement_qualified_wallets: 1 },
       scanDiagnostics: {
         qualifiedWallets: 0, activityWalletsChecked: 0, positionAndActivitySnapshotsComplete: true,
@@ -346,7 +346,7 @@ export async function runConsensus({ nowSeconds = Math.floor(Date.now() / 1000),
   const historyIds = historyConditionIds(previousHistory);
   const marketFacts = await fetchGammaMarkets([...new Set([...conditionIds, ...historyIds])], { tokenIds, fetchImpl: createPacedFetch({ intervalMs: 90 }), batchSize: 100 });
   const result = buildConsensusSignals({ complete: true, results: batch.results }, marketFacts, {
-    nowSeconds, windowMinutes, maxResolutionHours: 24,
+    nowSeconds, windowMinutes, maxResolutionHours: 24, sportsMaxResolutionHours: 168,
     minWallets: 2, minUsdPerWallet: 10, requireRecentBuy: true,
   });
 
