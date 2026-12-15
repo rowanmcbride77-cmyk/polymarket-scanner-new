@@ -19,7 +19,8 @@ function evidenceAgeMs(value, nowMs) {
 /**
  * Separates confirmed disqualifiers from missing/cautionary evidence.
  * Missing data never becomes an automatic approval, but it is not mislabeled
- * as proof that a consensus signal is bad.
+ * as proof that a consensus signal is bad. Concentration is now cautionary;
+ * it does not independently disqualify an otherwise valid same-side group.
  */
 export function evaluateTradeGate(signal, {
   nowMs = Date.now(),
