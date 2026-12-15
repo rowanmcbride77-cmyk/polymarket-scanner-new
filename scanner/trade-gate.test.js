@@ -88,13 +88,13 @@ test("only approves positive EV when separately sourced and all checks pass", ()
   assert.equal(result.eligible, true);
 });
 
-test("rejects zero or negative independently estimated EV", () => {
-  for (const edgePct of [0, -1.2]) {
+test("rejects zero, negative, and positive-but-too-thin independently estimated EV", () => {
+  for (const edgePct of [0, -1.2, 0.99]) {
     const result = evaluateTradeGate(signal({
       expectedValue: { status: "validated", source: "historical-consensus-calibration-v1", edgePct },
     }), { nowMs });
     assert.equal(result.decision, "rejected");
-    assert.match(result.rejectReasons.join(" "), /non-positive/);
+    assert.match(result.rejectReasons.join(" "), edgePct <= 0 ? /non-positive/ : /below the 1.0/);
   }
 });
 
