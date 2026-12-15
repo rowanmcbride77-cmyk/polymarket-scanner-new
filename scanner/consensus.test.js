@@ -49,6 +49,8 @@ test("includes player props and non-sports Polymarket categories while retaining
   assert.equal(propResult.signals.length, 1);
   assert.equal(propResult.signals[0].category, "sports");
   assert.equal(propResult.signals[0].marketType, "player_prop");
+  assert.equal(propResult.marketTypeDiagnostics.metadata_found.player_prop, 1);
+  assert.equal(propResult.marketTypeDiagnostics.signal_emitted.player_prop, 1);
 
   const entertainment = market({ category: "Entertainment", tags: ["Awards"] });
   const otherResult = buildConsensusSignals(
@@ -113,6 +115,8 @@ test("includes sports markets resolving within seven days while keeping recent-b
   assert.equal(result.signals.length, 1);
   assert.equal(result.signals[0].marketType, "player_prop");
   assert.equal(result.signals[0].resolutionWindowHours, 168);
+  assert.equal(result.marketTypeDiagnostics.metadata_found.player_prop, 1);
+  assert.equal(result.marketTypeDiagnostics.signal_emitted.player_prop, 1);
   assert.equal(result.thresholds.windowMinutes, 60 * 24);
 });
 
