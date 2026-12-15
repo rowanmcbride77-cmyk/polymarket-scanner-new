@@ -24,6 +24,24 @@
 <div class="meta"><span>Last successful scan</span><b id="last-scan">Not yet available</b></div>
 </section>
 <section class="live-performance wide" aria-live="polite"><div class="section-kicker">LIVE PERFORMANCE DASHBOARD</div><h2>Scanner health & measured performance</h2><p>Operational snapshot of the last published full scan, verified historical outcomes, and fee-adjusted forward simulation. Values refresh automatically; modeled results are not actual fills.</p><div id="live-performance-summary" class="consensus-summary"><div class="summary-item"><strong>Loading…</strong><span>Dashboard status</span></div></div><div id="live-performance-detail" class="feed-note">Loading the latest validated scan and performance records…</div></section><section class="boards">
+<article class="wide">
+<div class="section-kicker">LIVE SAME-SIDE OPPORTUNITIES</div>
+<h2>Consensus markets</h2>
+<p>Markets require at least 2 qualified traders with verified BUY trades on the same outcome in the last 24 hours, at least $10 in retained current position value per trader, and complete wallet/activity snapshots. Sports markets can resolve within 7 days; other eligible markets remain on the 24-hour window. Open crypto, esports, and other eligible markets must resolve within 24 hours; sports markets may resolve within 7 days so upcoming games and player props are not automatically filtered out. Each card clearly separates consensus from the copy check. COPY READY requires same-side consensus, passing execution, and at least 1.0 percentage point of validated net expected edge after modeled execution costs. If no signal passes, the scanner will say so rather than falsely telling you to copy a trade. Dollar amounts are current marked position value, not guaranteed returns. Holdings without timestamped recent buys are never shown as live consensus.</p>
+<div class="pretrade-note"><strong>Before copying:</strong> Consensus candidates remain visible for research, but fully verified COPY READY opportunities are sorted first. Only copy after rechecking live price, spread, liquidity, market rules, and trader holdings; a pass is not a guarantee of profit.</div>
+<div id="consensus-status" class="feed-note">Checking latest verified consensus scan…</div>
+<div id="consensus-summary" class="consensus-summary" aria-live="polite"></div>
+<div class="filters" aria-label="Consensus market filters">
+<label>Category <select id="consensus-category"><option value="all">All categories</option><option value="sports">Sports</option><option value="esports">Esports</option><option value="crypto">Crypto</option><option value="other">Other Polymarket markets</option></select></label>
+<label>Minimum traders <select id="consensus-min-traders"><option value="2" selected>2+</option><option value="3">3+</option><option value="4">4+</option><option value="5">5+</option></select></label>
+<label>Signal tier <select id="consensus-tier"><option value="all" selected>All tiers</option><option value="strong">Strong consensus</option><option value="good">Good consensus</option><option value="watchlist">Watchlist</option></select></label>
+<label>Execution quality <select id="execution-filter"><option value="all" selected>All statuses</option><option value="pass-caution">Pass + caution</option><option value="pass">Pass only</option><option value="measured">Hide unavailable</option></select></label>
+<label>Sort by <select id="consensus-sort"><option value="traders">Most traders</option><option value="volume">Most combined buys</option><option value="strength">Highest consensus strength</option><option value="soonest">Resolving soonest</option></select></label>
+<button id="consensus-refresh" type="button">Refresh now</button>
+</div>
+<div id="consensus-markets" class="empty">Loading consensus markets…</div>
+</article>
+
 <article class="wide evidence-panel">
 <div class="section-kicker">EVIDENCE & VALIDATION</div>
 <h2>What the data proves — and what it doesn't</h2>
@@ -34,7 +52,7 @@
   <div class="evidence-item"><strong>Price & expected-value discipline</strong><span>Shows an indicative market-price snapshot, implied break-even probability, and qualified traders' weighted retained entry when available. EV stays unavailable unless an independent, calibrated probability estimate exists.</span></div>
   <div class="evidence-item"><strong>Execution & risk checks</strong><span>Each published signal now carries a live order-book check when available: spread, ask/bid depth, and estimated $100 buy VWAP/slippage. Missing or invalid books are explicitly marked unavailable. Estimated entry fees are included when the token fee rate is available; exit fees and external costs are not included.</span></div>
 </div>
-<div class="evidence-decision"><strong>Consensus signals first; execution evidence shown separately</strong><span>A market appears when at least two qualified traders bought the same side in the last 24 hours, the position remains open, and the market is scheduled to resolve within the next 24 hours. These are copy-signal candidates, not automatic trade instructions. Each card separately shows whether order-book liquidity passed, failed, or could not be verified, plus whether historical net expected value is independently validated. Do not treat missing evidence as proof of a bad signal, and review liquidity, price, concentration, and risk before placing any trade.</span></div>
+<div class="evidence-decision"><strong>Consensus signals first; execution evidence shown separately</strong><span>A market appears when at least two qualified traders bought the same side in the last 24 hours and still hold it. Crypto, esports, and other eligible markets must resolve within 24 hours; sports markets may resolve within 7 days. Different price-threshold contracts in one event are not automatically opposites: YES above $40,000 and NO above $50,000 can both be true. Only COPY READY has passed every copy check and the 1.0-point minimum net-edge rule.</span></div>
 </article>
 <article class="wide reliability-panel">
 <div class="section-kicker">INDIVIDUAL TRADER RELIABILITY</div>
@@ -49,23 +67,7 @@
 <p>Every distinct market-side signal is archived when first observed. Results are counted only after verified market resolution. The benchmark compares those outcomes with the first-observed market-implied probability using Brier score and log loss. This is calibration research, not executable trade returns or ROI. New signals also capture a first-observed order-book VWAP and token fee when available for a separate, fee-adjusted forward simulation; modeled results remain hidden until eligible signals resolve.</p>
 <div id="history-summary" class="consensus-summary" aria-live="polite"></div><div id="history-method" class="feed-note">Waiting for first archived signal snapshot.</div>
 <div id="history-records" class="table-wrap empty">No historical signals have been archived yet. New qualifying signals will appear after the next successful scan.</div></article>
-<article class="wide">
-<div class="section-kicker">LIVE SAME-SIDE OPPORTUNITIES</div>
-<h2>Consensus markets</h2>
-<p>Markets require at least 2 qualified traders with verified BUY trades on the same outcome in the last 24 hours, at least $10 in retained current position value per trader, and complete wallet/activity snapshots. Sports markets can resolve within 7 days; other eligible markets remain on the 24-hour window. Open crypto, esports, and other eligible markets must resolve within 24 hours; sports markets may resolve within 7 days so upcoming games and player props are not automatically filtered out. Each card clearly separates consensus from the copy check. COPY CHECK: PASS requires the consensus rules, passing execution, and at least 1.0 percentage point of validated net expected edge after modeled execution costs. If no signal passes, the scanner will say so rather than falsely telling you to copy a trade. Dollar amounts are current marked position value, not guaranteed returns. Holdings without timestamped recent buys are never shown as live consensus.</p>
-<div class="pretrade-note"><strong>Before copying:</strong> Consensus candidates remain visible for research, but fully verified COPY CHECK: PASS opportunities are sorted first. Only copy after rechecking live price, spread, liquidity, market rules, and trader holdings; a pass is not a guarantee of profit.</div>
-<div id="consensus-status" class="feed-note">Checking latest verified consensus scan…</div>
-<div id="consensus-summary" class="consensus-summary" aria-live="polite"></div>
-<div class="filters" aria-label="Consensus market filters">
-<label>Category <select id="consensus-category"><option value="all">All categories</option><option value="sports">Sports</option><option value="esports">Esports</option><option value="crypto">Crypto</option><option value="other">Other Polymarket markets</option></select></label>
-<label>Minimum traders <select id="consensus-min-traders"><option value="2" selected>2+</option><option value="3">3+</option><option value="4">4+</option><option value="5">5+</option></select></label>
-<label>Signal tier <select id="consensus-tier"><option value="all" selected>All tiers</option><option value="strong">Strong consensus</option><option value="good">Good consensus</option><option value="watchlist">Watchlist</option></select></label>
-<label>Execution quality <select id="execution-filter"><option value="all" selected>All statuses</option><option value="pass-caution">Pass + caution</option><option value="pass">Pass only</option><option value="measured">Hide unavailable</option></select></label>
-<label>Sort by <select id="consensus-sort"><option value="traders">Most traders</option><option value="volume">Most combined buys</option><option value="strength">Highest consensus strength</option><option value="soonest">Resolving soonest</option></select></label>
-<button id="consensus-refresh" type="button">Refresh now</button>
-</div>
-<div id="consensus-markets" class="empty">Loading consensus markets…</div>
-</article>
+
 <article class="wide">
 <div class="section-kicker">QUALIFIED TRADERS</div>
 <h2>90%+ Top 100</h2>
