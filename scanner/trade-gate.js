@@ -1,6 +1,6 @@
 const DEFAULTS = {
   maxEvidenceAgeMs: 5 * 60 * 1000,
-  maxTraderConcentration: 0.75,
+  maxTraderConcentration: 0.90,
   minimumTraders: 2,
 };
 
