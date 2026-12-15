@@ -108,7 +108,7 @@ test("includes sports markets resolving within seven days while keeping recent-b
   const result = buildConsensusSignals(
     { complete: true, results },
     new Map([[condition, upcomingProp]]),
-    { nowSeconds: now, sportsMaxResolutionHours: 168 },
+    { nowSeconds: now, windowMinutes: 1440, sportsMaxResolutionHours: 168 },
   );
   assert.equal(result.signals.length, 1);
   assert.equal(result.signals[0].marketType, "player_prop");
