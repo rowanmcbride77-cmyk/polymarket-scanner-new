@@ -97,6 +97,7 @@ export function buildConsensusSignals(auditBatch, marketFacts, {
   const exclusions = {};
   const mixedCurrentHoldings = new Set();
   const categoryDiagnostics = {};
+  const marketTypeDiagnostics = {};
 
   for (const audit of auditBatch.results) {
     const wallet = audit.wallet.toLowerCase();
@@ -248,21 +249,26 @@ export function buildConsensusSignals(auditBatch, marketFacts, {
     const market = marketFacts.get(conditionId);
     if (!market) { count(exclusions, "missing_market_metadata"); continue; }
     const category = marketCategory(market);
+    const detectedMarketType = marketType(market, category);
     countCategory(categoryDiagnostics, "market_metadata_found", category);
+    countCategory(marketTypeDiagnostics, "metadata_found", detectedMarketType);
     if (mixedCurrentHoldings.has(conditionId)) {
       count(exclusions, "mixed_current_holdings");
       countCategory(categoryDiagnostics, "mixed_current_holdings", category);
+      countCategory(marketTypeDiagnostics, "mixed_current_holdings", detectedMarketType);
       continue;
     }
     if (tokenGroups.size !== 1) {
       count(exclusions, "mixed_outcomes_in_market");
       countCategory(categoryDiagnostics, "mixed_outcomes", category);
+      countCategory(marketTypeDiagnostics, "mixed_outcomes", detectedMarketType);
       continue;
     }
     const [tokenId, walletBuys] = [...tokenGroups.entries()][0];
     if (market.active !== true || market.enableOrderBook !== true || market.closed !== false) {
       count(exclusions, "market_not_open");
       countCategory(categoryDiagnostics, "market_not_open", category);
+      countCategory(marketTypeDiagnostics, "market_not_open", detectedMarketType);
       continue;
     }
     const endDateMs = Date.parse(market.endDate ?? "");
@@ -276,11 +282,12 @@ export function buildConsensusSignals(auditBatch, marketFacts, {
     if (secondsToResolution <= 0 || secondsToResolution > resolutionLimitHours * 3600) {
       count(exclusions, "outside_24h_resolution_window");
       countCategory(categoryDiagnostics, "outside_resolution_window", category);
+      countCategory(marketTypeDiagnostics, "outside_resolution_window", detectedMarketType);
       continue;
     }
     if (!category) {
       count(exclusions, "excluded_or_unclassified_category");
-      countCategory(categoryDiagnostics, "excluded_category", category);
+      countCategory(categoryDiagnostics, "excluded_category", detectedMarketType);
       continue;
     }
 
@@ -305,9 +312,11 @@ export function buildConsensusSignals(auditBatch, marketFacts, {
     if (wallets.length < minWallets) {
       count(exclusions, "insufficient_qualified_wallets");
       countCategory(categoryDiagnostics, "insufficient_traders", category);
+      countCategory(marketTypeDiagnostics, "insufficient_traders", detectedMarketType);
       continue;
     }
     countCategory(categoryDiagnostics, "signal_emitted", category);
+    countCategory(marketTypeDiagnostics, "signal_emitted", detectedMarketType);
     signals.push({
       conditionId,
       tokenId,
@@ -325,7 +334,7 @@ export function buildConsensusSignals(auditBatch, marketFacts, {
       eventId: market.eventId,
       eventSlug: market.eventSlug,
       category,
-      marketType: marketType(market, category),
+      marketType: detectedMarketType,
       endDate: new Date(endDateMs).toISOString(),
       minutesToResolution: Math.round(secondsToResolution / 60),
       resolutionWindowHours: resolutionLimitHours,
@@ -359,6 +368,7 @@ export function buildConsensusSignals(auditBatch, marketFacts, {
     marketsWithRecentQualifiedBuys: byCondition.size,
     exclusions,
     categoryDiagnostics,
+    marketTypeDiagnostics,
     thresholds: { windowMinutes, maxResolutionHours, sportsMaxResolutionHours, minWallets, minUsdPerWallet, valueBasis: "current_marked_position_value", requireCurrentHoldings: true, requireRecentBuy, netBuysAfterSells: true, shareInventoryReconciled: true, sameSideOnly: true, excludeDuplicateRepresentations: true },
     complete: true,
   };
