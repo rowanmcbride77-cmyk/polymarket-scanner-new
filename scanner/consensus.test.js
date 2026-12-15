@@ -287,3 +287,25 @@ test("default live consensus never treats current holdings as recent purchases",
   assert.equal(result.signals.length,0);
   assert.equal(result.thresholds.requireRecentBuy,true);
 });
+
+
+test("classifies common player-stat and scoring markets as player props", () => {
+  const results = [audit("prop-one"), audit("prop-two")];
+  const titles = [
+    "Jalen Hurts passing completions over 21.5",
+    "Will CeeDee Lamb score a touchdown?",
+    "Stephen Curry made threes over 4.5",
+    "Patrick Mahomes longest completion over 37.5 yards",
+    "Nikola Jokic to record a triple double",
+  ];
+  for (const title of titles) {
+    const propMarket = market({ title, category: "Sports", tags: ["NFL"] });
+    const result = buildConsensusSignals(
+      { complete: true, results },
+      new Map([[condition, propMarket]]),
+      { nowSeconds: now },
+    );
+    assert.equal(result.signals.length, 1, title);
+    assert.equal(result.signals[0].marketType, "player_prop", title);
+  }
+});
