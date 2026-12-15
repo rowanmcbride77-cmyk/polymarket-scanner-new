@@ -109,6 +109,14 @@ export async function fetchGammaMarkets(conditionIds, {
         resolvedBy: market.resolvedBy ?? market.resolved_by ?? null,
         category: market.category ?? "",
         tags: Array.isArray(market.tags) ? market.tags : [],
+        eventTags: Array.isArray(market.events)
+          ? market.events.flatMap(event => Array.isArray(event?.tags) ? event.tags : [])
+          : [],
+        sportsMarketType: market.sportsMarketType ?? market.sports_market_type ?? null,
+        gameId: market.gameId ?? market.game_id ?? null,
+        seriesId: market.seriesId ?? market.series_id ?? market.events?.[0]?.seriesId ?? market.events?.[0]?.series_id ?? null,
+        sport: market.sport ?? market.events?.[0]?.sport ?? null,
+        league: market.league ?? market.events?.[0]?.league ?? null,
         clobTokenIds: market.clobTokenIds ?? market.clob_token_ids ?? [],
         outcomes: market.outcomes ?? [],
         outcomePrices: market.outcomePrices ?? market.outcome_prices ?? [],
