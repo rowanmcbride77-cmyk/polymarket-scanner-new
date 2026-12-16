@@ -66,9 +66,9 @@ function normalizeTitle(value) {
 
 export function buildConsensusSignals(auditBatch, marketFacts, {
   nowSeconds = Math.floor(Date.now() / 1000),
-  windowMinutes = 48 * 60,
-  maxResolutionHours = 168,
-  sportsMaxResolutionHours = 168,
+  windowMinutes = 24 * 60,
+  maxResolutionHours = 24,
+  sportsMaxResolutionHours = 24,
   minWallets = 2,
   minUsdPerWallet = 5,
   requireRecentBuy = true,
@@ -252,18 +252,45 @@ export function buildConsensusSignals(auditBatch, marketFacts, {
     const detectedMarketType = marketType(market, category);
     countCategory(categoryDiagnostics, "market_metadata_found", category);
     countCategory(marketTypeDiagnostics, "metadata_found", detectedMarketType);
-    if (mixedCurrentHoldings.has(conditionId)) {
-      count(exclusions, "mixed_current_holdings");
-      countCategory(categoryDiagnostics, "mixed_current_holdings", category);
-      countCategory(marketTypeDiagnostics, "mixed_current_holdings", detectedMarketType);
-      continue;
+    // Opposite-side activity must not erase a valid same-side group.
+    // A trader who currently holds and recently bought both outcomes is
+    // excluded from both sides; remaining traders are grouped independently.
+    if (tokenGroups.size > 1) {
+      const walletSides = new Map();
+      for (const [sideTokenId, sideWallets] of tokenGroups) {
+        for (const wallet of sideWallets.keys()) {
+          const sides = walletSides.get(wallet) ?? new Set();
+          sides.add(sideTokenId);
+          walletSides.set(wallet, sides);
+        }
+      }
+      const hedgedWallets = new Set([...walletSides]
+        .filter(([, sides]) => sides.size > 1)
+        .map(([wallet]) => wallet));
+      if (hedgedWallets.size) {
+        for (const sideWallets of tokenGroups.values()) {
+          for (const wallet of hedgedWallets) sideWallets.delete(wallet);
+        }
+        count(exclusions, "wallets_excluded_for_opposite_side_activity");
+      }
+      for (const [sideTokenId, sideWallets] of tokenGroups) {
+        if (sideWallets.size === 0) tokenGroups.delete(sideTokenId);
+      }
+      if (tokenGroups.size > 1) {
+        const rankedSides = [...tokenGroups.entries()].sort((a, b) =>
+          b[1].size - a[1].size);
+        if (rankedSides[0][1].size === rankedSides[1][1].size) {
+          count(exclusions, "opposite_sides_tied_no_consensus");
+          countCategory(categoryDiagnostics, "opposite_sides_tied", category);
+          countCategory(marketTypeDiagnostics, "opposite_sides_tied", detectedMarketType);
+          continue;
+        }
+        count(exclusions, "opposing_side_group_not_selected");
+        tokenGroups.clear();
+        tokenGroups.set(rankedSides[0][0], rankedSides[0][1]);
+      }
     }
-    if (tokenGroups.size !== 1) {
-      count(exclusions, "mixed_outcomes_in_market");
-      countCategory(categoryDiagnostics, "mixed_outcomes", category);
-      countCategory(marketTypeDiagnostics, "mixed_outcomes", detectedMarketType);
-      continue;
-    }
+    if (tokenGroups.size === 0) continue;
     const [tokenId, walletBuys] = [...tokenGroups.entries()][0];
     if (market.active !== true || market.enableOrderBook !== true || market.closed !== false) {
       count(exclusions, "market_not_open");
@@ -278,7 +305,7 @@ export function buildConsensusSignals(auditBatch, marketFacts, {
       continue;
     }
     const secondsToResolution = Math.floor(endDateMs / 1000) - nowSeconds;
-    const resolutionLimitHours = Math.max(maxResolutionHours, sportsMaxResolutionHours);
+    const resolutionLimitHours = category === "sports" || category === "esports" ? sportsMaxResolutionHours : maxResolutionHours;
     if (secondsToResolution <= 0 || secondsToResolution > resolutionLimitHours * 3600) {
       count(exclusions, "outside_24h_resolution_window");
       countCategory(categoryDiagnostics, "outside_resolution_window", category);
