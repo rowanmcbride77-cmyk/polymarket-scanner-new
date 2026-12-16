@@ -270,8 +270,8 @@ export async function runQualification({
   const resolutionsCache = new Map();
   const checkpointPath = "data/qualification-progress-60d.json";
   const persistCheckpoints = process.env.SCANNER_PERSIST_CHECKPOINTS === "1" && diagnosticLimit === 0;
-  const currentPositionMaxPages = Number(process.env.SCANNER_POSITION_MAX_PAGES ?? 10);
-  const retryPositionMaxPages = Number(process.env.SCANNER_RETRY_POSITION_MAX_PAGES ?? currentPositionMaxPages);
+  const currentPositionMaxPages = Number(process.env.SCANNER_POSITION_MAX_PAGES ?? 100);
+  const retryPositionMaxPages = Number(process.env.SCANNER_RETRY_POSITION_MAX_PAGES ?? 1000);
   if (!Number.isInteger(currentPositionMaxPages) || currentPositionMaxPages < 1 ||
       !Number.isInteger(retryPositionMaxPages) || retryPositionMaxPages < currentPositionMaxPages) {
     throw new Error("SCANNER_POSITION_MAX_PAGES must be positive and SCANNER_RETRY_POSITION_MAX_PAGES must be at least as large");
@@ -291,7 +291,7 @@ export async function runQualification({
       const saved = JSON.parse(await readFile(resolve(checkpointPath), "utf8"));
       if (isReusableCheckpoint(saved, candidates.length, discovery.generatedAt)) {
         checkpoint = saved;
-        // Do not block the 20K scan by replaying failed wallets before new work.\n        // Incomplete audits remain safely excluded from ranking; retries are opt-in\n        // after the full discovery set has received a terminal audit result.\n        retryIncompleteIndexes = process.env.SCANNER_RETRY_INCOMPLETE === "1"\n          ? incompleteCheckpointIndexesForExpandedHistory(saved, retryPositionMaxPages)\n          : [];
+        // Do not block the 20K scan by replaying failed wallets before new work.\n        // Incomplete audits remain safely excluded from ranking; retries are opt-in\n        // after the full discovery set has received a terminal audit result.\n        retryIncompleteIndexes = (process.env.SCANNER_RETRY_INCOMPLETE ?? "1") === "1"\n          ? incompleteCheckpointIndexesForExpandedHistory(saved, retryPositionMaxPages)\n          : [];
         effectiveNowSeconds = saved.nowSeconds;
         process.stdout.write(`Resuming settlement qualification with ${saved.results.length} saved wallet audits; current discovery has ${candidates.length} candidates.\\n`);
       }
