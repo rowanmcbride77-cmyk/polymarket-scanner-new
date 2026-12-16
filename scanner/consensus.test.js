@@ -99,25 +99,25 @@ test("uses Gamma sports metadata and recognizes abbreviated player props", () =>
   assert.equal(result.categoryDiagnostics.signal_emitted.sports, 1);
 });
 
-test("includes all eligible markets resolving within seven days and uses the configured recent-buy window", () => {
+test("includes sports props inside the 24-hour resolution and recent-buy windows", () => {
   const results = [audit("sports-window-one"), audit("sports-window-two")];
   const upcomingProp = market({
     title: "Jalen Hurts passing yards over 245.5",
     category: "Sports",
     tags: ["NFL", "Player Props"],
-    endDate: new Date((now + 36 * 3600) * 1000).toISOString(),
+    endDate: new Date((now + 12 * 3600) * 1000).toISOString(),
   });
   const result = buildConsensusSignals(
     { complete: true, results },
     new Map([[condition, upcomingProp]]),
-    { nowSeconds: now, windowMinutes: 2880, maxResolutionHours: 168, sportsMaxResolutionHours: 168 },
+    { nowSeconds: now, windowMinutes: 1440, maxResolutionHours: 24, sportsMaxResolutionHours: 24 },
   );
   assert.equal(result.signals.length, 1);
   assert.equal(result.signals[0].marketType, "player_prop");
-  assert.equal(result.signals[0].resolutionWindowHours, 168);
+  assert.equal(result.signals[0].resolutionWindowHours, 24);
   assert.equal(result.marketTypeDiagnostics.metadata_found.player_prop, 1);
   assert.equal(result.marketTypeDiagnostics.signal_emitted.player_prop, 1);
-  assert.equal(result.thresholds.windowMinutes, 60 * 48);
+  assert.equal(result.thresholds.windowMinutes, 60 * 24);
 });
 
 test("reports category-specific resolution-window exclusions", () => {
@@ -134,14 +134,16 @@ test("reports category-specific resolution-window exclusions", () => {
   assert.equal(result.categoryDiagnostics.outside_resolution_window.sports, 1);
 });
 
-test("excludes a market if qualified wallets bought both outcomes", () => {
+test("keeps the dominant same-side group when a smaller qualified group buys the opposite outcome", () => {
   const results = [
     ...Array.from({length:8},(_,i)=>audit(`wallet-${i}`)),
     audit("opposite-wallet","no-token",25),
   ];
   const result = buildConsensusSignals({complete:true,results},new Map([[condition,market()]]),{nowSeconds:now});
-  assert.equal(result.signals.length,0);
-  assert.equal(result.exclusions.mixed_outcomes_in_market,1);
+  assert.equal(result.signals.length,1);
+  assert.equal(result.signals[0].outcome,"Yes");
+  assert.equal(result.signals[0].qualifiedWalletCount,8);
+  assert.equal(result.exclusions.opposing_side_group_not_selected,1);
 });
 
 test("rejects duplicate wallet audit rows instead of double-counting one trader", () => {
@@ -220,12 +222,13 @@ test("requires the recent BUY token to remain in current holdings", () => {
   assert.equal(result.exclusions.recent_buy_not_currently_held,8);
 });
 
-test("excludes a market when a recent buyer currently holds both outcomes", () => {
+test("does not let an additional opposite-side holding erase an otherwise valid same-side group", () => {
   const results = Array.from({length:8},(_,i)=>audit(`wallet-${i}`));
   results[0].currentPositions.push({conditionId:condition,tokenId:"no-token",currentSize:5,currentValue:5});
   const result = buildConsensusSignals({complete:true,results},new Map([[condition,market()]]),{nowSeconds:now});
-  assert.equal(result.signals.length,0);
-  assert.equal(result.exclusions.mixed_current_holdings,1);
+  assert.equal(result.signals.length,1);
+  assert.equal(result.signals[0].outcome,"Yes");
+  assert.equal(result.signals[0].qualifiedWalletCount,8);
 });
 
 test("does not create consensus from only one qualified wallet", () => {
