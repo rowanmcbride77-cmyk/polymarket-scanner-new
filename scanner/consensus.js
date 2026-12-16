@@ -1,4 +1,4 @@
-function parseArray(value) {
+// Consensus is grouped by distinct wallet and outcome; opposite-side minorities do not erase a valid majority.\nfunction parseArray(value) {
   if (Array.isArray(value)) return value;
   if (typeof value !== "string") return [];
   try {
