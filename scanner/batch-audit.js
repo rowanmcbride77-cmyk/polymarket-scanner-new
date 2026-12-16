@@ -55,12 +55,13 @@ export async function auditCandidatesBatch(candidates, {
     try {
       const [redeemable, closed] = await Promise.all([
         fetchRedeemablePositionSnapshot(client, candidate.wallet, { includeTokenFacts: false,
+          maxPages: Number(process.env.SCANNER_POSITION_MAX_PAGES ?? 100),
           onPage: (progress) => onProgress?.({ ...progress, stage: "redeemable_positions", wallet: candidate.wallet }),
         }),
         fetchClosedPositionSnapshot(client, candidate.wallet, {
           startSeconds: windowStartSeconds,
           endSeconds: nowSeconds,
-          maxPages: Number(process.env.SCANNER_POSITION_MAX_PAGES ?? 50),
+          maxPages: Number(process.env.SCANNER_POSITION_MAX_PAGES ?? 100),
           onPage: (progress) => onProgress?.({ ...progress, stage: "closed_positions", wallet: candidate.wallet }),
         }),
       ]);
