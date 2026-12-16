@@ -135,7 +135,7 @@ jobs:
           }
           console.log("Matching 60-day qualification artifact and weekly/monthly boards validated.");
           NODE
-      # Activity stays limited to the last 24 hours. Upcoming sports markets may resolve within 7 days; other categories remain limited to 24 hours.
+      # Recent BUY activity and market resolution are both limited to the next 24 hours across all categories.
       - name: Scan recent activity and current holdings for same-side consensus
         if: steps.gate.outputs.ready == 'true'
         run: |
@@ -219,7 +219,24 @@ jobs:
             echo "Consensus data is unchanged."
           else
             git commit -m "Publish fresh qualified same-side consensus"
-            git fetch origin main
-            git rebase -X theirs origin/main
-            git push origin HEAD:main
+            # Other workflows can publish to main at the same time. Refresh and
+            # retry the push rather than failing on a branch-reference race.
+            for attempt in 1 2 3 4 5 6; do
+              git fetch origin main
+              git reset --hard origin/main
+              git add site/data/consensus*.json site/data/provisional-consensus*.json
+              if git diff --cached --quiet; then
+                echo "Consensus data already matches the latest published snapshot."
+                break
+              fi
+              git commit -m "Publish fresh qualified same-side consensus"
+              if git push origin HEAD:main; then
+                break
+              fi
+              if [ "$attempt" -eq 6 ]; then
+                echo "Unable to publish consensus after six concurrent-push retries."
+                exit 1
+              fi
+              echo "Concurrent main-branch update detected; retrying publish ($attempt/6)."
+            done
           fi
