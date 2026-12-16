@@ -223,13 +223,7 @@ jobs:
             # retry the push rather than failing on a branch-reference race.
             for attempt in 1 2 3 4 5 6; do
               git fetch origin main
-              git reset --hard origin/main
-              git add site/data/consensus*.json site/data/provisional-consensus*.json
-              if git diff --cached --quiet; then
-                echo "Consensus data already matches the latest published snapshot."
-                break
-              fi
-              git commit -m "Publish fresh qualified same-side consensus"
+              git rebase -X theirs origin/main
               if git push origin HEAD:main; then
                 break
               fi
